@@ -107,7 +107,7 @@ def main(device):
                 member=spec,
                 sha256=sha(checkpoint_path(spec, "latest")),
                 rows=len(rows),
-                encoded_rel_l2=df.encoded_rel_l2.mean(),
+                encoded_rel_l2=float(df.encoded_rel_l2.mean()),
                 inlet_mae=(df.inlet_pred - df.inlet_ref).abs().mean(),
                 outlet_mae=(df.outlet_pred - df.outlet_ref).abs().mean(),
                 drop_mae=df.drop_ae.mean(),
