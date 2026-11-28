@@ -1,0 +1,47 @@
+{
+  "code": "3b56be179f944a981186ead7e75d7e5646404bc9",
+  "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "run": "decoder-6e6e0825cc/C-42",
+  "batch": 4,
+  "rows": 100,
+  "best": {
+    "encoded": {
+      "unweighted": 0.000548981380125042,
+      "per_sample": 0.0005633216068963521,
+      "batch_weighted": 0.0005124781955964863,
+      "broadcast32": 0.016399301961064337,
+      "global_weighted": 0.0005137778756522806
+    },
+    "inverse_power": {
+      "unweighted": 0.0006340641542192316,
+      "per_sample": 0.0007419668326474493,
+      "batch_weighted": 0.0006367814585246379,
+      "broadcast32": 0.020377006558701397,
+      "global_weighted": 0.0006392020711221301
+    },
+    "inlet": {
+      "mae": 0.020480806268751622,
+      "r2": 0.920992300763203
+    }
+  },
+  "final": {
+    "encoded": {
+      "unweighted": 0.000549198685621377,
+      "per_sample": 0.0005653184541733935,
+      "batch_weighted": 0.0005148287455085665,
+      "broadcast32": 0.016474519781768324,
+      "global_weighted": 0.0005161820772949257
+    },
+    "inverse_power": {
+      "unweighted": 0.0006219744862755761,
+      "per_sample": 0.0007293683946045348,
+      "batch_weighted": 0.0006266002257325453,
+      "broadcast32": 0.020051207214128227,
+      "global_weighted": 0.0006288494422885746
+    },
+    "inlet": {
+      "mae": 0.020472201444208624,
+      "r2": 0.9223797063008802
+    }
+  }
+}
