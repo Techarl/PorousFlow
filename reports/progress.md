@@ -21,3 +21,19 @@ The scalar metric replay is complete. The 32-channel controlled expansion change
 The three geometry manifests have been verified. The 4401 regeneration exactly matches the archived file. The 4402 and 4403 holdouts each have 100 rows in 100 groups and leave 698 training rows. All four Sandstone HDF5 files passed their release SHA-256 checks. Tests cover the matched network parameter count and scalar output, coordinate ordering, split membership and warning ranking.
 
 The bounded study uses three standard-model initialization/shuffle seeds (42–44), three independent split draws (4401–4403) and three pool draws (901–903). Each split and pool fit uses the same pair of model seeds to isolate the source of variation. The paired official repeat started on the local GPU. The capacity controls were fixed before evaluating new results. [Training queue](../scripts/validation_queue.py)
+
+### Reproducing the bounded runs
+
+In the pinned porousflow environment, run from the repository root. The original seed-42 references remain in their historical directories. A fresh invocation of the two commands below creates new UUID-named trial directories. Save the printed directory names for collection. The U-Net ignores the modes argument.
+
+```powershell
+python scripts/fetch_sandstone.py
+python scripts/group_split.py --seed 4401
+python scripts/group_split.py --seed 4402
+python scripts/group_split.py --seed 4403
+python scripts/decoder_trial.py --models C --rows 798 --epochs 50 --seeds 43 44 --batch 4 --modes 80 64 --lr 0.0025 --schedule thesis
+python scripts/decoder_trial.py --models U --rows 798 --epochs 50 --seeds 43 44 --batch 4 --modes 80 64 --lr 0.0025 --schedule thesis
+python scripts/validation_queue.py artifacts/sprint3-reproduction
+```
+
+The queue records the IDs for its smoke test, group fits, pools and capacity controls in jobs.json. Reusing the queue directory skips completed jobs. Epoch recovery uses the last complete checkpoint and checks the stored configuration and code revision. The collection step also requires the Sprint 2 reference checkpoints listed in the runner, including the original acquisition pool. On a fresh machine these must be restored locally or regenerated using the archived configs. Use a separate checkout for a new published study so its report index is distinct from this one.

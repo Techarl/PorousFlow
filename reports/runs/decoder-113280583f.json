@@ -1,0 +1,97 @@
+{
+  "config": {
+    "code": "4e5e3b7764be5b65266f2d0bc76fbab1eb929d01",
+    "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+    "dataset": "29m6gyhy2r v2",
+    "train": "smooth_train_2D.h5",
+    "validation": "smooth_validation_2D.h5",
+    "train_rows": [
+      161,
+      366,
+      498,
+      256,
+      80,
+      293,
+      381,
+      179
+    ],
+    "validation_rows": 100,
+    "bounds": [
+      0.0,
+      1.0,
+      0.5,
+      0.9999266266822815,
+      1.106823444366455
+    ],
+    "seeds": [
+      42
+    ],
+    "models": [
+      "M",
+      "X"
+    ],
+    "epochs": 1,
+    "batch": 4,
+    "modes": [
+      8,
+      8
+    ],
+    "width": 32,
+    "layers": 2,
+    "padding": 8,
+    "lr": 0.001,
+    "decay": 0.0001,
+    "clip_value": 0.1,
+    "schedule": "constant",
+    "dtype": "FP32",
+    "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8"
+  },
+  "histories": {
+    "M-42": [
+      {
+        "epoch": 0,
+        "mae": 0.3217009055491726,
+        "rmse": 0.3590552560166757,
+        "rel_l2": 1.325296781278682,
+        "weighted_mse": 0.12252606746969312
+      },
+      {
+        "epoch": 1,
+        "train_weighted_mse": 0.1075935936651197,
+        "mae": 0.2970714625942473,
+        "rmse": 0.3372945512694499,
+        "rel_l2": 1.2258135381233033,
+        "weighted_mse": 0.10797128207070483,
+        "last_lr": 0.001,
+        "last_grad_norm": 0.516130268573761,
+        "seconds": 0.7659914999967441,
+        "peak_allocated": 999606784,
+        "peak_reserved": 1275068416
+      }
+    ],
+    "X-42": [
+      {
+        "epoch": 0,
+        "mae": 0.24161195849646855,
+        "rmse": 0.28963231995747124,
+        "rel_l2": 1.0051520577938122,
+        "weighted_mse": 0.07955689172199869
+      },
+      {
+        "epoch": 1,
+        "train_weighted_mse": 0.0679843196421268,
+        "mae": 0.22108245140427288,
+        "rmse": 0.27291706454239073,
+        "rel_l2": 0.9265121702781984,
+        "weighted_mse": 0.07058119535028687,
+        "last_lr": 0.001,
+        "last_grad_norm": 0.33922067284584045,
+        "seconds": 0.26274189999094233,
+        "peak_allocated": 1074993152,
+        "peak_reserved": 1138753536
+      }
+    ]
+  }
+}
