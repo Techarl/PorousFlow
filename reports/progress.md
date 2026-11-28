@@ -13,3 +13,11 @@ Offline Active Learning also completed on one 256-group pool. The shared 32-labe
 Engineering verification covered seven passing tests, portable checkpoint continuation, and four input geometries processed by the CPU batch predictor. The predictor writes HDF5 fields and a Parquet row index. Per-epoch metrics are also indexed locally in MLflow/SQLite. All four raw checksums were reverified.
 
 Review the consolidated experiment summary for final measurements, limits and remaining scientific decisions. Raw fields, large checkpoints and local tracking state are excluded from Git.
+
+## Sprint 3 scientific validation
+
+The scalar metric replay is complete. The 32-channel controlled expansion changes the final inverse-power batch-weighted MSE from 0.00062660 to 0.02005121. The thesis checkpoint and original predictions remain unavailable. [Reconciliation](../research/metric_reconciliation.md)
+
+The three geometry manifests have been verified. The 4401 regeneration exactly matches the archived file. The 4402 and 4403 holdouts each have 100 rows in 100 groups and leave 698 training rows. All four Sandstone HDF5 files passed their release SHA-256 checks. Tests cover the matched network parameter count and scalar output, coordinate ordering, split membership and warning ranking.
+
+The bounded study uses three standard-model initialization/shuffle seeds (42–44), three independent split draws (4401–4403) and three pool draws (901–903). Each split and pool fit uses the same pair of model seeds to isolate the source of variation. The paired official repeat started on the local GPU. The capacity controls were fixed before evaluating new results. [Training queue](../scripts/validation_queue.py)
