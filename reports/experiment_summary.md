@@ -20,3 +20,19 @@ The first centered POD mode accounts for 98.936% of Smooth training energy. One 
 ## Resource probes
 
 Short four-step probes varied modes, width, depth, batch size, precision and learning rate. Modes [80,64], width 32, two layers and batch 4 used 1,065,705,984 peak allocated bytes. Native autocast FP16 failed in cuFFT on padded dimensions [328,264]. The formal runs use FP32. These probes reuse one small batch and measure capacity and cost. Their losses do not estimate validation accuracy. [Step measurements and failure](runs/profile-47114d6279.json)
+
+## Geometry holdout and warning signals
+
+The 798 official Smooth training rows form 796 connected groups under shared geometry ID or identical transformed grids/cores. Rows 445 and 552 are two time states of ID 188. Rows 467 and 479 (IDs 632 and 631) have bitwise-identical fill and identical encoded targets. Both pairs stay together. The official train/validation files contain neither pair across the boundary. Using seed 4401, we selected 100 whole groups (100 rows) from official train. The diagnostic models used the remaining 698 rows, with the official validation file untouched. The input-only distance descriptors use a 4×4 array of coarse solid fractions and two directional edge measures, standardized on training rows.
+
+| Training population | Evaluation population | Ensemble RMSE | Mean relative L2 | Spearman distance vs error | Spearman disagreement vs error | Distance warnings |
+|---|---|---:|---:|---:|---:|---:|
+| All 798 Smooth train | Official validation, 100 | 0.05058 | 0.16756 | 0.169 | 0.329 | 10 |
+| Grouped 698 | Held-out 100 groups | 0.04750 | 0.15638 | 0.159 | −0.151 | 2 |
+| Same grouped 698 | Official validation, 100 | 0.05034 | 0.16593 | 0.157 | 0.020 | 8 |
+
+Each ensemble averages final predictions of the two 5-epoch compact FNO seeds. Per-field disagreement is the spatial RMS of pointwise population standard deviations. The distance warning threshold is the 95th percentile of training nearest-neighbor distances excluding same IDs and exactly matching descriptors. Among the 10 flagged official validation cases, mean relative L2 was 0.210 versus 0.163 for the other 90. For the grouped fit, its two flagged held-out cases had *lower* mean error than the others. Disagreement changed sign between evaluation populations. These indicators provide weak, split-dependent ranking evidence. There is no demonstrated calibration or cross-family OOD performance. The new holdout was slightly easier on average than the official validation set for the same fitted ensemble. Distinct populations and one split seed preclude a general claim about difficulty.
+
+## Rough-only check
+
+A separate compact FNO trained for five epochs on all 513 Rough training rows (seed 42). On the 57 official Rough validation rows it reached MAE 0.06723, RMSE 0.08880 and mean relative L2 0.38388. Smooth and Rough have distinct published scaling extrema and interface encodings. This experiment measures within-Rough prediction.
