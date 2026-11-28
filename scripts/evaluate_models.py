@@ -63,6 +63,7 @@ def compare(spec,data,out):
     torch.cuda.synchronize()
     ms=(time.perf_counter()-t)*10
     records=[]
+    reference_field_sum=0.
     for x,y in DataLoader(data,batch_size=4):
         x,y=x.cuda(),y.cuda()
         pred=model(x)
@@ -72,6 +73,7 @@ def compare(spec,data,out):
         # Upstream evaluation reverses only the square-root transform.
         reverse=pred.clamp_min(0).square()
         ref=y.clamp_min(0).square()
+        reference_field_sum += len(y)*((reverse-ref).square()*mask).sum().item()/mask.sum().item()
         pin=reverse[:,:,:12].mean(dim=(1,2,3))
         tin=ref[:,:,:12].mean(dim=(1,2,3))
         for j in range(len(y)):
@@ -88,10 +90,11 @@ def compare(spec,data,out):
     return dict(artifact_dir=folder,member=key,mae=table.mae.mean(),rmse=np.sqrt(table.mse.mean()),
                 rel_l2=table.relative_l2.mean(),output_min=table.minimum.min(),output_max=table.maximum.max(),
                 outside_fraction=table.outside_fraction.mean(),inlet_mae=error.abs().mean(),
-                inlet_mape_percent=100*(error/table.inlet_target).abs().mean(),inlet_max_ae=error.abs().max(),
+                inlet_mape_percent=100*(error/(table.inlet_target+1e-8)).abs().mean(),inlet_max_ae=error.abs().max(),
                 worst_relative_l2=float(table.relative_l2.max()),worst_name=table.loc[table.relative_l2.idxmax(),"name"],
                 inlet_r2=1-error.pow(2).sum()/(table.inlet_target-table.inlet_target.mean()).pow(2).sum(),
                 inverse_power_weighted_mse=table.squared_error_weighted.sum()/table.weight.sum(),
+                reference_batch_weighted_field_mse=reference_field_sum/len(data),
                 cuda_inference_ms=ms,inference_state_bytes=payload.tell())
 
 
