@@ -1,0 +1,281 @@
+{
+  "files": {
+    "rough_train_2D.h5": {
+      "layout": {
+        "bounds": {
+          "shape": [
+            5
+          ],
+          "dtype": "float64"
+        },
+        "input": "group",
+        "input/fill": {
+          "shape": [
+            513,
+            1,
+            320,
+            256
+          ],
+          "dtype": "float32"
+        },
+        "name": {
+          "shape": [
+            513
+          ],
+          "dtype": "object"
+        },
+        "output": "group",
+        "output/p": {
+          "shape": [
+            513,
+            1,
+            320,
+            256
+          ],
+          "dtype": "float32"
+        }
+      },
+      "bounds": [
+        0.0,
+        1.0,
+        0.5,
+        0.9995691180229187,
+        1.0525214672088623
+      ],
+      "name_example": "2D_porous_2029_00010000.vti",
+      "unique_ids": 513,
+      "fields_per_id": {
+        "1": 513
+      },
+      "counts": {
+        "fill_nan": 0,
+        "fill_inf": 0,
+        "fill_constant": 0,
+        "p_nan": 0,
+        "p_inf": 0,
+        "p_constant": 0,
+        "nonbinary_fill_rows": 513
+      },
+      "ranges": {
+        "fill": [
+          0.0,
+          1.0
+        ],
+        "p": [
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "rough_validation_2D.h5": {
+      "layout": {
+        "bounds": {
+          "shape": [
+            5
+          ],
+          "dtype": "float64"
+        },
+        "input": "group",
+        "input/fill": {
+          "shape": [
+            57,
+            1,
+            320,
+            256
+          ],
+          "dtype": "float32"
+        },
+        "name": {
+          "shape": [
+            57
+          ],
+          "dtype": "object"
+        },
+        "output": "group",
+        "output/p": {
+          "shape": [
+            57,
+            1,
+            320,
+            256
+          ],
+          "dtype": "float32"
+        }
+      },
+      "bounds": [
+        0.0,
+        1.0,
+        0.5,
+        0.9995691180229187,
+        1.0525214672088623
+      ],
+      "name_example": "2D_porous_2645_00155000.vti",
+      "unique_ids": 57,
+      "fields_per_id": {
+        "1": 57
+      },
+      "counts": {
+        "fill_nan": 0,
+        "fill_inf": 0,
+        "fill_constant": 0,
+        "p_nan": 0,
+        "p_inf": 0,
+        "p_constant": 0,
+        "nonbinary_fill_rows": 57
+      },
+      "ranges": {
+        "fill": [
+          0.0,
+          1.0
+        ],
+        "p": [
+          0.08237967640161514,
+          0.8319973349571228
+        ]
+      }
+    },
+    "smooth_train_2D.h5": {
+      "layout": {
+        "bounds": {
+          "shape": [
+            5
+          ],
+          "dtype": "float64"
+        },
+        "input": "group",
+        "input/fill": {
+          "shape": [
+            798,
+            1,
+            320,
+            256
+          ],
+          "dtype": "float32"
+        },
+        "name": {
+          "shape": [
+            798
+          ],
+          "dtype": "object"
+        },
+        "output": "group",
+        "output/p": {
+          "shape": [
+            798,
+            1,
+            320,
+            256
+          ],
+          "dtype": "float32"
+        }
+      },
+      "bounds": [
+        0.0,
+        1.0,
+        0.5,
+        0.9999266266822815,
+        1.106823444366455
+      ],
+      "name_example": "2D_porous_26_00640000.vti",
+      "unique_ids": 797,
+      "fields_per_id": {
+        "1": 796,
+        "2": 1
+      },
+      "counts": {
+        "fill_nan": 0,
+        "fill_inf": 0,
+        "fill_constant": 0,
+        "p_nan": 0,
+        "p_inf": 0,
+        "p_constant": 0,
+        "nonbinary_fill_rows": 0
+      },
+      "ranges": {
+        "fill": [
+          0.0,
+          1.0
+        ],
+        "p": [
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "smooth_validation_2D.h5": {
+      "layout": {
+        "bounds": {
+          "shape": [
+            5
+          ],
+          "dtype": "float64"
+        },
+        "input": "group",
+        "input/fill": {
+          "shape": [
+            100,
+            1,
+            320,
+            256
+          ],
+          "dtype": "float32"
+        },
+        "name": {
+          "shape": [
+            100
+          ],
+          "dtype": "object"
+        },
+        "output": "group",
+        "output/p": {
+          "shape": [
+            100,
+            1,
+            320,
+            256
+          ],
+          "dtype": "float32"
+        }
+      },
+      "bounds": [
+        0.0,
+        1.0,
+        0.5,
+        0.9999266266822815,
+        1.106823444366455
+      ],
+      "name_example": "2D_porous_964_00095000.vti",
+      "unique_ids": 100,
+      "fields_per_id": {
+        "1": 100
+      },
+      "counts": {
+        "fill_nan": 0,
+        "fill_inf": 0,
+        "fill_constant": 0,
+        "p_nan": 0,
+        "p_inf": 0,
+        "p_constant": 0,
+        "nonbinary_fill_rows": 0
+      },
+      "ranges": {
+        "fill": [
+          0.0,
+          1.0
+        ],
+        "p": [
+          0.016945768147706985,
+          0.9680694341659546
+        ]
+      }
+    }
+  },
+  "cross_split_overlap": {
+    "name": 0,
+    "geometry_id": 0,
+    "exact": 0,
+    "rot_flip": 0,
+    "core_rot_flip": 0,
+    "threshold_core_rot_flip": 0
+  }
+}
