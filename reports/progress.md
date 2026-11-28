@@ -8,4 +8,6 @@
 | M2-B | Train-only snapshot POD; oracle reconstruction and pooled-geometry coefficient MLP. | [POD record](runs/pod-175fea7f9e.json) |
 | M2-C | Deterministic within-Smooth grouping, a separate train-only holdout and two-seed disagreement and geometry-distance diagnostics. | [Split membership](../data/metadata/smooth_group_split.json) |
 
+Offline Active Learning also completed on one 256-group pool. The shared 32-label start and two acquisition rounds are recorded for random, disagreement-based and diversity sampling. [Pool, acquired rows and round metrics](runs/acquisition-7db2c90c7e.json)
+
 Review the consolidated experiment summary for final measurements, limits and remaining scientific decisions. Raw fields, large checkpoints and local tracking state are excluded from Git.
