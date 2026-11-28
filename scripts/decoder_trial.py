@@ -133,12 +133,18 @@ def run(args):
     sys.path.insert(0,str(upstream/"permFNO"))
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cuda.matmul.allow_tf32 = False
-    train = Sandstone(ROOT/"data/raw/smooth_train_2D.h5")
-    val = Sandstone(ROOT/"data/raw/smooth_validation_2D.h5")
+    train = Sandstone(ROOT/f"data/raw/{args.family}_train_2D.h5")
+    val = Sandstone(ROOT/f"data/raw/{args.family}_validation_2D.h5")
     rng = np.random.default_rng(20261128)
     if not 1 <= args.rows <= len(train) or args.epochs < 1:
         raise ValueError("Invalid training budget")
     chosen = rng.permutation(len(train))[:args.rows]
+    selection = None
+    if args.split_manifest:
+        selection = json.loads(args.split_manifest.read_text())
+        if selection["source"] != train.file.name:
+            raise ValueError("Split manifest source mismatch")
+        chosen = np.asarray(selection["train_rows"])
     folder = args.resume or ROOT/"artifacts"/("decoder-"+uuid.uuid4().hex[:10])
     folder.mkdir(parents=True,exist_ok=bool(args.resume))
     config = dict(code=revision(ROOT), upstream=REV, dataset="29m6gyhy2r v2",
@@ -146,6 +152,9 @@ def run(args):
                   validation_rows=len(val), bounds=train.bounds, seeds=args.seeds, models=args.models, epochs=args.epochs, batch=args.batch,
                   modes=args.modes, width=32, layers=args.layers, padding=8, lr=args.lr, decay=0.0001, clip_value=0.1,
                   dtype="FP32", gpu=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
+    if selection:
+        config.update(validation=train.file.name, validation_rows=len(selection["heldout_rows"]), heldout_rows=selection["heldout_rows"])
+        val = Subset(train,selection["heldout_rows"])
     manifest = folder/"config.json"
     if args.resume:
         if json.loads(manifest.read_text()) != config:
@@ -237,4 +246,6 @@ if __name__ == "__main__":
     parser.add_argument("--batch", type=int, default=2)
     parser.add_argument("--layers", type=int, default=2)
     parser.add_argument("--lr", type=float, default=0.001)
+    parser.add_argument("--family", choices=["smooth","rough"],default="smooth")
+    parser.add_argument("--split-manifest", type=Path)
     run(parser.parse_args())
