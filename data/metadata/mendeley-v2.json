@@ -1,0 +1,72 @@
+[
+  {
+    "folder": "2D",
+    "filename": "rocks_train.h5",
+    "size": 117988584,
+    "sha256": "94526e905d25d57a50b38281337e17ee8af299ea931bfa5464d826d0d2c5fd29",
+    "url": "https://data.mendeley.com/public-files/datasets/29m6gyhy2r/files/d24dcac6-05ec-42f1-b1f8-e951b4c86a5f/file_downloaded"
+  },
+  {
+    "folder": "2D",
+    "filename": "rocks_validation.h5",
+    "size": 13116136,
+    "sha256": "6885aaf128a9e0993087fa3c04298ab6d0d5abbc53c8a84dff8a554fbcec1279",
+    "url": "https://data.mendeley.com/public-files/datasets/29m6gyhy2r/files/822c92f0-77bc-4f56-bfc7-f30a4bebe5b0/file_downloaded"
+  },
+  {
+    "folder": "2D",
+    "filename": "rough_train_2D.h5",
+    "size": 336245176,
+    "sha256": "b333946d2fcc647667397fa24a0661bc1b590c7c7835faea02ec6463e3051b5e",
+    "url": "https://data.mendeley.com/public-files/datasets/29m6gyhy2r/files/80b28cd7-71f9-4856-b0e5-4ef51d73acfa/file_downloaded"
+  },
+  {
+    "folder": "2D",
+    "filename": "rough_validation_2D.h5",
+    "size": 37365048,
+    "sha256": "90fb5caa35a51b9f553179ff905cbed3ad55d2a6a9b46ddad515c0546775d252",
+    "url": "https://data.mendeley.com/public-files/datasets/29m6gyhy2r/files/29c89d6d-705e-4375-834c-82d914420357/file_downloaded"
+  },
+  {
+    "folder": "2D",
+    "filename": "smooth_train_2D.h5",
+    "size": 523060104,
+    "sha256": "1f188bb573a73cb1e412d7a6d9af688c867c1470a88a343696a3217eea5667be",
+    "url": "https://data.mendeley.com/public-files/datasets/29m6gyhy2r/files/a0f380df-6aeb-4853-8b49-ada026a8a6fa/file_downloaded"
+  },
+  {
+    "folder": "2D",
+    "filename": "smooth_validation_2D.h5",
+    "size": 65550312,
+    "sha256": "1f6690d7183ed09f55072f6b9e5933d7a76d27a7c39560818d8027878b9695c0",
+    "url": "https://data.mendeley.com/public-files/datasets/29m6gyhy2r/files/95500350-1226-4b7c-9afd-03219a424e26/file_downloaded"
+  },
+  {
+    "folder": "DRP",
+    "filename": "std_train_DRP.h5",
+    "size": 2264972968,
+    "sha256": "64634d1c53376fd64bd0a9a5a1baeb2561eb0b3ad90db07bde33016fef73b16e",
+    "url": "https://data.mendeley.com/public-files/datasets/29m6gyhy2r/files/337502f8-d3bc-4987-859c-6979139218c4/file_downloaded"
+  },
+  {
+    "folder": "DRP",
+    "filename": "std_validation_DRP.h5",
+    "size": 72360728,
+    "sha256": "4a97f244a297c1d60bf896bf6796d9bfb73f1c5ccdd7aab5e5780dcb778c8b14",
+    "url": "https://data.mendeley.com/public-files/datasets/29m6gyhy2r/files/530db78a-1c06-430c-b235-a1bf83b5c2df/file_downloaded"
+  },
+  {
+    "folder": "Spheres",
+    "filename": "std_train_spheres.h5",
+    "size": 4026617256,
+    "sha256": "c16686ddc82d14f4f8e7f23fe91272d505e66d609a2a2a8370bd2ac901fc16bd",
+    "url": "https://data.mendeley.com/public-files/datasets/29m6gyhy2r/files/591310e9-631e-47fe-9c70-8540ceade86f/file_downloaded"
+  },
+  {
+    "folder": "Spheres",
+    "filename": "std_validation_spheres.h5",
+    "size": 486553832,
+    "sha256": "a702301a16e512dec0e579fcc8f223bffbee62b7bd249b9ee870a2c0994cc59e",
+    "url": "https://data.mendeley.com/public-files/datasets/29m6gyhy2r/files/33ae9bf2-c0d3-4f6b-bbfa-ac9afe017c6a/file_downloaded"
+  }
+]

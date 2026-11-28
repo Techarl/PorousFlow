@@ -1,0 +1,7 @@
+data/raw/
+data/processed/
+checkpoints/
+artifacts/
+mlruns/
+__pycache__/
+*.pyc
