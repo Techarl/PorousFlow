@@ -15,6 +15,14 @@ def fingerprint(array):
     return hashlib.sha256(np.ascontiguousarray(array)).hexdigest()
 
 
+def invariant_hash(field):
+    hashes = []
+    for k in range(4):
+        rotated = np.rot90(field, k)
+        hashes.extend([fingerprint(rotated), fingerprint(np.fliplr(rotated))])
+    return min(hashes)
+
+
 def scan():
     manifest = json.loads((ROOT / "data/metadata/mendeley-v2.json").read_text("utf-8-sig"))
     splits = defaultdict(lambda: defaultdict(set))
@@ -52,11 +60,13 @@ def scan():
                     ranges[key][0] = min(ranges[key][0], float(array.min()))
                     ranges[key][1] = max(ranges[key][1], float(array.max()))
                 counts["nonbinary_fill_rows"] += int(np.any((field != 1) & (field != 0)))
-                normalized = []
-                for k in range(4):
-                    rotated = np.rot90(field, k)
-                    normalized.extend([fingerprint(rotated), fingerprint(np.fliplr(rotated))])
-                for key, value in [("name", label), ("geometry_id", geometry), ("exact", fingerprint(field)), ("rot_flip", min(normalized))]:
+                # Remove the two 32-cell flow buffers before checking square-core rotations.
+                core = field[32:-32, :]
+                assert core.shape == (256, 256)
+                identities = dict(name=label, geometry_id=geometry, exact=fingerprint(field),
+                                  rot_flip=invariant_hash(field), core_rot_flip=invariant_hash(core),
+                                  threshold_core_rot_flip=invariant_hash(core >= 0.5))
+                for key, value in identities.items():
                     splits[split][key].add(value)
             files[name] = dict(layout=layout, bounds=f["bounds"][:].tolist(),
                                name_example=f["name"].asstr()[0], unique_ids=len(ids),
@@ -68,3 +78,4 @@ def scan():
 if __name__ == "__main__":
     result = scan()
     (ROOT/"reports/audit_counts.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf8")
+
