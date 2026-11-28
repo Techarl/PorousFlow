@@ -62,6 +62,20 @@ def track_result(run):
         tags={"source": run, "commit": data.get("code", cfg.get("code", ""))},
     ):
         mlflow.log_dict(data, "result.json")
+        if run.startswith("physical-"):
+            mlflow.log_params(
+                {k: data[k] for k in ("dataset", "device", "upstream", "sha256")}
+            )
+            for model, values in data["models"].items():
+                prefix = model.replace(" + ", "_").replace(" ", "_")
+                mlflow.log_param(prefix + "_member", values["member"])
+                mlflow.log_metrics(
+                    {
+                        prefix + "_" + k: v
+                        for k, v in values.items()
+                        if isinstance(v, (float, int))
+                    }
+                )
         if "pool_seed" in cfg:
             mlflow.log_param("pool_seed", cfg["pool_seed"])
         if run.startswith("acquisition-"):

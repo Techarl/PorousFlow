@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 import torch
 from evaluate_models import load_predictor
-from smoke import ROOT, REV, revision
+from smoke import REV, ROOT, revision
 
 
 def checkpoint_path(member, checkpoint):
@@ -102,13 +102,13 @@ def export_batch(
                 values = predict_fields(model, geom[i:stop], device)
                 fields[i:stop] = values
                 for j, sample in enumerate(values, i):
-                    rec = dict(
-                        row=j,
-                        name=names.asstr()[j] if names is not None else str(j),
-                        encoded_min=float(sample.min()),
-                        encoded_mean=float(sample.mean()),
-                        encoded_max=float(sample.max()),
-                    )
+                    rec = {
+                        "row": j,
+                        "name": names.asstr()[j] if names is not None else str(j),
+                        "encoded_min": float(sample.min()),
+                        "encoded_mean": float(sample.mean()),
+                        "encoded_max": float(sample.max()),
+                    }
                     if target is not None:
                         truth = target[j].astype(np.float64)
                         if not np.isfinite(truth).all():
@@ -124,18 +124,18 @@ def export_batch(
                         )
                     records.append(rec)
         pd.DataFrame(records).to_parquet(stage / "index.parquet", index=False)
-        meta = dict(
-            source=source_name,
-            member=member,
-            checkpoint=checkpoint if member.split("/")[1] != "POD" else "pod_mlp",
-            checkpoint_sha256=digest,
-            device=device,
-            code=revision(ROOT),
-            upstream=REV,
-            rows=n,
-            batch=batch,
-            labeled=target is not None,
-        )
+        meta = {
+            "source": source_name,
+            "member": member,
+            "checkpoint": checkpoint if member.split("/")[1] != "POD" else "pod_mlp",
+            "checkpoint_sha256": digest,
+            "device": device,
+            "code": revision(ROOT),
+            "upstream": REV,
+            "rows": n,
+            "batch": batch,
+            "labeled": target is not None,
+        }
         (stage / "metadata.json").write_text(json.dumps(meta, indent=2))
         stage.rename(out)
     return out

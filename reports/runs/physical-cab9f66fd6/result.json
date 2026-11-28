@@ -1,0 +1,114 @@
+{
+  "code": "adf644ff3089bb26e21b29f0cf0e54ade4697623",
+  "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "dataset": "smooth_validation_2D.h5",
+  "sha256": "1f6690d7183ed09f55072f6b9e5933d7a76d27a7c39560818d8027878b9695c0",
+  "device": "cuda",
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "models": {
+    "Standard FNO": {
+      "member": "decoder-6e6e0825cc/C-42",
+      "sha256": "26d25596401d1ca778c797a79cbd050afe7dbb794d21a2b091de13569e56e18b",
+      "rows": 100,
+      "encoded_rel_l2": 0.06801953911781311,
+      "inlet_mae": 0.0007294711180358355,
+      "outlet_mae": 2.6722382236628104e-05,
+      "drop_mae": 0.0007332954707879338,
+      "drop_ref_range": [
+        0.0014063390343617087,
+        0.03334864268125463
+      ],
+      "invalid_drops": 0,
+      "inverse_drop_median": 0.07788776427185795,
+      "inverse_drop_p90": 0.25017482902857435,
+      "gradient_x_rmse": 2.298745986196259e-05,
+      "gradient_y_rmse": 1.7804201645144525e-05,
+      "gradient_valid_rows": [
+        100,
+        100
+      ],
+      "seconds": 2.6705720000027213,
+      "allocated_bytes": 491943936
+    },
+    "Compact FNO": {
+      "member": "decoder-b3f03600e6/C-42",
+      "sha256": "d118c4d7d802898d947517f0c9f65e525838f2224e96040f68d7111edeb897c6",
+      "rows": 100,
+      "encoded_rel_l2": 0.1171422079205513,
+      "inlet_mae": 0.0012067699437931533,
+      "outlet_mae": 2.525060607923315e-05,
+      "drop_mae": 0.001207534720720808,
+      "drop_ref_range": [
+        0.0014063390343617087,
+        0.03334864268125463
+      ],
+      "invalid_drops": 0,
+      "inverse_drop_median": 0.16913360982148878,
+      "inverse_drop_p90": 0.4170884198627598,
+      "gradient_x_rmse": 2.4379238655082694e-05,
+      "gradient_y_rmse": 1.730174677510686e-05,
+      "gradient_valid_rows": [
+        100,
+        100
+      ],
+      "seconds": 0.7497384000162128,
+      "allocated_bytes": 326299648
+    },
+    "U-Net": {
+      "member": "decoder-86d63854b5/U-42",
+      "sha256": "a052879f079dee92ba007c8706f0f1065261bb2ca3d281b0eb02bf6e19a2108e",
+      "rows": 100,
+      "encoded_rel_l2": 0.27779680490493774,
+      "inlet_mae": 0.0035684226472750113,
+      "outlet_mae": 1.1299898800900465e-06,
+      "drop_mae": 0.003568868471852353,
+      "drop_ref_range": [
+        0.0014063390343617087,
+        0.03334864268125463
+      ],
+      "invalid_drops": 0,
+      "inverse_drop_median": 0.45496776035705727,
+      "inverse_drop_p90": 1.194163868030731,
+      "gradient_x_rmse": 0.000306316540072831,
+      "gradient_y_rmse": 0.00020972970344353573,
+      "gradient_valid_rows": [
+        100,
+        100
+      ],
+      "seconds": 0.6500360000063665,
+      "allocated_bytes": 141479424
+    },
+    "POD + MLP": {
+      "member": "pod-175fea7f9e/POD",
+      "sha256": "5c68783ac79308e2d23802bec3fa2406b0cd7bbf95d9a5f1d3fa15f7de152481",
+      "rows": 100,
+      "encoded_rel_l2": 0.1504879593849182,
+      "inlet_mae": 0.001564393192172539,
+      "outlet_mae": 3.4268535894730505e-09,
+      "drop_mae": 0.0015643928936245103,
+      "drop_ref_range": [
+        0.0014063390343617087,
+        0.03334864268125463
+      ],
+      "invalid_drops": 0,
+      "inverse_drop_median": 0.1796871976598886,
+      "inverse_drop_p90": 0.5278202403048151,
+      "gradient_x_rmse": 2.313281810485698e-05,
+      "gradient_y_rmse": 1.1722823877128018e-05,
+      "gradient_valid_rows": [
+        100,
+        100
+      ],
+      "seconds": 0.4742938000126742,
+      "allocated_bytes": 14719488
+    }
+  },
+  "bounds": [
+    0.0,
+    1.0,
+    0.5,
+    0.9999266266822815,
+    1.106823444366455
+  ]
+}

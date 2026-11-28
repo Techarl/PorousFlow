@@ -1,6 +1,7 @@
 """Frozen seed-42 deployment candidates and the evaluations that describe them."""
 
 import json
+
 from smoke import ROOT
 
 MODELS = {

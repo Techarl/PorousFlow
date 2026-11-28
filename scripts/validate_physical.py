@@ -12,7 +12,7 @@ import pandas as pd
 import torch
 from inference import checkpoint_path, model_for, predict_fields
 from model_catalog import MODELS
-from smoke import ROOT, REV, revision
+from smoke import REV, ROOT, revision
 
 
 def pressure_lu(encoded, bounds):
@@ -31,19 +31,19 @@ def diagnostics(pred, truth, fill, bounds):
     pin, pout = p[:12].mean(), p[-12:].mean()
     tin, tout = t[:12].mean(), t[-12:].mean()
     drop, ref = pin - pout, tin - tout
-    row = dict(
-        inlet_pred=pin,
-        inlet_ref=tin,
-        outlet_pred=pout,
-        outlet_ref=tout,
-        drop_pred=drop,
-        drop_ref=ref,
-        drop_ae=abs(drop - ref),
-        inverse_drop_rel_error=abs(ref / drop - 1) if min(drop, ref) > 0 else None,
-        encoded_rel_l2=np.linalg.norm(pred - truth) / np.linalg.norm(truth),
-        below_zero=np.mean(pred < 0),
-        above_one=np.mean(pred > 1),
-    )
+    row = {
+        "inlet_pred": pin,
+        "inlet_ref": tin,
+        "outlet_pred": pout,
+        "outlet_ref": tout,
+        "drop_pred": drop,
+        "drop_ref": ref,
+        "drop_ae": abs(drop - ref),
+        "inverse_drop_rel_error": abs(ref / drop - 1) if min(drop, ref) > 0 else None,
+        "encoded_rel_l2": np.linalg.norm(pred - truth) / np.linalg.norm(truth),
+        "below_zero": np.mean(pred < 0),
+        "above_one": np.mean(pred > 1),
+    }
     fluid = fill[32:-32, 1:-1] == 0
     delta = (p - t)[32:-32, 1:-1]
     for axis, label in enumerate(("x", "y")):
@@ -68,16 +68,16 @@ def main(device):
     key = "physical-" + uuid.uuid4().hex[:10]
     out = ROOT / "artifacts" / key
     out.mkdir()
-    result = dict(
-        code=revision(ROOT),
-        upstream=REV,
-        dataset=source.name,
-        sha256=sha(source),
-        device=device,
-        torch=str(torch.__version__),
-        gpu=torch.cuda.get_device_name() if device == "cuda" else None,
-        models={},
-    )
+    result = {
+        "code": revision(ROOT),
+        "upstream": REV,
+        "dataset": source.name,
+        "sha256": sha(source),
+        "device": device,
+        "torch": str(torch.__version__),
+        "gpu": torch.cuda.get_device_name() if device == "cuda" else None,
+        "models": {},
+    }
     with h5py.File(source, "r") as f:
         bounds = f["bounds"][:]
         result["bounds"] = bounds.tolist()
@@ -103,31 +103,34 @@ def main(device):
             df = pd.DataFrame(rows)
             df.to_parquet(out / (spec.split("/")[0] + ".parquet"), index=False)
             inv = df.inverse_drop_rel_error.dropna()
-            result["models"][name] = dict(
-                member=spec,
-                sha256=sha(checkpoint_path(spec, "latest")),
-                rows=len(rows),
-                encoded_rel_l2=float(df.encoded_rel_l2.mean()),
-                inlet_mae=(df.inlet_pred - df.inlet_ref).abs().mean(),
-                outlet_mae=(df.outlet_pred - df.outlet_ref).abs().mean(),
-                drop_mae=df.drop_ae.mean(),
-                drop_ref_range=[df.drop_ref.min(), df.drop_ref.max()],
-                invalid_drops=len(df) - len(inv),
-                inverse_drop_median=inv.median(),
-                inverse_drop_p90=inv.quantile(0.9),
-                gradient_x_rmse=df.gradient_x_rmse.mean(),
-                gradient_y_rmse=df.gradient_y_rmse.mean(),
-                gradient_valid_rows=[
+            result["models"][name] = {
+                "member": spec,
+                "sha256": sha(checkpoint_path(spec, "latest")),
+                "rows": len(rows),
+                "encoded_rel_l2": float(df.encoded_rel_l2.mean()),
+                "inlet_mae": (df.inlet_pred - df.inlet_ref).abs().mean(),
+                "outlet_mae": (df.outlet_pred - df.outlet_ref).abs().mean(),
+                "drop_mae": df.drop_ae.mean(),
+                "drop_ref_range": [df.drop_ref.min(), df.drop_ref.max()],
+                "invalid_drops": len(df) - len(inv),
+                "inverse_drop_median": inv.median(),
+                "inverse_drop_p90": inv.quantile(0.9),
+                "gradient_x_rmse": df.gradient_x_rmse.mean(),
+                "gradient_y_rmse": df.gradient_y_rmse.mean(),
+                "gradient_valid_rows": [
                     int(df.gradient_x_rmse.count()),
                     int(df.gradient_y_rmse.count()),
                 ],
-                seconds=time.perf_counter() - start,
-                allocated_bytes=torch.cuda.max_memory_allocated()
+                "seconds": time.perf_counter() - start,
+                "allocated_bytes": torch.cuda.max_memory_allocated()
                 if device == "cuda"
                 else None,
-            )
+            }
             del model
     (out / "result.json").write_text(json.dumps(result, indent=2, allow_nan=False))
+    from collect_validation import track_result
+
+    track_result(key)
     print(out, flush=True)
 
 

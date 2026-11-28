@@ -1,6 +1,29 @@
 # PorousFlow
 
-PorousFlow learns a scalar encoded simulation field from porous geometry. Sprint 2 compares the approved 2D FNO, a U-Net and a train-only POD model on the published Sandstone data.
+PorousFlow predicts an encoded lattice-density field from two-dimensional porous geometry. Frozen FNO, compact FNO, U-Net and POD predictors can be compared on field accuracy, lattice pressure drop and inference cost.
+
+## Local engineering workbench
+
+Activate the porousflow Conda environment in the repository root, then run:
+
+```powershell
+python -m streamlit run scripts/workbench.py --server.address 127.0.0.1
+```
+
+Research lab reads committed validation metrics, model sizes and timing records. Flow field explorer computes a selected checkpoint's prediction for any official Smooth validation row. Reference and prediction share a color scale, and residuals use a symmetric scale. Batch inference accepts a local HDF5 path or an upload, with optional reference fields. Experiment management queries the local MLflow SQLite store for parameters, latest metrics, code revisions and checkpoint references.
+
+The lab works from the portable reports. Field inference additionally requires the pinned upstream checkout and local checkpoint directories listed in the lab. The explorer also needs the released Smooth validation HDF5. Restore those artifacts or reproduce the historical runs before using a fresh checkout. The tracking database lives at `artifacts/tracking/runs.db`.
+
+For a scripted batch, supply an HDF5 file with finite solid fill in [0,1] under `/input/fill`, shaped [N,1,320,256]. Optional `/output/p` must be the aligned Smooth-encoded field. Optional `/name` supplies row identifiers. The UI defaults to the final checkpoint, and the CLI example selects it explicitly.
+
+```powershell
+python scripts/predict_batch.py decoder-b3f03600e6/C-42 data/raw/smooth_validation_2D.h5 --checkpoint latest --device cuda --limit 8
+python scripts/validate_physical.py --device cuda
+```
+
+Each successful batch publishes a fresh directory under `artifacts` with `predictions.h5`, `index.parquet` and `metadata.json`. The index includes per-sample encoded MAE, RMSE and relative L2 when references are available. The metadata identifies the source, code revision and checkpoint SHA-256. The model keeps the original encoded output. Lattice pressure and reciprocal-drop metrics are documented separately.
+
+- [Physical meaning](research/physical_semantics.md), [measured physical diagnostics](reports/physical_validation.md), [external dataset review](research/external_dataset_review.md) and [research proposals](research/sprint4_research_proposal.md)
 
 - [Experiment results](reports/experiment_summary.md), [milestone status](reports/progress.md) and [decoder protocol](research/fno_decoder_protocol.md)
 

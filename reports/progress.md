@@ -1,5 +1,15 @@
 # PorousFlow progress
 
+## Sprint 4 — physical validation and engineering readiness
+
+Completed the physical-semantics audit, evaluated four archived seed-42 predictors on all 100 official Smooth validation rows, reviewed two independent 2D CFD collections, and built the local Streamlit workbench. The benchmark, raw files and historical checkpoints were preserved. No new model was trained. The compact FNO remains a single-seed 50-epoch candidate.
+
+- **Physical readouts.** Standard FNO band-to-band lattice pressure-drop MAE was 0.0007333; its reciprocal-drop relative error was 7.79% at the median and 25.02% at P90. The report distinguishes the source author's fitted native-grid mD relationship from this validation against released fields. The first audit attempt failed at JSON serialization after computing the rows. A complete rerun produced the archived result. [Semantics](../research/physical_semantics.md) · [Run and measurements](physical_validation.md)
+- **External evidence.** Reviewed single-phase periodic OpenFOAM and transient two-phase GeoChemFoam data, their geometry, licenses and boundary conditions. Neither supports a direct score on the frozen target. No external simulation archive was downloaded. [Comparison](../research/external_dataset_review.md)
+- **Workbench.** Tested model comparisons, shared-scale field maps on an actual compact FNO row, a six-geometry POD CPU batch with HDF5/Parquet outputs, and MLflow run inspection. Recalculated all six batch RMSEs from saved fields. SQLite contains metadata and scalar metrics, and field arrays stay in HDF5. The physical evaluation is registered in MLflow with 48 scalar metrics and checkpoint references. [Launch and batch commands](../README.md)
+- **Verification.** Fourteen pytest tests passed. New tests cover inverse scaling, fluid-only gradient edges, invalid drops, labeled/unlabeled multi-batch inference, cleanup after a late invalid input, and Streamlit navigation. Checked all four parameter counts from loaded models and all four 100-row Parquet tables against the reported drop statistics. The localhost Streamlit health check returned OK.
+- **Review gate.** Choose the engineering observable, target population and acceptance criterion before commissioning new simulations or adding a physics loss. [Four proposed experiments](../research/sprint4_research_proposal.md)
+
 ## Sprint 2
 
 | Milestone | Implemented and tested | Evidence |
