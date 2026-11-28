@@ -1,5 +1,7 @@
 # Sprint 2 experiments
 
+**Result.** With the same 50-epoch Smooth training budget, final validation RMSE was 0.02343 for FNO-C and 0.08152 for U-Net. FNO used 41.95 million parameters and U-Net used 116,753. The train-only POD + MLP achieved 0.05319 on its own 30-epoch schedule. [Fifty-epoch comparison](#fifty-epoch-comparison) · [Independent checkpoint evaluation](runs/evaluation-fa16b3587c.json)
+
 Primary field metrics are calculated on all pixels of all samples in encoded units. MAE and RMSE pool pixels. Relative L2 averages per-sample error norm divided by target norm. Training uses sum(weight × squared error) / sum(weight), with weight 1 on the first 12 x-planes and 0.1 + 0.8 × (1 − fill) elsewhere. The field arrays retain 320×256 resolution. No new label scaler was fitted.
 
 ## Matched Smooth baselines
@@ -36,3 +38,61 @@ Each ensemble averages final predictions of the two 5-epoch compact FNO seeds. P
 ## Rough-only check
 
 A separate compact FNO trained for five epochs on all 513 Rough training rows (seed 42). On the 57 official Rough validation rows it reached MAE 0.06723, RMSE 0.08880 and mean relative L2 0.38388. Smooth and Rough have distinct published scaling extrema and interface encodings. This experiment measures within-Rough prediction.
+
+## Fifty-epoch comparison
+
+Both models saw the same 798 official Smooth training rows in the same epoch order. Each made 10,000 AdamW updates at batch 4 (last batch 2), trained in FP32 at full stored resolution, used a two-epoch linear warmup and decayed LR from 0.0025 to 0.000125. One seed (42) was used at this budget. We evaluate both final checkpoints on all 100 official validation fields. The short two-seed experiment above measures initialization sensitivity at a different budget.
+
+| Model | Validation MAE | RMSE | Mean relative L2 | Median epoch s | Peak allocated / reserved MiB | Best weighted-MSE epoch |
+|---|---:|---:|---:|---:|---:|---:|
+| FNO-C, 80×64 modes | 0.01537 | 0.02343 | 0.06802 | 18.89 | 1015.4 / 1410.0 | 36 |
+| U-Net | 0.05522 | 0.08152 | 0.27780 | 9.96 | 369.3 / 438.0 | 43 |
+
+Epoch timing includes validation and synchronization, and excludes checkpoint writes. Each model used its own architecture and capacity. The FNO had 41,949,858 parameters. U-Net uses a narrower local receptive field and no explicit coordinate channels. Only the matched comparisons support statements about these particular configurations.
+
+![Measured validation and acquisition curves](figures/smooth_validation.png)
+
+![Validation row zero with matched target and prediction scales and symmetric signed residual scales](figures/smooth_fields.png)
+
+## Inference footprint and numerical range
+
+Single preloaded full-resolution geometry, CUDA, batch one, ten warmup calls followed by 100 synchronized aggregate timed calls. POD timings here include average pooling, standardization, coefficient prediction and reconstruction. Inference bytes measure the serialized state including buffers and POD basis. Optimizer state and file I/O are excluded.
+
+| Model | ms/geometry | State MiB | Encoded prediction min / max | Pixels outside [0,1] | Worst sample relative L2 |
+|---|---:|---:|---|---:|---:|
+| 50-epoch U-Net | 1.658 | 0.454 | 0.0007 / 0.9618 | 0.0000% | 0.4167 |
+| 50-epoch FNO-C | 4.842 | 160.034 | -0.0208 / 0.8477 | 0.1202% | 0.2480 |
+| 5-epoch FNO-C | 3.444 | 2.034 | -0.0657 / 0.7783 | 1.2082% | 0.3614 |
+| 5-epoch U-Net | 2.887 | 0.454 | -0.0374 / 0.6601 | 0.0646% | 0.6489 |
+| POD + MLP | 0.926 | 1.101 | 0.0254 / 0.9522 | 0.0000% | 0.8514 |
+
+Encoded-space metrics use raw predictions. The extra inlet diagnostic clips negative outputs before undoing the square root, as upstream does. An out-of-range encoded value is a representation violation. Assigning a physical pressure error in Pa would require calibration.
+
+## Comparison with the published 2D experiment
+
+The long FNO uses the original spectral operator, two layers, 32 latent channels, modes [80,64], the thesis scalar projection, full release grid, inlet weighting, AdamW, clipping and the typical 50-epoch schedule. The thesis describes two warmup epochs; this run uses 400 optimizer steps, whereas the current source hardcodes 500. Local batch 4, single-GPU FP32, data order, scalar output, hardware and exact original checkpoint selection differ or remain unverified. Upstream DDP and the broadcasting release implementation were not used.
+
+| Quantity | Thesis Table 5, original 2-layer standard | Local 50-epoch FNO-C |
+|---|---:|---:|
+| Field MSE (table heading ×10⁻² converted to decimal) | 0.01553 | 0.0006266 |
+| Inlet MAE (decimal) | 0.0208 | 0.02047 |
+| Inlet MAPE | 13.76% | 11.12% |
+| Inlet R² (fraction) | 0.9241 | 0.9224 |
+
+The local field diagnostic undoes the exponent, applies the inlet/geometry weight, and averages batch loss by sample count. Inlet metrics use the first 12 x-planes in inverse-power normalized space. The inlet R² measures agreement across 100 inlet averages. Unverified historical labels, decoder implementation and split details limit the comparison. Repeating our scalar output across 32 channels would multiply the released weighted field loss by 32 (0.02005 under that counterfactual). The historical output tensors are unavailable, so the observed gap cannot be attributed to broadcasting alone. [Thesis, sections 4.1.4, 4.4.3 and Table 5](https://github.com/NuxNux7/Permeability-from-FNO/blob/96d63f67c333e46840f0c3b4f1bdfff2ab9b9085/thesis.pdf)
+
+## Offline acquisition
+
+A fixed pool of 256 distinct Smooth training groups was sampled with seed 901, using one representative per group. All strategies shared 32 initial labels and the same two-seed initial fit. At each round, a fresh compact FNO pair trained for five epochs using only acquired labels. Uncertainty ranks pool candidates by mean squared disagreement. Diversity uses greedy farthest-first standardized input descriptors; pool geometries are available without pressure labels. Random sampling uses seed 902. The 100 official validation rows were used only to score completed rounds.
+
+| Acquisition | RMSE at 32 | RMSE at 64 | RMSE at 96 | Relative L2 at 96 |
+|---|---:|---:|---:|---:|
+| random | 0.11627 | 0.10781 | 0.10203 | 0.25913 |
+| uncertainty | 0.11627 | 0.12931 | 0.11401 | 0.45469 |
+| diversity | 0.11627 | 0.10779 | 0.10941 | 0.24166 |
+
+One pool, one acquisition seed and three budgets support a feasibility result. Comparing strategies at a fixed budget controls label count and optimizer steps. Across budgets, more labels also give more optimizer updates at fixed epochs. These scores do not measure CFD time or monetary savings.
+
+## Next research decision
+
+Repeat the long comparison across seeds and evaluate warning thresholds on an independent geometry population before making architecture or reliability claims. Keep family-specific scaling explicit. Advanced physics losses, new governing equations and cross-family lineage assumptions require human review.

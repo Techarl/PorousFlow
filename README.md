@@ -41,6 +41,7 @@ python scripts/pod_trial.py
 python scripts/group_split.py
 python scripts/decoder_trial.py --models C --rows 698 --epochs 5 --split-manifest data/metadata/smooth_group_split.json
 python scripts/decoder_trial.py --models C --rows 798 --epochs 50 --seeds 42 --batch 4 --modes 80 64 --lr 0.0025 --schedule thesis
+python scripts/decoder_trial.py --models U --rows 798 --epochs 50 --seeds 42 --batch 4 --lr 0.0025 --schedule thesis
 ```
 
 Run `python scripts/reliability.py RUN_FOLDER_NAME` on each completed two-seed FNO run to export per-row Parquet scores. Use `python scripts/record_run.py RUN_FOLDER_NAME` for retrospective MLflow/SQLite logging and an epoch metrics Parquet table. The tracking store lives in `artifacts/tracking`. The best checkpoint minimizes encoded weighted validation MSE; latest contains the last completed epoch. To resume, use the original revision and training arguments plus `--resume artifacts/RUN_FOLDER_NAME`. Epoch shuffles are deterministic functions of the seed and epoch. Each checkpoint is written to a temporary file before replacement.
