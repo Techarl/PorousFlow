@@ -26,6 +26,8 @@ class Ensemble(nn.Module):
 
 def fit(rows,train,valid,dest):
     dest.mkdir()
+    torch.cuda.reset_peak_memory_stats()
+    torch.cuda.synchronize()
     start = time.perf_counter()
     members = []
     curves = []
@@ -58,7 +60,10 @@ def fit(rows,train,valid,dest):
         x,y = valid[0]
         pred = ensemble(x[None].cuda()).cpu()[0]
         np.savez_compressed(dest/"fields.npz",fill=x.numpy(),target=y.numpy(),prediction=pred.numpy())
-    return ensemble,dict(rows=sorted(rows),scores=metrics,loss=curves,seconds=time.perf_counter()-start)
+    torch.cuda.synchronize()
+    return ensemble,dict(rows=sorted(rows),scores=metrics,loss=curves,seconds=time.perf_counter()-start,
+                         peak_allocated_bytes=torch.cuda.max_memory_allocated(),
+                         peak_reserved_bytes=torch.cuda.max_memory_reserved())
 
 
 def select(method,count,rows,pool,vectors,ensemble,h5,rng):

@@ -75,7 +75,9 @@ def compare(spec,data,out):
         pin=reverse[:,:,:12].mean(dim=(1,2,3))
         tin=ref[:,:,:12].mean(dim=(1,2,3))
         for j in range(len(y)):
-            records.append(dict(row=len(records),mae=err[j].abs().mean().item(),mse=err[j].square().mean().item(),
+            row=len(records)
+            records.append(dict(row=row,name=data.handle["name"].asstr()[row],
+                                mae=err[j].abs().mean().item(),mse=err[j].square().mean().item(),
                                 relative_l2=(err[j].norm()/y[j].norm()).item(),inlet_prediction=pin[j].item(),
                                 inlet_target=tin[j].item(),outside_fraction=((pred[j]<0)|(pred[j]>1)).float().mean().item(),
                                 squared_error_weighted=((reverse[j]-ref[j]).square()*mask[j]).sum().item(),
@@ -86,7 +88,8 @@ def compare(spec,data,out):
     return dict(artifact_dir=folder,member=key,mae=table.mae.mean(),rmse=np.sqrt(table.mse.mean()),
                 rel_l2=table.relative_l2.mean(),output_min=table.minimum.min(),output_max=table.maximum.max(),
                 outside_fraction=table.outside_fraction.mean(),inlet_mae=error.abs().mean(),
-                inlet_mape_percent=100*(error/table.inlet_target).abs().mean(),
+                inlet_mape_percent=100*(error/table.inlet_target).abs().mean(),inlet_max_ae=error.abs().max(),
+                worst_relative_l2=float(table.relative_l2.max()),worst_name=table.loc[table.relative_l2.idxmax(),"name"],
                 inlet_r2=1-error.pow(2).sum()/(table.inlet_target-table.inlet_target.mean()).pow(2).sum(),
                 inverse_power_weighted_mse=table.squared_error_weighted.sum()/table.weight.sum(),
                 cuda_inference_ms=ms,inference_state_bytes=payload.tell())
