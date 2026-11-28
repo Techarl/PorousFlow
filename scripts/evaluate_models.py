@@ -32,8 +32,7 @@ class POD(nn.Module):
         return y.reshape(len(x),1,320,256)
 
 
-@torch.inference_mode()
-def compare(spec,data,out):
+def load_predictor(spec, checkpoint_name="latest"):
     folder,key=spec.split("/")
     run=ROOT/"artifacts"/folder
     if key=="POD":
@@ -41,9 +40,16 @@ def compare(spec,data,out):
     else:
         config=json.loads((run/"config.json").read_text())
         model=build(key.split("-")[0],config["modes"],config["layers"])
-        saved=torch.load(run/key/"latest.pt",map_location="cpu",weights_only=True)
+        saved=torch.load(run/key/f"{checkpoint_name}.pt",map_location="cpu",weights_only=True)
         model.load_state_dict(saved["model"])
         del saved
+    return model.eval()
+
+
+@torch.inference_mode()
+def compare(spec,data,out):
+    folder,key=spec.split("/")
+    model=load_predictor(spec)
     payload=io.BytesIO()
     torch.save(model.state_dict(),payload)
     model.cuda().eval()
