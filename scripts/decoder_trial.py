@@ -151,7 +151,7 @@ def run(args):
                   train=train.file.name, validation=val.file.name, train_rows=chosen.tolist(),
                   validation_rows=len(val), bounds=train.bounds, seeds=args.seeds, models=args.models, epochs=args.epochs, batch=args.batch,
                   modes=args.modes, width=32, layers=args.layers, padding=8, lr=args.lr, decay=0.0001, clip_value=0.1,
-                  dtype="FP32", gpu=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
+                  schedule=args.schedule, dtype="FP32", gpu=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
     if selection:
         config.update(validation=train.file.name, validation_rows=len(selection["heldout_rows"]), heldout_rows=selection["heldout_rows"])
         val = Subset(train,selection["heldout_rows"])
@@ -189,7 +189,13 @@ def run(args):
                 batches = DataLoader(Subset(train,order.tolist()),batch_size=config["batch"])
                 model.train()
                 numerator = denominator = 0.
-                for x,y in batches:
+                for batch_index,(x,y) in enumerate(batches):
+                    if args.schedule == "thesis":
+                        step = (epoch-1)*len(batches)+batch_index
+                        warmup = 2*len(batches)
+                        progress = max(0,step-warmup)/max(1,args.epochs*len(batches)-warmup-1)
+                        multiplier = step/warmup if step < warmup else 0.05+0.475*(1+math.cos(math.pi*progress))
+                        optimizer.param_groups[0]["lr"] = args.lr*multiplier
                     x,y = x.cuda(),y.cuda()
                     optimizer.zero_grad(set_to_none=True)
                     weight = weights(x)
@@ -204,7 +210,7 @@ def run(args):
                 metrics = evaluate(model,valid)
                 torch.cuda.synchronize()
                 row = dict(epoch=epoch, train_weighted_mse=numerator/denominator,**metrics,
-                           last_grad_norm=grad.item(),seconds=time.perf_counter()-start,
+                           last_lr=optimizer.param_groups[0]["lr"],last_grad_norm=grad.item(),seconds=time.perf_counter()-start,
                            peak_allocated=torch.cuda.max_memory_allocated(),peak_reserved=torch.cuda.max_memory_reserved())
                 history.append(row)
                 payload = dict(config=config,protocol=protocol,seed=seed,model=model.state_dict(),
@@ -248,4 +254,5 @@ if __name__ == "__main__":
     parser.add_argument("--lr", type=float, default=0.001)
     parser.add_argument("--family", choices=["smooth","rough"],default="smooth")
     parser.add_argument("--split-manifest", type=Path)
+    parser.add_argument("--schedule", choices=["constant","thesis"], default="constant")
     run(parser.parse_args())
