@@ -23,7 +23,7 @@ A HEAD request on the bulk ZIP redirected to HTTP 403. The ZIP size above comes 
 
 ## HDF5 schema and findings
 
-Each row has one geometry and one corresponding pressure field. `/input` and `/output` are groups. Both `/input/fill` and `/output/p` have shape [N, 1, 320, 256] and dtype float32. The axes are row, channel, flow direction x, transverse y. `/name` is a length-N string dataset and `/bounds` is a length-5 float64 vector. Geometry and target share the row's simulation filename. The reference reader maps its third underscore-separated token to the source geometry. There is no independent registration fiducial in these files.
+Each row has one geometry and one corresponding pressure field. `/input` and `/output` are groups. Both `/input/fill` and `/output/p` have shape [N, 1, 320, 256] and dtype float32. The axes are row, channel, flow direction x, transverse y. `/name` is a length-N variable-length ASCII string dataset and `/bounds` is a length-5 float64 vector. Geometry and target share the row's simulation filename. The reference reader maps its third underscore-separated token to the source geometry. There is no independent registration fiducial in these files.
 
 | File | Rows | Distinct geometry IDs | Fill range | Pressure range (encoded) | Rows with fractional fill |
 |---|---:|---:|---|---|---:|
@@ -36,10 +36,12 @@ The scanner checked every cell and row.
 
 | File | NaN cells (fill/p) | Infinite cells (fill/p) | Constant rows (fill/p) | Field counts per ID |
 |---|---|---|---|---|
-| rough_train_2D.h5 | 0 / 0 | 0 / 0 | 0 / 0 | {'1': 513} (fields: number of IDs) |
-| rough_validation_2D.h5 | 0 / 0 | 0 / 0 | 0 / 0 | {'1': 57} (fields: number of IDs) |
-| smooth_train_2D.h5 | 0 / 0 | 0 / 0 | 0 / 0 | {'1': 796, '2': 1} (fields: number of IDs) |
-| smooth_validation_2D.h5 | 0 / 0 | 0 / 0 | 0 / 0 | {'1': 100} (fields: number of IDs) |
+| rough_train_2D.h5 | 0 / 0 | 0 / 0 | 0 / 0 | 1 each for 513 IDs |
+| rough_validation_2D.h5 | 0 / 0 | 0 / 0 | 0 / 0 | 1 each for 57 IDs |
+| smooth_train_2D.h5 | 0 / 0 | 0 / 0 | 0 / 0 | 1 each for 796 IDs, 2 for ID 188 |
+| smooth_validation_2D.h5 | 0 / 0 | 0 / 0 | 0 / 0 | 1 each for 100 IDs |
+
+Smooth training rows 445 and 552 (zero-based) both contain geometry ID 188. The fill arrays are byte-identical. Their source names end in 00356032.vti and 00415000.vti. Their maximum absolute encoded pressure difference is 0.039415926. Keep both rows together when grouping by geometry. In total the four files contain 1,468 pressure fields and 1,467 distinct numeric geometry IDs.
 
 All four files contain the required keys, and every row has a parseable source name. `reports/audit_counts.json` holds the machine-readable schema, measurements, and stored bounds by file.
 

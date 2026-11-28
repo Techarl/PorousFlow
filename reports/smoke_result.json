@@ -1,0 +1,55 @@
+{
+  "config": {
+    "seed": 42,
+    "layers": 2,
+    "modes": [
+      8,
+      8
+    ],
+    "width": 32,
+    "padding": 8,
+    "batch_size": 1,
+    "precision": "float32",
+    "lr": 0.001,
+    "split": "smooth_train_2D.h5",
+    "row": 0,
+    "name": "2D_porous_26_00640000.vti",
+    "bounds": [
+      0.0,
+      1.0,
+      0.5,
+      0.9999266266822815,
+      1.106823444366455
+    ],
+    "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+    "code_commit": "b608cb654586f06ebbf4d51037a42073fb0d6ccf"
+  },
+  "torch": "2.11.0+cu128",
+  "runtime": "12.8",
+  "sqlite": "3.54.1",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "total_bytes": 8589410304,
+  "matrix_device": "cuda:0",
+  "matrix_shape": [
+    2048,
+    2048
+  ],
+  "matrix_baseline_bytes": {
+    "allocated": 16777216,
+    "reserved": 16777216
+  },
+  "step_seconds": 0.8937949000101071,
+  "peak_allocated_bytes": 152563712,
+  "peak_reserved_bytes": 218103808,
+  "parameters": 535169,
+  "masked_mse_before_step": 0.24425049126148224,
+  "reload_max_difference": 0.0,
+  "checkpoint_bytes": 6446233,
+  "artifact_dir": "artifacts\\smoke-20261128-221046",
+  "tensors": [
+    1,
+    1,
+    320,
+    256
+  ]
+}
