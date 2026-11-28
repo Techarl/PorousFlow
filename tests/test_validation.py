@@ -37,3 +37,14 @@ def test_repeated_group_manifests():
         )
         holdouts.append(frozenset(held))
     assert len(set(holdouts)) == 3
+
+
+def test_warning_precision_uses_frozen_top_decile_and_stable_ties():
+    import numpy as np
+    from validation_diagnostics import risk_summary
+
+    errors = np.arange(11, dtype=float)
+    aligned = risk_summary(errors, errors)
+    assert (aligned["flagged"], aligned["hits"], aligned["recall"]) == (2, 2, 1)
+    tied = risk_summary(np.ones(11), errors)
+    assert tied["rho"] is None and tied["hits"] == 0
