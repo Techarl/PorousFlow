@@ -1,5 +1,6 @@
 """Smooth-only offline acquisition pilot. Target reads are limited to acquired rows and validation."""
 
+import argparse
 import json
 import sys
 import time
@@ -65,7 +66,12 @@ def fit(rows, train, valid, dest):
             losses.append(total / mass)
         checkpoint(
             dest / f"seed-{seed}.pt",
-            {"rows": sorted(rows), "seed": seed, "model": model.state_dict(), "loss": losses},
+            {
+                "rows": sorted(rows),
+                "seed": seed,
+                "model": model.state_dict(),
+                "loss": losses,
+            },
         )
         members.append(model.eval())
         curves.append(losses)
@@ -75,7 +81,10 @@ def fit(rows, train, valid, dest):
         x, y = valid[0]
         pred = ensemble(x[None].cuda()).cpu()[0]
         np.savez_compressed(
-            dest / "fields.npz", fill=x.numpy(), target=y.numpy(), prediction=pred.numpy()
+            dest / "fields.npz",
+            fill=x.numpy(),
+            target=y.numpy(),
+            prediction=pred.numpy(),
         )
     torch.cuda.synchronize()
     return ensemble, {
@@ -99,19 +108,23 @@ def select(method, count, rows, pool, vectors, ensemble, h5, rng):
                 x = torch.from_numpy(h5["input/fill"][i : i + 1]).cuda()
                 a, b = (m(x) for m in ensemble.members)
                 scores.append((a - b).square().mean().item())
-        return [remaining[j] for j in np.argsort(-np.asarray(scores), kind="stable")[:count]]
+        return [
+            remaining[j] for j in np.argsort(-np.asarray(scores), kind="stable")[:count]
+        ]
     # Greedy farthest-first coverage, updating distance after each acquisition.
     distances = cdist(vectors[remaining], vectors[rows]).min(axis=1)
     selected = []
     for _ in range(count):
         j = int(distances.argmax())
         selected.append(remaining[j])
-        distances = np.minimum(distances, cdist(vectors[remaining], vectors[[remaining[j]]]).ravel())
+        distances = np.minimum(
+            distances, cdist(vectors[remaining], vectors[[remaining[j]]]).ravel()
+        )
         distances[[remaining.index(i) for i in selected]] = -1
     return selected
 
 
-def main():
+def main(pool_seed=901):
     upstream = ROOT.parent / "upstream"
     assert revision(upstream) == REV
     sys.path.insert(0, str(upstream / "permFNO"))
@@ -119,8 +132,10 @@ def main():
     valid = Sandstone(ROOT / "data/raw/smooth_validation_2D.h5")
     groups = json.loads((ROOT / "data/metadata/smooth_group_split.json").read_text())
     redundant = {j for group in groups["multirow_groups"] for j in group[1:]}
-    rng = np.random.default_rng(901)
-    pool = rng.choice(sorted(set(range(len(train))) - redundant), 256, replace=False).tolist()
+    rng = np.random.default_rng(pool_seed)
+    pool = rng.choice(
+        sorted(set(range(len(train))) - redundant), 256, replace=False
+    ).tolist()
     initial = pool[:32]
     out = ROOT / "artifacts" / ("acquisition-" + uuid.uuid4().hex[:10])
     out.mkdir()
@@ -129,7 +144,7 @@ def main():
         "upstream": REV,
         "dataset": "29m6gyhy2r v2 official Smooth",
         "seeds": [42, 43],
-        "pool_seed": 901,
+        "pool_seed": pool_seed,
         "random_acquisition_seed": 902,
         "pool": pool,
         "budgets": [32, 64, 96],
@@ -148,7 +163,9 @@ def main():
         vectors = np.zeros((len(train), 18))
         for i in pool:
             vectors[i] = features(h5["input/fill"][i])
-        vectors[pool] = (vectors[pool] - vectors[pool].mean(0)) / vectors[pool].std(0).clip(min=1e-8)
+        vectors[pool] = (vectors[pool] - vectors[pool].mean(0)) / vectors[pool].std(
+            0
+        ).clip(min=1e-8)
         for method in ("random", "uncertainty", "diversity"):
             rows = list(initial)
             ensemble = base
@@ -156,7 +173,16 @@ def main():
             generator = np.random.default_rng(902)
             for budget in (64, 96):
                 rows.extend(
-                    select(method, budget - len(rows), rows, pool, vectors, ensemble, h5, generator)
+                    select(
+                        method,
+                        budget - len(rows),
+                        rows,
+                        pool,
+                        vectors,
+                        ensemble,
+                        h5,
+                        generator,
+                    )
                 )
                 assert len(set(rows)) == budget
                 ensemble, record = fit(rows, train, valid, out / f"{method}-{budget}")
@@ -168,4 +194,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pool-seed", type=int, default=901)
+    main(parser.parse_args().pool_seed)

@@ -43,7 +43,9 @@ class Sandstone(Dataset):
     def __getitem__(self, row):
         if self.handle is None:
             self.handle = h5py.File(self.file, "r")
-        return tuple(torch.from_numpy(self.handle[k][row]) for k in ("input/fill", "output/p"))
+        return tuple(
+            torch.from_numpy(self.handle[k][row]) for k in ("input/fill", "output/p")
+        )
 
 
 def weights(fill):
@@ -80,6 +82,12 @@ class ChannelZero(nn.Module):
 
 
 def build(protocol, modes=(8, 8), layers=2):
+    if protocol in ("M", "X"):
+        from unet import Coordinates, MatchedUNet, UNet
+
+        return nn.Sequential(
+            Coordinates(), MatchedUNet() if protocol == "M" else UNet(inputs=3)
+        )
     if protocol == "U":
         from unet import UNet
 
@@ -90,7 +98,12 @@ def build(protocol, modes=(8, 8), layers=2):
         from models.fno import FNOArch
 
     head = FeedForwardBlock(
-        dims=2, fno_layer_size=32, num_blocks=2, factor=4, activation_fn=None, use_weight_norm=True
+        dims=2,
+        fno_layer_size=32,
+        num_blocks=2,
+        factor=4,
+        activation_fn=None,
+        use_weight_norm=True,
     )
     model = FNOArch(
         dimension=2,
@@ -211,6 +224,7 @@ def run(args):
             validation=train.file.name,
             validation_rows=len(selection["heldout_rows"]),
             heldout_rows=selection["heldout_rows"],
+            split_seed=selection["seed"],
         )
         val = Subset(train, selection["heldout_rows"])
     manifest = folder / "config.json"
@@ -231,7 +245,9 @@ def run(args):
                 model.parameters(), lr=config["lr"], weight_decay=config["decay"]
             )
             (dest / "model.txt").write_text(
-                str(model) + "\nparameters=" + str(sum(p.numel() for p in model.parameters()))
+                str(model)
+                + "\nparameters="
+                + str(sum(p.numel() for p in model.parameters()))
             )
             latest = dest / "latest.pt"
             history = []
@@ -248,7 +264,9 @@ def run(args):
                 torch.cuda.synchronize()
                 start = time.perf_counter()
                 order = np.random.default_rng(seed + 1000 * epoch).permutation(chosen)
-                batches = DataLoader(Subset(train, order.tolist()), batch_size=config["batch"])
+                batches = DataLoader(
+                    Subset(train, order.tolist()), batch_size=config["batch"]
+                )
                 model.train()
                 numerator = denominator = 0.0
                 for batch_index, (x, y) in enumerate(batches):
@@ -272,7 +290,9 @@ def run(args):
                     grad = torch.nn.utils.clip_grad_norm_(
                         model.parameters(), float("inf"), error_if_nonfinite=True
                     )
-                    torch.nn.utils.clip_grad_value_(model.parameters(), config["clip_value"])
+                    torch.nn.utils.clip_grad_value_(
+                        model.parameters(), config["clip_value"]
+                    )
                     optimizer.step()
                     mass = weight.sum().item()
                     numerator += loss.item() * mass
@@ -315,7 +335,9 @@ def run(args):
                 residual=fields[3],
             )
             fig, axes = plt.subplots(1, 4, figsize=(11, 3), layout="constrained")
-            for ax, a, title in zip(axes, fields, ["Fill", "Encoded target", "Prediction", "Residual"]):
+            for ax, a, title in zip(
+                axes, fields, ["Fill", "Encoded target", "Prediction", "Residual"]
+            ):
                 scale = (
                     {"vmin": 0, "vmax": 1}
                     if title != "Residual"
@@ -337,7 +359,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, default=ROOT.parent / "upstream")
     parser.add_argument("--resume", type=Path)
-    parser.add_argument("--models", nargs="+", choices=list("ABCU"), default=list("ABC"))
+    parser.add_argument(
+        "--models", nargs="+", choices=list("ABCUMX"), default=list("ABC")
+    )
     parser.add_argument("--rows", type=int, default=64)
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--seeds", nargs="+", type=int, default=[42, 43])
@@ -347,5 +371,7 @@ if __name__ == "__main__":
     parser.add_argument("--lr", type=float, default=0.001)
     parser.add_argument("--family", choices=["smooth", "rough"], default="smooth")
     parser.add_argument("--split-manifest", type=Path)
-    parser.add_argument("--schedule", choices=["constant", "thesis"], default="constant")
+    parser.add_argument(
+        "--schedule", choices=["constant", "thesis"], default="constant"
+    )
     run(parser.parse_args())

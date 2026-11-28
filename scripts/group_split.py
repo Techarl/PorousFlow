@@ -1,5 +1,6 @@
 """Create a Smooth-only diagnostic holdout inside the official training file."""
 
+import argparse
 import json
 
 import h5py
@@ -8,7 +9,7 @@ from audit import invariant_hash
 from smoke import ROOT
 
 
-def make_split(path):
+def make_split(path, seed=4401):
     with h5py.File(path, "r") as f:
         names = f["name"].asstr()[:]
         parents = list(range(len(names)))
@@ -36,7 +37,7 @@ def make_split(path):
         for i in range(len(names)):
             groups.setdefault(root(i), []).append(i)
         ordered = sorted(groups.values(), key=lambda g: min(names[i] for i in g))
-        indices = np.random.default_rng(4401).permutation(len(ordered))[:100]
+        indices = np.random.default_rng(seed).permutation(len(ordered))[:100]
         held = sorted(i for j in indices for i in ordered[j])
         selected = set(held)
         training = [i for i in range(len(names)) if i not in selected]
@@ -44,7 +45,7 @@ def make_split(path):
         assert len(training) + len(held) == len(names)
     return {
         "source": path.name,
-        "seed": 4401,
+        "seed": seed,
         "groups": len(ordered),
         "heldout_groups": len(indices),
         "train_rows": training,
@@ -55,12 +56,18 @@ def make_split(path):
 
 
 if __name__ == "__main__":
-    result = make_split(ROOT / "data/raw/smooth_train_2D.h5")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, default=4401)
+    seed = parser.parse_args().seed
+    result = make_split(ROOT / "data/raw/smooth_train_2D.h5", seed)
     out = ROOT / "data/metadata/smooth_group_split.json"
+    if seed != 4401:
+        out = out.with_stem(f"{out.stem}_{seed}")
     serialized = json.dumps(result, indent=2) + "\n"
     if out.exists() and out.read_text() != serialized:
         raise ValueError("Existing split differs")
-    out.write_text(serialized)
+    if not out.exists():
+        out.write_text(serialized)
     print(
         result["groups"],
         len(result["train_rows"]),
