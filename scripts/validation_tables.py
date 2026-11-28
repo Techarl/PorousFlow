@@ -37,7 +37,7 @@ def report(path, sections):
 def repeated(index):
     evaluation = load(index["analysis"]["official_evaluation"])
     rows, budgets, repeated = [], [], {}
-    fig, axes = plt.subplots(2, 2, figsize=(10, 7), layout="constrained", sharex=True)
+    fig, axes = plt.subplots(2, 3, figsize=(14, 7), layout="constrained", sharex=True)
     for result in evaluation["results"]:
         run = result["artifact_dir"]
         member = result["member"]
@@ -89,16 +89,18 @@ def repeated(index):
                 f"{sum(r['seconds'] for r in hist) / 60:.2f}",
             ]
         )
-        if key in {"C", "U"}:
-            j = 0 if key == "C" else 1
-            for i, m in enumerate(("train_weighted_mse", "weighted_mse")):
-                ax = axes[i, j]
-                ax.semilogy(
-                    [r["epoch"] for r in hist], [r[m] for r in hist], label=seed
-                )
-                ax.set_title(name + " · " + ("training" if i == 0 else "validation"))
-                ax.set(xlabel="Epoch", ylabel="Encoded weighted MSE")
-                ax.legend(title="Seed")
+        j = {"C": 0, "U": 1}.get(key, 2)
+        for i, m in enumerate(("train_weighted_mse", "weighted_mse")):
+            ax = axes[i, j]
+            ax.semilogy(
+                [r["epoch"] for r in hist],
+                [r[m] for r in hist],
+                label=seed if j < 2 else name,
+            )
+            title = name if j < 2 else "Capacity controls"
+            ax.set_title(title + " / " + ("training" if i == 0 else "validation"))
+            ax.set(xlabel="Epoch", ylabel="Encoded weighted MSE")
+            ax.legend(title="Seed" if j < 2 else "Seed 42")
     fig.savefig(REPORT / "figures/sprint3_training.png", dpi=150)
     plt.close(fig)
     summary = []
