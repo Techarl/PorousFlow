@@ -1,4 +1,6 @@
-# Sprint 2 progress
+# PorousFlow progress
+
+## Sprint 2
 
 | Milestone | Implemented and tested | Evidence |
 |---|---|---|
@@ -20,7 +22,7 @@ The scalar metric replay is complete. The 32-channel controlled expansion change
 
 The three geometry manifests have been verified. The 4401 regeneration exactly matches the archived file. The 4402 and 4403 holdouts each have 100 rows in 100 groups and leave 698 training rows. All four Sandstone HDF5 files passed their release SHA-256 checks. Tests cover the matched network parameter count and scalar output, coordinate ordering, split membership and warning ranking.
 
-The bounded study uses three standard-model initialization/shuffle seeds (42–44), three independent split draws (4401–4403) and three pool draws (901–903). Each split and pool fit uses the same pair of model seeds to isolate the source of variation. The paired official repeat started on the local GPU. The capacity controls were fixed before evaluating new results. [Training queue](../scripts/validation_queue.py)
+The bounded study uses three standard-model initialization/shuffle seeds (42–44), three independent split draws (4401–4403) and three pool draws (901–903). Each split and pool fit uses the same pair of model seeds to isolate the source of variation. All paired official repeats and capacity controls completed on the local GPU. The capacity controls were fixed before evaluating new results. [Training queue](../scripts/validation_queue.py)
 
 ### Reproducing the bounded runs
 
@@ -37,3 +39,13 @@ python scripts/validation_queue.py artifacts/sprint3-reproduction
 ```
 
 The queue records the IDs for its smoke test, group fits, pools and capacity controls in jobs.json. Reusing the queue directory skips completed jobs. Epoch recovery uses the last complete checkpoint and checks the stored configuration and code revision. The collection step also requires the Sprint 2 reference checkpoints listed in the runner, including the original acquisition pool. On a fresh machine these must be restored locally or regenerated using the archived configs. Use a separate checkout for a new published study so its report index is distinct from this one.
+
+### Completion and resources
+
+Ten automated tests passed. Independent checkpoint replay verified all nine official predictors, both evaluation populations of the six group/model combinations, and the frozen membership and budgets of all three pools. The group-trained per-seed holdout errors agree with the logged final training-time validation values. All six uncertainty acquisitions across the three pools reproduced the archived top-32 rows. SQLite MLflow contains 36 finished training histories across Sprints 2–3 and 16 finished diagnostic/acquisition/reconciliation entries.
+
+During the monitored part of the session, 192 device-wide readings at roughly 30-second intervals showed a maximum 2,544 of 8,192 MiB in use, 69 °C and 85.58 W. These sampled maxima span 00:04:45 to 01:40:37 on 2026-11-29 in Shanghai and exclude the start of training. Per-run CUDA allocator peaks, epoch times, latency and model sizes are in the model report. The largest observed official training allocation was 1,656.1 MiB. Members sharing a sequential process can retain allocator state between seeds. [Device telemetry](runs/sprint3_gpu_samples.csv) · [Training records and inference costs](repeated_seed_summary.md)
+
+The local GPU completed all fits. A direct Git push returned a connection reset. The remote ref was checked and subsequent updates used the authorized port-8800 proxy. The two coordinate CNN controls showed training instability, including a constant final prediction from the small coordinate U-Net. All outcomes remain in the reports.
+
+From the original checkout, the completed local artifacts can be audited with `python scripts/verify_validation.py`. The collection command for this run was `python scripts/collect_validation.py artifacts/sprint3-queue decoder-7ed829e334 decoder-3d725532e9`. The numerical tables and loss figure can be regenerated with `python scripts/validation_tables.py`. The portable JSON and per-row Parquet files are under reports/runs. Model and optimizer states remain under the run IDs in local artifacts. [Scientific conclusions and outstanding decisions](experiment_summary.md)

@@ -1,6 +1,7 @@
 """Retrospective diagnostics for frozen group and acquisition trials, without retraining."""
 
 import argparse
+import itertools
 import json
 import math
 import sys
@@ -10,12 +11,11 @@ import h5py
 import numpy as np
 import pandas as pd
 import torch
-from scipy.spatial.distance import cdist
-from scipy.stats import spearmanr
-
-from decoder_trial import ROOT, REV, Sandstone, build, revision
+from decoder_trial import REV, ROOT, Sandstone, build, revision
 from evaluate_models import load_predictor
 from reliability import features
+from scipy.spatial.distance import cdist
+from scipy.stats import spearmanr
 
 
 def risk_summary(scores, errors):
@@ -30,9 +30,14 @@ def risk_summary(scores, errors):
         if np.ptp(scores) and np.ptp(errors)
         else None
     )
-    return dict(
-        rho=rho, flagged=k, events=k, hits=hits, precision=hits / k, recall=hits / k
-    )
+    return {
+        "rho": rho,
+        "flagged": k,
+        "events": k,
+        "hits": hits,
+        "precision": hits / k,
+        "recall": hits / k,
+    }
 
 
 def input_descriptors(path, rows):
@@ -129,7 +134,7 @@ def pool(out, spec):
     lookup = {row: j for j, row in enumerate(available)}
     pieces, summaries = [], []
     for method, rounds in source["results"].items():
-        for current, later in zip(rounds, rounds[1:]):
+        for current, later in itertools.pairwise(rounds):
             rows = current["rows"]
             key = "shared-32" if len(rows) == 32 else f"{method}-{len(rows)}"
             picked = set(later["rows"]) - set(rows)

@@ -1,5 +1,6 @@
 """Render the frozen scientific validation index into tables and per-seed loss curves."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -31,7 +32,21 @@ def stat(values, n=5):
 
 
 def report(path, sections):
-    (REPORT / path).write_text("\n\n".join(sections) + "\n", encoding="utf-8")
+    dest = REPORT / path
+    # Keep scientific interpretation only when it describes these exact run IDs.
+    signature = hashlib.sha256(
+        (REPORT / "sprint3_index.json").read_text(encoding="utf-8").encode()
+    ).hexdigest()
+    marker = f"<!-- Review for {signature} -->"
+    if dest.exists():
+        previous = dest.read_text(encoding="utf-8")
+        if marker in previous:
+            note, end, _ = previous.partition(marker)[2].partition(
+                "<!-- End review -->"
+            )
+            if end:
+                sections.insert(1, marker + note + end)
+    dest.write_text("\n\n".join(sections) + "\n", encoding="utf-8")
 
 
 def repeated(index):
@@ -100,7 +115,7 @@ def repeated(index):
             title = name if j < 2 else "Capacity controls"
             ax.set_title(title + " / " + ("training" if i == 0 else "validation"))
             ax.set(xlabel="Epoch", ylabel="Encoded weighted MSE")
-            ax.legend(title="Seed" if j < 2 else "Seed 42")
+            ax.legend(title="Seed" if j < 2 else "Seed 42", loc="upper right")
     fig.savefig(REPORT / "figures/sprint3_training.png", dpi=150)
     plt.close(fig)
     summary = []

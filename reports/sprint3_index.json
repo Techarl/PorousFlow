@@ -1,0 +1,31 @@
+{
+  "official": {
+    "C": "decoder-7ed829e334",
+    "U": "decoder-3d725532e9"
+  },
+  "jobs": {
+    "smoke": "decoder-113280583f",
+    "group-4401": "decoder-faf3317c8f",
+    "group-4402": "decoder-6a77bc0768",
+    "group-4403": "decoder-75a55de055",
+    "pool-902": "acquisition-7336796a03",
+    "pool-903": "acquisition-47d208c2ee",
+    "matched": "decoder-d8022bd3ec",
+    "compact": "decoder-b3f03600e6",
+    "coordinates": "decoder-84ade6e90f"
+  },
+  "analysis": {
+    "official_evaluation": "evaluation-45075b0abb",
+    "4401-C": "diagnostic-339849ca1b",
+    "4401-U": "diagnostic-308ddb5a31",
+    "4402-C": "diagnostic-70415e8d19",
+    "4402-U": "diagnostic-cc390ce447",
+    "4403-C": "diagnostic-a307c4ce4c",
+    "4403-U": "diagnostic-66a5af40f1",
+    "official-C": "diagnostic-31438fffab",
+    "official-U": "diagnostic-de499b91cc",
+    "pool-901": "diagnostic-a91d4134f3",
+    "pool-902": "diagnostic-5b2cc22561",
+    "pool-903": "diagnostic-0deaa8767c"
+  }
+}

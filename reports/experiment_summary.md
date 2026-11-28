@@ -1,3 +1,47 @@
+# PorousFlow scientific validation
+
+Sprint 3 (M2.5) completed on the local RTX 3070 Ti Laptop GPU. Standard FNO-C had lower official Smooth field RMSE than the original U-Net in every paired seed. The compact FNO retained much of that accuracy with a 2.03 MiB inference state. Disagreement-based acquisition lost to random selection in all three pools at 96 labels. Replaying the selections revealed where the disagreement signal broke down.
+
+## Accuracy, variability and cost
+
+The field target is the stored square-root encoded pressure quantity. Means and sample SDs here vary model initialization and shuffle seed only. Capacity-control rows have one seed. Latencies in this table use seed 42 from the common synchronized batch-one evaluation, with GPU-resident inputs.
+
+| Model | Final official RMSE | Seed count | State MiB | ms/input |
+|---|---:|---:|---:|---:|
+| Standard FNO-C, 80 × 64 modes | 0.02412 ± 0.00128 | 3 | 160.03 | 4.58 |
+| Compact FNO-C, 8 × 8 modes | 0.03609 | 1 | 2.03 | 2.91 |
+| Original U-Net | 0.08144 ± 0.00030 | 3 | 0.45 | 1.52 |
+| Parameter-matched U-Net with xy | 0.10271 | 1 | 160.51 | 5.33 |
+| Original-width U-Net with xy | 0.15998 | 1 | 0.45 | 1.76 |
+
+The matched U-Net has 0.29% more parameters than standard FNO-C. Against the same seed-42 FNO (0.02343), matching the number of weights and supplying the same coordinates did not close the gap. The small coordinate U-Net experienced a training-loss spike and eventually predicted exactly 0.22991288 at every evaluated pixel. That is an optimization failure under the shared schedule. A CNN-specific optimizer or architecture could change this result. [Per-seed metrics, best and final weights, loss curves and GPU measurements](repeated_seed_summary.md)
+
+## What the held-out geometries showed
+
+Across three 100-group holdouts, compact FNO RMSE averaged 0.05194 ± 0.00545 and the original U-Net averaged 0.09890 ± 0.00224. Each split mean first averages its two individual training seeds. On the separate official validation set the same group-trained fits scored 0.05559 ± 0.00221 and 0.10087 ± 0.00453 respectively. The holdouts cover 260 distinct training-file rows in total, and some rows recur across splits. These results describe variation among observed Smooth geometry groups. They establish neither a systematically harder holdout nor transfer across physical families. [Split membership and distributions](generalization_study.md)
+
+## Which samples received warnings
+
+On the three compact-FNO group holdouts, disagreement had Spearman correlations of −0.151, −0.106 and −0.124 with relative L2 error. Flagging the ten highest-disagreement rows caught zero, one and one of the ten worst errors. The official full-training ensemble gave a positive correlation of 0.330 but also caught only one of ten. Geometry distances sometimes ranked errors better. For example, 16 × 16 pooled-input nearest-neighbor distance on the small U-Net caught six, two and four worst-decile cases. Thresholds still need an independent deployment population and a meaningful tolerance. [Signal comparisons](reliability_study.md)
+
+## Why disagreement-based acquisition struggled
+
+At 96 labels the three-pool mean RMSEs were 0.10325 ± 0.00108 for random, 0.12559 ± 0.01843 for disagreement and 0.10047 ± 0.00820 for diversity. Diversity beat random on two pools and lost on the original pool. Random beat disagreement on all three. In each pool, the shared 32-label model ranked harder candidates higher on average. After retraining on the first disagreement-selected batch, the correlation with remaining candidates' relative error reversed to −0.730, −0.794 and −0.781. The next 32 selected geometries had lower mean error than the candidate pool in all three cases. The same reversal occurred with per-row MSE. This provides a measured explanation for the second selection round. It does not establish the causal training value of individual labels or demonstrate saved simulations. [Learning curves and retrospective acquisition replay](active_learning_study.md)
+
+## Paper comparison and open decisions
+
+The pinned upstream loss gives inverse-power MSE 0.00062660 on the archived scalar predictor and 0.02005121 when the identical predictor is repeated over 32 channels. Upstream sums all channel errors and divides by one mask. The published value is 0.01553 and its inlet R² is 0.9241 versus our seed-42 value of 0.92238. Historical predictions and training weights are unavailable. A lower local field MSE cannot support a claim of improved paper performance. [Metric reconciliation](../research/metric_reconciliation.md)
+
+The next research decision concerns the target of a warning. We recommend fixing one operational error tolerance and checking a frozen predictor on independently sourced geometries before using disagreement to order new simulations. Three questions need scientific or application-owner judgment.
+
+1. Which failure matters to the intended user: relative field L2, inlet error, or a verified physical quantity? What magnitude makes a prediction unusable?
+2. Which independently sourced geometry population and lineage evidence would support that use? Smooth/Rough ancestry remains undocumented, and official Smooth validation participated in checkpoint selection.
+3. Does deployment favor the standard FNO's smaller error or the compact FNO's 2.03 MiB footprint, given the real latency and memory budget?
+
+No new physical labels, governing equation or simulation-cost assumption was introduced. [Run index](sprint3_index.json) · [Engineering record and reproduction commands](progress.md)
+
+---
+
 # Sprint 2 experiments
 
 **Result.** With the same 50-epoch Smooth training budget, final validation RMSE was 0.02343 for FNO-C and 0.08152 for U-Net. FNO used 41.95 million parameters and U-Net used 116,753. The train-only POD + MLP achieved 0.05319 on its own 30-epoch schedule. [Fifty-epoch comparison](#fifty-epoch-comparison) · [Independent checkpoint evaluation](runs/evaluation-fa16b3587c.json)
