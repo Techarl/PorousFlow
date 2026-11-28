@@ -67,7 +67,7 @@ class ChannelZero(nn.Module):
         return x[:, :1]
 
 
-def build(protocol):
+def build(protocol, modes=(8,8), layers=2):
     if protocol == "U":
         from unet import UNet
         return UNet()
@@ -78,7 +78,7 @@ def build(protocol):
 
     head = FeedForwardBlock(dims=2, fno_layer_size=32, num_blocks=2, factor=4,
                             activation_fn=None, use_weight_norm=True)
-    model = FNOArch(dimension=2, nr_fno_layers=2, fno_modes=[8,8],
+    model = FNOArch(dimension=2, nr_fno_layers=layers, fno_modes=list(modes),
                     padding=8, coord_features=True, weight_norm=True, decoder_net=head)
     if protocol == "A":
         return nn.Sequential(model, ChannelZero())
@@ -143,8 +143,8 @@ def run(args):
     folder.mkdir(parents=True,exist_ok=bool(args.resume))
     config = dict(code=revision(ROOT), upstream=REV, dataset="29m6gyhy2r v2",
                   train=train.file.name, validation=val.file.name, train_rows=chosen.tolist(),
-                  validation_rows=len(val), bounds=train.bounds, seeds=args.seeds, models=args.models, epochs=args.epochs, batch=2,
-                  modes=[8,8], width=32, layers=2, padding=8, lr=0.001, decay=0.0001, clip_value=0.1,
+                  validation_rows=len(val), bounds=train.bounds, seeds=args.seeds, models=args.models, epochs=args.epochs, batch=args.batch,
+                  modes=args.modes, width=32, layers=args.layers, padding=8, lr=args.lr, decay=0.0001, clip_value=0.1,
                   dtype="FP32", gpu=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
     manifest = folder/"config.json"
     if args.resume:
@@ -153,13 +153,13 @@ def run(args):
     else:
         manifest.write_text(json.dumps(config,indent=2))
     print(folder,flush=True)
-    valid = DataLoader(val,batch_size=2)
+    valid = DataLoader(val,batch_size=args.batch)
     for seed in config["seeds"]:
         for protocol in args.models:
             dest = folder/f"{protocol}-{seed}"
             dest.mkdir(exist_ok=True)
             torch.manual_seed(seed)
-            model = build(protocol).cuda()
+            model = build(protocol,args.modes,args.layers).cuda()
             optimizer = torch.optim.AdamW(model.parameters(),lr=config["lr"],weight_decay=config["decay"])
             (dest/"model.txt").write_text(str(model)+"\nparameters="+str(sum(p.numel() for p in model.parameters())))
             latest = dest/"latest.pt"
@@ -233,4 +233,8 @@ if __name__ == "__main__":
     parser.add_argument("--rows", type=int, default=64)
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--seeds", nargs="+", type=int, default=[42,43])
+    parser.add_argument("--modes", nargs=2, type=int, default=[8,8])
+    parser.add_argument("--batch", type=int, default=2)
+    parser.add_argument("--layers", type=int, default=2)
+    parser.add_argument("--lr", type=float, default=0.001)
     run(parser.parse_args())
