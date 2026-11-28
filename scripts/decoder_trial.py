@@ -68,6 +68,9 @@ class ChannelZero(nn.Module):
 
 
 def build(protocol):
+    if protocol == "U":
+        from unet import UNet
+        return UNet()
     # Upstream constructs a default SIREN at import time, consuming random draws.
     with torch.random.fork_rng(devices=[]):
         from models.feedForward import FeedForwardBlock
@@ -133,12 +136,14 @@ def run(args):
     train = Sandstone(ROOT/"data/raw/smooth_train_2D.h5")
     val = Sandstone(ROOT/"data/raw/smooth_validation_2D.h5")
     rng = np.random.default_rng(20261128)
-    chosen = rng.permutation(len(train))[:64]
+    if not 1 <= args.rows <= len(train) or args.epochs < 1:
+        raise ValueError("Invalid training budget")
+    chosen = rng.permutation(len(train))[:args.rows]
     folder = args.resume or ROOT/"artifacts"/("decoder-"+uuid.uuid4().hex[:10])
     folder.mkdir(parents=True,exist_ok=bool(args.resume))
     config = dict(code=revision(ROOT), upstream=REV, dataset="29m6gyhy2r v2",
                   train=train.file.name, validation=val.file.name, train_rows=chosen.tolist(),
-                  validation_rows=len(val), bounds=train.bounds, seeds=[42,43], epochs=3, batch=2,
+                  validation_rows=len(val), bounds=train.bounds, seeds=args.seeds, models=args.models, epochs=args.epochs, batch=2,
                   modes=[8,8], width=32, layers=2, padding=8, lr=0.001, decay=0.0001, clip_value=0.1,
                   dtype="FP32", gpu=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda)
     manifest = folder/"config.json"
@@ -150,12 +155,13 @@ def run(args):
     print(folder,flush=True)
     valid = DataLoader(val,batch_size=2)
     for seed in config["seeds"]:
-        for protocol in "ABC":
+        for protocol in args.models:
             dest = folder/f"{protocol}-{seed}"
             dest.mkdir(exist_ok=True)
             torch.manual_seed(seed)
             model = build(protocol).cuda()
             optimizer = torch.optim.AdamW(model.parameters(),lr=config["lr"],weight_decay=config["decay"])
+            (dest/"model.txt").write_text(str(model)+"\nparameters="+str(sum(p.numel() for p in model.parameters())))
             latest = dest/"latest.pt"
             history = []
             if latest.exists():
@@ -223,4 +229,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream",type=Path,default=ROOT.parent/"upstream")
     parser.add_argument("--resume",type=Path)
+    parser.add_argument("--models", nargs="+", choices=list("ABCU"), default=list("ABC"))
+    parser.add_argument("--rows", type=int, default=64)
+    parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--seeds", nargs="+", type=int, default=[42,43])
     run(parser.parse_args())

@@ -32,7 +32,7 @@ def test_mask_and_inverse():
 def test_decoder_shapes_and_paired_start():
     x = torch.rand(2,1,24,32)
     predictions = []
-    for protocol in "ABC":
+    for protocol in "ABCU":
         torch.manual_seed(42)
         prediction = build(protocol)(x)
         assert prediction.shape == x.shape
