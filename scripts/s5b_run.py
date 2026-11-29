@@ -43,7 +43,7 @@ def peak_rss():
 
     c = Counters()
     if not ctypes.windll.psapi.GetProcessMemoryInfo(
-        -1, ctypes.byref(c), ctypes.sizeof(c)
+        ctypes.c_void_p(-1), ctypes.byref(c), ctypes.sizeof(c)
     ):
         raise ctypes.WinError()
     return c.peak
@@ -94,12 +94,13 @@ def setup(solid, speed):
         domain_size=solid.shape,
         name="pf_v1",
         periodicity=(False, False),
-        initial_velocity=(speed, 0),
         lbm_config=method,
         config=CreateKernelConfig(
             target=Target.CPU, data_type="float64", cpu_openmp=False
         ),
     )
+    sc.data_handling.fill(sc.velocity_data_name, speed, value_idx=0, ghost_layers=True, inner_ghost_layers=True)
+    sc.set_pdf_fields_from_macroscopic_values()
     b = sc.boundary_handling
     wall = NoSlip()
     b.set_boundary(UBB((speed, 0), dim=2), make_slice[0, :])
@@ -119,6 +120,8 @@ def setup(solid, speed):
     )
     if not np.array_equal((actual & b.get_flag(wall)) > 0, solid):
         raise ValueError("Solver obstacle coordinates differ from frozen raster")
+    if not np.allclose(np.asarray(sc.velocity[:, :])[~solid, 0], speed):
+        raise ValueError("Initial fluid velocity differs from protocol")
     return sc
 
 
@@ -328,3 +331,4 @@ if __name__ == "__main__":
         solve(args.worker, args.output)
     else:
         launch(args.output.resolve())
+
