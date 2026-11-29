@@ -1,0 +1,13 @@
+{
+  "id": "smooth-dev-pressure-ridge-v1",
+  "scope": "Historical Smooth development experiment, distinct from unified-label tests.",
+  "fits": ["16x16 average pooled fill + zero", "same fill + pooled signed distance"],
+  "ridge_alpha_sum_squared_errors": 8.0,
+  "sdf": "EDT distances to opposite class centers, pore positive, divide by 256, include one solid transverse ghost row on both sides, open x.",
+  "standardization": "train column mean and population standard deviation, constant columns zero; intercept=train mean drop",
+  "train": "all 798 original released Smooth train rows with their original weights",
+  "development": "all 100 original official validation rows",
+  "target": "decoded lattice pressure, existing domain fluid-weighted upstream tap minus downstream tap",
+  "estimators": "two fixed deterministic scalar ridge predictors; no development choice or tuning",
+  "metrics": ["mean absolute error", "signed bias", "p90 absolute error", "R2", "Spearman rank correlation"]
+}
