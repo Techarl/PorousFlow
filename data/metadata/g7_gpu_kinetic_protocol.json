@@ -1,0 +1,12 @@
+{
+  "id": "g7-fixed-density-fp64-device-bridge-v1",
+  "purpose": "Numerical device and timing diagnostic, separate from primary modeling and frozen CPU references.",
+  "stages": {
+    "tiny": {"hard_seconds": 120, "shape": [40,32], "solid_x": [15,21], "solid_y": [9,24], "U": 1e-6, "steps": [1,2,64,500], "array_abs_max": 1e-12, "summed_abs_max": 1e-10},
+    "native": {"hard_seconds": 300, "cpu_id": "adam-rspm1-00077", "H": 128, "require_tiny_pass": true, "relative_tolerance": 1e-4, "mass_atol_per_active_site": 1e-12, "history_alignment": "Identical monitoring steps, streaks and per-window gate decisions; both kinetic and common-drive pass at identical step."}
+  },
+  "precision": "Original compressible D2Q9 TRT FP64 collision and boundary construction. Only Target.CPU becomes Target.GPU. Disable pystencils GPU fast-math. Exact original CPU macroscopic getter after downloading current device PDF. Read both active and previous postcollision arrays and actual boundary-link lists from synchronized device buffers for each monitoring check.",
+  "tiny_readouts": "Raw current/previous populations on every active interior site, near walls, valid incoming/outgoing links, active density/velocity, tap drop, density sum, change of fluid mass, every boundary exchange, all face fluxes and exact link identities. Compare each stored quantity on same step to original CPU algorithm.",
+  "native_readouts": "Compare nominal CPU history at all windows, common active pressure and near-wall pressure, common velocity, tap drop, resistance, outlet flux, center flux, complete transported flux profile, and raw density sum. Relative measures use CPU norm or absolute CPU scalar; no division by near-zero raw pressure cell values. Report per-stage wall time, inclusive native speed ratio, per-window timing and final step independently.",
+  "schedule": "Main operator only, under existing G7 GPU meter and numerical allocation. If one CPU reference lane is occupied, retain the other for this diagnostic. A failed setup, numerical mismatch, timeout or interruption consumes budget and withholds subsequent stage. An already measured unsuccessful attempt may be retried under a new numbered attempt after a documented implementation-only correction. No online downloads."
+}
