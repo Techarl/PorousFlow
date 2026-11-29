@@ -57,7 +57,7 @@ def drop(field):
     )
 
 
-def check():
+def check(role):
     directory = ROOT / "reports/g7_models/native"
     selection = read(directory / "selection.json")
     evaluation = read(directory / "evaluation.json")
@@ -68,10 +68,13 @@ def check():
     ).hexdigest()
     if seal != evaluation["selection_sha256"]:
         raise ValueError("Wrong selection")
-    key = selection["dev_ids"][0]
-    (item,) = (
-        r for r in read(ROOT / selection["split_path"])["rows"] if r["id"] == key
+    members = evaluation["labels"][role]
+    item = next(
+        r
+        for r in read(ROOT / selection["split_path"])["rows"]
+        if r["split"] == role and r["id"] in members
     )
+    key = item["id"]
     mask_path = ROOT / item["mask_path"]
     if sha(mask_path) != item["mask_sha256"]:
         raise ValueError("Wrong core mask")
@@ -116,7 +119,9 @@ def check():
                     if sha(path) != m["weights_sha256"]:
                         raise ValueError("Changed weights")
                     files.append(m["weights_sha256"])
-                    name = f"artifacts/g7_models/native/exports/{recipe}-{seed}-dev.npz"
+                    name = (
+                        f"artifacts/g7_models/native/exports/{recipe}-{seed}-{role}.npz"
+                    )
                     if sha(ROOT / name) != evaluation["export_sha256"][name]:
                         raise ValueError("Changed prediction cache")
                     with np.load(ROOT / name) as export:
@@ -158,7 +163,8 @@ def check():
             raise ValueError("Disconnected geometry did not fail cleanly")
     return {
         "sample_id": key,
-        "sample_selection": "first qualified development ID in frozen selection",
+        "sample_selection": "first qualified case in registered split order",
+        "split": role,
         "geometry_sha256": item["mask_sha256"],
         "selection_sha256": seal,
         "cli_device": "cpu",
@@ -173,7 +179,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--output", required=True, type=Path)
     args = cli.parse_args()
-    result = check()
+    result = {role: check(role) for role in ("dev", "test_id")}
     args.output.write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf8"
     )
