@@ -1,0 +1,66 @@
+{
+  "checkpoint": "artifacts/g7_models/native/runs/panel-111-fill_drop-42-3200/best.pt",
+  "weight_sha": "a0efb92ea4e5af528d779d1f04d1edbf627e8a1505b9658a8bfb7b281c4f2a8a",
+  "weight_state": "actual initialization",
+  "parameter_count": 252001,
+  "train_cases": 111,
+  "readout": "Per-case unclipped parameter gradient at the indicated weight state; native gradient sums assign equal total exposure to each group. Aligned shares project onto the summed gradient, retain signs and sum to 1. Local diagnostic before Adam updates.",
+  "groups": {
+    "absolute": [
+      {
+        "tertile": 0,
+        "n": 37,
+        "gradient_norm_share": 0.01935613714158535,
+        "aligned_share": 0.01929001323878765,
+        "loss_share": 0.0005128960671793612
+      },
+      {
+        "tertile": 1,
+        "n": 37,
+        "gradient_norm_share": 0.12707996368408203,
+        "aligned_share": 0.126695916056633,
+        "loss_share": 0.015666441670706004
+      },
+      {
+        "tertile": 2,
+        "n": 37,
+        "gradient_norm_share": 0.8535639047622681,
+        "aligned_share": 0.8540132641792297,
+        "loss_share": 0.9838206622621146
+      }
+    ],
+    "mixed": [
+      {
+        "tertile": 0,
+        "n": 37,
+        "gradient_norm_share": 0.4161439836025238,
+        "aligned_share": 0.4154305160045624,
+        "loss_share": 0.010380095453462522
+      },
+      {
+        "tertile": 1,
+        "n": 37,
+        "gradient_norm_share": 0.13962170481681824,
+        "aligned_share": 0.1395118236541748,
+        "loss_share": 0.02834466405618164
+      },
+      {
+        "tertile": 2,
+        "n": 37,
+        "gradient_norm_share": 0.4442344307899475,
+        "aligned_share": 0.4450571537017822,
+        "loss_share": 0.9612752404903558
+      }
+    ]
+  },
+  "train_scales": {
+    "scale": 0.0005648839869536459,
+    "drop_median": 0.30520618347958134,
+    "mix_floor": 0.018836025921845783,
+    "eval_floor": 0.0030520618347958136,
+    "tertiles": [
+      0.12535046405155145,
+      0.5092588251405281
+    ]
+  }
+}

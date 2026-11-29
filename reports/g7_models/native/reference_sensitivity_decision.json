@@ -1,0 +1,16 @@
+{
+  "paired_train": 108,
+  "paired_dev": 21,
+  "fraction_over_mesh_gate": 0.23255813953488372,
+  "max_neural_dev_absolute_error_fraction_shift": 0.09847214879759911,
+  "qualifying_reversals": [],
+  "trigger": false,
+  "selection_sha256_lf": "2f98a004c1933ab09c22f96a5f5b0420b75ade20f1c4e3a51e8f4f93ab6a7849",
+  "reference_sha256_lf": "18e37285c4870871cd3ad7a2fa299cf626c78644a3fb1a1d43ae5d02b0fdf571",
+  "selection_sha256": "2f98a004c1933ab09c22f96a5f5b0420b75ade20f1c4e3a51e8f4f93ab6a7849",
+  "x4_fit_receipt_sha256": "18e37285c4870871cd3ad7a2fa299cf626c78644a3fb1a1d43ae5d02b0fdf571",
+  "x4_fit_receipt_path": "reports/g7_reference_refined_fit_expanded.json",
+  "evidence": "reports/g7_mesh_models/dev",
+  "decision_data": "training and development only",
+  "test_opened": false
+}

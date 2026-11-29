@@ -1,0 +1,22 @@
+{
+  "schema": "g7-confirmation-v1",
+  "primary_selection_sha256": "2f98a004c1933ab09c22f96a5f5b0420b75ade20f1c4e3a51e8f4f93ab6a7849",
+  "split_path": "data/metadata/g7_split_expanded_024.json",
+  "split_sha256": "5d33ab0d6f41ee71c3f6458c275c7b5694db8c9ea56a9923f9b9f496a5e535ae",
+  "baseline_fit_path": "reports/g7_native_baselines/expanded/fit.json",
+  "baseline_fit_sha256": "092206d424e1d5f3a3781b1175ed5873d0fdba41d72b2b8df162aae090ce233b",
+  "sensitivity_decision_sha256": "55689b780a91f021bec0dfa118b8fb491f6d56c2ead67a2323f12f128f358bb7",
+  "refined_training_selection_sha256": null,
+  "qualified_train": 111,
+  "qualified_dev": 22,
+  "assigned_confirmation": {
+    "real_dev": 14,
+    "test_family": 21,
+    "test_id": 21,
+    "test_porosity": 18,
+    "test_topology": 8
+  },
+  "no_new_confirmation_labels_opened": true,
+  "scope": "All fitting decisions used only training and development fields. Numerical workers could solve and verify frozen inputs. Historical G6 and the two real parents are development evidence.",
+  "sealed_at": "2026-11-29T16:04:08.592110+08:00"
+}
