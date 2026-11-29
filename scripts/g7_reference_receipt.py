@@ -89,11 +89,25 @@ def main():
             }
         records.append(rec)
     costs = {}
-    for folder in OUT.iterdir():
+    for folder in sorted(OUT.iterdir()):
         if folder.is_dir():
-            c = [read(p)["process_wall_s"] for p in folder.rglob("result.json")]
+            c = [read(p)["process_wall_s"] for p in sorted(folder.rglob("result.json"))]
             if c:
                 costs[folder.name] = sum(c)
+    if not args.development:
+        # The sealed primary receipt replays identically after later refinement.
+        # Include actual primary label workers for this allocation plus frozen
+        # analytic, bridge, projection, corner, and low-drive control workers.
+        controls = {
+            "analytic",
+            "controls",
+            "bridge",
+            "projection",
+            "corner",
+            "failed_train_drive",
+        }
+        costs = {k: v for k, v in costs.items() if k in controls}
+        costs["labels"] = sum(r["process_wall_s"] for r in records)
     p = [r for r in records if r["status"] == "passed"]
     out = dict(
         assigned=len(rows),
@@ -127,6 +141,10 @@ def main():
     )
     name = "g7_reference_development" if args.development else "g7_reference_dataset"
     file = ROOT / "reports" / (name + ("_expanded" if args.expanded else "") + ".json")
+    if not args.development:
+        out["resource_scope"] = (
+            "Primary allocation plus initial reference controls and two low-drive diagnostics. See g7_resources.json for separate later mesh-study workers and overlapping stage snapshots."
+        )
     out["split_sha256_lf"] = mac.digest_text(split)
     if args.extension_stage or args.expanded:
         active = read(split)["number_extra"]
