@@ -1,0 +1,211 @@
+{
+  "schema": "g7-native-control-panel-v1",
+  "selection": "Nearest rank by specified geometry variable, then ID. Prefer prior G6-labeled groups; records with no coarse path permitted. No pressure data accessed.",
+  "rows": [
+    {
+      "id": "adam-qsgs3-00161",
+      "sample_id": "adam-qsgs3-00161",
+      "folder": "QSGS3",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00161",
+      "file_id": "4c19b65a-09d8-433d-a34b-22663c23af90",
+      "jpeg_sha256": "fbf0da823ced5d4e531ced5865d70dceee8efcddbf3433d6abe8578a0b3a1efd",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs3-00161.npy",
+      "mask_sha256": "2218ddb2107d63e6960ede3ebb328895c6a8c80ecbbbc3b11e4b3298c04ad9cd",
+      "canonical_d4_sha256": "0c6d8a00269e9df9aeaf60bd806e82b943350872747ff94c8455f3dbd1e1f209",
+      "metrics": {
+        "128": {
+          "porosity": 0.49774169921875,
+          "through_fraction": 0.31201171875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.4142135623730951,
+          "clearance_height_fraction": 0.011048543456039806
+        },
+        "64": {
+          "porosity": 0.424072265625,
+          "through_fraction": 0.22509765625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.4423828125,
+          "through_fraction": 0.2255859375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "selection": "lower porosity"
+    },
+    {
+      "id": "adam-rspm1-00077",
+      "sample_id": "adam-rspm1-00077",
+      "folder": "RSPM1",
+      "family": "RSPM",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00077",
+      "file_id": "06827e00-45c3-4440-a1bf-52f2d1abb65c",
+      "jpeg_sha256": "ab12feec3d61d381e26d1ef64c1d7afb90477cd9308da130f507e84795997dfd",
+      "g6_role": "test_porosity",
+      "mask_path": "artifacts/g7/geometry/native/adam-rspm1-00077.npy",
+      "mask_sha256": "a3f096a01e74384a6d55ea65204f98743b8db548b553161539d7b709ff123a3a",
+      "canonical_d4_sha256": "20e484f0919e04103cf7208e84f620c1f55a0484f093bb3da969b98edcbffd64",
+      "metrics": {
+        "128": {
+          "porosity": 0.8572998046875,
+          "through_fraction": 0.8572998046875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 9.0,
+          "clearance_height_fraction": 0.0703125
+        },
+        "64": {
+          "porosity": 0.84375,
+          "through_fraction": 0.84375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 5.0,
+          "clearance_height_fraction": 0.078125
+        },
+        "32": {
+          "porosity": 0.85546875,
+          "through_fraction": 0.85546875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 2.0,
+          "clearance_height_fraction": 0.0625
+        }
+      },
+      "selection": "wide throat"
+    },
+    {
+      "id": "adam-voronoi5-00121",
+      "sample_id": "adam-voronoi5-00121",
+      "folder": "Voronoi5",
+      "family": "Voronoi",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00121",
+      "file_id": "74245e87-152f-47a2-999a-10ae06df8593",
+      "jpeg_sha256": "a7d987acc4e472d8de47f109b42406ace1da9ba95e9b60be55e6e402124505db",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-voronoi5-00121.npy",
+      "mask_sha256": "023944022c8c0f22dab28e20e1456b4cf1dad4c4a7db33e8d874acea99fbfd83",
+      "canonical_d4_sha256": "07396293195503d796ffe0cd28464f0e0364a9e325015c33e883e1b6987a014e",
+      "metrics": {
+        "128": {
+          "porosity": 0.25341796875,
+          "through_fraction": 0.25341796875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.4142135623730951,
+          "clearance_height_fraction": 0.011048543456039806
+        },
+        "64": {
+          "porosity": 0.216552734375,
+          "through_fraction": 0.216552734375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.2451171875,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "selection": "native-only face path"
+    },
+    {
+      "id": "adam-real-half1-00175",
+      "sample_id": "adam-real-half1-00175",
+      "folder": "Half1",
+      "family": "aluminum_foam_CT",
+      "parent_id": "aluminum_foam_CT",
+      "group_id": "aluminum_foam_CT",
+      "file_id": "4723e016-f42e-464d-beb0-6c16d57fc76c",
+      "jpeg_sha256": "6da2e8226564f116c8ac7931220517917abb2d16a27b722bb947c149702d3f5f",
+      "g6_role": "real_dev",
+      "mask_path": "artifacts/g7/geometry/native/adam-real-half1-00175.npy",
+      "mask_sha256": "d38248f245b08f4565a3d9e2b4762aa9d63d7ec28fdf2f096fe274f2e2278ca8",
+      "canonical_d4_sha256": "13e793935de8e264428c00f0424699134fbc345c916c151a73d191dc2c8d4177",
+      "metrics": {
+        "128": {
+          "porosity": 0.8582763671875,
+          "through_fraction": 0.85821533203125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 6.324555320336759,
+          "clearance_height_fraction": 0.04941058844013093
+        },
+        "64": {
+          "porosity": 0.841064453125,
+          "through_fraction": 0.841064453125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 3.0,
+          "clearance_height_fraction": 0.046875
+        },
+        "32": {
+          "porosity": 0.859375,
+          "through_fraction": 0.859375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 2.0,
+          "clearance_height_fraction": 0.0625
+        }
+      },
+      "selection": "foam parent"
+    },
+    {
+      "id": "adam-real-rec_729_permeability-00131",
+      "sample_id": "adam-real-rec_729_permeability-00131",
+      "folder": "rec_729_Permeability",
+      "family": "carbon_electrode_reconstruction",
+      "parent_id": "carbon_electrode_reconstruction",
+      "group_id": "carbon_electrode_reconstruction",
+      "file_id": "1e13812c-80bf-4257-a188-d97821db9cc8",
+      "jpeg_sha256": "87f3628c0737c0c500cb22db91f5b4c757a229b15ff7a7d51d1cbaa6ccb5829e",
+      "g6_role": "real_dev",
+      "mask_path": "artifacts/g7/geometry/native/adam-real-rec_729_permeability-00131.npy",
+      "mask_sha256": "47fceb8770d3b47164b0c99bedef44fe8c9ae233e948e9e9240836a0bdfe7f51",
+      "canonical_d4_sha256": "0273bdd53a421270f10269ac52c2887b8cb62ab4383c251e3604f91116f0597a",
+      "metrics": {
+        "128": {
+          "porosity": 0.75048828125,
+          "through_fraction": 0.75042724609375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 2.8284271247461903,
+          "clearance_height_fraction": 0.02209708691207961
+        },
+        "64": {
+          "porosity": 0.722900390625,
+          "through_fraction": 0.722900390625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.4142135623730951,
+          "clearance_height_fraction": 0.02209708691207961
+        },
+        "32": {
+          "porosity": 0.7509765625,
+          "through_fraction": 0.7509765625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "selection": "carbon parent"
+    }
+  ]
+}

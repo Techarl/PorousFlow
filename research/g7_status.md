@@ -1,0 +1,9 @@
+# Native-geometry pressure and hydraulic-resistance study
+
+G6 remains a completed coarse-grid pilot. The new study started on clean main at `a6e3247` on 29 November 2026. The active goal grants 48 elapsed hours across both rounds, 8 serial GPU job-hours, 24 CPU solver process-hours (including 6 for reference qualification), 2 GiB of downloads and 15 GiB of products. At 14:20 +08:00 there were about 46 h 39 min of wall time, 7.884 GPU h, 22.897 solver h and 5.951 qualification h left. G6 used 16,622,758 download bytes and 115,144,251 bytes in itemized local products. Its separate QA worktree is charged conservatively as well. The 251 assigned G6 geometries and three additional G6 qualification geometries count toward the 512 formal identities. [Budget and limits](../data/metadata/g7_goal_budget.json) · [Prior costs](../reports/g6_resources.json)
+
+## Initial checkpoint
+
+Native-image information loss and numerical error on a fixed shape require separate experiments. The panel will be selected using geometry alone, cover five distinct synthetic-family/material-parent roles, and include narrow/wide pores. A production label is eligible only after the registered reference checks, including the ≤5% panel comparison of the two finest grids for common-scale core pressure and actual hydraulic resistance. Each solve records elapsed and feasibility cost. Initial work is limited to timing and qualification on development controls. Actual cost sets the size of the production panel.
+
+In parallel, all seventeen existing best predictors are reevaluated on matching training and development metrics with zero-field, training-mean and geometry-only baselines. A representative model receives twice the training updates, with a preregistered development decision for a further extension. The historical G6 held-out populations are available only for regression diagnostics. New held-out groups remain sealed until model selection is complete.

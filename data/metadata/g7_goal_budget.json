@@ -1,0 +1,32 @@
+{
+  "reviewed_revision": "a6e3247e6e2d0c7bfe9b731c998525c94ed9cfff",
+  "client_goal_created_unix": 1795933200,
+  "client_goal_status": "active",
+  "client_token_budget": null,
+  "previous_goal_start": "2026-11-29T12:58:57+08:00",
+  "deadline_including_inter_goal_gap": "2026-12-01T12:58:57+08:00",
+  "limits": {
+    "elapsed_h": 48,
+    "gpu_job_h": 8,
+    "cpu_solver_process_h": 24,
+    "reference_feasibility_process_h": 6,
+    "download_GiB": 2,
+    "product_GiB": 15,
+    "formally_enrolled_geometries": 512,
+    "new_model_recipes": 12,
+    "concurrent_cpu_solvers": 2,
+    "concurrent_gpu_jobs": 1
+  },
+  "prior": {
+    "gpu_job_s": 416.3376131057739,
+    "cpu_solver_process_s": 3969.5919999997714,
+    "reference_feasibility_s": 177.501,
+    "download_bytes": 16622758,
+    "product_scopes_bytes": 115144251,
+    "extra_clean_worktree_bytes": 118047309,
+    "extra_upstream_worktree_bytes": 3925323,
+    "geometry_labels": 251,
+    "additional_reference_control_masks": 3
+  },
+  "source": "Active G7 goal supplies cumulative limits. Historical G6 had its own 12 h stop; the G7 deadline counts elapsed wall time since G6 launch, including the intervening gap. Data products count physical local paths by logical file bytes; keep an additional allowance charge for the prior QA checkout."
+}
