@@ -1,0 +1,65 @@
+{
+  "checkpoint": "artifacts/g6_models/fno_fill_engineering-42/best.pt",
+  "weight_sha": "2d371f0b4a8983a0826f6104a262918674fd4ce5cda34ec5619c2371c981d1d8",
+  "parameter_count": 252001,
+  "train_cases": 126,
+  "readout": "Per-case unclipped parameter gradient at the selected G6 engineering seed 42 checkpoint. Aligned shares project onto the summed gradient, retain signs and sum to 1. Local diagnostic before Adam updates.",
+  "groups": {
+    "absolute": [
+      {
+        "tertile": 0,
+        "n": 42,
+        "gradient_norm_share": 0.15775591135025024,
+        "aligned_share": -1.7546428442001343,
+        "loss_share": 0.11568139753147448
+      },
+      {
+        "tertile": 1,
+        "n": 42,
+        "gradient_norm_share": 0.29873964190483093,
+        "aligned_share": -1.505079984664917,
+        "loss_share": 0.2117901041285246
+      },
+      {
+        "tertile": 2,
+        "n": 42,
+        "gradient_norm_share": 0.5435044169425964,
+        "aligned_share": 4.2597222328186035,
+        "loss_share": 0.672528498340001
+      }
+    ],
+    "mixed": [
+      {
+        "tertile": 0,
+        "n": 42,
+        "gradient_norm_share": 0.6793652772903442,
+        "aligned_share": 1.0049809217453003,
+        "loss_share": 0.6178761636292754
+      },
+      {
+        "tertile": 1,
+        "n": 42,
+        "gradient_norm_share": 0.16359081864356995,
+        "aligned_share": 0.11889529228210449,
+        "loss_share": 0.14217865052223952
+      },
+      {
+        "tertile": 2,
+        "n": 42,
+        "gradient_norm_share": 0.15704399347305298,
+        "aligned_share": -0.12387657910585403,
+        "loss_share": 0.23994518584848493
+      }
+    ]
+  },
+  "train_scales": {
+    "scale": 6.273088365560398e-05,
+    "drop_median": 0.5883715121449251,
+    "mix_floor": 0.1121295046537984,
+    "eval_floor": 0.005883715121449251,
+    "tertiles": [
+      0.3450822986629693,
+      0.9184488529499765
+    ]
+  }
+}

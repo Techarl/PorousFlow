@@ -1,0 +1,114 @@
+{
+  "trigger_4x": true,
+  "material_gain": 0.03,
+  "labels_read": [
+    "train",
+    "dev"
+  ],
+  "num_train": 126,
+  "num_dev": 17,
+  "runs": [
+    {
+      "model": "fno_fill_base",
+      "seed": 42,
+      "lr": 0.002,
+      "epoch": 100,
+      "epochs_run": 100,
+      "initial_state_sha256": "a0efb92ea4e5af528d779d1f04d1edbf627e8a1505b9658a8bfb7b281c4f2a8a",
+      "parameters": 252001,
+      "dev_score": 7.01174482571178e-05,
+      "weights_sha256": "91e9f90f5d38c5ee300c543a966abba7ccfcc00adc38e4af179635ef3757ca23",
+      "contract": "19277ea95d3f1088145adce35fd67e5edd72111e03a32ce40e832f2760469865",
+      "checkpoint": "artifacts/g6_models/fno_fill_base-42/best.pt",
+      "seconds": 20.344052600004943,
+      "peak_allocated_bytes": 101611520,
+      "weight_file_bytes": 1014437,
+      "train": {
+        "core_rmse": 7.708824341534637e-06,
+        "core_relative": 0.5384421348571777,
+        "drop_mae": 3.621562655098387e-06,
+        "drop_relative": 0.16670525074005127,
+        "drop_bias": 1.8309438587493787e-07,
+        "drop_p90": 8.595943654654548e-06,
+        "negative_drop_fraction": 0.0
+      },
+      "dev": {
+        "core_rmse": 2.8573516829055734e-05,
+        "core_relative": 1.0198869705200195,
+        "drop_mae": 4.154390626354143e-05,
+        "drop_relative": 0.5472559332847595,
+        "drop_bias": -1.8631435523275286e-05,
+        "drop_p90": 7.609102467540652e-05,
+        "negative_drop_fraction": 0.0
+      }
+    },
+    {
+      "model": "fno_fill_base",
+      "seed": 42,
+      "lr": 0.002,
+      "epoch": 195,
+      "epochs_run": 200,
+      "initial_state_sha256": "a0efb92ea4e5af528d779d1f04d1edbf627e8a1505b9658a8bfb7b281c4f2a8a",
+      "parameters": 252001,
+      "dev_score": 6.627273808792501e-05,
+      "weights_sha256": "ce39c2198cb82ce9595fed2f024bbcbb7ab800d995737552e09f7176c078d7d8",
+      "contract": "19277ea95d3f1088145adce35fd67e5edd72111e03a32ce40e832f2760469865",
+      "checkpoint": "artifacts/g7_models/adequacy/epochs-200/best.pt",
+      "seconds": 48.85076180001488,
+      "peak_allocated_bytes": 101947392,
+      "weight_file_bytes": 1014437,
+      "train": {
+        "core_rmse": 4.189055744063808e-06,
+        "core_relative": 0.3351817727088928,
+        "drop_mae": 1.2889925073977793e-06,
+        "drop_relative": 0.07813297212123871,
+        "drop_bias": 2.868930835120409e-07,
+        "drop_p90": 2.6074453671753872e-06,
+        "negative_drop_fraction": 0.0
+      },
+      "dev": {
+        "core_rmse": 2.7595415303949267e-05,
+        "core_relative": 0.8441471457481384,
+        "drop_mae": 3.8677324482705444e-05,
+        "drop_relative": 0.4344756603240967,
+        "drop_bias": -1.828564199968241e-05,
+        "drop_p90": 6.796043599024416e-05,
+        "negative_drop_fraction": 0.0
+      }
+    },
+    {
+      "model": "fno_fill_base",
+      "seed": 42,
+      "lr": 0.002,
+      "epoch": 400,
+      "epochs_run": 400,
+      "initial_state_sha256": "a0efb92ea4e5af528d779d1f04d1edbf627e8a1505b9658a8bfb7b281c4f2a8a",
+      "parameters": 252001,
+      "dev_score": 6.371197351952382e-05,
+      "weights_sha256": "f12179be68d13d47fe4689f5e4ef5060fe72bca0d70b4de3cd633a54fc2e4125",
+      "contract": "19277ea95d3f1088145adce35fd67e5edd72111e03a32ce40e832f2760469865",
+      "checkpoint": "artifacts/g7_models/adequacy/epochs-400/best.pt",
+      "seconds": 127.1237074000237,
+      "peak_allocated_bytes": 101947392,
+      "weight_file_bytes": 1014437,
+      "train": {
+        "core_rmse": 2.3685558971919818e-06,
+        "core_relative": 0.19862395524978638,
+        "drop_mae": 4.6205511239350017e-07,
+        "drop_relative": 0.032595906406641006,
+        "drop_bias": 1.6570649563618645e-07,
+        "drop_p90": 9.67665073403623e-07,
+        "negative_drop_fraction": 0.0
+      },
+      "dev": {
+        "core_rmse": 2.7370027964934707e-05,
+        "core_relative": 0.8375620245933533,
+        "drop_mae": 3.634194581536576e-05,
+        "drop_relative": 0.4098408818244934,
+        "drop_bias": -1.772808172972873e-05,
+        "drop_p90": 5.958249385003001e-05,
+        "negative_drop_fraction": 0.0
+      }
+    }
+  ]
+}
