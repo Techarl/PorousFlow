@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T17:30:14.776353+08:00",
+  "as_of": "2026-11-29T17:51:37.019962+08:00",
   "deadline": "2026-12-01T12:58:57+08:00",
   "prior": {
     "gpu_job_s": 416.3376131057739,
@@ -18,9 +18,9 @@
     "controls": 292.30666510004085,
     "corner": 13.85323600002448,
     "failed_train_drive": 4.462029399961466,
-    "kinetic_gpu": 120.0455150604248,
+    "kinetic_gpu": 528.3871872425079,
     "labels": 841.7536903997534,
-    "native_trt": 307.2353486000211,
+    "native_trt": 1423.8464890000178,
     "projection": 41.43512139993254,
     "queue_yields": 33.6330681,
     "refine4": 9775.52048199976,
@@ -34,10 +34,12 @@
     "corner/passed": 1,
     "failed_train_drive/gates_failed": 1,
     "failed_train_drive/passed": 1,
+    "kinetic_gpu/failed": 2,
+    "kinetic_gpu/passed": 3,
     "kinetic_gpu/timeout": 1,
     "labels/passed": 210,
     "labels/gates_failed": 20,
-    "native_trt/passed": 5,
+    "native_trt/passed": 7,
     "projection/passed": 9,
     "queue_yields/queued_before_solve": 2,
     "refine4/gates_failed": 23,
@@ -165,6 +167,42 @@
       "wall_seconds": 318.7078905105591
     },
     {
+      "stage": "reference-kinetic-gpu-h256",
+      "start": 1795945136.9377716,
+      "started_utc": "2026-11-29T09:38:56.944081+00:00",
+      "allowance": 20191.488994836807,
+      "pid": 6692,
+      "status": "complete",
+      "wall_seconds": 142.2325644493103
+    },
+    {
+      "stage": "reference-kinetic-gpu-h256-rspm-v2",
+      "start": 1795945714.133895,
+      "started_utc": "2026-11-29T09:48:34.138885+00:00",
+      "allowance": 20023.02118039131,
+      "pid": 24384,
+      "status": "complete",
+      "wall_seconds": 140.88447618484497
+    },
+    {
+      "stage": "reference-kinetic-gpu-h256-rspm-v2",
+      "start": 1795945540.737836,
+      "started_utc": "2026-11-29T09:45:40.742374+00:00",
+      "allowance": 20049.256430387497,
+      "pid": 38160,
+      "status": "complete",
+      "wall_seconds": 26.235249996185303
+    },
+    {
+      "stage": "reference-kinetic-gpu-native",
+      "start": 1795944844.703178,
+      "started_utc": "2026-11-29T09:34:04.705872+00:00",
+      "allowance": 20246.83305835724,
+      "pid": 28780,
+      "status": "complete",
+      "wall_seconds": 55.34406352043152
+    },
+    {
       "stage": "reference-kinetic-gpu-tiny",
       "start": 1795944471.2490695,
       "started_utc": "2026-11-29T09:27:51.253086+00:00",
@@ -172,6 +210,15 @@
       "pid": 39788,
       "status": "complete",
       "wall_seconds": 120.0455150604248
+    },
+    {
+      "stage": "reference-kinetic-gpu-tiny",
+      "start": 1795944779.6912355,
+      "started_utc": "2026-11-29T09:32:59.696033+00:00",
+      "allowance": 20290.47837638855,
+      "pid": 21384,
+      "status": "complete",
+      "wall_seconds": 43.645318031311035
     },
     {
       "stage": "side-g7plus-g7plus-residual-s42",
@@ -211,15 +258,22 @@
     }
   ],
   "local_output_bytes_g7": {
-    "science_artifacts": 953800331,
+    "science_artifacts": 967933169,
     "independent_modeling_job_outputs": 9847352,
     "published_archives": 921404452,
-    "metadata_and_results": 25508982,
+    "metadata_and_results": 25581904,
     "independent_modeling_checkout_excluding_metered_outputs": 1000225040
   },
-  "total_solver_process_s": 21355.539760559597,
-  "total_feasibility_s": 6946.174588160313,
-  "total_gpu_stage_s": 8209.52162361145,
+  "total_solver_process_s": 22880.492573141677,
+  "total_feasibility_s": 8471.127400742393,
+  "reference_cost_breakdown": {
+    "registered_qualification_seconds": 8471.127400742393,
+    "uniform_x4_production_seconds": 9775.52048199976,
+    "qualification_plus_uniform_x4_seconds": 18246.647882742152,
+    "protocol": "data/metadata/g7_refinement_protocol.json",
+    "definition": "The full-cohort second-resolution label set counts once in total solver time; targeted controls and adaptive checks count in qualification. GPU kinetic validation also consumes its actual time on the shared GPU meter."
+  },
+  "total_gpu_stage_s": 8617.863295793533,
   "independent_modeling": {
     "gpu_job_seconds_in_main_total": 469.3725531101227,
     "gpu_limit_seconds": 7200,
@@ -246,21 +300,21 @@
     "pf-g7-final-9l4cg5i7": 2924409913,
     "pf-g7-geom-4k_h3vy9": 76371140
   },
-  "cumulative_product_bytes_including_previous_QA": 6148684093,
-  "primary_git_object_database_bytes_including_pre_G6": 996929669,
-  "products_and_QA_plus_all_primary_git_objects_B": 7145613762,
+  "cumulative_product_bytes_including_previous_QA": 6162889853,
+  "primary_git_object_database_bytes_including_pre_G6": 997401190,
+  "products_and_QA_plus_all_primary_git_objects_B": 7160291043,
   "remaining_bytes": {
     "downloaded": 2119180814,
-    "products_with_full_primary_git_charge": 8960513598
+    "products_with_full_primary_git_charge": 8945836317
   },
-  "wall_s_since_G6": 16277.776353,
-  "g7_wall_s": 11414.776352882385,
-  "volume_free_B": 72948715520,
+  "wall_s_since_G6": 17560.019962,
+  "g7_wall_s": 12697.019962072372,
+  "volume_free_B": 72628269056,
   "remaining_hours": {
-    "elapsed": 43.4783954575,
-    "gpu": 5.719577326774598,
-    "cpu_solver": 18.067905622066778,
-    "reference_feasibility": 4.070507058844358
+    "elapsed": 43.12221667722223,
+    "gpu": 5.606149084501796,
+    "cpu_solver": 17.644307618571755,
+    "reference_feasibility": 3.6469090553493353
   },
   "definitions": "Completed solver worker wall time incl setup, summed for up to two simultaneous jobs. GPU worker wall includes setup/failures and active elapsed at snapshot. Working science tree excludes its Git object store and preexisting environment. Independent QA directories are charged separately by their full logical contents. Numerical support jobs outside the queue, when present, require their own metered receipt."
 }
