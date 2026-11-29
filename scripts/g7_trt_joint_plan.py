@@ -128,6 +128,9 @@ def main():
     ):
         raise ValueError("All original H256 decisions required")
     capacity = ROOT / "reports/g7_trt_gpu_capacity.json"
+    v2 = ROOT / "reports/g7_trt_gpu_capacity_v2.json"
+    if v2.is_file():
+        capacity = v2
     gpu = (
         read(capacity)
         if capacity.is_file()
@@ -180,6 +183,9 @@ def main():
         "cpu_forecasts": estimates,
         "gpu_offers": [gpu_offers[k] for k in sorted(gpu_offers)],
         "gpu_h256_parity_eligible": gpu["third_eligible"],
+        "gpu_price_file": capacity.relative_to(ROOT).as_posix()
+        if capacity.is_file()
+        else None,
         "gpu_price_sha256_lf": mac.digest_text(capacity)
         if capacity.is_file()
         else None,

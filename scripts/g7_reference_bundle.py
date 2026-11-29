@@ -20,6 +20,26 @@ def digest(data):
 
 
 def items(kind):
+    if kind == "reference_native_trt_followup":
+        receipt = read(ROOT / "reports/g7_native_trt_followup.json")
+        base = OUT / "native_trt"
+        paths = [base / "next_backend_assignment.json", base / "next_grid_pricing.json"]
+        for row in receipt["rows"]:
+            if "worker" not in row:
+                continue
+            folder = ROOT / row["worker"]["folder"]
+            for n, k in (
+                ("fields.npz", "fields_sha256"),
+                ("common_fields.npz", "common_fields_sha256"),
+                ("history.jsonl", "history_sha256"),
+            ):
+                if (
+                    row["worker"][k]
+                    and digest((folder / n).read_bytes()) != row["worker"][k]
+                ):
+                    raise ValueError("Changed conditional native field")
+            paths.extend(p for p in folder.iterdir() if p.is_file())
+        return sorted(paths)
     if kind == "reference_native_trt":
         doc = read(ROOT / "reports/g7_native_trt_bridge.json")
         root = OUT / "native_trt"
@@ -312,6 +332,7 @@ if __name__ == "__main__":
     flags.add_argument("--refined-extension", choices=("024", "100"))
     flags.add_argument("--adaptive", action="store_true")
     flags.add_argument("--native-trt", action="store_true")
+    flags.add_argument("--native-trt-followup", action="store_true")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
     if args.extension or args.extension_stage:
@@ -340,6 +361,8 @@ if __name__ == "__main__":
     )
     if args.native_trt:
         stage = "reference_native_trt"
+    if args.native_trt_followup:
+        stage = "reference_native_trt_followup"
     if args.action == "pack":
         pack(stage)
     else:

@@ -42,14 +42,16 @@ def value(folder, row, h, kinetic):
     if kinetic:
         job = read(folder / "job.json")
         if r.get("backend") == "gpu":
-            frozen = BASE / "third_backend_assignment.json"
+            stage = "next" if folder.parent.name.startswith("next-") else "third"
+            frozen = BASE / f"{stage}_backend_assignment.json"
             envelope = read(folder / "result.json")
             if mac.sha(frozen) != job["allocation_sha256"]:
                 raise ValueError("GPU solve not in final allocation")
             for filename, expected_hash in envelope["files"].items():
-                if (folder / filename).is_file() and mac.sha(
-                    folder / filename
-                ) != expected_hash:
+                if (
+                    not (folder / filename).is_file()
+                    or mac.sha(folder / filename) != expected_hash
+                ):
                     raise ValueError("GPU payload mismatch: " + filename)
 
         assert job["protocol_sha256_lf"] == mac.digest_text(SPEC) and job[
@@ -151,7 +153,8 @@ def main():
             "MAC_vs_TRT": {},
         }
         solved = {}
-        for h in (128, 256, 384, 512):
+        heights = (128, 256, joint["selected_H"]) if joint else (128, 256, 384, 512)
+        for h in heights:
             folder = job_folder(row, h)
             if joint.get("selected_H") == h and assigned.get(id_) == "gpu":
                 if folder.exists():
