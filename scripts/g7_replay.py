@@ -52,15 +52,18 @@ def main():
         restore()
     call("g7_seal_confirmation", "--verify")
     if args.recompute:
+        call("g7_interpolation", "evaluate")
         call("g7_study_analysis", "native", "--tag", "expanded")
         call("g7_calibration", "native")
         call("g7_population_coverage", "all")
         call("g7_selective_solve")
         call("g7_hybrid_pressure", "--tag", "expanded", "--recipe", "all")
         call("g7_wall_distance")
-        refined = "reports/g7_reference_refined_all_expanded_adaptive.json"
-        if not (ROOT / refined).is_file():
-            refined = "reports/g7_reference_refined_all_expanded.json"
+        adaptive = (ROOT / "data/releases/g7/reference_adaptive.json").is_file()
+        flags = ("--adaptive",) if adaptive else ()
+        call("g7_refinement_receipt", "all", "--expanded", *flags)
+        suffix = "_adaptive" if adaptive else ""
+        refined = f"reports/g7_reference_refined_all_expanded{suffix}.json"
         call(
             "g7_mesh_models",
             "all",

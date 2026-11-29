@@ -68,3 +68,15 @@ python scripts/g7_baseline_curve.py --split data/metadata/g7_split_expanded_024.
 ```
 
 The original 40 × 32 G6 training harness is committed at `d8e3105`. The 3200-update diagnostic and the native stage have different fitting code signatures. The archive loader checks the raw checkpoint bytes; the training contract records the source and data digests of each actual run. [Model restoration, code revisions and training](g7_model_replay.md) · [Predeclared repeated learning curves](g7_curve_replication.md)
+
+## Development and numerical checks
+
+The nested training-size replication uses cached checkpoints from the released model bundle. The eight-case control uses its separate small terminal weights and verifies its existing release. To save an independent replay of the latter choose a new directory with `--output`. The geometry baseline's separate cost command measures the local machine and compares predicted core RMSE and tap drops with the sealed study. Runtime changes with the host and concurrent load.
+
+```powershell
+python scripts/g7_curve_replication.py --from-cache
+python scripts/g7_interpolation.py evaluate --output artifacts/g7_demo/interpolation_replay
+python scripts/g7_geometry_predict_check.py
+```
+
+For CUDA inference, the public neural CLI defaults to strict FP32 settings and records them in the NPZ. Using `--cuda-mode original` selects the original export's arithmetic. Exact reproduction of archived default-CUDA arrays also requires their original batch layout. The primary scientific tables score the original archived arrays. [Device modes and measured tolerances](../reports/g7_models/native/precision/report.md)
