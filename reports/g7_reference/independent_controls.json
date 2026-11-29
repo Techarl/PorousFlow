@@ -1,0 +1,171 @@
+{
+  "stage": "controls",
+  "rows": [
+    {
+      "id": "adam-qsgs3-00161",
+      "family": "QSGS",
+      "grid": 1,
+      "status": "passed",
+      "Q": 3.1999999999990905e-05,
+      "drop": 0.0008360043609118,
+      "R": 26.125136278501177
+    },
+    {
+      "id": "adam-qsgs3-00161",
+      "family": "QSGS",
+      "grid": 2,
+      "status": "passed",
+      "Q": 3.1999999999992883e-05,
+      "drop": 0.0009049755642907229,
+      "R": 28.28048638409138,
+      "pressure_relative_l2": 0.0768958177542375,
+      "R_relative": 0.07621333227149342,
+      "pass_5pct": false
+    },
+    {
+      "id": "adam-qsgs3-00161",
+      "family": "QSGS",
+      "grid": 4,
+      "status": "passed",
+      "Q": 3.1999999999975e-05,
+      "drop": 0.0009337431468291125,
+      "R": 29.17947333843256,
+      "pressure_relative_l2": 0.031050833411287008,
+      "R_relative": 0.030808882117728923,
+      "pass_5pct": true
+    },
+    {
+      "id": "adam-rspm1-00077",
+      "family": "RSPM",
+      "grid": 1,
+      "status": "passed",
+      "Q": 3.199999999999983e-05,
+      "drop": 4.253444766127028e-06,
+      "R": 0.13292014894147033
+    },
+    {
+      "id": "adam-rspm1-00077",
+      "family": "RSPM",
+      "grid": 2,
+      "status": "passed",
+      "Q": 3.199999999999966e-05,
+      "drop": 4.289621424046374e-06,
+      "R": 0.13405066950145061,
+      "pressure_relative_l2": 0.008502529714845147,
+      "R_relative": 0.008433531620429889,
+      "pass_5pct": true
+    },
+    {
+      "id": "adam-rspm1-00077",
+      "family": "RSPM",
+      "grid": 4,
+      "status": "passed",
+      "Q": 3.199999999999934e-05,
+      "drop": 4.304593811481904e-06,
+      "R": 0.13451855660881226,
+      "pressure_relative_l2": 0.003495195560459392,
+      "R_relative": 0.003478234670048462,
+      "pass_5pct": true
+    },
+    {
+      "id": "adam-voronoi5-00121",
+      "family": "Voronoi",
+      "grid": 1,
+      "status": "passed",
+      "Q": 3.1999999999976654e-05,
+      "drop": 0.0011545005498934764,
+      "R": 36.07814218419746
+    },
+    {
+      "id": "adam-voronoi5-00121",
+      "family": "Voronoi",
+      "grid": 2,
+      "status": "passed",
+      "Q": 3.199999999998423e-05,
+      "drop": 0.001285822006269446,
+      "R": 40.181937695939986,
+      "pressure_relative_l2": 0.10071782509488225,
+      "R_relative": 0.10213035376233676,
+      "pass_5pct": false
+    },
+    {
+      "id": "adam-voronoi5-00121",
+      "family": "Voronoi",
+      "grid": 4,
+      "status": "passed",
+      "Q": 3.199999999997948e-05,
+      "drop": 0.001342560182003585,
+      "R": 41.95500568763893,
+      "pressure_relative_l2": 0.042229485610685964,
+      "R_relative": 0.04226117867554807,
+      "pass_5pct": true
+    },
+    {
+      "id": "adam-real-half1-00175",
+      "family": "aluminum_foam_CT",
+      "grid": 1,
+      "status": "passed",
+      "Q": 3.1999999999999694e-05,
+      "drop": 8.914228403205257e-06,
+      "R": 0.27856963760016695
+    },
+    {
+      "id": "adam-real-half1-00175",
+      "family": "aluminum_foam_CT",
+      "grid": 2,
+      "status": "passed",
+      "Q": 3.1999999999999714e-05,
+      "drop": 9.054532853190755e-06,
+      "R": 0.2829541516622136,
+      "pressure_relative_l2": 0.016385044862107522,
+      "R_relative": 0.015495492949263449,
+      "pass_5pct": true
+    },
+    {
+      "id": "adam-real-half1-00175",
+      "family": "aluminum_foam_CT",
+      "grid": 4,
+      "status": "passed",
+      "Q": 3.199999999999941e-05,
+      "drop": 9.111373002508561e-06,
+      "R": 0.2847304063283978,
+      "pressure_relative_l2": 0.00654136012881102,
+      "R_relative": 0.006238373656993724,
+      "pass_5pct": true
+    },
+    {
+      "id": "adam-real-rec_729_permeability-00131",
+      "family": "carbon_electrode_reconstruction",
+      "grid": 1,
+      "status": "passed",
+      "Q": 3.1999999999999124e-05,
+      "drop": 3.6773987107392565e-05,
+      "R": 1.1491870971060492
+    },
+    {
+      "id": "adam-real-rec_729_permeability-00131",
+      "family": "carbon_electrode_reconstruction",
+      "grid": 2,
+      "status": "passed",
+      "Q": 3.1999999999997966e-05,
+      "drop": 3.835789672262678e-05,
+      "R": 1.1986842725821631,
+      "pressure_relative_l2": 0.04702338516939685,
+      "R_relative": 0.041292921420824955,
+      "pass_5pct": true
+    },
+    {
+      "id": "adam-real-rec_729_permeability-00131",
+      "family": "carbon_electrode_reconstruction",
+      "grid": 4,
+      "status": "passed",
+      "Q": 3.1999999999997274e-05,
+      "drop": 3.898754961770608e-05,
+      "R": 1.218360925553419,
+      "pressure_relative_l2": 0.01840883108564222,
+      "R_relative": 0.016150101795424854,
+      "pass_5pct": true
+    }
+  ],
+  "script_sha256_lf": "deff2e9a21a17c6735cab850b4b2b174040991f40a2f8b5989725523be5b1c67"
+}

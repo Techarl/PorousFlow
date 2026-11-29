@@ -1,0 +1,110 @@
+"""Cumulative research costs measured against the active G7 goal and prior G6 receipts."""
+
+import json
+import shutil
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / "artifacts"
+REPORT = ROOT / "reports/g7_resources.json"
+
+
+def read(p):
+    return json.loads(p.read_bytes())
+
+
+def disk_bytes(paths):
+    seen = set()
+    for p in paths:
+        if p.is_dir():
+            seen.update(f for f in p.rglob("*") if f.is_file())
+        elif p.is_file():
+            seen.add(p)
+    seen.discard(REPORT)
+    return sum(f.stat().st_size for f in seen)
+
+
+def main():
+    spec = read(ROOT / "data/metadata/g7_goal_budget.json")
+    prior = spec["prior"]
+    now = datetime.now().astimezone()
+    deadline = datetime.fromisoformat(spec["deadline_including_inter_goal_gap"])
+    solver = defaultdict(float)
+    job_counts = defaultdict(int)
+    ref = ART / "g7_reference"
+    for p in ref.rglob("result.json"):
+        job = read(p)
+        if "process_wall_s" in job:
+            scope = p.relative_to(ref).parts[0]
+            solver[scope] += job["process_wall_s"]
+            job_counts[f"{scope}/{job['status']}"] += 1
+    g7_jobs = [read(p) for p in sorted((ART / "g7_models/gpu_jobs").glob("*.json"))]
+    gpu_spent = sum(
+        j.get("wall_seconds", max(0, now.timestamp() - j["start"])) for j in g7_jobs
+    )
+    sizes = {
+        "science_artifacts": disk_bytes(ART.glob("g7*")),
+        "published_archives": disk_bytes([ROOT / "data/releases/g7"]),
+        "metadata_and_results": disk_bytes(
+            [*(ROOT / "reports").glob("g7*"), *(ROOT / "data/metadata").glob("g7*")]
+        ),
+    }
+    # Count the prior clean checkout separately to conservatively charge restored duplicates.
+    prev_disk = sum(
+        prior[k]
+        for k in (
+            "product_scopes_bytes",
+            "extra_clean_worktree_bytes",
+            "extra_upstream_worktree_bytes",
+        )
+    )
+    downloads = sum(
+        r.get("downloaded_bytes", 0)
+        for p in (ART / "g7").rglob("*.jsonl")
+        for line in p.read_text(encoding="utf-8-sig").splitlines()
+        if line
+        for r in [json.loads(line)]
+    )
+    all_cpu = prior["cpu_solver_process_s"] + sum(solver.values())
+    feas = prior["reference_feasibility_s"] + sum(
+        sec
+        for phase, sec in solver.items()
+        if phase != "labels" and phase != "expansion_labels"
+    )
+    all_gpu = prior["gpu_job_s"] + gpu_spent
+    record = dict(
+        as_of=now.isoformat(),
+        deadline=deadline.isoformat(),
+        prior=prior,
+        solver_process_seconds_g7=dict(solver),
+        numerical_job_counts=dict(job_counts),
+        gpu_jobs_g7=g7_jobs,
+        local_output_bytes_g7=sizes,
+        total_solver_process_s=all_cpu,
+        total_feasibility_s=feas,
+        total_gpu_stage_s=all_gpu,
+        total_download_bytes=prior["download_bytes"] + downloads,
+        cumulative_product_bytes_including_previous_QA=prev_disk + sum(sizes.values()),
+        wall_s_since_G6=(
+            now - datetime.fromisoformat(spec["previous_goal_start"])
+        ).total_seconds(),
+        g7_wall_s=now.timestamp() - spec["client_goal_created_unix"],
+        volume_free_B=shutil.disk_usage(ROOT).free,
+        remaining_hours=dict(
+            elapsed=(deadline - now).total_seconds() / 3600,
+            gpu=8 - all_gpu / 3600,
+            cpu_solver=24 - all_cpu / 3600,
+            reference_feasibility=6 - feas / 3600,
+        ),
+        definitions="Completed solver worker wall time incl setup, summed for up to two simultaneous jobs. GPU worker wall includes setup/failures and active elapsed at snapshot. Logical G7 data, reports and release copies; excludes Git object store and preexisting environments. Numerical support jobs outside the queue, when present, require their own metered receipt.",
+    )
+    REPORT.write_text(
+        json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf8"
+    )
+    print(record["remaining_hours"], record["total_download_bytes"], sizes)
+
+
+if __name__ == "__main__":
+    main()

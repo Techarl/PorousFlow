@@ -19,27 +19,32 @@ class AmplitudeShape:
                 for c in cases
             ]
         )
-        self.center = np.where(active, observed, 0).sum(0) / np.maximum(
-            active.sum(0), 1
+        weights = simple.training_weights
+        support = weights[:, None, None] * active
+        support_sum = support.sum(axis=0)
+        self.center = (support * observed).sum(axis=0) / np.where(
+            support_sum > 0, support_sum, 1
         )
         residual = np.where(active, observed - self.center, 0).reshape(len(cases), -1)
+        weighted_residual = np.sqrt(weights)[:, None] * residual
         # Use the sample Gram matrix; storage scales with the number of observed training images.
         k = min(8, len(cases) - 1)
         values, eigenvectors = eigh(
-            residual @ residual.T, subset_by_index=(len(cases) - k, len(cases) - 1)
+            weighted_residual @ weighted_residual.T, subset_by_index=(len(cases) - k, len(cases) - 1)
         )
         keep = values > max(values.max(), 1) * 1e-12
-        self.basis = (eigenvectors[:, keep].T @ residual) / np.sqrt(values[keep])[
+        self.basis = (eigenvectors[:, keep].T @ weighted_residual) / np.sqrt(values[keep])[
             :, None
         ]
         coeff = residual @ self.basis.T
         x = np.stack([self.features(c) for c in cases])
-        self.xmean, self.xstd = x.mean(0), x.std(0)
+        self.xmean = np.average(x, weights=weights, axis=0)
+        self.xstd = np.sqrt(np.average((x - self.xmean) ** 2, weights=weights, axis=0))
         self.xstd[self.xstd < 1e-12] = 1
         x = (x - self.xmean) / self.xstd
-        self.bias = coeff.mean(axis=0)
+        self.bias = np.average(coeff, weights=weights, axis=0)
         self.weights = np.linalg.solve(
-            x.T @ x + 10 * np.eye(x.shape[1]), x.T @ (coeff - self.bias)
+            (x.T * weights) @ x + 10 * np.eye(x.shape[1]), (x.T * weights) @ (coeff - self.bias)
         )
 
     def features(self, case):

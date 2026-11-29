@@ -1,0 +1,80 @@
+{
+  "as_of": "2026-11-29T14:39:18.841859+08:00",
+  "deadline": "2026-12-01T12:58:57+08:00",
+  "prior": {
+    "gpu_job_s": 416.3376131057739,
+    "cpu_solver_process_s": 3969.5919999997714,
+    "reference_feasibility_s": 177.501,
+    "download_bytes": 16622758,
+    "product_scopes_bytes": 115144251,
+    "extra_clean_worktree_bytes": 118047309,
+    "extra_upstream_worktree_bytes": 3925323,
+    "geometry_labels": 251,
+    "additional_reference_control_masks": 3
+  },
+  "solver_process_seconds_g7": {
+    "analytic": 4.335157099994831,
+    "bridge": 11.344072999956552,
+    "controls": 292.30666510004085,
+    "corner": 13.85323600002448,
+    "labels": 658.236313199799,
+    "projection": 41.43512139993254
+  },
+  "numerical_job_counts": {
+    "analytic/passed": 2,
+    "bridge/passed": 6,
+    "controls/passed": 20,
+    "corner/passed": 1,
+    "labels/passed": 165,
+    "labels/gates_failed": 17,
+    "projection/passed": 9
+  },
+  "gpu_jobs_g7": [
+    {
+      "stage": "adequacy",
+      "start": 1795933436.1171737,
+      "started_utc": "2026-11-29T06:23:56.117173+00:00",
+      "allowance": 28083.662386894226,
+      "pid": 35612,
+      "status": "failed_or_interrupted",
+      "wall_seconds": 1.6323318481445312
+    },
+    {
+      "stage": "adequacy",
+      "start": 1795933451.093816,
+      "started_utc": "2026-11-29T06:24:11.112364+00:00",
+      "allowance": 28082.03005504608,
+      "pid": 20256,
+      "status": "complete",
+      "wall_seconds": 178.26394748687744
+    },
+    {
+      "stage": "fit-g6_diagnostic",
+      "start": 1795933701.1826532,
+      "started_utc": "2026-11-29T06:28:21.201474+00:00",
+      "allowance": 27903.766107559204,
+      "pid": 35844,
+      "status": "running"
+    }
+  ],
+  "local_output_bytes_g7": {
+    "science_artifacts": 109767622,
+    "published_archives": 11526467,
+    "metadata_and_results": 4838394
+  },
+  "total_solver_process_s": 4991.10256579952,
+  "total_feasibility_s": 540.7752525999492,
+  "total_gpu_stage_s": 1253.8930983543396,
+  "total_download_bytes": 28302834,
+  "cumulative_product_bytes_including_previous_QA": 363249366,
+  "wall_s_since_G6": 6021.841859,
+  "g7_wall_s": 1158.8418591022491,
+  "volume_free_B": 79102599168,
+  "remaining_hours": {
+    "elapsed": 46.32726615027777,
+    "gpu": 7.651696361568239,
+    "cpu_solver": 22.613582620611243,
+    "reference_feasibility": 5.84978465205557
+  },
+  "definitions": "Completed solver worker wall time incl setup, summed for up to two simultaneous jobs. GPU worker wall includes setup/failures and active elapsed at snapshot. Logical G7 data, reports and release copies; excludes Git object store and preexisting environments. Numerical support jobs outside the queue, when present, require their own metered receipt."
+}

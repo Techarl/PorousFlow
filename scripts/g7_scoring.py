@@ -1,5 +1,6 @@
 """Geometry-only baselines and consistent field, pressure drop and flux readouts."""
 
+from collections import Counter
 from dataclasses import dataclass
 
 import numpy as np
@@ -77,11 +78,18 @@ class SimpleFits:
         "geometry_log_ridge_profile",
     )
 
-    def __init__(self, training, fixture):
+    def __init__(self, training, fixture, *, group_equal=False):
         self.fixture = fixture
-        count = np.sum([c.active for c in training], axis=0)
-        total = np.sum([np.where(c.active, c.pressure, 0) for c in training], axis=0)
-        self.mean_field = total / np.maximum(count, 1)
+        group_ids = [c.meta.get("group_id", i) for i, c in enumerate(training)]
+        counts = Counter(group_ids)
+        weights = np.array([1 / counts[g] if group_equal else 1.0 for g in group_ids])
+        self.training_weights = weights
+        support = np.stack([c.active for c in training])
+        count = (weights[:, None, None] * support).sum(axis=0)
+        total = (weights[:, None, None] * np.stack(
+            [np.where(c.active, c.pressure, 0) for c in training]
+        )).sum(axis=0)
+        self.mean_field = total / np.where(count > 0, count, 1)
         self.mean_field -= self.mean_field[slice(*fixture.outlet_tap)].mean()
         x = np.stack([descriptors(c, fixture) for c in training])
         drops = np.array([fixture.drop(c.pressure) for c in training])
@@ -89,7 +97,7 @@ class SimpleFits:
             raise ValueError(
                 "Positive reference drops required for the log scalar baseline"
             )
-        self.mean_drop = float(drops.mean())
+        self.mean_drop = float(np.average(drops, weights=weights))
         self.drop_floor = 0.01 * float(np.median(drops))
         rms = [
             np.sqrt(np.mean(c.pressure[fixture.core][c.active[fixture.core]] ** 2))
@@ -99,13 +107,14 @@ class SimpleFits:
         self.resistance_floor = 0.01 * float(
             np.median(drops / [c.flux for c in training])
         )
-        self.xmean, self.xstd = x.mean(0), x.std(0)
+        self.xmean = np.average(x, weights=weights, axis=0)
+        self.xstd = np.sqrt(np.average((x - self.xmean) ** 2, weights=weights, axis=0))
         self.xstd[self.xstd < 1e-12] = 1
         x = (x - self.xmean) / self.xstd
         y = np.log(drops)
-        self.intercept = y.mean()
+        self.intercept = np.average(y, weights=weights)
         self.weights = np.linalg.solve(
-            x.T @ x + np.eye(x.shape[1]), x.T @ (y - self.intercept)
+            (x.T * weights) @ x + np.eye(x.shape[1]), (x.T * weights) @ (y - self.intercept)
         )
         # Stated cutoffs and explicit empty bins retain tied one-cell throat values.
         self.bin_edges = {

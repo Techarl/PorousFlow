@@ -1,9 +1,9 @@
 {
   "scope": "Archived G6 pilot only. All old test groups are now historical diagnostics.",
   "implementation_sha256_lf": {
-    "g7_scoring.py": "1baef73abe878ac1bafa8079035863003cd8543d86ef5aee43e4544b5c3e631d",
+    "g7_scoring.py": "0687950785d831957924720d468ddf1f6a03b89c671e04acc1d3cb48f8a8582d",
     "g7_historical_models.py": "5cb73712fa8bb36b5c6eeac6e80da82f3d8d5a5d08412ee5c6e8643a4799eb39",
-    "g7_amplitude_shape.py": "5e414c362ed1c6658c49b88ed8726681e3f6655c7a91de398971651771704fa1"
+    "g7_amplitude_shape.py": "5fcbcfef3f1a7130f490f97b8543cdcf6e1038caed21b247c52c68f606d43209"
   },
   "historical_selection_sha256_lf": "89b84d0c6c5b1e7ba3df7cc1c2e36108d715dd132e612977596d1c7166eadf34",
   "data_split_sha256_lf": "ed0608e70355e3f165844399b41032a789703adf694e2c8bfce5e51f0741031d",
@@ -40,11 +40,11 @@
       0.024993790091155283
     ],
     "weights": [
-      -0.23084491879825478,
-      -0.2965509654366473,
+      -0.23084491879825475,
+      -0.29655096543664716,
       -0.3603913894569908,
-      0.6008342207234544,
-      -0.32600878528325056
+      0.6008342207234543,
+      -0.3260087852832507
     ],
     "bin_edges": {
       "amplitude": [
@@ -65,11 +65,11 @@
   "train_max_min_drop_ratio": 253.86691330808844,
   "train_top_13_squared_drop_share": 0.6792366760644192,
   "artifact_sha256": {
-    "rows.parquet": "6202fbd28ac427d98846cac85a830eb006050654397f069afb01c8780a47fe16",
-    "summary.csv": "c9d0fb667ba61059048959645d3588eabbfa1c509e5bdf1318c28261ece16220",
+    "rows.parquet": "a7a6500b9f640e94d67fadf8ce486c2b078cc9cde8d52371d6915c1630b91f93",
+    "summary.csv": "6053d90081f50fae665ae7e1f909b64b5b01b9683a4d4a7adfad560a4c438cfa",
     "hydraulic_readouts.csv": "f4f139a5cc4a264f913721eb2e158cb6e0dddf0a0f06228b09b473cc80eaee4f"
   },
-  "cpu_wall_seconds": 23.97714790000464,
+  "cpu_wall_seconds": 14.707732100010617,
   "no_gpu_jobs": true,
   "flux_definition": "Mean of the two upstream tap sections of sum_y(u_x), unit depth and dx=1 in G6 lattice units; Q_imposed=32e-6. Downstream comparison of measured flux is in the G6 native archive. R_pred uses only imposed Q.",
   "throat_bins": "Tied values enter the lower bin; a tied training-quantile edge can produce an empty middle bin."
