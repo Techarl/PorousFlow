@@ -5,7 +5,6 @@ import json
 import h5py
 import numpy as np
 import pandas as pd
-
 from s4_infer import read_json, sha
 from s4_protocol import decode_density
 from smoke import ROOT
@@ -23,7 +22,7 @@ def verify():
     pilot = pd.read_parquet(portable / "pilot_predictions.parquet")
     assert len(pilot) == 96 and pilot.parent_id.nunique() == 2
     assert pilot.evaluation_status.eq("geometry_only").all()
-    assert not any(k.endswith("_ae") or k.endswith("_ref") for k in pilot)
+    assert not any(k.endswith(("_ae", "_ref")) for k in pilot)
     stats = {}
     for family in ("standard", "compact"):
         table = pd.read_parquet(portable / (family + ".parquet"))

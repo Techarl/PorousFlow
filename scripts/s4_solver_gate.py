@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 import h5py
-import imageio.v3 as iio
+import imageio.v3 as iio  # noqa: F401 - used by the pinned geometry loader in scope
 import numpy as np
 from skimage.transform import resize
 
@@ -23,13 +23,14 @@ DATA = ROOT / "artifacts/s4_solver"
 
 def upstream_functions(target, mask_mode):
     """Use source setup verbatim except selecting the code generation target and returning the step object."""
-    from lbmpy.lbstep import LatticeBoltzmannStep
-    from lbmpy.boundaries import NoSlip, UBB, FixedDensity
-    from lbmpy.enums import Method, Stencil
-    from lbmpy.relaxationrates import relaxation_rate_from_magic_number
-    from lbmpy.stencils import LBStencil
-    from lbmpy.creationfunctions import LBMConfig
-    from pystencils import Target, CreateKernelConfig, make_slice
+    # These symbols form the execution namespace of the pinned upstream function.
+    from lbmpy.boundaries import UBB, FixedDensity, NoSlip  # noqa: F401
+    from lbmpy.creationfunctions import LBMConfig  # noqa: F401
+    from lbmpy.enums import Method, Stencil  # noqa: F401
+    from lbmpy.lbstep import LatticeBoltzmannStep  # noqa: F401
+    from lbmpy.relaxationrates import relaxation_rate_from_magic_number  # noqa: F401
+    from lbmpy.stencils import LBStencil  # noqa: F401
+    from pystencils import CreateKernelConfig, Target, make_slice  # noqa: F401
 
     assert (
         subprocess.check_output(
@@ -71,7 +72,7 @@ def upstream_functions(target, mask_mode):
         + "    return sc1, wall\n"
     )
     scope = {**globals(), **locals()}
-    exec(compile(code, "upstream-LBM2D-probe", "exec"), scope)
+    exec(compile(code, "upstream-LBM2D-probe", "exec"), scope)  # noqa: S102 - source read from the verified Git object
     return scope["load_geometry_from_file"], scope["simulate_medium"]
 
 
@@ -105,22 +106,24 @@ def geometry(setup, load):
     nearest = resize(
         native, (320, 256), order=0, anti_aliasing=False, preserve_range=True
     )
-    return dict(
-        source="https://github.com/gengshaoyang/2D-porous-media-images/blob/"
+    return {
+        "source": "https://github.com/gengshaoyang/2D-porous-media-images/blob/"
         + CHECKOUT
         + "/porous_media_images/26.png",
-        sha256=sha(path),
-        raw_bytes=path.stat().st_size,
-        shape_native=list(native.shape),
-        source_row=0,
-        source_name=name,
-        solid_iou=float(overlap),
-        mean_abs_fill=float(diff),
-        fraction_intermediate_replay=float(np.mean((reduced > 0) & (reduced < 1))),
-        fraction_intermediate_release=float(np.mean((expected > 0) & (expected < 1))),
-        nearest_vs_aa_mae=float(np.abs(reduced - nearest).mean()),
-        passed=bool(overlap >= 0.99 and diff <= 0.003),
-    )
+        "sha256": sha(path),
+        "raw_bytes": path.stat().st_size,
+        "shape_native": list(native.shape),
+        "source_row": 0,
+        "source_name": name,
+        "solid_iou": float(overlap),
+        "mean_abs_fill": float(diff),
+        "fraction_intermediate_replay": float(np.mean((reduced > 0) & (reduced < 1))),
+        "fraction_intermediate_release": float(
+            np.mean((expected > 0) & (expected < 1))
+        ),
+        "nearest_vs_aa_mae": float(np.abs(reduced - nearest).mean()),
+        "passed": bool(overlap >= 0.99 and diff <= 0.003),
+    }
 
 
 def channel(setup, h):
@@ -143,34 +146,34 @@ def channel(setup, h):
         ref = 6 * mean * eta * (1 - eta)
         expected = 12 * (1 / 6) * mean * (b - a) / h**2
         series.append(
-            dict(
-                step=step,
-                drop=float(drop),
-                expected_drop=float(expected),
-                profile_relative_l2=float(
+            {
+                "step": step,
+                "drop": float(drop),
+                "expected_drop": float(expected),
+                "profile_relative_l2": float(
                     np.linalg.norm(measured - ref) / np.linalg.norm(ref)
                 ),
-                left_mass_flux=float(section_flux[a]),
-                right_mass_flux=float(section_flux[b]),
-                flux_imbalance=float(
+                "left_mass_flux": float(section_flux[a]),
+                "right_mass_flux": float(section_flux[b]),
+                "flux_imbalance": float(
                     abs(section_flux[a] - section_flux[b]) / abs(section_flux[a])
                 ),
-                drop_fraction=float(drop / expected),
-            )
+                "drop_fraction": float(drop / expected),
+            }
         )
     f = series[-1]
     change = abs(f["drop"] / series[-2]["drop"] - 1)
-    return dict(
-        height=h,
-        series=series,
-        continuation_fraction=change,
-        passed=bool(
+    return {
+        "height": h,
+        "series": series,
+        "continuation_fraction": change,
+        "passed": bool(
             f["profile_relative_l2"] < 0.05
             and abs(f["drop_fraction"] - 1) < 0.05
             and f["flux_imbalance"] < 0.01
             and change < 0.01
         ),
-    )
+    }
 
 
 def main():

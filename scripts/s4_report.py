@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -208,4 +209,7 @@ def main():
 
 
 if __name__ == "__main__":
+    from s4_summary import main as summarize_sprint
+
     main()
+    summarize_sprint()

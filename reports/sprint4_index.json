@@ -1,13 +1,13 @@
 {
   "baseline": "a51f4bd",
-  "stage": "W3 compact seed 44 running",
+  "stage": "Engineering and geometry-only external pilot complete; external physical labeling blocked",
   "W0": "Done",
-  "W1": "Done",
-  "W2": "CPU verified; GPU parity queued",
-  "W3": "Seed 43 complete; seed 44 running",
+  "W1": "Done for source lattice quantities; SI and permeability unavailable",
+  "W2": "Done",
+  "W3": "Done",
   "W4": "Done",
-  "W5": "Blocked after failed source geometry bridge; both reference cases passed",
-  "W6": "Live CPU pilot export verified",
+  "W5": "Blocked at source geometry gate; external same-protocol labels and error evaluation deferred",
+  "W6": "Done",
   "protocol": "research/sprint4_protocol.md",
   "configuration": "data/metadata/sprint4_protocol.json",
   "integrity": "reports/runs/s4_input_integrity.json",
@@ -28,6 +28,71 @@
   "qa": {
     "cpu": "reports/runs/s4_inference_check_cpu.json",
     "outside_checkout": "reports/runs/s4_labeled_export_qa.json",
-    "ui_live": "reports/runs/s4_live_ui.json"
-  }
+    "ui_live": "reports/runs/s4_live_ui.json",
+    "cuda": "reports/runs/s4_inference_check_cuda.json",
+    "cuda_export": "reports/runs/s4_cuda_export_qa.json",
+    "registered_ui": "reports/runs/s4_ui_check.json",
+    "crosscheck": "reports/runs/s4_crosscheck.json",
+    "portable_regeneration": "reports/runs/s4_portable_regeneration.json",
+    "final_source_geometry": "reports/runs/s4_bridge_recheck.json",
+    "test_suite": {
+      "command": "python -m pytest -q tests",
+      "passed": 23,
+      "seconds": 16.9
+    },
+    "completed_export_recovery": {
+      "pilot_demo": "artifacts/s4_demo",
+      "exit_code": 0,
+      "all_12_registered_pairs_verified": true
+    }
+  },
+  "exports": {
+    "adam_pilot_dataset/standard-42": "artifacts/s4_jobs/exports/adam_pilot_dataset/standard-42",
+    "adam_pilot_dataset/standard-43": "artifacts/s4_jobs/exports/adam_pilot_dataset/standard-43",
+    "adam_pilot_dataset/standard-44": "artifacts/s4_jobs/exports/adam_pilot_dataset/standard-44",
+    "adam_pilot_dataset/compact-42": "artifacts/s4_jobs/exports/adam_pilot_dataset/compact-42",
+    "adam_pilot_dataset/compact-43": "artifacts/s4_jobs/exports/adam_pilot_dataset/compact-43",
+    "adam_pilot_dataset/compact-44": "artifacts/s4_jobs/exports/adam_pilot_dataset/compact-44",
+    "s4_smooth/standard-42": "artifacts/s4_jobs/exports/s4_smooth/standard-42",
+    "s4_smooth/standard-43": "artifacts/s4_jobs/exports/s4_smooth/standard-43",
+    "s4_smooth/standard-44": "artifacts/s4_jobs/exports/s4_smooth/standard-44",
+    "s4_smooth/compact-42": "artifacts/s4_jobs/exports/s4_smooth/compact-42",
+    "s4_smooth/compact-43": "artifacts/s4_jobs/exports/s4_smooth/compact-43",
+    "s4_smooth/compact-44": "artifacts/s4_jobs/exports/s4_smooth/compact-44"
+  },
+  "ensemble_folder": "artifacts/s4-ensemble-73807826d1",
+  "repeat": "decoder-603fb06c56",
+  "official_tables": [
+    "reports/sprint4/standard.parquet",
+    "reports/sprint4/compact.parquet"
+  ],
+  "ensemble_summary": "reports/sprint4/summary.json",
+  "pilot_predictions": "reports/sprint4/pilot_predictions.parquet",
+  "pilot_spread": "reports/sprint4/pilot_disagreement.parquet",
+  "models": [
+    "data/metadata/s4_models/compact-42.json",
+    "data/metadata/s4_models/compact-43.json",
+    "data/metadata/s4_models/compact-44.json",
+    "data/metadata/s4_models/standard-42.json",
+    "data/metadata/s4_models/standard-43.json",
+    "data/metadata/s4_models/standard-44.json"
+  ],
+  "training_record": "reports/runs/decoder-603fb06c56.json",
+  "resources": "reports/sprint4_resources.json",
+  "source_eval_rows": 100,
+  "pilot_source_count": 1,
+  "pilot_parent_count": 2,
+  "pilot_counts": {
+    "attempts": 16,
+    "imported_connected": 16,
+    "format_failures": 0,
+    "disconnected": 0,
+    "solves": 0,
+    "converged": 0,
+    "nonconverged": 0,
+    "withheld_before_solve": 16
+  },
+  "model_binary_policy": "Local SHA-256 verified checkpoints; registry and results in Git",
+  "command_reference": "README.md",
+  "figure": "reports/figures/s4_field_drop.png"
 }

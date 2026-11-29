@@ -1,0 +1,9 @@
+{
+  "isolated_copy_reproduced": {
+    "reports/sprint4_summary.md": "3461ef441b0ea7f63647ffe75b064df937afaa642dad33496119718bf15c190a",
+    "reports/sprint4_results.md": "39c0e96b05d6958f0c2b6af1af3a3b2c93864864cc853578f94d30c5fb67ea5c",
+    "reports/figures/s4_field_drop.png": "2d6af3d9b49473fc17804c3832a8d4efbe9a53035593ad402176e974ea93650e"
+  },
+  "inputs": "only portable Sprint 4 tables, manifests and report generator",
+  "used_external_checkpoint": false
+}

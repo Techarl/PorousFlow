@@ -1,0 +1,27 @@
+{
+  "source": "https://github.com/gengshaoyang/2D-porous-media-images/blob/1f5b79e392e5580fb73bb8d3eb6f0ea582fefc5a/porous_media_images/26.png",
+  "sha256": "9db161ad262f1139b5bc1c01186e56c0839411dfbdc444064acd206fd614ea83",
+  "raw_bytes": 264672,
+  "shape_native": [
+    638,
+    510
+  ],
+  "source_row": 0,
+  "source_name": "2D_porous_26_00640000.vti",
+  "solid_iou": 0.9427111350188273,
+  "mean_abs_fill": 0.03783407272960787,
+  "fraction_intermediate_replay": 0.716162109375,
+  "fraction_intermediate_release": 0.0,
+  "nearest_vs_aa_mae": 0.023009409451622748,
+  "passed": false,
+  "executable_sha256": "8c6fe81b0a7c9056dea90104b6bf49363d8e4ca950b637974b6d73f85011d635",
+  "gate_spec_sha256": "cc8afe01a4ce5e875e44a664019650547ca0e8ac12eb4ffc25301ab4c41738d7",
+  "checkout_at_run": "e2d32fda5e12f28d30447127decfa37796ad75e5",
+  "gate_script_git_status": "M scripts/s4_solver_gate.py",
+  "case": "geometry",
+  "mask_mode": "public-callback",
+  "device": "cpu",
+  "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "seconds": 10.360416999988956,
+  "cli_wall_seconds": 11.9411348
+}

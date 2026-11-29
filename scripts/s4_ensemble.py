@@ -8,13 +8,12 @@ import uuid
 import h5py
 import numpy as np
 import pandas as pd
-import torch
-from scipy.stats import spearmanr
 from inference import predict_fields
-from s4_register import REGISTRY, digest, read
-from s4_protocol import decode_density, field_observables
-from smoke import ROOT, revision
 from s4_infer import load_artifact
+from s4_protocol import decode_density, field_observables
+from s4_register import REGISTRY, digest, read
+from scipy.stats import spearmanr
+from smoke import ROOT, revision
 
 
 def rank(score, error):

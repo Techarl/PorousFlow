@@ -59,3 +59,7 @@ During the monitored part of the session, 192 device-wide readings at roughly 30
 The local GPU completed all fits. A direct Git push returned a connection reset. The remote ref was checked and subsequent updates used the authorized port-8800 proxy. The two coordinate CNN controls showed training instability, including a constant final prediction from the small coordinate U-Net. All outcomes remain in the reports.
 
 From the original checkout, the completed local artifacts can be audited with `python scripts/verify_validation.py`. The collection command for this run was `python scripts/collect_validation.py artifacts/sprint3-queue decoder-7ed829e334 decoder-3d725532e9`. The numerical tables and loss figure can be regenerated with `python scripts/validation_tables.py`. The portable JSON and per-row Parquet files are under reports/runs. Model and optimizer states remain under the run IDs in local artifacts. [Scientific conclusions and outstanding decisions](experiment_summary.md)
+
+## Sprint 4 external pilot
+
+Six frozen models completed both the 100-row official Smooth evaluation and predictions for 16 registered geometries from two external parents. Compact seeds 43 and 44 completed their predeclared 50 epochs. Two empty reference channels passed. The source ID 26 geometry failed the predeclared IoU and fill-error gates, leaving external flow labels pending. [Sprint 4 summary, commands and costs](sprint4_summary.md) · [Solver evidence](s4_solver_bridge.md)

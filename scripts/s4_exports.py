@@ -4,11 +4,10 @@ import argparse
 import json
 import shutil
 from contextlib import ExitStack
+from pathlib import Path
 
 import h5py
 import numpy as np
-from pathlib import Path
-
 import pandas as pd
 from s4_infer import run_export
 from s4_protocol import decode_density

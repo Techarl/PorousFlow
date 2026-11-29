@@ -4,8 +4,8 @@ import argparse
 import json
 import sys
 
-from streamlit.testing.v1 import AppTest
 from smoke import ROOT
+from streamlit.testing.v1 import AppTest
 
 
 def check(live_export=False):

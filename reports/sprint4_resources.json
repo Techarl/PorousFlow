@@ -1,0 +1,92 @@
+{
+  "training": {
+    "method": "Trainer PID 29100 created at 10:01:13; creation of shell log through final seed-44 training output on disk. Includes startup and both serial seeds; process teardown not measured (ExitTime unavailable)",
+    "start": "2026-11-29T10:01:13.989232+08:00",
+    "last_training_output": "2026-11-29T10:27:00.282891+08:00",
+    "pid": 29100,
+    "wall_seconds": 1546.293658733368,
+    "seeds": {
+      "C-43": {
+        "epochs": 50,
+        "epoch_sum_seconds": 714.5976128999318,
+        "peak_allocated_bytes": 546923520,
+        "peak_reserved_bytes": 736100352
+      },
+      "C-44": {
+        "epochs": 50,
+        "epoch_sum_seconds": 814.5455090999894,
+        "peak_allocated_bytes": 556091392,
+        "peak_reserved_bytes": 788529152
+      }
+    }
+  },
+  "gpu_evaluation_processes": [
+    {
+      "job": "ensemble",
+      "command": [
+        "scripts/s4_ensemble.py",
+        "--device",
+        "cuda"
+      ],
+      "started": "2026-11-29T10:28:10.976641+08:00",
+      "finished": "2026-11-29T10:28:36.240838+08:00",
+      "wall_seconds": 25.262934500002302,
+      "return_code": 0
+    },
+    {
+      "job": "exports",
+      "command": [
+        "scripts/s4_exports.py",
+        "artifacts\\s4_jobs\\exports",
+        "--device",
+        "cuda"
+      ],
+      "started": "2026-11-29T10:28:36.243557+08:00",
+      "finished": "2026-11-29T10:29:14.293968+08:00",
+      "wall_seconds": 38.050529099971754,
+      "return_code": 0
+    }
+  ],
+  "gpu_parity_process_wall_seconds": 30.590382,
+  "gpu_solver_seconds": 0,
+  "gpu_job_wall_seconds": 1640.197504333342,
+  "successful_cpu_solver_probe_wall_s": 173.3973293999734,
+  "final_source_geometry_recheck": "reports/runs/s4_bridge_recheck.json",
+  "downloaded_known_payload_bytes": 146301377,
+  "downloaded_solver_lower_bound_bytes": 144369600,
+  "downloaded_adam_payload_bytes": 1931777,
+  "cached_wheels_not_downloaded_bytes": 31447781,
+  "bytes_note": "Successful response bodies and measured downloads. Headers, unresolved pip index/retry traffic and browsing are unmetered.",
+  "tracking_db_before_repeat_import_bytes": 2854912,
+  "tracking_db_after_repeat_import_bytes": 3112960,
+  "disk_free_start_bytes": 83862052864,
+  "disk_free_snapshot_bytes": 81920909312,
+  "new_local_artifact_directories_bytes": {
+    "artifacts/s4_jobs": 237153780,
+    "artifacts/decoder-603fb06c56": 27335431,
+    "artifacts/s4_demo": 5279063,
+    "artifacts/s4-ensemble-73807826d1": 524423076,
+    "artifacts/adam-v2": 2052226,
+    "artifacts/s4_solver": 450677648,
+    "artifacts/s4-ui-46d4c0875b": 5279063,
+    "artifacts/s4-w2-first": 1021866
+  },
+  "new_portable_results_bytes": 197990,
+  "disk_note": "Logical file lengths. Local artifact directories include the isolated solver environment and its wheelhouse. The separate report directory contains portable metrics. Drive free space also changes with unrelated files, caches and the tracking DB.",
+  "cpu_parity": {
+    "1": {
+      "repeats": 20,
+      "warmups": 4,
+      "ms_per_batch": 166.18469999957597,
+      "ms_per_item": 166.18469999957597
+    },
+    "4": {
+      "repeats": 20,
+      "warmups": 4,
+      "ms_per_batch": 452.1297700004652,
+      "ms_per_item": 113.0324425001163
+    }
+  },
+  "cloud_cost": 0,
+  "new_local_artifacts_bytes": 1253222153
+}

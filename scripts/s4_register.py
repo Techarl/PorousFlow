@@ -4,11 +4,10 @@ import argparse
 import hashlib
 import io
 import json
-from pathlib import Path
 
 import torch
 from inference import model_for
-from smoke import ROOT, REV
+from smoke import REV, ROOT
 
 REGISTRY = ROOT / "data/metadata/s4_models"
 
@@ -49,59 +48,59 @@ def register(run, key, seed):
     publisher = read(ROOT / "data/metadata/mendeley-v2.json")
     train = next(v for v in publisher if v["filename"] == cfg["train"])
     filename = f"data/metadata/s4_models/{file_id}.json"
-    result = dict(
-        artifact_id=file_id,
-        member=member,
-        checkpoint="latest",
-        weights_path=weights.relative_to(ROOT).as_posix(),
-        weights_sha256=digest(weights),
-        checkpoint_bytes=weights.stat().st_size,
-        inference_state_bytes=state_bytes,
-        trainable_parameters=params,
-        architecture="FNO-C",
-        full_model_config=dict(
-            dimension=2,
-            modes=cfg["modes"],
-            layers=2,
-            width=32,
-            padding=8,
-            coord_features=True,
-            weight_norm=True,
-            decoder=[32, 128, 1],
-            protocol="C",
-        ),
-        source_code_commit=cfg["code"],
-        upstream_commit=REV,
-        training_seed=seed,
-        checkpoint_epoch=50,
-        checkpoint_selection_rule="fixed final epoch",
-        training_data_manifest="data/metadata/mendeley-v2.json",
-        train_sha256=train["sha256"],
-        split_hash=hashlib.sha256(
+    result = {
+        "artifact_id": file_id,
+        "member": member,
+        "checkpoint": "latest",
+        "weights_path": weights.relative_to(ROOT).as_posix(),
+        "weights_sha256": digest(weights),
+        "checkpoint_bytes": weights.stat().st_size,
+        "inference_state_bytes": state_bytes,
+        "trainable_parameters": params,
+        "architecture": "FNO-C",
+        "full_model_config": {
+            "dimension": 2,
+            "modes": cfg["modes"],
+            "layers": 2,
+            "width": 32,
+            "padding": 8,
+            "coord_features": True,
+            "weight_norm": True,
+            "decoder": [32, 128, 1],
+            "protocol": "C",
+        },
+        "source_code_commit": cfg["code"],
+        "upstream_commit": REV,
+        "training_seed": seed,
+        "checkpoint_epoch": 50,
+        "checkpoint_selection_rule": "fixed final epoch",
+        "training_data_manifest": "data/metadata/mendeley-v2.json",
+        "train_sha256": train["sha256"],
+        "split_hash": hashlib.sha256(
             json.dumps(cfg["train_rows"], separators=(",", ":")).encode()
         ).hexdigest(),
-        full_training_config=cfg,
-        target_quantity="encoded lattice density",
-        target_transform_id="smooth-v2-sqrt-density",
-        source_bounds=cfg["bounds"],
-        input_contract={
+        "full_training_config": cfg,
+        "target_quantity": "encoded lattice density",
+        "target_transform_id": "smooth-v2-sqrt-density",
+        "source_bounds": cfg["bounds"],
+        "input_contract": {
             "axes": ["row", "channel", "x", "y"],
             "shape": [None, 1, 320, 256],
             "fill": "solid_fraction",
             "flow": "+x",
         },
-        output_contract={
+        "output_contract": {
             "shape": [None, 1, 320, 256],
             "quantity": "encoded_lattice_density",
             "dtype": "float32",
         },
-        known_evaluation_refs=[
+        "known_evaluation_refs": [
             f"reports/runs/{run}.json",
             "reports/sprint4_summary.md",
         ],
-        restore=f"Restore {weights.relative_to(ROOT).as_posix()} and artifacts/{run}/config.json; git -C ../upstream checkout {REV}",
-        inference_command=f"python scripts/s4_infer.py --model {filename} --data data/metadata/s4_smooth.json --device cpu --output artifacts/s4_exports/{file_id}-smooth",
-    )
+        "restore": f"Restore {weights.relative_to(ROOT).as_posix()} and artifacts/{run}/config.json; git -C ../upstream checkout {REV}",
+        "inference_command": f"python scripts/s4_infer.py --model {filename} --data data/metadata/s4_smooth.json --device cpu --output artifacts/s4_exports/{file_id}-smooth",
+    }
     REGISTRY.mkdir(parents=True, exist_ok=True)
     target = REGISTRY / (file_id + ".json")
     if target.exists():

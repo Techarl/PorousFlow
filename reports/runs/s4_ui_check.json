@@ -1,0 +1,35 @@
+{
+  "live_pilot_cpu_export": false,
+  "views": {
+    "adam_pilot_dataset": {
+      "geometry_choices": 8,
+      "field_quantity": "Lattice gauge pressure",
+      "available_downloads": [
+        "index.csv",
+        "index.parquet",
+        "summary.json",
+        "Download prediction fields"
+      ],
+      "metrics": [
+        "Domain \u0394\u03c1 (lattice)",
+        "Domain \u0394p (lattice)",
+        "Material \u0394p (lattice)"
+      ]
+    },
+    "s4_smooth": {
+      "geometry_choices": 100,
+      "field_quantity": "Lattice gauge pressure",
+      "available_downloads": [
+        "index.csv",
+        "index.parquet",
+        "summary.json",
+        "Download prediction fields"
+      ],
+      "metrics": [
+        "Domain \u0394\u03c1 (lattice)",
+        "Domain \u0394p (lattice)",
+        "Material \u0394p (lattice)"
+      ]
+    }
+  }
+}

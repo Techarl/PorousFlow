@@ -1,0 +1,24 @@
+{
+  "checksummed_dual_dataset_exports": 12,
+  "pilot_geometry_member_rows": 96,
+  "pilot_sources": 1,
+  "pilot_parent_count": 2,
+  "ensemble_order_rows_checked": [
+    0,
+    7,
+    59,
+    87
+  ],
+  "cohorts": {
+    "standard": {
+      "checksummed_members": 3,
+      "official_rows": 100,
+      "max_abs_encoded_member_difference_across_workflows": 0.0
+    },
+    "compact": {
+      "checksummed_members": 3,
+      "official_rows": 100,
+      "max_abs_encoded_member_difference_across_workflows": 0.0
+    }
+  }
+}
