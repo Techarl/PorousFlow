@@ -1,0 +1,13 @@
+{
+  "id": "matched-slit-v1",
+  "purpose": "Single manufactured control of an author FVM implementation and an independent LBM implementation; no rock or material transfer score.",
+  "grid": {"n": 32, "spacing": 1, "solid_rows_half_open": [6, 26], "array_axes": ["y", "x"], "tap_columns": [8, 23]},
+  "fluid": {"rho_reference": 1, "dynamic_viscosity": 0.16666666666666666, "left_minus_right_pressure": 0.00155, "distance_between_boundary_centers": 31},
+  "boundary": "Left and right pore cell centers have prescribed pressure, transverse y periodic, solid longitudinal band, 12-cell seam-crossing aperture. Target continuum walls at fluid-solid midlinks.",
+  "scale": "All values are in declared synthetic control units, dx=dt=1. FVM PR=0. LBM p=(rho-1)/3, symmetric pressure offsets. Compare only outlet-referenced pressures.",
+  "fvm": {"source_family": "publisher Carbon Perm2DGPU", "relax": 0.1, "max_global": 5000, "max_pressure": 100000, "residual": 1e-11, "pressure_convergence": 1e-7, "wall_time_cap_s": 480},
+  "lbm": {"omega_even": 1.0, "omega_odd": 1.1428571428571428, "max_steps": 20000, "monitor_interval": 200, "steady_checks": 3, "relative_velocity_change": 1e-7, "relative_pressure_change": 1e-7},
+  "gates": {"all_section_mass_flux_range_over_mean_max": 0.01, "native_fvm_interior_cell_residual_over_mean_pore_mass_flux_max": 0.01, "interior_pressure_drop_relative_error_max": 0.05, "interior_K_relative_error_max": 0.05, "midplane_velocity_profile_relative_L2_max": 0.05, "between_solver_K_relative_to_analytic_max": 0.05, "all_fluid_finite_positive_flux_and_drop": true},
+  "reference": "h=12, H=32, G=(PL-PR)/31. u(s)=G*s*(h-s)/(2*mu). K=mu*U_superficial/G=(h/H)*h^2/12. Report K/H^2 separately. Interior K uses the measured gradient between x=8 and 23; U_superficial uses all H rows and averages those columns inclusively. Section mass flux includes rho in LBM, constant density in FVM. FVM native faces include both open faces; also report interior-only diagnostics. One failed gate closes the bridge.",
+  "stop": "One FVM and one LBM run. Source-native FVM termination (also check whether its last update meets native plateau/residual). LBM must pass three successive steady-field checks. Diagnose failures without changing thresholds or fitting calibration."
+}

@@ -1,0 +1,620 @@
+{
+  "scope": "All Smooth training and official validation HDF5 rows; exact float32 fill bytes",
+  "source_transform": "smooth-v2-sqrt-density",
+  "sources": [
+    {
+      "split": "train",
+      "filename": "smooth_train_2D.h5",
+      "sha256": "1f188bb573a73cb1e412d7a6d9af688c867c1470a88a343696a3217eea5667be",
+      "bounds": [
+        0.0,
+        1.0,
+        0.5,
+        0.9999266266822815,
+        1.106823444366455
+      ],
+      "rows": 798,
+      "root_attribute_keys": [],
+      "datasets": {
+        "bounds": {
+          "shape": [
+            5
+          ],
+          "dtype": "float64",
+          "attr_keys": []
+        },
+        "input/fill": {
+          "shape": [
+            798,
+            1,
+            320,
+            256
+          ],
+          "dtype": "float32",
+          "attr_keys": []
+        },
+        "name": {
+          "shape": [
+            798
+          ],
+          "dtype": "object",
+          "attr_keys": []
+        },
+        "output/p": {
+          "shape": [
+            798,
+            1,
+            320,
+            256
+          ],
+          "dtype": "float32",
+          "attr_keys": []
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "filename": "smooth_validation_2D.h5",
+      "sha256": "1f6690d7183ed09f55072f6b9e5933d7a76d27a7c39560818d8027878b9695c0",
+      "bounds": [
+        0.0,
+        1.0,
+        0.5,
+        0.9999266266822815,
+        1.106823444366455
+      ],
+      "rows": 100,
+      "root_attribute_keys": [],
+      "datasets": {
+        "bounds": {
+          "shape": [
+            5
+          ],
+          "dtype": "float64",
+          "attr_keys": []
+        },
+        "input/fill": {
+          "shape": [
+            100,
+            1,
+            320,
+            256
+          ],
+          "dtype": "float32",
+          "attr_keys": []
+        },
+        "name": {
+          "shape": [
+            100
+          ],
+          "dtype": "object",
+          "attr_keys": []
+        },
+        "output/p": {
+          "shape": [
+            100,
+            1,
+            320,
+            256
+          ],
+          "dtype": "float32",
+          "attr_keys": []
+        }
+      }
+    }
+  ],
+  "duplicate_groups": {
+    "4af62a8eb2d978c2b01d51f3db462b6fdaa99cb6ff964b497307c8a2068c29cc": [
+      {
+        "split": "train",
+        "row": 445,
+        "filename": "smooth_train_2D.h5",
+        "vti_name": "2D_porous_188_00356032.vti"
+      },
+      {
+        "split": "train",
+        "row": 552,
+        "filename": "smooth_train_2D.h5",
+        "vti_name": "2D_porous_188_00415000.vti"
+      }
+    ],
+    "d507adcb9e422d1cd5d92f76d11df1ad2a297a7d274972d8586709395e1447eb": [
+      {
+        "split": "train",
+        "row": 467,
+        "filename": "smooth_train_2D.h5",
+        "vti_name": "2D_porous_632_00110000.vti"
+      },
+      {
+        "split": "train",
+        "row": 479,
+        "filename": "smooth_train_2D.h5",
+        "vti_name": "2D_porous_631_00110000.vti"
+      }
+    ]
+  },
+  "split_checks": [
+    {
+      "seed": 4401,
+      "path": "smooth_group_split.json",
+      "duplicates": {
+        "4af62a8eb2d978c2b01d51f3db462b6fdaa99cb6ff964b497307c8a2068c29cc": [
+          "train",
+          "train"
+        ],
+        "d507adcb9e422d1cd5d92f76d11df1ad2a297a7d274972d8586709395e1447eb": [
+          "train",
+          "train"
+        ]
+      }
+    },
+    {
+      "seed": 4402,
+      "path": "smooth_group_split_4402.json",
+      "duplicates": {
+        "4af62a8eb2d978c2b01d51f3db462b6fdaa99cb6ff964b497307c8a2068c29cc": [
+          "train",
+          "train"
+        ],
+        "d507adcb9e422d1cd5d92f76d11df1ad2a297a7d274972d8586709395e1447eb": [
+          "train",
+          "train"
+        ]
+      }
+    },
+    {
+      "seed": 4403,
+      "path": "smooth_group_split_4403.json",
+      "duplicates": {
+        "4af62a8eb2d978c2b01d51f3db462b6fdaa99cb6ff964b497307c8a2068c29cc": [
+          "train",
+          "train"
+        ],
+        "d507adcb9e422d1cd5d92f76d11df1ad2a297a7d274972d8586709395e1447eb": [
+          "train",
+          "train"
+        ]
+      }
+    }
+  ],
+  "id188": {
+    "geometry_sha256": "4af62a8eb2d978c2b01d51f3db462b6fdaa99cb6ff964b497307c8a2068c29cc",
+    "labels": [
+      {
+        "split": "train",
+        "row": 445,
+        "filename": "smooth_train_2D.h5",
+        "vti_name": "2D_porous_188_00356032.vti",
+        "encoded_row_sha256": "ab3bbeb4a1b79f53e115892dcbb69623d38ee2e245a040e7d69792b067edde0f",
+        "encoded_range": [
+          0.021936284378170967,
+          0.5107590556144714
+        ],
+        "tap_distance_stored_pixels": 308.0,
+        "density_difference_lattice": 0.027751519403475644,
+        "pressure_drop_lattice": 0.009250506467825215,
+        "region_status": "available",
+        "material_tap_distance_stored_pixels": 255.0,
+        "material_density_difference_lattice": 0.027738776715783953,
+        "material_pressure_drop_lattice": 0.009246258905261318,
+        "material_region_status": "available"
+      },
+      {
+        "split": "train",
+        "row": 552,
+        "filename": "smooth_train_2D.h5",
+        "vti_name": "2D_porous_188_00415000.vti",
+        "encoded_row_sha256": "412d2ace91daa3c5b05f146ddbca53f358e582753f85cad4c300123004697b20",
+        "encoded_range": [
+          0.021936284378170967,
+          0.5108147263526917
+        ],
+        "tap_distance_stored_pixels": 308.0,
+        "density_difference_lattice": 0.02775760041652764,
+        "pressure_drop_lattice": 0.009252533472175879,
+        "region_status": "available",
+        "material_tap_distance_stored_pixels": 255.0,
+        "material_density_difference_lattice": 0.02774485686160788,
+        "material_pressure_drop_lattice": 0.00924828562053596,
+        "material_region_status": "available"
+      }
+    ],
+    "signed_difference": "row 552 minus row 445",
+    "regional_differences": {
+      "whole": {
+        "encoded": {
+          "cells": 81920,
+          "mean": 3.0033430380171922e-05,
+          "rmse": 0.0015412320497284696,
+          "minimum": -0.03941592574119568,
+          "maximum": 0.03092183917760849,
+          "max_abs": 0.03941592574119568,
+          "abs_p50_p90_p99": [
+            4.869699478149414e-05,
+            0.00028257817029953307,
+            0.0076306343078613205
+          ]
+        },
+        "density_lattice": {
+          "cells": 81920,
+          "mean": 6.0534558104704e-07,
+          "rmse": 8.821760182425737e-05,
+          "minimum": -0.0033853046409320076,
+          "maximum": 0.0009005065574774207,
+          "max_abs": 0.0033853046409320076,
+          "abs_p50_p90_p99": [
+            3.9343203982467045e-06,
+            2.0264196934971502e-05,
+            0.00041222542017852913
+          ]
+        },
+        "gauge_pressure_lattice": {
+          "cells": 81920,
+          "mean": 2.0178186034901333e-07,
+          "rmse": 2.940586727475246e-05,
+          "minimum": -0.0011284348803106692,
+          "maximum": 0.00030016885249247355,
+          "max_abs": 0.0011284348803106692,
+          "abs_p50_p90_p99": [
+            1.3114401327489014e-06,
+            6.754732311657167e-06,
+            0.00013740847339284304
+          ]
+        }
+      },
+      "buffers": {
+        "encoded": {
+          "cells": 16384,
+          "mean": 4.337407631282986e-05,
+          "rmse": 0.0004520483821210145,
+          "minimum": -0.0011982321739196777,
+          "maximum": 0.020418256521224976,
+          "max_abs": 0.020418256521224976,
+          "abs_p50_p90_p99": [
+            5.5670738220214844e-05,
+            5.5730342864990234e-05,
+            5.5789947509765625e-05
+          ]
+        },
+        "density_lattice": {
+          "cells": 16384,
+          "mean": 3.0166598636612566e-06,
+          "rmse": 8.515053821329677e-06,
+          "minimum": -0.000130407992549042,
+          "maximum": 0.0002801418611735329,
+          "max_abs": 0.0002801418611735329,
+          "abs_p50_p90_p99": [
+            6.072442966464919e-06,
+            6.079682953208376e-06,
+            6.0862937769923244e-06
+          ]
+        },
+        "gauge_pressure_lattice": {
+          "cells": 16384,
+          "mean": 1.0055532878870855e-06,
+          "rmse": 2.838351273776559e-06,
+          "minimum": -4.346933084968067e-05,
+          "maximum": 9.338062039117763e-05,
+          "max_abs": 9.338062039117763e-05,
+          "abs_p50_p90_p99": [
+            2.0241476554883064e-06,
+            2.0265609844027923e-06,
+            2.0287645923307747e-06
+          ]
+        }
+      },
+      "core_open_fill_eq_0": {
+        "encoded": {
+          "cells": 19484,
+          "mean": 4.17884268108285e-05,
+          "rmse": 4.431512905391211e-05,
+          "minimum": -1.1084601283073425e-05,
+          "maximum": 5.6862831115722656e-05,
+          "max_abs": 5.6862831115722656e-05,
+          "abs_p50_p90_p99": [
+            4.696846008300781e-05,
+            5.549192428588867e-05,
+            5.614757537841797e-05
+          ]
+        },
+        "density_lattice": {
+          "cells": 19484,
+          "mean": 3.3921607148598442e-06,
+          "rmse": 3.8637566143642925e-06,
+          "minimum": -5.9603909030592206e-08,
+          "maximum": 6.203304266261256e-06,
+          "max_abs": 6.203304266261256e-06,
+          "abs_p50_p90_p99": [
+            3.693917540181779e-06,
+            5.721923764978598e-06,
+            6.080987300176588e-06
+          ]
+        },
+        "gauge_pressure_lattice": {
+          "cells": 19484,
+          "mean": 1.1307202382866147e-06,
+          "rmse": 1.287918871454764e-06,
+          "minimum": -1.9867969676864068e-08,
+          "maximum": 2.067768088753752e-06,
+          "max_abs": 2.067768088753752e-06,
+          "abs_p50_p90_p99": [
+            1.2313058467272597e-06,
+            1.9073079216595326e-06,
+            2.0269957667255294e-06
+          ]
+        }
+      },
+      "core_solid_fill_eq_1": {
+        "encoded": {
+          "cells": 46052,
+          "mean": 2.0313820082778097e-05,
+          "rmse": 0.002037636421539574,
+          "minimum": -0.03941592574119568,
+          "maximum": 0.03092183917760849,
+          "max_abs": 0.03941592574119568,
+          "abs_p50_p90_p99": [
+            4.988908767700195e-05,
+            0.0016611039638519307,
+            0.010280274227261538
+          ]
+        },
+        "density_lattice": {
+          "cells": 46052,
+          "mean": -1.4315969898198063e-06,
+          "rmse": 0.00011752268168617842,
+          "minimum": -0.0033853046409320076,
+          "maximum": 0.0009005065574774207,
+          "max_abs": 0.0033853046409320076,
+          "abs_p50_p90_p99": [
+            4.173727677247996e-06,
+            0.00010978017338583185,
+            0.0005134873245733684
+          ]
+        },
+        "gauge_pressure_lattice": {
+          "cells": 46052,
+          "mean": -4.771989966066021e-07,
+          "rmse": 3.917422722872614e-05,
+          "minimum": -0.0011284348803106692,
+          "maximum": 0.00030016885249247355,
+          "max_abs": 0.0011284348803106692,
+          "abs_p50_p90_p99": [
+            1.3912425590826654e-06,
+            3.659339112861062e-05,
+            0.0001711624415244561
+          ]
+        }
+      }
+    },
+    "drop_differences": {
+      "pressure_drop_lattice": 2.027004350663858e-06,
+      "material_pressure_drop_lattice": 2.0267152746420575e-06
+    },
+    "max_abs_encoded_location_xy": [
+      82,
+      244
+    ],
+    "pair_minimum_deterministic_encoded_rmse": 0.0007706160248642348
+  },
+  "other_pairs": [
+    {
+      "geometry_sha256": "d507adcb9e422d1cd5d92f76d11df1ad2a297a7d274972d8586709395e1447eb",
+      "labels": [
+        {
+          "split": "train",
+          "row": 467,
+          "filename": "smooth_train_2D.h5",
+          "vti_name": "2D_porous_632_00110000.vti",
+          "encoded_row_sha256": "00706acb50dcc997a4432f88e37373cc7be0f7d05f379a6f445789ff270619db",
+          "encoded_range": [
+            0.02417343109846115,
+            0.2614404559135437
+          ],
+          "tap_distance_stored_pixels": 308.0,
+          "density_difference_lattice": 0.007169164660407956,
+          "pressure_drop_lattice": 0.0023897215534693186,
+          "region_status": "available",
+          "material_tap_distance_stored_pixels": 255.0,
+          "material_density_difference_lattice": 0.0071634892671319506,
+          "material_pressure_drop_lattice": 0.00238782975571065,
+          "material_region_status": "available"
+        },
+        {
+          "split": "train",
+          "row": 479,
+          "filename": "smooth_train_2D.h5",
+          "vti_name": "2D_porous_631_00110000.vti",
+          "encoded_row_sha256": "00706acb50dcc997a4432f88e37373cc7be0f7d05f379a6f445789ff270619db",
+          "encoded_range": [
+            0.02417343109846115,
+            0.2614404559135437
+          ],
+          "tap_distance_stored_pixels": 308.0,
+          "density_difference_lattice": 0.007169164660407956,
+          "pressure_drop_lattice": 0.0023897215534693186,
+          "region_status": "available",
+          "material_tap_distance_stored_pixels": 255.0,
+          "material_density_difference_lattice": 0.0071634892671319506,
+          "material_pressure_drop_lattice": 0.00238782975571065,
+          "material_region_status": "available"
+        }
+      ],
+      "signed_difference": "row 479 minus row 467",
+      "regional_differences": {
+        "whole": {
+          "encoded": {
+            "cells": 81920,
+            "mean": 0.0,
+            "rmse": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "max_abs": 0.0,
+            "abs_p50_p90_p99": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "density_lattice": {
+            "cells": 81920,
+            "mean": 0.0,
+            "rmse": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "max_abs": 0.0,
+            "abs_p50_p90_p99": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "gauge_pressure_lattice": {
+            "cells": 81920,
+            "mean": 0.0,
+            "rmse": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "max_abs": 0.0,
+            "abs_p50_p90_p99": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "buffers": {
+          "encoded": {
+            "cells": 16384,
+            "mean": 0.0,
+            "rmse": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "max_abs": 0.0,
+            "abs_p50_p90_p99": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "density_lattice": {
+            "cells": 16384,
+            "mean": 0.0,
+            "rmse": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "max_abs": 0.0,
+            "abs_p50_p90_p99": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "gauge_pressure_lattice": {
+            "cells": 16384,
+            "mean": 0.0,
+            "rmse": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "max_abs": 0.0,
+            "abs_p50_p90_p99": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "core_open_fill_eq_0": {
+          "encoded": {
+            "cells": 27501,
+            "mean": 0.0,
+            "rmse": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "max_abs": 0.0,
+            "abs_p50_p90_p99": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "density_lattice": {
+            "cells": 27501,
+            "mean": 0.0,
+            "rmse": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "max_abs": 0.0,
+            "abs_p50_p90_p99": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "gauge_pressure_lattice": {
+            "cells": 27501,
+            "mean": 0.0,
+            "rmse": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "max_abs": 0.0,
+            "abs_p50_p90_p99": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "core_solid_fill_eq_1": {
+          "encoded": {
+            "cells": 38035,
+            "mean": 0.0,
+            "rmse": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "max_abs": 0.0,
+            "abs_p50_p90_p99": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "density_lattice": {
+            "cells": 38035,
+            "mean": 0.0,
+            "rmse": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "max_abs": 0.0,
+            "abs_p50_p90_p99": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "gauge_pressure_lattice": {
+            "cells": 38035,
+            "mean": 0.0,
+            "rmse": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "max_abs": 0.0,
+            "abs_p50_p90_p99": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "drop_differences": {
+        "pressure_drop_lattice": 0.0,
+        "material_pressure_drop_lattice": 0.0
+      },
+      "max_abs_encoded_location_xy": [
+        0,
+        0
+      ],
+      "pair_minimum_deterministic_encoded_rmse": 0.0
+    }
+  ]
+}

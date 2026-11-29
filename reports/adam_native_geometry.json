@@ -1,0 +1,649 @@
+{
+  "schema": "adam-native-geometry-v1",
+  "role": "development_pilot",
+  "convention": "128x128 native core, +x right, +y up, grayscale <150 fluid, open x ends",
+  "graph": "4 uses faces; 8 permits diagonal fluid endpoints, including corner-only contacts. Closed y forbids links outside the core. Graphs describe the mask before solver preprocessing.",
+  "clearance": "Euclidean distance in native pixels between centers of fluid and solid cells. Widest path is a bottleneck radius proxy, without subpixel wall correction.",
+  "rows": [
+    {
+      "sample_id": "Half1/00025.jpg",
+      "parent_id": "aluminum_foam_CT",
+      "geometry_sha256": "9c47680f45b2bc2d22e7ecc750485b2a2ad1699ae4e69171a0299d225675a933",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.85516357421875,
+      "graphs": {
+        "4_closed_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "4_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "8_closed_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "8_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.4142135623730951,
+        5.0,
+        9.848857801796104
+      ],
+      "widest_4_link_periodic_y_clearance_px": 4.47213595499958,
+      "interface_faces_x": 773,
+      "interface_faces_y_periodic": 714
+    },
+    {
+      "sample_id": "Half1/00075.jpg",
+      "parent_id": "aluminum_foam_CT",
+      "geometry_sha256": "8507866583dd83b7c353ea760aaac7418e510ec59c9a4cdd8fab021c71eb310b",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.8897705078125,
+      "graphs": {
+        "4_closed_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "4_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "8_closed_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "8_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.4142135623730951,
+        5.385164807134504,
+        10.04987562112089
+      ],
+      "widest_4_link_periodic_y_clearance_px": 7.0,
+      "interface_faces_x": 664,
+      "interface_faces_y_periodic": 684
+    },
+    {
+      "sample_id": "Half1/00125.jpg",
+      "parent_id": "aluminum_foam_CT",
+      "geometry_sha256": "9db9966a50c6da9f2ad45c0a769bc437a43e2c90555068fa0aec843cc52b77df",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.83587646484375,
+      "graphs": {
+        "4_closed_y": {
+          "components": 3,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9799196787148594
+        },
+        "4_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9805768528660095
+        },
+        "8_closed_y": {
+          "components": 3,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9799196787148594
+        },
+        "8_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9805768528660095
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.0,
+        4.0,
+        7.810249675906654
+      ],
+      "widest_4_link_periodic_y_clearance_px": 4.0,
+      "interface_faces_x": 931,
+      "interface_faces_y_periodic": 952
+    },
+    {
+      "sample_id": "Half1/00175.jpg",
+      "parent_id": "aluminum_foam_CT",
+      "geometry_sha256": "6da2e8226564f116c8ac7931220517917abb2d16a27b722bb947c149702d3f5f",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.8582763671875,
+      "graphs": {
+        "4_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9999288863604039
+        },
+        "4_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "8_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9999288863604039
+        },
+        "8_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.4142135623730951,
+        5.0990195135927845,
+        11.0
+      ],
+      "widest_4_link_periodic_y_clearance_px": 6.324555320336759,
+      "interface_faces_x": 722,
+      "interface_faces_y_periodic": 736
+    },
+    {
+      "sample_id": "Half2/00025.jpg",
+      "parent_id": "aluminum_foam_CT",
+      "geometry_sha256": "6c1ed9c3d8ce1368e45f7657054bb3ced578a9494c547c122b8ef81a904b9ada",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.89300537109375,
+      "graphs": {
+        "4_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9999316519718406
+        },
+        "4_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9999316519718406
+        },
+        "8_closed_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "8_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        2.0,
+        5.656854249492381,
+        10.63014581273465
+      ],
+      "widest_4_link_periodic_y_clearance_px": 7.211102550927978,
+      "interface_faces_x": 567,
+      "interface_faces_y_periodic": 646
+    },
+    {
+      "sample_id": "Half2/00075.jpg",
+      "parent_id": "aluminum_foam_CT",
+      "geometry_sha256": "7ab926d33f6e99917c170f5954918757b040687b588dba9d563a9ec0b3a90f46",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.8616943359375,
+      "graphs": {
+        "4_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9924918543703074
+        },
+        "4_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9924918543703074
+        },
+        "8_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9924918543703074
+        },
+        "8_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9924918543703074
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.4142135623730951,
+        5.0990195135927845,
+        10.295630140987
+      ],
+      "widest_4_link_periodic_y_clearance_px": 8.06225774829855,
+      "interface_faces_x": 693,
+      "interface_faces_y_periodic": 736
+    },
+    {
+      "sample_id": "Half2/00125.jpg",
+      "parent_id": "aluminum_foam_CT",
+      "geometry_sha256": "00c9dcffbd4ffd968761d518ac15b0812df72cca466d8160701291d0611b2d4a",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.8433837890625,
+      "graphs": {
+        "4_closed_y": {
+          "components": 3,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9993486756404689
+        },
+        "4_periodic_y": {
+          "components": 3,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9993486756404689
+        },
+        "8_closed_y": {
+          "components": 3,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9993486756404689
+        },
+        "8_periodic_y": {
+          "components": 3,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9993486756404689
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.4142135623730951,
+        5.0,
+        9.848857801796104
+      ],
+      "widest_4_link_periodic_y_clearance_px": 6.4031242374328485,
+      "interface_faces_x": 809,
+      "interface_faces_y_periodic": 770
+    },
+    {
+      "sample_id": "Half2/00175.jpg",
+      "parent_id": "aluminum_foam_CT",
+      "geometry_sha256": "a4409adf3c5fe387e387e395f8b8dd334983af18e73748e6ab1b9a52f3c09b53",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.8349609375,
+      "graphs": {
+        "4_closed_y": {
+          "components": 3,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9970760233918129
+        },
+        "4_periodic_y": {
+          "components": 3,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9970760233918129
+        },
+        "8_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9971491228070175
+        },
+        "8_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9971491228070175
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.4142135623730951,
+        5.0,
+        10.04987562112089
+      ],
+      "widest_4_link_periodic_y_clearance_px": 6.082762530298219,
+      "interface_faces_x": 829,
+      "interface_faces_y_periodic": 720
+    },
+    {
+      "sample_id": "rec_729_Permeability/00018.jpg",
+      "parent_id": "carbon_electrode_reconstruction",
+      "geometry_sha256": "8a14fbc2b2107b85296a5aaca77dc6bf111beafd9f66371e10507e68ef6d84b0",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.75543212890625,
+      "graphs": {
+        "4_closed_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "4_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "8_closed_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "8_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.0,
+        3.605551275463989,
+        7.810249675906654
+      ],
+      "widest_4_link_periodic_y_clearance_px": 3.1622776601683795,
+      "interface_faces_x": 1089,
+      "interface_faces_y_periodic": 1084
+    },
+    {
+      "sample_id": "rec_729_Permeability/00056.jpg",
+      "parent_id": "carbon_electrode_reconstruction",
+      "geometry_sha256": "07eca74709f1e75b9cb8f1e776e106f994e509a21dc5add8d4d054bdfb0b4087",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.73138427734375,
+      "graphs": {
+        "4_closed_y": {
+          "components": 3,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9994158391053993
+        },
+        "4_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9996661937745139
+        },
+        "8_closed_y": {
+          "components": 3,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9994158391053993
+        },
+        "8_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9996661937745139
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.0,
+        3.1622776601683795,
+        6.708203932499369
+      ],
+      "widest_4_link_periodic_y_clearance_px": 3.1622776601683795,
+      "interface_faces_x": 1159,
+      "interface_faces_y_periodic": 1158
+    },
+    {
+      "sample_id": "rec_729_Permeability/00093.jpg",
+      "parent_id": "carbon_electrode_reconstruction",
+      "geometry_sha256": "4c4a76198109a3deab9d5f49710a58f7be5681f7b083091e698ffe32d3ad6247",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.75958251953125,
+      "graphs": {
+        "4_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9989554037766171
+        },
+        "4_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9989554037766171
+        },
+        "8_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9989554037766171
+        },
+        "8_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9989554037766171
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.0,
+        3.605551275463989,
+        7.0710678118654755
+      ],
+      "widest_4_link_periodic_y_clearance_px": 5.0,
+      "interface_faces_x": 1037,
+      "interface_faces_y_periodic": 1072
+    },
+    {
+      "sample_id": "rec_729_Permeability/00131.jpg",
+      "parent_id": "carbon_electrode_reconstruction",
+      "geometry_sha256": "87f3628c0737c0c500cb22db91f5b4c757a229b15ff7a7d51d1cbaa6ccb5829e",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.75048828125,
+      "graphs": {
+        "4_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9999186727391022
+        },
+        "4_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9999186727391022
+        },
+        "8_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9999186727391022
+        },
+        "8_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9999186727391022
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.0,
+        3.1622776601683795,
+        7.0710678118654755
+      ],
+      "widest_4_link_periodic_y_clearance_px": 2.8284271247461903,
+      "interface_faces_x": 1120,
+      "interface_faces_y_periodic": 1110
+    },
+    {
+      "sample_id": "rec_729_Permeability/00168.jpg",
+      "parent_id": "carbon_electrode_reconstruction",
+      "geometry_sha256": "53ea891f0b82d161a3c0573ebed5b82dcfac3223d63415e42c2a9861ee695f55",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.76422119140625,
+      "graphs": {
+        "4_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9996805366983468
+        },
+        "4_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9996805366983468
+        },
+        "8_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9996805366983468
+        },
+        "8_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9996805366983468
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.0,
+        3.605551275463989,
+        7.615773105863909
+      ],
+      "widest_4_link_periodic_y_clearance_px": 3.605551275463989,
+      "interface_faces_x": 1118,
+      "interface_faces_y_periodic": 1040
+    },
+    {
+      "sample_id": "rec_729_Permeability/00206.jpg",
+      "parent_id": "carbon_electrode_reconstruction",
+      "geometry_sha256": "5da58fcae08aa95f1bb216fba3e6677298c614d4aaaa9a4e7da3744e01dd818a",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.70294189453125,
+      "graphs": {
+        "4_closed_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "4_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "8_closed_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "8_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.0,
+        3.0,
+        6.0
+      ],
+      "widest_4_link_periodic_y_clearance_px": 3.0,
+      "interface_faces_x": 1251,
+      "interface_faces_y_periodic": 1290
+    },
+    {
+      "sample_id": "rec_729_Permeability/00243.jpg",
+      "parent_id": "carbon_electrode_reconstruction",
+      "geometry_sha256": "7aaeb9eb0e4838c57300ca23c0e204d13e058e1d03c507aafdb65b00dfe9212d",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.7386474609375,
+      "graphs": {
+        "4_closed_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "4_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "8_closed_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        },
+        "8_periodic_y": {
+          "components": 1,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 1.0
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.0,
+        3.605551275463989,
+        7.0710678118654755
+      ],
+      "widest_4_link_periodic_y_clearance_px": 3.605551275463989,
+      "interface_faces_x": 1048,
+      "interface_faces_y_periodic": 1094
+    },
+    {
+      "sample_id": "rec_729_Permeability/00281.jpg",
+      "parent_id": "carbon_electrode_reconstruction",
+      "geometry_sha256": "6b7ed4b8003ef370780361b845fcce31bc4897252045fa613fe07929be324f4c",
+      "native_shape_xy": [
+        128,
+        128
+      ],
+      "fluid_fraction": 0.6961669921875,
+      "graphs": {
+        "4_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9984218832193582
+        },
+        "4_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9984218832193582
+        },
+        "8_closed_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9984218832193582
+        },
+        "8_periodic_y": {
+          "components": 2,
+          "spanning_components": 1,
+          "spanning_fluid_fraction": 0.9984218832193582
+        }
+      },
+      "clearance_p10_p50_p90_px": [
+        1.0,
+        3.0,
+        6.082762530298219
+      ],
+      "widest_4_link_periodic_y_clearance_px": 3.605551275463989,
+      "interface_faces_x": 1293,
+      "interface_faces_y_periodic": 1216
+    }
+  ]
+}
