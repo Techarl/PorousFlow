@@ -14,4 +14,3 @@ The command below re-evaluates both primary comparisons on CPU, including their 
 python scripts/g7_verify_cpu.py --output "$env:TEMP/g7-original-device-tolerance.json"
 python scripts/g7_device_effects.py --output "$env:TEMP/g7-device-impact"
 ```
-
