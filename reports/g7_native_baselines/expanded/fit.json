@@ -1,0 +1,278 @@
+{
+  "fit": {
+    "training": {
+      "adam-qsgs1-00070": "02a53afdc13652a545263b9f520f3b825404cbb9542aaecf0739ef055ed759fc",
+      "adam-qsgs2-00288": "30d64e392dcc38dee06b069a6b4850797af3d4d2d3e4ec9080d755a2744801b4",
+      "adam-qsgs5-00199": "5b7be8442582f305eeaee878fcd07aa9639f93718f8bbd902e2da82fe0c6e129",
+      "adam-rspm2-00090": "38d56524a84b59c5c00ea7b24a5fb5db6c8c3fa839c106fcbf5b8e49c2f4a6b8",
+      "adam-rspm5-00280": "f2d9d2d0a70deb7e81e74d9d19839685f1808527bbfea7766cadd43ffdcedec1",
+      "adam-rspm5-00217": "396e695dcc647714f4c897bfbde1ce11765a19acaaf95e1213dfc111d1bb709d",
+      "adam-qsgs2-00125": "b338c364b38d68a33585ce902d4c60444433e6519a76fbd3a04e9e5b8c1944df",
+      "adam-rspm2-00230": "dbe6c2fbe3175f488f5007f6c427c9703447fe894c786902b28bc0986803fb9c",
+      "adam-qsgs3-00270": "cc9830256113af0456ce017d5bb6830cabd668a263c487966382aa976b95c87c",
+      "adam-qsgs5-00033": "9ba41eefd974e31881007edb2ff8c63788894d2dbeeb3b564374693effee901b",
+      "adam-qsgs2-00087": "4e58cece224ecbf28a875d697c3a6da3df8f181abfb729b6fcf69c3477f7c58e",
+      "adam-rspm3-00160": "f6868e58b2370935243ddecd001bf18490f8b32367874b5cce3de2fe292d687f",
+      "adam-rspm5-00162": "4422b5c9791eb31adf39e161dfcde7fefe255ea4dbfbef3aa500a4f671a61065",
+      "adam-rspm2-00247": "aba0f33a4439362d648836e663af1a698ec35c652ccda10bf841b0b4cf6545f6",
+      "adam-qsgs3-00099": "a3193d2bd8c348f5eb46f5762836f0fb7f16f9f6e61309f351f74577891c7612",
+      "adam-qsgs1-00208": "6412959e0c1521c53926bd2fd66bec74400b1535216f89a9f82edd90f122361b",
+      "adam-rspm3-00273": "98ba9f3431af3134d937c6c9425ab8804849c97d5a672759bbbaec9c337b4525",
+      "adam-rspm4-00138": "cbfcd8d66c91e09a93ddbb7c37f369e3d0c817f788eaa013528f9606057639f2",
+      "adam-qsgs4-00078": "015760890a5fa67d371073b96f980cb3dbca0fb7244678568d3e9efc16b566c8",
+      "adam-qsgs3-00082": "01de1f1fa2233e56fe4e0c7880bdaf375b7ff3466437e79b6ff446f5bead5ac2",
+      "adam-qsgs4-00233": "2f5edd28cae0da1865e86621117ef384d563a8bcf22fba9d1db25c260fd17fd8",
+      "adam-rspm1-00195": "244b3dbb72747ff8b503ac80fb0a675882e04274472b9e1d46bd28bd937c22e1",
+      "adam-rspm5-00297": "a3d8ff7d1264f58f6ba2d97077045a9708b4a3ea2ba8740e0f4d628f329789ae",
+      "adam-rspm5-00100": "d7820d7b3d3f9f2927e570e5e02a0bd41edaba3ef58265ec5e38ff7e8564964c",
+      "adam-qsgs1-00074": "743aa5c8979e4f32b604e576e23aaaa443d59bf3cda98f294aa2deaa4b62335c",
+      "adam-qsgs4-00137": "e17c4ca6e8c47e2c97b46cdf88ef061df2881852d8986b65aa0c9181d72e4e79",
+      "adam-qsgs5-00039": "f64c4e5fc837180d89b2d8eb4175117c82bf419b9648504b28161df87dc63d14",
+      "adam-rspm2-00018": "7550c9ae589208155f03ab89a5afd540201f252af962a9e35e95a8ef4d3cd0aa",
+      "adam-rspm4-00054": "f9bfff9838bf4066eea6ba8a9e7175b14ece8cb2511073aa56af2f4551821001",
+      "adam-rspm5-00108": "92b85946531c263ce37d0bd1f91c35fd17c205ee5b47423af98625ec866cbabc",
+      "adam-qsgs3-00167": "4fd34d3f70740e92c650d8c1341704a43114d284ea49a5253a263e9e5ce30df7",
+      "adam-qsgs5-00106": "3b1937f204564fe0c98a96e44c6909f1a1c118c7fe4f7f925d1eacf49ccc9728",
+      "adam-qsgs5-00251": "0ef873587e7f991b7a8d9000f3be3be409b8c09a78fdd3db011552c9e1aab024",
+      "adam-rspm3-00102": "639a450b371d2c5fdfa8b479b28e799d8d9280602046bdb80b3d90be24c90e7c",
+      "adam-rspm4-00060": "5e97898855cacb9b5ec4d60d91dfefd4c8038d6034b1e67e298a5399112d23a8",
+      "adam-rspm5-00299": "bfd157bdac805a291af5757973c498c2c29e1b5efdf5080b2abdfe973b381d21",
+      "adam-qsgs1-00086": "d61ffbf1d51b0fbfc03b0e060e7e43a683e00ec92bd7b19c4f9a386ef7882880",
+      "adam-qsgs4-00183": "0b510ae1a6bc73568f693e9136dbe78a7d72307649e38c5505d16afb525e5630",
+      "adam-qsgs5-00186": "61b10b88396756aa2a897c1f03ad10c62959a92b5659903be19704535937d736",
+      "adam-rspm4-00057": "d4b8a70a5227623694458193dadc06c542f0644a7e5ab6c31c04ebdccd2f9ee4",
+      "adam-rspm4-00240": "a1963348418bb3fa4df737437f3c308df4351fad6a107c044acb78b327b7df1d",
+      "adam-qsgs2-00079": "7e0f8fe9ee53716749f0e39526a23fd2dfc82a34c76ca3d744753bdbc60e41d0",
+      "adam-qsgs5-00234": "84067bf6ed4b425bb2fe2897a3a8415bbdb488d52ffacd2a94d34a9f2f132322",
+      "adam-qsgs4-00236": "1b99358143b5c808f734903e5e727a253acbee37b0365ff06eb1878e799b3eaf",
+      "adam-rspm3-00176": "b28a13c85345ac1e30bdd968f79ba63ddeaf31d25ede11fec86098cd24cec72c",
+      "adam-rspm1-00286": "dd7af7c0d52503f4a14e7a0734b61aea3634266597e2195411c991e461ae773e",
+      "adam-rspm5-00148": "f395e0eb26bcac071751408591fede97de636f13c72096114617e461f357ce91",
+      "adam-qsgs5-00141": "74c77a813326c726d4f21684e8773dc101ed68d5d96abae0cfff2932d9efbaa2",
+      "adam-qsgs1-00165": "5ac50af53c5d2e2e0dfa0d9cf46adfda9d6f88ee9f723fad397e5e92aea4fe1c",
+      "adam-rspm1-00034": "acaf21f83c7dd8c5c03c22928d0b601f59610a234b5e3e0a867ec2ab53208074",
+      "adam-rspm4-00296": "f99ed7ba926f0d57ebd9859a4fa305afc26d8a5c7b67042c2bdd4761eee5bfda",
+      "adam-rspm1-00277": "e9cd1a51ee49aaac498c37309056a8735f19a2b5aacfbdab455ec4d281a949c6",
+      "adam-qsgs3-00284": "af90f4f6f21439740b691de7c574b8142a37f5f9d867ac9ba5f62240ce8e5bba",
+      "adam-qsgs1-00118": "95775cc62e2359e7d7bead215b61c81a2aa55f866cc81c42afd787f1e0d053be",
+      "adam-rspm4-00166": "fb68ba97492d58ab38a625a59152fca2eafac77e530b3ac58ac0e50e4d91c466",
+      "adam-rspm1-00200": "54db3712880f110cb444cd38a686755ae047d7fc7d12ae3ed28a9784198db9e2",
+      "adam-rspm1-00050": "e6edc2a09ec551ab1b0bca274f2228a942d4f93e48afb1c853a8f9a1674505d4",
+      "adam-qsgs1-00178": "ad452a42c646eec3bba1fbbab3c1d3a0f0418dda6e27026cc5f1b725c736d5f4",
+      "adam-qsgs2-00256": "e4043f5e25eaa8864bd6f6a76c79b34eb515196fec7cf1a64cc7360a1087330d",
+      "adam-rspm3-00058": "7cc6dead9b832895df9d1bb2b13898e5cb7c543fa6356a5ff907453aa916533e",
+      "adam-rspm1-00223": "55003a17b3185e0ace088bca388f191f12d3b59863c1f7d7d5d8792a7849bf12",
+      "adam-rspm5-00020": "c269649fc59f1df13a09b536f2ca980800250795e445ff560227f55051383ebf",
+      "adam-qsgs4-00135": "e0cc06f4aaa1a8605e01cfa5099b42f0b9ff37dd6233ba7d0525ae7c59566f26",
+      "adam-qsgs1-00088": "cbd766cb6ea5f27d8c9fa49cb70f5db4269a98c262a0d4772263c2260ea4b515",
+      "adam-rspm3-00272": "05a4f13b12322558653abae4953120989f8e99e3d97115a15fe131c3c1891338",
+      "adam-rspm4-00076": "3768dcbb15cb6831bb1d925eb3c25fab8a7254596300c30db214ab59d7d70c93",
+      "adam-rspm2-00179": "57717c21958a2c86986d749b9210e3d22eb28044411b2035e1d6be54ea5accf6",
+      "adam-qsgs2-00004": "5707d2359294310d7a063ca5ab819813b1ecc42f2d92a6da872cc071322a3fa1",
+      "adam-qsgs5-00214": "1d6225e0dd047d0bcb923b207fb85bba6969fa323895de54f0cb88a3c7f6fd97",
+      "adam-rspm1-00084": "2f225f3d102878235728945e7b9d6f62e4ab8b2a56862cedb3f953efc8e6fb59",
+      "adam-rspm4-00036": "8a56d02e5a813fd10fa1a19aba9e03ab6f3d53784e49fb4a91b5437e2855512c",
+      "adam-rspm1-00120": "8bdf1948f4e6e66f44aa3a0636f862816e8223bc50b612717092b25b43b5b393",
+      "adam-qsgs4-00130": "12ee445d03ccd9bd38930ffc6c879e84497cd86f5d7f30683347dd735ef7fedf",
+      "adam-qsgs5-00182": "a6d5dabd57a268a60e06cd847cc9da7f85e7774c1cc6d27e4ec76afeb7790dcf",
+      "adam-rspm5-00014": "1cdf358e03c4cb73e1021f00187980a16aeaec3d23f7fee41230201a4f304258",
+      "adam-rspm2-00242": "b9f66b363703643c09e30dc7e2838418cd834d4b3d777f8a981cdeca119b1bab",
+      "adam-rspm4-00206": "a54695bf584ff7a562ce4bd39a14ba2a4eec35ac62ae62c9c90fd8ed1daa8d37",
+      "adam-qsgs2-00201": "4b8f0d471e0991cc81ddc828b410dbff669787869a870c6a22314181e6683be4",
+      "adam-rspm1-00241": "8991104d86d5e4fcf3c2ac6a2c568579594832170ccca8b92cab8cd68ad99e75",
+      "adam-rspm1-00101": "78f9f5eed16dd1dc3be8334955d97c82d004ec29d09b1ab7e7ac122b530c802b",
+      "adam-qsgs2-00235": "c65933d08d3d4eb4dceb90ea42463a019868c8fe2850d4cb7e9b52556bcc9bb5",
+      "adam-rspm5-00031": "15d7b14d9a20556b4ecaeb7d92ed8adef03ee9c5a19bb469c6f4e470aefb7e1e",
+      "adam-rspm1-00140": "554c5f7a636fbcd58786acac7941e3be0392d0cea8f68951d7f738aebb2cb96b",
+      "adam-qsgs4-00218": "ec00c923629fe3d3ad52902d545837bb3327ffbabcd59a7968e14f3ea0e71209",
+      "adam-qsgs2-00029": "910d6fe4bd2bcff252196ea600d1deeec231eabf8d00fa6d09fc7fa8e3acd3f7",
+      "adam-qsgs5-00097": "b468f1baa4ea714ad84bb61d27b8a40dab51332b897a38683551a41e3580ddf8",
+      "adam-qsgs1-00184": "8ecec7a65a41c6ed3a900d7b0249d2f836c8cbe38ae491558bb8fcd494f257a9",
+      "adam-qsgs4-00265": "a077c5c392f66aba9533e5dea1c69a86b3c8364ed44b1c0e16d7443511066519",
+      "adam-qsgs4-00212": "9b3b77e7ad0c20916b7d5ab739cb20e4ac8c8e990f9cf1483cc1fbfff89f2baf",
+      "adam-qsgs2-00122": "5c3de7ed86f726bf8301f026794395f212cd734deeffc30407be23aa4ffb6cb9",
+      "adam-qsgs5-00232": "8152b5168a6d386ca54b12e5ec924192413387298760c626098c161e92a413b6",
+      "adam-qsgs1-00032": "dcfbdb12562f459e5982c7672ccdbcf11fc6332bd952915892599af7fa90d781",
+      "adam-qsgs1-00049": "e9ba1f76f53ac22feea533e392077ab04af828d1281b8dbd5a81788bfb27c45b",
+      "adam-rspm4-00142": "43a63442fd2d97afc5ac719ab9feb54800856f91824c80e7b2f5716a9fc605e2",
+      "adam-rspm2-00095": "f65e1e9a2d9763fe9d7ba10c87e28641df2b45f722c1a8e21f55d0e4209162bc",
+      "adam-rspm4-00237": "23b66892acbea61fc303ec31096cddeb5ce2c294a98c88e93a2385de5071bd74",
+      "adam-qsgs3-00231": "16e4fc172740f5a4de10b5b25069a111b3f1a8c29c1129143a5673642a9297fc",
+      "adam-qsgs5-00285": "fc5b3226943b6ee5a99133a322c608c25b3e7d9a32ce2c2de1d8866264562e64",
+      "adam-rspm2-00174": "8ceb0ce5e2a631f556373af0fa1775dbf0c16c5becbfbafeeba924718dffad4f",
+      "adam-rspm4-00221": "0ce3c135686fd689ca7d99da8c9efaa122753b8d6107ef0df7bdd806d9f2e11a",
+      "adam-qsgs4-00126": "949b56d51789872f34f14c57c348ad2b187405f11c84c512e2fd0d61c371c897",
+      "adam-qsgs5-00149": "49dd90206d921f1d66e5cc868db12138522b540b1431c5b35537501015ea0afa",
+      "adam-qsgs5-00041": "223acb4db9bdeae5b8b940bea71881a4fa376522ff786cbdb01a8c5b7b4876f8",
+      "adam-rspm5-00128": "e8f3e8b24d42e4b6ac3805f1e47ecf79a501aa99ad061d981e41b7105190c495",
+      "adam-rspm5-00193": "e3db08e8e45e699753c07529b0dd8e39536245ea683d1c89c6eae331fc4ea609",
+      "adam-rspm5-00175": "969b88d92c0f614d714114365b36f41edd501daaab2fcb539507183628e1df0e",
+      "adam-qsgs4-00056": "d4032c2e276e9a12dde9ec534e1126f7c57c128686e12924c118035e06bcc921",
+      "adam-qsgs5-00252": "5b691bc205ff524c4577ffebf4ce507221cbd514e9259c6d87d8355ef0369e23",
+      "adam-qsgs4-00132": "8ca9822b528e154337e4b87e6641ef2e01085e50466bdf0532293d296268b651",
+      "adam-rspm4-00081": "299157f67815e22ddb224d2b764486ff8c9eecf459de4e4414150a57b1cecc0d",
+      "adam-rspm5-00168": "2005cfdf1a04843e3b0832ebcd95d5e11375199e851b29d55dc50edeb5b0e33d"
+    },
+    "fitting_weight": "Each geometry group contributes total weight one. Floors and bins use training cases.",
+    "development": {
+      "adam-qsgs4-00263": "81e3a308ed45f5135aa110f28d1d34327f9c41e2b144398b7c81393f3a247c8f",
+      "adam-qsgs4-00279": "b1ec0e5b86004f1ee3db3c0ee07f4a9fa048d4bb79466dfd712dca8048340240",
+      "adam-rspm1-00158": "f34b988d045f550d0692d66df556c69fbbca15c18f348a8e4c53aba21d0e07d2",
+      "adam-rspm3-00144": "560b156e526bf8625766fc5c41a27c7e0012b964bf94828495489c65b0b7002c",
+      "adam-rspm5-00258": "dc956a93f5caa390c8f202136c3ffcbe2879aad252cfe6c44e798deaa7b5773e",
+      "adam-qsgs4-00274": "6c7b8d70e0eb69a012f14d0f741fa9c46dc68ff6b51d2ebfc51607252073032b",
+      "adam-qsgs2-00107": "144c3a8bfa8b7d2c11f0623c40334105a5d0cb3ebf6463aaeef74415e41f9890",
+      "adam-qsgs2-00196": "b01254589562c038a3685895d452d45583726afbc3c98b5d33d034e54f2b911f",
+      "adam-rspm1-00067": "519fdd4d156de64642b00422a7ab1a7defd9cfd66cc3d7c6891ed31376889946",
+      "adam-rspm1-00163": "72d37fea54135b843bc6cbeb6013db512216f05381a3948812ac102ed225c5da",
+      "adam-qsgs5-00191": "cfc81aa5718de221710321af17de4bc857cf3d8028a015d7030319409489d5fb",
+      "adam-qsgs2-00042": "abd41a1ff97e0bc5a45ea59790ee4f39f50a7e9021db8724ee0ea0c7ffc1f282",
+      "adam-qsgs2-00246": "f251935167c2c6b5d77b71077d6cfa1d02e36ed9c69f2c44618e77446cd1a352",
+      "adam-rspm2-00269": "86f1ef97fb14ef199a6f50e7b828c012f65e38756c8f4021e13691ed98f6515e",
+      "adam-rspm4-00222": "fd6d4f19842c34bdbdf0bbaa5ebbb513cd70767a7aa8caf18f55fe7dea838aba",
+      "adam-rspm4-00262": "821b7ca399bfe3c4863f487ce79523fa4640850f970b6db0d410201ae71e82f4",
+      "adam-qsgs4-00092": "5bde3b1061574624bfa4b515e8949c4686162eaac9982f527a02f76e7cf356bf",
+      "adam-qsgs5-00213": "a232014e61a5223c195694d774fa65f755a5e82d0db65bbdd7a3419529fa9a67",
+      "adam-rspm2-00150": "5e8a2ab7b3ca7ced00889c813259185448659f0652648cd11d3bcf9d283d1308",
+      "adam-qsgs1-00245": "e5faa3462594a62319c4be5955256f3fe9c2d56d2554637cb31ba02bfc1a4a63",
+      "adam-qsgs4-00205": "622f9ddb93bffa9d0b8b2a8a3b7b5286dfe3e3addbb39ecc13bdf074bbf0e208",
+      "adam-qsgs5-00239": "8f59f26cba95c2caf6cfa470a82e487d3c82a12e73556a7ffd47d364f82cd6c2"
+    },
+    "failures": [
+      {
+        "sample_id": "adam-qsgs5-00294",
+        "split": "train",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-qsgs3-00271",
+        "split": "train",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-rspm1-00189",
+        "split": "train",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-rspm3-00185",
+        "split": "train",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-qsgs5-00291",
+        "split": "train",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-rspm3-00072",
+        "split": "train",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-rspm3-00111",
+        "split": "train",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-qsgs5-00260",
+        "split": "train",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-rspm2-00061",
+        "split": "train",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-rspm3-00194",
+        "split": "train",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-qsgs3-00000",
+        "split": "dev",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-rspm1-00197",
+        "split": "dev",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-rspm1-00011",
+        "split": "dev",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-qsgs3-00006",
+        "split": "dev",
+        "status": "gates_failed"
+      },
+      {
+        "sample_id": "adam-rspm3-00110",
+        "split": "dev",
+        "status": "gates_failed"
+      }
+    ],
+    "split_sha256_lf": "5d33ab0d6f41ee71c3f6458c275c7b5694db8c9ea56a9923f9b9f496a5e535ae",
+    "simple": {
+      "mean_drop": 0.00045837927053720627,
+      "drop_floor": 1.724060908260686e-06,
+      "rms_floor": 1.0797586624301962e-06,
+      "resistance_floor": 0.05387690338315273,
+      "feature_order": [
+        "porosity",
+        "min_section",
+        "harmonic_section",
+        "interface_density",
+        "throat_over_height"
+      ],
+      "ridge_alpha": 1.0,
+      "log_intercept": -8.917162802365795,
+      "xmean": [
+        0.5779242988105293,
+        0.3161599099099099,
+        0.54115003387309,
+        0.20858737155123874,
+        0.02726008693610415
+      ],
+      "xstd": [
+        0.12869427028582828,
+        0.14085090330773353,
+        0.14451769859594896,
+        0.11863642650719074,
+        0.028319814371290157
+      ],
+      "weights": [
+        -0.5331251700119604,
+        0.17912535616095657,
+        -0.2717876234906492,
+        0.760277492608381,
+        -0.9026430923254564
+      ],
+      "bin_edges": {
+        "amplitude": [
+          7.080846628824668e-05,
+          0.00028767216245391045
+        ],
+        "porosity": [
+          0.5119832356770833,
+          0.6586507161458333
+        ],
+        "throat": [
+          1.4142135623730951,
+          3.0
+        ]
+      }
+    },
+    "implementation_sha256_lf": {
+      "g7_predict_baselines.py": "341b882c50d7a246ad30910321dc28b6996b5ba742223e0f7528c6bb45a3f6f7",
+      "g7_native_data.py": "b3426cc9921f5cbbfa30128227eed8681e62f0da52ee96792fa64672b0f884e4",
+      "g7_scoring.py": "0687950785d831957924720d468ddf1f6a03b89c671e04acc1d3cb48f8a8582d",
+      "g7_amplitude_shape.py": "5fcbcfef3f1a7130f490f97b8543cdcf6e1038caed21b247c52c68f606d43209"
+    }
+  },
+  "weights": "artifacts/g7_baselines/expanded/weights.npz",
+  "weights_sha256": "e4c604d489d5df511f2f46ecfd6885e21a53c896a359855c0686496f92dca306"
+}
