@@ -1,0 +1,6 @@
+# Preserve the exact bytes identified by the dual-task audit and GPU receipts.
+scripts/dual_*.py -text
+data/metadata/dual_b* -text
+reports/dual_*/**/*.csv -text
+reports/dual_*/**/*.tsv -text
+reports/dual_*/**/*.json -text

@@ -1,0 +1,57 @@
+{
+  "synthetic": {
+    "rows": 4500,
+    "tier": {
+      "2": 4497,
+      "3": 3
+    },
+    "rows_with_different_masks": 0,
+    "changed_pixels": 0,
+    "max_changed_pixels": 0,
+    "source_channels": {
+      "1": 4500
+    },
+    "reasons": {
+      "missing_folder_deck_and_K_calibration": 4497,
+      "summary_iteration_count_disagrees_with_trace": 2,
+      "summary_iteration_count_disagrees_with_trace|final_K_disagrees_with_summary|final_RMS_disagrees_with_summary|image_porosity_summary_disagreement": 1
+    }
+  },
+  "external_dev": {
+    "rows": 16,
+    "tier": {
+      "2": 8,
+      "3": 8
+    },
+    "rows_with_different_masks": 0,
+    "changed_pixels": 0,
+    "max_changed_pixels": 0,
+    "source_channels": {
+      "3": 8,
+      "1": 8
+    },
+    "reasons": {
+      "missing_folder_deck_and_K_calibration": 8,
+      "documented_continuity_tolerance_failed": 8
+    }
+  },
+  "external": {
+    "rows": 684,
+    "tier": {
+      "2": 392,
+      "3": 292
+    },
+    "rows_with_different_masks": 49,
+    "changed_pixels": 51,
+    "max_changed_pixels": 2,
+    "source_channels": {
+      "3": 392,
+      "1": 292
+    },
+    "reasons": {
+      "missing_folder_deck_and_K_calibration": 392,
+      "documented_continuity_tolerance_failed": 292
+    }
+  },
+  "wall_seconds": 18.41
+}

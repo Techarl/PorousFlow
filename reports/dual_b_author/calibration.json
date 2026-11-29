@@ -1,0 +1,53 @@
+{
+  "manifest_sha256": "bc66272d4b40efbe9a509f25eae7f16e65cebfa7dd82518747dada97eb5d19e3",
+  "partition_sha256": "9d7093fcfc0cf7a4e3d2e88a96b6854d4f13c09613d2e0cd529c61c9c7f6eaf1",
+  "runtime": "2025.3.0-19807-44526285f24-releases/2025/3",
+  "models": [
+    {
+      "model": "VGG19_Perm",
+      "config": [
+        "gray",
+        false,
+        false,
+        1
+      ],
+      "slope": 2.342354100617676,
+      "intercept": 0.2796441271708147,
+      "train_log_mae": 0.13259905133647207,
+      "calibration_train_rows": 120,
+      "screen_dev_rows": 180,
+      "dev": {
+        "mae_log": 0.12819362351546068,
+        "mape_pct": 13.703449758429345,
+        "mae": 1.5436338732650723e-05,
+        "r2": 0.9714653950837442,
+        "r2_log": 0.9784342431601822
+      },
+      "screen_pass": false,
+      "elapsed_s": 38.29303820000496
+    },
+    {
+      "model": "ResNet34_Perm",
+      "config": [
+        "binary",
+        false,
+        false,
+        1
+      ],
+      "slope": 2.4353554910231594,
+      "intercept": 0.5181984959292681,
+      "train_log_mae": 0.17474331981377714,
+      "calibration_train_rows": 120,
+      "screen_dev_rows": 180,
+      "dev": {
+        "mae_log": 0.15839533853141458,
+        "mape_pct": 15.771673038503911,
+        "mae": 1.3538412765465445e-05,
+        "r2": 0.982461381076156,
+        "r2_log": 0.9752136583098523
+      },
+      "screen_pass": false,
+      "elapsed_s": 15.540745399979642
+    }
+  ]
+}

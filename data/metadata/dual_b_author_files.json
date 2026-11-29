@@ -1,0 +1,62 @@
+[
+  {
+    "path": "VGG19_Perm/fingerprint.pb",
+    "file_id": "3cb6eeed-c7de-4823-9425-13f5f5be893a",
+    "bytes": 57,
+    "sha256": "a5fdc7b8aeed496f64ebf2fd4e1bc09264779d88ef99e13a08a2d39043a84fe9"
+  },
+  {
+    "path": "VGG19_Perm/keras_metadata.pb",
+    "file_id": "0ba1e774-c667-4952-bd8b-ab26f309d738",
+    "bytes": 60656,
+    "sha256": "0ee55d69d8142bb3ee0705ec40c1bd111200035b70d3ab22a737df75c6ba6d03"
+  },
+  {
+    "path": "VGG19_Perm/saved_model.pb",
+    "file_id": "7f4703e9-7ea6-40cc-b223-f7ab191c6f5a",
+    "bytes": 520834,
+    "sha256": "7f94d17d4fdedf894d2a3139ffa5a74482a776c5459eee8c20e477905b8c7517"
+  },
+  {
+    "path": "VGG19_Perm/variables/variables.data-00000-of-00001",
+    "file_id": "480ad30f-10b1-4097-ad26-f4d3bb293ad5",
+    "bytes": 15862304,
+    "sha256": "47fe7ad6814880c2040523d1acb3d6a08749590701808b391ba30721ac1af462"
+  },
+  {
+    "path": "VGG19_Perm/variables/variables.index",
+    "file_id": "f1a0ce15-270b-47b4-976c-eac80752e455",
+    "bytes": 7610,
+    "sha256": "a581a58501119d9a02c7702d3becfac4eb56eff79454938f485d9457417d9cc5"
+  },
+  {
+    "path": "ResNet34_Perm/fingerprint.pb",
+    "file_id": "30736d26-99e4-4c77-8bfc-234c8a7fae7d",
+    "bytes": 57,
+    "sha256": "6de717b39733a4eb478579b31027612ce1c4269546ba6ee47adc6890e119c57f"
+  },
+  {
+    "path": "ResNet34_Perm/keras_metadata.pb",
+    "file_id": "55f92168-60d7-41d0-a4de-397914a47577",
+    "bytes": 183607,
+    "sha256": "826316868158e0ee4985a8f92eef0bbefc9722a0c2abf2d98723a904f22673da"
+  },
+  {
+    "path": "ResNet34_Perm/saved_model.pb",
+    "file_id": "c769850b-32aa-41dd-ac4d-ba2a324110a1",
+    "bytes": 1336379,
+    "sha256": "a01c4878b39054b703b19fd01ccc56504c2c4e7b40370017bb493d5008039518"
+  },
+  {
+    "path": "ResNet34_Perm/variables/variables.data-00000-of-00001",
+    "file_id": "b407a5fa-7d97-4db4-bb76-35af8ce30098",
+    "bytes": 15123519,
+    "sha256": "603cf783e73ce6529c6f1672a015a0aea137c7f470ed5c0a60bee72ee069965d"
+  },
+  {
+    "path": "ResNet34_Perm/variables/variables.index",
+    "file_id": "160e3fc4-473d-4ed3-a89e-e5274a08a426",
+    "bytes": 15339,
+    "sha256": "911f0688f83d7312576d1735b49ed18af9c231c0a75d018a558c4812e797814d"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "verified_against_publisher_decoder": {
+    "external": 684,
+    "external_dev": 16,
+    "synthetic": 4500
+  },
+  "corrected_images": 49,
+  "corrected_pixels": 51,
+  "pillow": "13.0.0",
+  "jpeg_decoder": "8.0",
+  "mask_layout": "bool[y,x], source orientation, >=150 solid",
+  "table_sha256_lf": "d6d252dbbe7db3dc4a616b1e77c84b68e8009d070626a5bc03f042adc9538eb5"
+}

@@ -1,0 +1,386 @@
+[
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "gray",
+      false,
+      false,
+      1
+    ],
+    "slope": 2.342354100617676,
+    "intercept": 0.2796441271708147,
+    "train_log_mae": 0.13259905133647207
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "gray",
+      false,
+      false,
+      255
+    ],
+    "slope": 0.135626850056484,
+    "intercept": -8.75338121373014,
+    "train_log_mae": 1.2993281339473408
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "gray",
+      false,
+      true,
+      1
+    ],
+    "slope": -1.1462917550437892,
+    "intercept": -15.913230438834624,
+    "train_log_mae": 1.181709631838618
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "gray",
+      false,
+      true,
+      255
+    ],
+    "slope": -0.1279892925703172,
+    "intercept": -12.105865473995449,
+    "train_log_mae": 1.1674001412555328
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "gray",
+      true,
+      false,
+      1
+    ],
+    "slope": 1.995245737444888,
+    "intercept": -1.2044379910198972,
+    "train_log_mae": 0.524799728815246
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "gray",
+      true,
+      false,
+      255
+    ],
+    "slope": 0.1014394054277684,
+    "intercept": -9.056799827452382,
+    "train_log_mae": 1.3625804561754875
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "gray",
+      true,
+      true,
+      1
+    ],
+    "slope": -1.2600571199722097,
+    "intercept": -16.563868867186304,
+    "train_log_mae": 1.1614426194331315
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "gray",
+      true,
+      true,
+      255
+    ],
+    "slope": -0.1195195113720461,
+    "intercept": -11.93870139362163,
+    "train_log_mae": 1.1937531442862845
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "binary",
+      false,
+      false,
+      1
+    ],
+    "slope": 2.342799565002516,
+    "intercept": 0.2802249730489103,
+    "train_log_mae": 0.1326525040160356
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "binary",
+      false,
+      false,
+      255
+    ],
+    "slope": 0.13346359204413183,
+    "intercept": -8.764819346328514,
+    "train_log_mae": 1.303087637604052
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "binary",
+      false,
+      true,
+      1
+    ],
+    "slope": -1.1474793959409957,
+    "intercept": -15.918760881169035,
+    "train_log_mae": 1.181203462917748
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "binary",
+      false,
+      true,
+      255
+    ],
+    "slope": -0.12653056355378603,
+    "intercept": -12.087612402611773,
+    "train_log_mae": 1.164032998689355
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "binary",
+      true,
+      false,
+      1
+    ],
+    "slope": 1.9957554777636632,
+    "intercept": -1.203354767522757,
+    "train_log_mae": 0.524466674023731
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "binary",
+      true,
+      false,
+      255
+    ],
+    "slope": 0.09910793060475692,
+    "intercept": -9.070421955541827,
+    "train_log_mae": 1.3650787515824783
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "binary",
+      true,
+      true,
+      1
+    ],
+    "slope": -1.2603347676091385,
+    "intercept": -16.56470522637795,
+    "train_log_mae": 1.1611861433595152
+  },
+  {
+    "model": "VGG19_Perm",
+    "config": [
+      "binary",
+      true,
+      true,
+      255
+    ],
+    "slope": -0.11710561942490687,
+    "intercept": -11.90559350299297,
+    "train_log_mae": 1.1995105987458516
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "gray",
+      false,
+      false,
+      1
+    ],
+    "slope": 2.4334697331228132,
+    "intercept": 0.5217813871755207,
+    "train_log_mae": 0.17491788743462391
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "gray",
+      false,
+      false,
+      255
+    ],
+    "slope": 0.07259827908462561,
+    "intercept": -7.190884542254719,
+    "train_log_mae": 0.7676261681641771
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "gray",
+      false,
+      true,
+      1
+    ],
+    "slope": -1.3456268900347408,
+    "intercept": -16.782371545267264,
+    "train_log_mae": 1.1473445574513546
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "gray",
+      false,
+      true,
+      255
+    ],
+    "slope": -0.03184841495602862,
+    "intercept": -12.649015731222534,
+    "train_log_mae": 1.1186416432155637
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "gray",
+      true,
+      false,
+      1
+    ],
+    "slope": 2.157840762579054,
+    "intercept": -0.6319317028242746,
+    "train_log_mae": 0.5079131898739576
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "gray",
+      true,
+      false,
+      255
+    ],
+    "slope": 0.05627326769825952,
+    "intercept": -7.7424686916393926,
+    "train_log_mae": 1.0119726873313455
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "gray",
+      true,
+      true,
+      1
+    ],
+    "slope": -1.4517499913188137,
+    "intercept": -17.398920401308906,
+    "train_log_mae": 1.1283566779411442
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "gray",
+      true,
+      true,
+      255
+    ],
+    "slope": -0.03323193908618047,
+    "intercept": -12.852331596166003,
+    "train_log_mae": 1.1081206099335148
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "binary",
+      false,
+      false,
+      1
+    ],
+    "slope": 2.4353554910231594,
+    "intercept": 0.5181984959292681,
+    "train_log_mae": 0.17474331981377714
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "binary",
+      false,
+      false,
+      255
+    ],
+    "slope": 0.07214960796598995,
+    "intercept": -7.196140792094454,
+    "train_log_mae": 0.7700235842442512
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "binary",
+      false,
+      true,
+      1
+    ],
+    "slope": -1.343740340349719,
+    "intercept": -16.76545612282487,
+    "train_log_mae": 1.1463406238050353
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "binary",
+      false,
+      true,
+      255
+    ],
+    "slope": -0.031630591789998365,
+    "intercept": -12.639576117461937,
+    "train_log_mae": 1.1188391498017671
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "binary",
+      true,
+      false,
+      1
+    ],
+    "slope": 2.157708218772404,
+    "intercept": -0.6432942093729549,
+    "train_log_mae": 0.5086386558670865
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "binary",
+      true,
+      false,
+      255
+    ],
+    "slope": 0.05579451797179428,
+    "intercept": -7.752099777795315,
+    "train_log_mae": 1.019042502274908
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "binary",
+      true,
+      true,
+      1
+    ],
+    "slope": -1.447707479031487,
+    "intercept": -17.37179249029103,
+    "train_log_mae": 1.126950041797098
+  },
+  {
+    "model": "ResNet34_Perm",
+    "config": [
+      "binary",
+      true,
+      true,
+      255
+    ],
+    "slope": -0.03293156018737484,
+    "intercept": -12.837808321095055,
+    "train_log_mae": 1.1092989617666824
+  }
+]
