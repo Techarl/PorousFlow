@@ -43,19 +43,36 @@ def items(kind):
                 and not (previously / "result.json").exists()
             ):
                 raise ValueError("Missing second-resolution worker " + row["id"])
-        return sorted(p for p in (OUT / "refine4").rglob("*") if p.is_file())
+        return sorted(
+            p
+            for name in ("refine4", "queue_yields")
+            for p in (OUT / name).rglob("*")
+            if p.is_file()
+        )
     if kind == "reference_mesh":
         if not (ROOT / "reports/g7_training_mesh_sensitivity.json").is_file():
             raise ValueError("Complete the supplementary study first")
-        return sorted(p for p in (OUT / "train_mesh").rglob("*") if p.is_file())
+        return sorted(
+            p
+            for p in (OUT / "train_mesh").rglob("*")
+            if p.is_file() and p.parent.name in ("x4-nominal", "x8-nominal")
+        )
     baseline = production_rows(ROOT / "data/metadata/g7_split.json")
-    if kind == "reference_extension":
-        old = {r["id"] for r in baseline}
+    if kind in ("reference_extension_024", "reference_extension_100"):
+        n = kind.rsplit("_", 1)[1]
+        prior = (
+            baseline
+            if n == "024"
+            else production_rows(ROOT / "data/metadata/g7_split_expanded_024.json")
+        )
+        old = {r["id"] for r in prior}
         rows = [
             r
-            for r in production_rows(ROOT / "data/metadata/g7_split_expanded.json")
+            for r in production_rows(ROOT / f"data/metadata/g7_split_expanded_{n}.json")
             if r["id"] not in old
         ]
+        if len(rows) != (24 if n == "024" else 76):
+            raise ValueError("Incomplete or repeated expansion tranche")
         sources = []
     else:
         rows = baseline
@@ -222,11 +239,25 @@ if __name__ == "__main__":
     parser.add_argument("action", choices=("pack", "restore"))
     flags = parser.add_mutually_exclusive_group()
     flags.add_argument("--extension", action="store_true")
+    flags.add_argument("--extension-stage", choices=("024", "100"))
     flags.add_argument("--mesh", action="store_true")
     flags.add_argument("--refined", action="store_true")
     flags.add_argument("--adaptive", action="store_true")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
+    if args.extension or args.extension_stage:
+        if args.extension_stage:
+            tranches = [args.extension_stage]
+        else:
+            active = read(ROOT / "data/metadata/g7_split_expanded.json")["number_extra"]
+            tranches = ["024"] if active == 24 else ["024", "100"]
+        for tranche in tranches:
+            kind = "reference_extension_" + tranche
+            if args.action == "pack":
+                pack(kind)
+            else:
+                restore(kind, args.root)
+        raise SystemExit(0)
     stage = (
         "reference_adaptive"
         if args.adaptive
@@ -234,8 +265,6 @@ if __name__ == "__main__":
         if args.refined
         else "reference_mesh"
         if args.mesh
-        else "reference_extension"
-        if args.extension
         else "reference"
     )
     if args.action == "pack":

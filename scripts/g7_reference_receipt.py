@@ -12,15 +12,25 @@ from g7_reference_check import checked
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--expanded", action="store_true")
+    parser.add_argument("--extension-stage", choices=("024", "100"))
     parser.add_argument("--development", action="store_true")
     args = parser.parse_args()
-    if not args.development and not (ROOT / 'reports/g7_models/native/selection.json').is_file():
-        parser.error('Primary model selection seal required before publishing locked outcomes')
-    rows = production_rows(
-        ROOT
-        / "data/metadata"
-        / ("g7_split_expanded.json" if args.expanded else "g7_split.json")
+    if (
+        not args.development
+        and not (ROOT / "reports/g7_models/native/selection.json").is_file()
+    ):
+        parser.error(
+            "Primary model selection seal required before publishing locked outcomes"
+        )
+    meta = ROOT / "data/metadata"
+    split = (
+        meta / f"g7_split_expanded_{args.extension_stage}.json"
+        if args.extension_stage
+        else meta / "g7_split_expanded.json"
+        if args.expanded
+        else meta / "g7_split.json"
     )
+    rows = production_rows(split)
     if args.development:
         rows = [r for r in rows if r["split"] in ("train", "dev")]
     assert len(rows) == len({r["id"] for r in rows})
@@ -119,7 +129,12 @@ def main():
     )
     name = "g7_reference_development" if args.development else "g7_reference_dataset"
     file = ROOT / "reports" / (name + ("_expanded" if args.expanded else "") + ".json")
-    save(file, out)
+    out["split_sha256_lf"] = mac.digest_text(split)
+    if args.extension_stage or args.expanded:
+        active = read(split)["number_extra"]
+        save(ROOT / "reports" / f"{name}_expanded_{active:03d}.json", out)
+    if not args.extension_stage:
+        save(file, out)
     print({k: v for k, v in out.items() if k not in ("cases", "code")})
 
 

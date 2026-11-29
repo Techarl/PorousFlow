@@ -1,0 +1,52 @@
+{
+  "purpose": "Controlled secondary queue drain before any underlying physical calculation during the new-group training trigger. Both original x4 jobs are subsequently eligible for normal execution. Reserve these startup/wait figures as real process overhead.",
+  "entries": [
+    {
+      "job": {
+        "id": "adam-rspm2-00179",
+        "mask_path": "artifacts/g7/geometry/native/adam-rspm2-00179.npy",
+        "mask_sha256": "d461379404ead9f9dbadcdbb1995065a4c01659708baa820ebbcd05cd39215d9",
+        "factor": 4,
+        "U": 1e-06,
+        "restart": false
+      },
+      "parked": {
+        "pid": 12488,
+        "scheduler_pid": 8320,
+        "before_numerical_solve": true,
+        "time": 1795936262.4273186
+      },
+      "accounting": {
+        "process_wall_s": 16.7931326,
+        "reason": "Pre-empted secondary queue ahead of a newly triggered training tranche before numerical kernels started",
+        "status": "queued_before_solve",
+        "scheduler_requested_utc": "2026-11-29T07:11:15.5031305Z"
+      },
+      "archive_subdirectory": "queue_yields/6f03938258e2474b8bf20c7ba1b114f4"
+    },
+    {
+      "job": {
+        "id": "adam-qsgs5-00214",
+        "mask_path": "artifacts/g7/geometry/native/adam-qsgs5-00214.npy",
+        "mask_sha256": "7b5f3c0b8f04b163e60fc4e684639bc58b317a8eff2244add4583ae86f2b4577",
+        "factor": 4,
+        "U": 1e-06,
+        "restart": false
+      },
+      "parked": {
+        "pid": 34064,
+        "scheduler_pid": 8320,
+        "before_numerical_solve": true,
+        "time": 1795936262.4273186
+      },
+      "accounting": {
+        "process_wall_s": 16.8399355,
+        "reason": "Pre-empted secondary queue ahead of a newly triggered training tranche before numerical kernels started",
+        "status": "queued_before_solve",
+        "scheduler_requested_utc": "2026-11-29T07:11:15.5031305Z"
+      },
+      "archive_subdirectory": "queue_yields/f9dd047f49514f6dbdf177b540d3577a"
+    }
+  ],
+  "total_s": 33.6330681
+}

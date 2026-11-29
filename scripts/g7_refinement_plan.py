@@ -10,11 +10,11 @@ from g7_refinement_receipt import folder_for, one
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--scope", choices=("fit", "locked"), required=True)
+    p.add_argument("--scope", choices=("fit", "locked", "all"), required=True)
     p.add_argument("--expanded", action="store_true")
     args = p.parse_args()
     if (
-        args.scope == "locked"
+        args.scope != "fit"
         and not (ROOT / "reports/g7_models/native/selection.json").exists()
     ):
         raise ValueError(
@@ -28,7 +28,8 @@ def main():
     rows = [
         r
         for r in production_rows(split)
-        if (r["split"] in ("train", "dev")) == (args.scope == "fit")
+        if args.scope == "all"
+        or (r["split"] in ("train", "dev")) == (args.scope == "fit")
     ]
     chosen = defaultdict(list)
     for row in rows:

@@ -6,7 +6,7 @@ import os
 import subprocess
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 from uuid import uuid4
 
@@ -83,13 +83,26 @@ def task(row, factor, mode, drive=1.0, restart=False):
 def production_rows(path):
     primary = ROOT / "data/metadata/g7_split.json"
     expanded = ROOT / "data/metadata/g7_split_expanded.json"
-    if path.resolve() not in (primary.resolve(), expanded.resolve()):
+    stages = [expanded.with_name(f"g7_split_expanded_{n:03d}.json") for n in (24, 100)]
+    if path.resolve() not in {q.resolve() for q in [primary, expanded, *stages]}:
         raise ValueError("Frozen base or activated expanded allocation required")
     split = read(path)
     rows = split["rows"]
     if len({r["id"] for r in rows}) != len(rows):
         raise ValueError("Repeated enrollment")
-    if path.resolve() == expanded.resolve():
+    if path.resolve() != primary.resolve():
+        stage = expanded.with_name(
+            f"g7_split_expanded_{split['number_extra']:03d}.json"
+        )
+        if (
+            stage not in stages
+            or read(stage) != split
+            or (
+                path.resolve() != expanded.resolve()
+                and path.resolve() != stage.resolve()
+            )
+        ):
+            raise ValueError("Expansion alias and immutable profile differ")
         base = {r["id"]: r for r in read(primary)["rows"]}
         extras = [r for r in rows if r["id"] not in base]
         if {r["id"] for r in rows if r["id"] in base} != set(base) or not extras:
@@ -108,7 +121,7 @@ def production_rows(path):
     return sorted(rows, key=lambda r: 0 if r["split"] in ("train", "dev") else 1)
 
 
-def execute(item):
+def execute(item, cap=None):
     dest, j = item
     if (dest / "result.json").exists():
         d = read(dest / "result.json")
@@ -147,7 +160,7 @@ def execute(item):
                 env=env,
                 stdout=log,
                 stderr=subprocess.STDOUT,
-                timeout=CAP,
+                timeout=CAP if cap is None else cap,
                 check=False,
             )
         result = (
@@ -265,7 +278,7 @@ def main():
         registry = Path(args.path).resolve()
         if registry not in [
             ROOT / "data/metadata" / ("g7_refine8_" + scope + ext + ".json")
-            for scope in ("fit", "locked")
+            for scope in ("fit", "locked", "all")
             for ext in ("", "_expanded")
         ]:
             raise ValueError("Unregistered adaptive x8 allocation")
@@ -331,6 +344,68 @@ def main():
         FileLock(str(OUT / "queue.lock"), timeout=0),
         ThreadPoolExecutor(max_workers=args.jobs) as pool,
     ):
+        if args.mode in ("labels", "refine4"):
+            # Two width-limited CPU lanes. Keep each lane occupied if the other
+            # is still factoring a high-porosity case. Reserve cap per live job.
+            active = {}
+            completed = sum(
+                read(path)["process_wall_s"] for path in OUT.rglob("result.json")
+            )
+            pending = list(jobs)
+            latest_extra = 0
+            while pending:
+                # A development-triggered training tranche takes priority over
+                # secondary mesh runs. Previous jobs finish in their original lanes.
+                alias = ROOT / "data/metadata/g7_split_expanded.json"
+                if args.mode == "refine4" and alias.is_file():
+                    expanded = read(alias)
+                    if expanded["number_extra"] > latest_extra:
+                        latest_extra = expanded["number_extra"]
+                        stage = alias.with_name(
+                            f"g7_split_expanded_{latest_extra:03d}.json"
+                        )
+                        extra_jobs = [
+                            task(r, 2, "labels")
+                            for r in production_rows(stage)
+                            if r["split"] == "train"
+                            and not (OUT / "labels" / r["id"] / "result.json").is_file()
+                        ]
+                        if extra_jobs:
+                            qualified = read(
+                                ROOT / "reports/g7_reference_qualification.json"
+                            )
+                            if (
+                                not qualified["qualified"]
+                                or qualified["production_factor"] != 2
+                                or qualified["code"] != identity()
+                            ):
+                                raise ValueError(
+                                    "Training expansion needs a qualified reference"
+                                )
+                            print(
+                                f"Prioritizing {len(extra_jobs)} newly activated primary training jobs",
+                                flush=True,
+                            )
+                            pending = extra_jobs + pending
+                item = pending.pop(0)
+                if (item[0] / "result.json").exists():
+                    execute(item)
+                    continue
+                if len(active) == args.jobs:
+                    finished, _ = wait(active, return_when=FIRST_COMPLETED)
+                    for future in finished:
+                        destination = active.pop(future)
+                        future.result()
+                        completed += read(destination / "result.json")["process_wall_s"]
+                if completed + (len(active) + 1) * CAP > 24 * 3600 - 3969.592:
+                    raise ValueError(
+                        "Reserved production time exceeds cumulative allowance"
+                    )
+                cap = min(360, CAP) if item[1]["factor"] == 2 else CAP
+                active[pool.submit(execute, item, cap)] = item[0]
+            for future in active:
+                future.result()
+            return
         remaining = list(jobs)
         while remaining:
             batch = remaining[: args.jobs]
@@ -375,6 +450,24 @@ def main():
                 if sum(map(estimate, batch)) > allowed:
                     batch = batch[:1]
                 if estimate(batch[0]) > allowed:
+                    if args.mode == "refine8":
+                        # A reservation rejection has no worker runtime. Keep remaining
+                        # independently feasible strata in the queue and permit a later retry.
+                        blocked = OUT / "refine8_reservations"
+                        blocked.mkdir(exist_ok=True)
+                        rec = {
+                            "state": "insufficient_reserved_ram",
+                            "id": batch[0][1]["id"],
+                            "available_B": memory.available,
+                            "worker_estimate_B": estimate(batch[0]),
+                            "reserve_B": 4 * 1024**3,
+                        }
+                        save(blocked / (batch[0][1]["id"] + ".json"), rec)
+                        print(
+                            batch[0][1]["id"], "memory reservation deferred", flush=True
+                        )
+                        del remaining[0]
+                        continue
                     raise MemoryError(
                         f"Per-job reservation {estimate(batch[0])} exceeds accessible limit {allowed}, next id {batch[0][1]['id']}"
                     )
@@ -385,11 +478,16 @@ def main():
                 for q, s in times.items()
                 if q.relative_to(OUT).parts[0] not in ("labels", "refine4")
             )
-            if sum(times.values()) + reserved > 24 * 3600 - 3969.592 or (
-                args.mode not in ("labels", "refine4")
-                and feasible + reserved > 6 * 3600 - 177.501
-            ):
-                raise ValueError("Reserved time exceeds cumulative allowance")
+            available_s = min(
+                24 * 3600 - 3969.592 - sum(times.values()),
+                6 * 3600 - 177.501 - feasible,
+            )
+            if reserved > available_s:
+                batch = batch[:1]
+                if sum(not q[0].exists() for q in batch) * CAP > available_s:
+                    raise ValueError(
+                        f"Remaining allowance {available_s:.1f}s below next worker reservation {CAP}s; queue checkpoint retained"
+                    )
             list(pool.map(execute, batch))
             del remaining[: len(batch)]
 
