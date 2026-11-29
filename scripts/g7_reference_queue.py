@@ -298,7 +298,8 @@ def main():
             raise ValueError("Adaptive x8 requires an intact, registered scope")
         registry = Path(args.path).resolve()
         if registry not in [
-            ROOT / "data/metadata" / ("g7_refine8_" + scope + ext + ".json")
+            folder / ("g7_refine8_" + scope + ext + ".json")
+            for folder in (ROOT / "data/metadata", OUT / "embargo")
             for scope in ("fit", "locked", "all")
             for ext in ("", "_expanded")
         ]:

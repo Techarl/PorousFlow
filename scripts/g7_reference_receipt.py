@@ -17,11 +17,9 @@ def main():
     args = parser.parse_args()
     if (
         not args.development
-        and not (ROOT / "reports/g7_models/native/selection.json").is_file()
+        and not (ROOT / "reports/g7_confirmation_lock.json").is_file()
     ):
-        parser.error(
-            "Primary model selection seal required before publishing locked outcomes"
-        )
+        parser.error("Confirmation lock required before publishing locked outcomes")
     meta = ROOT / "data/metadata"
     split = (
         meta / f"g7_split_expanded_{args.extension_stage}.json"

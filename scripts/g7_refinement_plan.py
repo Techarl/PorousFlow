@@ -13,13 +13,6 @@ def main():
     p.add_argument("--scope", choices=("fit", "locked", "all"), required=True)
     p.add_argument("--expanded", action="store_true")
     args = p.parse_args()
-    if (
-        args.scope != "fit"
-        and not (ROOT / "reports/g7_models/native/selection.json").exists()
-    ):
-        raise ValueError(
-            "Primary model seal required to expose locked refined pressure numbers"
-        )
     split = (
         ROOT
         / "data/metadata"
@@ -82,6 +75,24 @@ def main():
             + ".json"
         )
     )
+    # Before confirmation the solver may reserve physics-only work in private
+    # runtime storage. Do not disclose affected evaluation IDs to researchers.
+    if args.scope != "fit":
+        embargo = OUT / "embargo" / path.name
+        embargo.parent.mkdir(exist_ok=True, parents=True)
+        if embargo.is_file() and read(embargo) != doc:
+            raise ValueError("Frozen private enrollment changed")
+        if not embargo.is_file():
+            save(embargo, doc)
+        if not (ROOT / "reports/g7_confirmation_lock.json").is_file():
+            print(
+                "Embargoed adaptive scope prepared. Estimated worker s (median/max scaling)",
+                doc["estimated_total_s_from_median_ratio"],
+                doc["estimated_total_s_from_max_ratio"],
+                "max single worker reserved bytes",
+                doc["max_single_worker_RSS_reservation_B"],
+            )
+            return
     if path.exists():
         if read(path) != doc:
             raise ValueError("Earlier frozen enrollment differs")

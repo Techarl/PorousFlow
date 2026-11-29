@@ -136,10 +136,8 @@ def main():
         rows = [r for r in rows if r["id"] in ids]
     elif args.scope == "fit":
         rows = [r for r in rows if r["split"] in ("train", "dev")]
-    elif not (ROOT / "reports/g7_models/native/selection.json").is_file():
-        raise ValueError(
-            "Sealed primary model selection required for locked numeric outputs"
-        )
+    elif not (ROOT / "reports/g7_confirmation_lock.json").is_file():
+        raise ValueError("Sealed confirmation lock required for locked numeric outputs")
     results = [one(r, expected) for r in rows]
     if args.scope.startswith("extremes"):
         for item in results:

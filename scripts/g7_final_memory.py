@@ -15,6 +15,8 @@ def main():
     p.add_argument("--after-adaptive", action="store_true", required=True)
     p.parse_args()
     allocation = ROOT / "data/metadata/g7_refine8_all_expanded.json"
+    if not allocation.is_file():
+        allocation = OUT / "embargo" / allocation.name
     if not allocation.exists():
         raise ValueError("Complete and register secondary x8 enrollment first")
     if any((OUT / "work").iterdir()):

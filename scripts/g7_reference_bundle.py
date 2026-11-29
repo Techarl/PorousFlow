@@ -20,6 +20,13 @@ def digest(data):
 
 
 def items(kind):
+    if (
+        kind in ("reference_refined", "reference_adaptive")
+        and not (ROOT / "reports/g7_confirmation_lock.json").is_file()
+    ):
+        raise ValueError(
+            "Finalize the confirmation lock before distributing locked companion outputs"
+        )
     if kind == "reference_adaptive":
         receipt = ROOT / "reports/g7_reference_refined_all_expanded.json"
         if not receipt.is_file():

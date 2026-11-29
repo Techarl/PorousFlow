@@ -69,9 +69,9 @@ def main():
     rows = raw["rows"]
     if (
         args.scope == "all"
-        and not (ROOT / "reports/g7_models/native/selection.json").is_file()
+        and not (ROOT / "reports/g7_confirmation_lock.json").is_file()
     ):
-        raise ValueError("Publish locked data only after primary model selection seal")
+        raise ValueError("Publish locked data only after the confirmation lock")
     if args.scope == "fit" and any(r["split"] not in ("train", "dev") for r in rows):
         raise ValueError("Development summary cannot include evaluation rows")
     summary = {
