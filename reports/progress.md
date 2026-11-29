@@ -63,3 +63,7 @@ From the original checkout, the completed local artifacts can be audited with `p
 ## Sprint 4 external pilot
 
 Six frozen models completed both the 100-row official Smooth evaluation and predictions for 16 registered geometries from two external parents. Compact seeds 43 and 44 completed their predeclared 50 epochs. Two empty reference channels passed. The source ID 26 geometry failed the predeclared IoU and fill-error gates, leaving external flow labels pending. [Sprint 4 summary, commands and costs](sprint4_summary.md) · [Solver evidence](s4_solver_bridge.md)
+
+## Sprint 5A
+
+The bounded public-source recovery found no authenticated Smooth ID 26 native pair. All six frozen models were checked, and spatial diagnostics on the sixteen development geometries are available in the registered workspace. The independent benchmark requires a scientific decision. [Feasibility and commands](sprint5a_feasibility.md)

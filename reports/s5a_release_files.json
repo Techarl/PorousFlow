@@ -1,0 +1,36 @@
+{
+  "1": {
+    "root": [],
+    "2D": [
+      "std_train_2D.h5",
+      "std_validation_2D.h5"
+    ],
+    "DRP": [
+      "std_train_DRP.h5",
+      "std_validation_DRP.h5"
+    ],
+    "Spheres": [
+      "std_train_spheres.h5",
+      "std_validation_spheres.h5"
+    ]
+  },
+  "2": {
+    "root": [],
+    "2D": [
+      "rocks_train.h5",
+      "rocks_validation.h5",
+      "rough_train_2D.h5",
+      "rough_validation_2D.h5",
+      "smooth_train_2D.h5",
+      "smooth_validation_2D.h5"
+    ],
+    "DRP": [
+      "std_train_DRP.h5",
+      "std_validation_DRP.h5"
+    ],
+    "Spheres": [
+      "std_train_spheres.h5",
+      "std_validation_spheres.h5"
+    ]
+  }
+}

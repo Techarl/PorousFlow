@@ -167,6 +167,12 @@ def show():
         space = st.selectbox("Field quantity", choices)
         y = None if label is None else f[label["path"]][selected, 0]
         pred = p["prediction"][selected, 0]
+        if st.checkbox("Inspect negative encoded predictions"):
+            from s5a_diagnostics import range_figure
+
+            inspection = range_figure(f["input/fill"][selected, 0], pred, model)
+            st.pyplot(inspection)
+            plt.close(inspection)
         if space != "Encoded density":
             pred = decode_density(
                 pred, model["source_bounds"], model["target_transform_id"]

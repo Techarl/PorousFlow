@@ -55,3 +55,7 @@ $env:OMP_NUM_THREADS = "1"
 ```
 
 Each completed measurement writes a new timestamped JSON with its numerical pass/fail flag. The literal API failure can be reproduced by running the geometry command with `--mask-mode original`. The harness reads the solver setup from the pinned Git object, changing the target selection, measurement instrumentation and declared mask mode. [Harness](../scripts/s4_solver_gate.py)
+
+## Sprint 5A recovery outcome
+
+The full author history contained a three-dimensional test volume, a 3D obstacle callback and an early reader with Boolean fill. The two v1 2D files match the v2 Smooth hashes. The required native ID 26 geometry and density remain missing. No new source trial or external solve was eligible. [Inventory and recovery criteria](../research/source_artifact_recovery.md) · [Feasibility report](sprint5a_feasibility.md)

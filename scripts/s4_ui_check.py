@@ -30,6 +30,12 @@ def check(live_export=False):
             page.button[0].click().run()
         assert not page.exception and not page.error, (page.exception, page.error)
         select("Field quantity").set_value("Lattice gauge pressure").run()
+        next(
+            c
+            for c in page.checkbox
+            if c.label == "Inspect negative encoded predictions"
+        ).check().run()
+        assert not page.exception and not page.error
         if source == "adam_pilot_dataset":
             parent = select("Parent material")
             parent.set_value(parent.options[1]).run()
