@@ -1,0 +1,350 @@
+{
+  "scope": "Isolated CPU and blocked-Python-sockets replay of the native model release, uniformly paired x2/x4 references and original cross-device failure.",
+  "source_commit": "940001face4c2b9809ac79c807b3fcd652ac16f4",
+  "checkout": "C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\repo",
+  "upstream_checkout": "C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\upstream",
+  "upstream_commit": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "geometry_split_sha256": "5d33ab0d6f41ee71c3f6458c275c7b5694db8c9ea56a9923f9b9f496a5e535ae",
+  "source_selection_sha256": "2f98a004c1933ab09c22f96a5f5b0420b75ade20f1c4e3a51e8f4f93ab6a7849",
+  "confirmation_sha256": "dfc08354cf88f94428600d415f11a90b357ef043f7b559a83fcbaeb46d397e71",
+  "runtime": {
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "python_socket_connect_connect_ex_create_connection": "blocked",
+    "new_gpu_forwards": 0,
+    "new_solver_jobs": 0
+  },
+  "fresh_native_package": {
+    "parts": 18,
+    "files": 383,
+    "bytes": 697305886
+  },
+  "actions": [
+    {
+      "command": "g7_model_bundle.py restore native",
+      "elapsed_seconds": 19.93457009998383,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_verify_strict.py --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\verify_strict.json",
+      "elapsed_seconds": 136.86316540002008,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_verify_mesh_models.py --verify-dev-trigger --refined reports/g7_reference_refined_fit_expanded.json --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\verify_refined_dev_clean.json",
+      "elapsed_seconds": 3.503615499997977,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_verify_training.py --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\verify_training.json",
+      "elapsed_seconds": 9.099053500016453,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_verify_metrics.py --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\verify_metrics.json",
+      "elapsed_seconds": 69.83889509999426,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_verify_statistics.py native --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\verify_statistics_native.json",
+      "elapsed_seconds": 34.570702099998016,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_verify_cpu.py --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\verify_cpu.json",
+      "elapsed_seconds": 194.51447710001958,
+      "exit_code": 1
+    },
+    {
+      "command": "g7_device_effects.py",
+      "elapsed_seconds": 51.6942511999805,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_compare_tables.py reports/g7_device_impact --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\device_impact_comparison.json",
+      "elapsed_seconds": 1.7623796999978367,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_verify_mesh_models.py --refined reports/g7_reference_refined_all_expanded.json --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\verify_mesh_models.json",
+      "elapsed_seconds": 36.11686470001587,
+      "exit_code": 0
+    }
+  ],
+  "uniform_mesh_receipt_portability_test": {
+    "failure_commit": "8f28891b14f816f06e1080402df9d6a3986e7de3",
+    "failed_run": [
+      {
+        "command": "g7_reference_bundle.py restore --refined",
+        "elapsed_seconds": 7.505889699998079,
+        "exit_code": 0
+      },
+      {
+        "command": "g7_reference_bundle.py restore --refined-extension 024",
+        "elapsed_seconds": 1.9953342000080738,
+        "exit_code": 0
+      },
+      {
+        "command": "g7_refinement_receipt.py all --expanded",
+        "elapsed_seconds": 19.1700127000222,
+        "exit_code": 1
+      }
+    ],
+    "only_different_values": "73 float64 common-core relative L2 reductions",
+    "largest_abs_difference": 9.71445146547012e-17,
+    "corrected_commit": "34e9cd6e4e874a87c2e23c0475fee86f3dc1017b",
+    "successful_retry": [
+      {
+        "command": "g7_reference_bundle.py restore --refined",
+        "elapsed_seconds": 5.253690599987749,
+        "exit_code": 0
+      },
+      {
+        "command": "g7_reference_bundle.py restore --refined-extension 024",
+        "elapsed_seconds": 2.0622497999866027,
+        "exit_code": 0
+      },
+      {
+        "command": "g7_refinement_receipt.py all --expanded",
+        "elapsed_seconds": 4.715628800011473,
+        "exit_code": 0
+      },
+      {
+        "command": "g7_verify_mesh_models.py --fit-only --refined reports/g7_reference_refined_fit_expanded.json --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\uniform_fit_clean.json",
+        "elapsed_seconds": 3.274617399991257,
+        "exit_code": 0
+      }
+    ]
+  },
+  "fit": {
+    "training_only_pressure_files_read": 111,
+    "distinct_fits_checked": 30,
+    "registered_data_size_decisions": [
+      {
+        "curve": "base_curve.json",
+        "sizes": [
+          26,
+          58,
+          90
+        ],
+        "qualified_draws": 4926,
+        "last_two_balanced_ratio": 0.621882818696824,
+        "last_two_absolute_ratio": 1.0446504652681678,
+        "meets_predeclared_expansion_condition": true
+      },
+      {
+        "curve": "expanded_curve_111.json",
+        "sizes": [
+          26,
+          58,
+          90,
+          111
+        ],
+        "qualified_draws": 4926,
+        "last_two_balanced_ratio": 1.0676950611621254,
+        "last_two_absolute_ratio": 0.9717099712467442,
+        "meets_predeclared_expansion_condition": false
+      }
+    ],
+    "across_seed_data_size_replication": {
+      "per_case_rows": 264,
+      "seed_by_size_scores": 12,
+      "seed_averaged_intervals": 6
+    },
+    "initializations_rebuilt_from_seed_and_recipe": 18,
+    "updates": 3200,
+    "max_relative_difference_reconstructed_training_scale": 1.2101328217273277e-07
+  },
+  "matched_refit_decision": {
+    "scope": "Three primary recipes on the presealed development exports",
+    "paired_development_geometries": 21,
+    "member_geometry_fields": 189,
+    "fraction_over_mesh_gate": 0.23255813953488372,
+    "max_absolute_endpoint_fraction_shift": 0.0984721488792597,
+    "distance_to_relative_shift_trigger": 0.0015278511207403034,
+    "qualifying_reversals": [],
+    "matched_target_refit_trigger": false
+  },
+  "independent_numpy_metrics": {
+    "selected": 18,
+    "cases": 210,
+    "rows": 4830,
+    "per_geometry_outputs": 23,
+    "diagnostic_hybrid_rows": 5670,
+    "diagnostic_hybrid_rows_by_recipe": {
+      "fill_drop": 1890,
+      "sdf_drop": 1890,
+      "fill_mixed": 1890
+    },
+    "diagnostic_hybrid_values_verified": 130410,
+    "ensemble_rows": 1260,
+    "ensemble_values_verified": 31500,
+    "values_verified": 111090,
+    "primary_paired_rows_verified": 112,
+    "zero_relative_core_error": 1.0,
+    "root_scope": "Native reference on the sealed split only"
+  },
+  "independent_bootstrap_and_risk": {
+    "alternative_events": 504,
+    "alternative_coverage": 2016,
+    "primary_events": 168,
+    "primary_coverage": 2016,
+    "domain": "native",
+    "train_only_drop_floor": 1.724060908260686e-06,
+    "paired_baseline_skill_rows": 1440,
+    "group_bootstrap_draws": 5000,
+    "group_bootstrap_seed": 6101
+  },
+  "uniform_reference": {
+    "finest_supported_levels": {
+      "4": 171
+    },
+    "finest_supported_cases": 171,
+    "verified_finest_member_values": 21546,
+    "verified_finest_paired_intervals": 112,
+    "prediction_selection_sha256": "2f98a004c1933ab09c22f96a5f5b0420b75ade20f1c4e3a51e8f4f93ab6a7849",
+    "refinement_receipt_sha256_lf": "eb5c215369db89cf599a197bc13d27c5a9194c9cad17300a095cccf823c5c109",
+    "registered_cases": 230,
+    "paired_passing_cases": 206,
+    "sealed_prediction_files_hashed": 126,
+    "identical_prediction_arrays_scored_twice": 3708,
+    "paired_member_mesh_rows": 7416,
+    "per_geometry_metric_values": 51912,
+    "max_abs_difference": {
+      "core_rmse": 0.0,
+      "core_rel": 0.0,
+      "full_rmse": 0.0,
+      "drop_abs": 0.0,
+      "drop_rel": 0.0,
+      "R_abs": 0.0,
+      "R_rel": 0.0
+    },
+    "verified_primary_paired_intervals": 224
+  },
+  "single_geometry_public_cli": {
+    "dev": {
+      "sample_id": "adam-qsgs4-00263",
+      "geometry_sha256": "fb2a2cd8bd5e7317c69bcec75064e4f74eff8cf1ff3592507079c406e23ecb91",
+      "selection_sha256": "2f98a004c1933ab09c22f96a5f5b0420b75ade20f1c4e3a51e8f4f93ab6a7849",
+      "id_mask_entry_identity": {
+        "recipe": "fill_drop",
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "same_array_fields": 16,
+        "all_values_bitwise_equal": true,
+        "additional_cli_seconds": 11.731683300022269
+      },
+      "disconnected_rejected": true,
+      "recipes_sampled": 6,
+      "member_fields_above_original_threshold": 18
+    },
+    "test_id": {
+      "sample_id": "adam-rspm2-00226",
+      "geometry_sha256": "073ea16e9de71a9f7a3e2426e063fc46e36e8233f2475134c843577f01d6bd6b",
+      "selection_sha256": "2f98a004c1933ab09c22f96a5f5b0420b75ade20f1c4e3a51e8f4f93ab6a7849",
+      "id_mask_entry_identity": {
+        "recipe": "fill_drop",
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "same_array_fields": 16,
+        "all_values_bitwise_equal": true,
+        "additional_cli_seconds": 11.04823449999094
+      },
+      "disconnected_rejected": true,
+      "recipes_sampled": 6,
+      "member_fields_above_original_threshold": 18
+    }
+  },
+  "original_cross_backend_failure": {
+    "field_values_compared": 49029120,
+    "cases_across_members": 2394,
+    "max_relative_field_tolerance": 0.0001,
+    "cases_exceeding_tolerance": 2369,
+    "median_p95_max_field_peak_ratio": [
+      0.0005903986223855522,
+      0.0017569323352190996,
+      0.003758797720433696
+    ],
+    "median_p95_max_drop_difference_over_floored_reference": [
+      9.2963672905429e-05,
+      0.0018511118902366686,
+      0.012102388272786917
+    ],
+    "reference_drop_floor": 1.724060908260686e-06
+  },
+  "original_contrast_audit": {
+    "case_and_score_tables_against_git": {
+      "source_commit": "940001face4c2b9809ac79c807b3fcd652ac16f4",
+      "rows": 1922,
+      "exact_tables": 2,
+      "cells": 28798,
+      "differing_numeric_cells": 0
+    },
+    "cases": 210,
+    "member_cases": 1890,
+    "paired_endpoints": 32,
+    "paired_mean_direction_changes": 0,
+    "paired_seed_direction_changes": 0,
+    "registered_favorable_decision_changes": 0,
+    "predicted_drop_sign_changes": 0
+  },
+  "strict_cuda_followup_independent_cpu": {
+    "source_confirmation_sha256": "dfc08354cf88f94428600d415f11a90b357ef043f7b559a83fcbaeb46d397e71",
+    "threshold": 0.0001,
+    "raw_gpu_probe_comparisons": 360,
+    "verified_cohort_comparisons": 7560,
+    "recomputed_columns_per_comparison": 7,
+    "cohort": {
+      "cpu1 vs original": {
+        "member_cases": 2520,
+        "above_threshold": 2459,
+        "median_p95_max_over_reference_peak": [
+          0.0004775524009649506,
+          0.0015374784778320002,
+          0.003759612135655515
+        ],
+        "max_abs_field": 2.0071864128112793e-05,
+        "max_abs_drop": 5.808069265967469e-07,
+        "max_abs_R": 0.01815021645614834,
+        "max_drop_over_floored_truth": 0.017105809801276968
+      },
+      "cpu1 vs strict8": {
+        "member_cases": 2520,
+        "above_threshold": 0,
+        "median_p95_max_over_reference_peak": [
+          8.715569125962339e-07,
+          3.650128463238279e-06,
+          2.2434697926349803e-05
+        ],
+        "max_abs_field": 7.078051567077637e-08,
+        "max_abs_drop": 1.2531490897055297e-09,
+        "max_abs_R": 3.9160909053297804e-05,
+        "max_drop_over_floored_truth": 8.616223113032939e-05
+      },
+      "strict8 vs original": {
+        "member_cases": 2520,
+        "above_threshold": 2459,
+        "median_p95_max_over_reference_peak": [
+          0.00047756556731329503,
+          0.0015383838946525015,
+          0.0037581341228455473
+        ],
+        "max_abs_field": 2.0053237676620483e-05,
+        "max_abs_drop": 5.795537775070414e-07,
+        "max_abs_R": 0.018111055547095044,
+        "max_drop_over_floored_truth": 0.01712955131617065
+      }
+    },
+    "strict_cuda_archives_hashed": 120,
+    "cpu_forward_batch": 1,
+    "fresh_cuda_forwards": 0
+  }
+}
