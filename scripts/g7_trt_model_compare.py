@@ -13,6 +13,10 @@ from threadpoolctl import threadpool_limits
 REF = ROOT / "artifacts/g7_reference"
 TRT = REF / "native_trt"
 CORE = FIX.core
+KINETIC_CONFIG = ROOT / "data/metadata/independent_lbm_v1.json"
+KINETIC_CONFIG_SHA256_LF = (
+    "35613948b5b6a321855c836bece6b557aaec87a68561c7b4c5049554c566b005"
+)
 
 
 @dataclass
@@ -155,14 +159,17 @@ def target(row, height, solver, pending, request, solid):
             for k, v in (("solid", solid), ("active", active)):
                 np.testing.assert_array_equal(raw[k], v.repeat(f, 0).repeat(f, 1))
             rho = raw["rho"]
-            lu = (rho - 1.0) / 3.0
+            params = document(KINETIC_CONFIG)["solver"]
+            if digest(KINETIC_CONFIG, text=True) != KINETIC_CONFIG_SHA256_LF:
+                raise ValueError("Changed original kinetic setup")
+            lu = (rho - params["rho_out"]) / (1 / params["cs2"])
             gauged_lu = np.where(
                 raw["active"], lu - lu[37 * scale : 39 * scale].mean(), 0.0
             )
             np.testing.assert_array_equal(gauged_lu, raw["pressure"])
             pressure = (scale**2 * gauged_lu).reshape(160, f, 128, f).mean((1, 3))
             np.testing.assert_array_equal(pressure, a["pressure"])
-            q = float(raw["face_mass_flux"][-1])
+            q = float(raw["face_mass_flux"][-1]) / params["rho_out"]
             np.testing.assert_array_equal(raw["face_mass_flux"], a["Q_mass_faces"])
             center = np.where(raw["active"], raw["velocity"][:, :, 0], 0.0).sum(1)
             np.testing.assert_array_equal(center, a["Q_center"])
@@ -401,6 +408,7 @@ def compare():
         "member_own_support_rows": len(results),
         "member_paired_rows": len(paired),
         "signed_model_hydraulics": len(geometry),
+        "original_kinetic_configuration_sha256_lf": KINETIC_CONFIG_SHA256_LF,
         "scope": "Five original numerical development controls, reused frozen models; no fits, no solver runs and no external confirmation.",
     }
     (OUT / "evaluation.json").write_text(

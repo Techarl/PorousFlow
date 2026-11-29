@@ -2,23 +2,24 @@
   "protocol_sha256_lf": "8fa64debefc667b26512483b5296b9b941f55fde69829403fc28e57537113950",
   "frozen_predictions_sha256": "e3f320209e473b850dbae4161b8a752d9e7a190f314c23e12e83075e66be8077",
   "scoring_source_sha256_lf": {
-    "g7_trt_model_compare.py": "10d90eec3e31693928f2aa143708f128c17768a27e35f45e3d3b53182dd66b9e",
+    "g7_trt_model_compare.py": "f331b58a75e88dc94e6e256f798cefd13c8d265b40a2c40b823ea249571ea833",
     "g7_trt_model_report.py": "60011f3a2590950bec6128262404e41e9894a5c19b231826aab943e568279825"
   },
   "published_csv_sha256_lf": {
-    "common_support_pairs.csv": "01f97150585a1ab6367cc06f9978891b5697c8168aa8120e1048d4d31b11a6ae",
+    "common_support_pairs.csv": "46fb504f0fc1f492301bf40487aee4191014af4d1e1643de1847aed71470efc8",
     "model_hydraulics.csv": "167a15f7eb42de681ab6865463f5de2f535fe65e3c62d9224d5bc0b7c6eb17fd",
-    "own_support.csv": "524915c33391e72fa2d5d75042cf9a2769390e31bbedcc3a239cdc946f90a4df",
-    "paired_summary.csv": "d91e89550685db6545aa66673e6e30a316c920ff8a26f062a5627eb5cf1b0409",
-    "reference_pairs.csv": "86c56e55361cd166b4ac84fa82cfdfeff6f7a644b64cb98e7a33673b74d22172",
-    "references.csv": "6343751be005459f0e4eb04ca47fa4b244502b99fea9e5911cfa8af60bcb64b0"
+    "own_support.csv": "197e4af1d0e0c7779832339bf1cbd5145cae24cddf7bc8e41ad0bc6e530e634d",
+    "paired_summary.csv": "601d0c292552d9548e2e90576d9160e380285a85d39c25f3525a8be8735f6c32",
+    "reference_pairs.csv": "c1c1cea6c0144fb1c540109d835213c5ded4c9429801e54ab6187c29e9775337",
+    "references.csv": "1e8d7b59f70a12852b18d1a027da00b51cf70dfd4059e81e8b19a92ae606ee98"
   },
   "assigned_controls": 5,
   "registered_reference_slots": 30,
-  "scored_reference_slots": 20,
-  "passing_geometry_reference_pairs": 15,
-  "member_own_support_rows": 220,
-  "member_paired_rows": 165,
+  "scored_reference_slots": 21,
+  "passing_geometry_reference_pairs": 17,
+  "member_own_support_rows": 231,
+  "member_paired_rows": 187,
   "signed_model_hydraulics": 55,
+  "original_kinetic_configuration_sha256_lf": "35613948b5b6a321855c836bece6b557aaec87a68561c7b4c5049554c566b005",
   "scope": "Five original numerical development controls, reused frozen models; no fits, no solver runs and no external confirmation."
 }
