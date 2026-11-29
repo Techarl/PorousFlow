@@ -1,0 +1,95 @@
+{
+  "job_id": "dual-a-native-s42",
+  "worktree": "C:\\PorousFLow\\dual-task",
+  "branch": "research/dual-task-expansion",
+  "created_at": "2026-11-29T18:35:07.597614+08:00",
+  "base_revision": "b88569639bcc311f31ca534a5575792de11c5ec4",
+  "upstream_revision": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "worker_sha256": "23c0b1e7140c7144d98d46f8584e7433adea88cc230a3b32bed3eae886bc2b31",
+  "command": [
+    "python",
+    "-B",
+    "scripts/dual_a_deep_train.py",
+    "--source",
+    "C:/PorousFLow/repo",
+    "--upstream",
+    "C:/PorousFLow/upstream"
+  ],
+  "inputs_sha256": {
+    "reports/dual_a_cpu/manifest.csv": "6a0f8010f6540f88b859dd6ce34227b0c130b6c588825df25fe15dbaf9046935",
+    "scripts/dual_a_deep_train.py": "23c0b1e7140c7144d98d46f8584e7433adea88cc230a3b32bed3eae886bc2b31",
+    "C:\\PorousFLow\\repo\\data\\raw\\rough_train_2D.h5": "b333946d2fcc647667397fa24a0661bc1b590c7c7835faea02ec6463e3051b5e",
+    "C:\\PorousFLow\\repo\\data\\raw\\rough_validation_2D.h5": "90fb5caa35a51b9f553179ff905cbed3ad55d2a6a9b46ddad515c0546775d252",
+    "C:\\PorousFLow\\repo\\data\\raw\\smooth_train_2D.h5": "1f188bb573a73cb1e412d7a6d9af688c867c1470a88a343696a3217eea5667be",
+    "C:\\PorousFLow\\repo\\data\\raw\\smooth_validation_2D.h5": "1f6690d7183ed09f55072f6b9e5933d7a76d27a7c39560818d8027878b9695c0"
+  },
+  "question": "Effect of adding 513 Rough rows to 798 Smooth rows on lattice gauge pressure, and of fractional fill plus SDF and model architecture.",
+  "training": "1,311 rows in the two published training files. Tune two U-Net learning rates on 1,146 inner-training and 165 inner-development rows. Final models use 1,640 optimizer steps each with batch size four and seed 42. All four models evaluated on 100 Smooth + 57 Rough official validation rows; no other label sources.",
+  "inputs": [
+    "data/metadata/mendeley-v2.json",
+    "reports/dual_a_cpu/manifest.csv",
+    "C:/PorousFLow/repo/data/raw/smooth_{train,validation}_2D.h5",
+    "C:/PorousFLow/repo/data/raw/rough_{train,validation}_2D.h5"
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "outputs": [
+    "artifacts/dual_a_deep/dual-a-native-s42/inputs.json",
+    "artifacts/dual_a_deep/dual-a-native-s42/cnn_tuning.json",
+    "artifacts/dual_a_deep/dual-a-native-s42/tuning-0.001.csv",
+    "artifacts/dual_a_deep/dual-a-native-s42/tuning-0.0003.csv",
+    "artifacts/dual_a_deep/dual-a-native-s42/smooth_fill.csv",
+    "artifacts/dual_a_deep/dual-a-native-s42/smooth_fill.pt",
+    "artifacts/dual_a_deep/dual-a-native-s42/smooth_fill.json",
+    "artifacts/dual_a_deep/dual-a-native-s42/combined_fill.csv",
+    "artifacts/dual_a_deep/dual-a-native-s42/combined_fill.pt",
+    "artifacts/dual_a_deep/dual-a-native-s42/combined_fill.json",
+    "artifacts/dual_a_deep/dual-a-native-s42/combined_fill_sdf.csv",
+    "artifacts/dual_a_deep/dual-a-native-s42/combined_fill_sdf.pt",
+    "artifacts/dual_a_deep/dual-a-native-s42/combined_fill_sdf.json",
+    "artifacts/dual_a_deep/dual-a-native-s42/combined_unet.csv",
+    "artifacts/dual_a_deep/dual-a-native-s42/combined_unet.pt",
+    "artifacts/dual_a_deep/dual-a-native-s42/combined_unet.json"
+  ],
+  "estimated_gpu_seconds": 750,
+  "max_gpu_seconds": 1500,
+  "resources": {
+    "peak_host_ram_estimate_GiB": 2.5,
+    "peak_device_memory_estimate_GiB": 3.5,
+    "expected_output_MiB": 12,
+    "downloads_bytes": 0,
+    "reference_solver_processes": 0,
+    "paid_compute": false,
+    "shared_new_goal_gpu_seconds_cap": 10800
+  },
+  "conda_environment": "porousflow",
+  "scheduling": "Primary G7 scheduler only. Respect frozen primary reservations, paused dispatch and global accounting. A submitted request has no authority to resume the scheduler. Record total job time in the existing meter exactly once.",
+  "submitted_scheduler_state": {
+    "as_of": "2026-11-29T18:20:24.819945+08:00",
+    "ledger_as_of": "2026-11-29T17:51:37.019962+08:00",
+    "primary_checkout": "C:\\PorousFLow\\repo",
+    "resource_ledger": "C:\\PorousFLow\\repo\\reports\\g7_resources.json",
+    "total_gpu_h_remaining": 5.606149084501796,
+    "side_gpu_h_remaining": 1.8696187352471882,
+    "primary_reserved_gpu_h_for_already_committed_jobs": 2.9272189866171945,
+    "requests": {
+      "g7plus-residual-s42": "complete",
+      "g7plus-residual-s43": "complete",
+      "g7plus-residual-s44": "complete"
+    },
+    "reservation_basis": "Unspent wall-time reservations for assigned H512 primary solver workers, including ten seconds cleanup per pending allocation.",
+    "solver_policy": "Only the main reference scheduler, 2 lanes. Kinetic controls use existing qualification budget.",
+    "gpu_policy": "Main G7 lock; total includes side GPU time. Dispatch after checking reservations.",
+    "goal_status": "paused",
+    "dispatch_enabled": false,
+    "active_previously_started_reference": "third-adam-qsgs3-00161-h512",
+    "pending_frozen_H512_assignments": 4,
+    "continuation_process_running": false
+  },
+  "receipt_path": "C:\\PorousFLow\\parallel_jobs\\g7_plus\\receipt_dual-a-native-s42.json"
+}
