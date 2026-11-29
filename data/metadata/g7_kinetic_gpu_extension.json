@@ -1,0 +1,25 @@
+{
+  "id": "g7-kinetic-device-extension-v1",
+  "basis": "Prespecified after the small-domain numerical check and before evaluating the terminal native H128 device comparison. CPU narrow QSGS3/00161 H256 completed in 544.8393144 s, 416000 steps. The GPU H128 reference geometry is wide RSPM1/00077.",
+  "source": "Same original CPU kinetic gates, current/previous device populations and exact verified host readout, unchanged source-generation rules and double precision. Primary modeling and previous archives are independent.",
+  "h256": {
+    "id": "adam-qsgs3-00161",
+    "H": 256,
+    "hard_s": 240,
+    "minimum_H128_warm_speedup": 1.1,
+    "forecast": "Use average time per step between first and final monitor on native H128. Treat the difference between inclusive GPU cost and full-step cost as startup and finalization. Before a measured larger-grid rate exists, present constant time/step and 4x (site-proportional) scenarios. Use geometric midpoint 2x as a bounded feasibility trial.",
+    "budget_gate": "Launch only with numerical H128 pass at the original full gates, H128 warm speedup >=1.1, 1.25 times the midpoint H256 forecast <=240 s, and sufficient main reference and GPU reserves. A timeout is a measured failure. No follow-on after failed qualification.",
+    "margin": 1.25,
+    "center_rate_ratio": 2.0,
+    "required_error_ratio": 1e-4,
+    "matched_windows": "Require identical step, gate, streak and boundary-link counts in every archived CPU/GPU monitor. Relative errors on drop, both ports, Mach and density excursion <=1e-4. Absolute differences in normalized temporal changes, transport spread and macroscopic flux imbalance <=1e-4, mass sum divided by active-cell count <=1e-12, and raw one-step link balance differences <=1e-10. Preserve the original kinetic closure and all physics gates. Additionally check full native-resolution active rho-1, pressure, velocity and transported-flux profiles against CPU at relative L2 <=1e-4.",
+    "required_mass_error_per_site": 1e-12
+  },
+  "third": {
+    "minimum_matched_H256_inclusive_speedup": 1.25,
+    "per_job_max_s": 1800,
+    "warning_override": "1800 s is a default reservation warning. The central owner may record a larger bounded duration for a specific assigned geometry using observed matched H256 or later throughput, calendar deadline, total GPU and shared solver/qualification balances. An explicit joint-ledger reservation_warning_override with max_seconds, evidence and budget_review is required above the initial warning.",
+    "allocation": "After all CPU H256 jobs, the central reference owner freezes a joint third-grid assignment using actual qualification, CPU and GPU speed, remaining shared process budgets and the main GPU budget. Prefer common H512 if the full family is fundable on both backends combined; otherwise plan H384. Follow the preregistered geometry priority. An already started CPU pair belongs to CPU. Use only pairs explicitly assigned to GPU with no previous or live CPU solve at that height. At most one nominal reference per pair.",
+    "forecast": "Use actual H256 GPU seconds per step and max H256 startup/finalization overhead measured at both validated heights. Use the maximum of the CPU per-control H256 convergence-window count and the 13-window compulsory gate, then scale steps and per-step time separately by (H/256)^2. Reserve 125 percent before dispatch, recalculate conservatively if a measured third-grid run was slower. Require the slot reservation and a separate explicit dispatch for each eligible pair."
+  }
+}

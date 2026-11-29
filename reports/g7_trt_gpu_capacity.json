@@ -1,0 +1,39 @@
+{
+  "schema": "g7-trt-gpu-capacity-v1",
+  "policy_sha256": "954e37271a8b2023294e5fd37d8393feefc6f8956495675b8846aa6446bbd141",
+  "CPU_H256": {
+    "last_step": 416000,
+    "wall_s": 544.8393143999856,
+    "seconds_per_step": 0.0012904318661458092,
+    "overhead_s": 8.019658083328977,
+    "timing_sha256": "5a1ca4ce734c0c731cb6a4fcf3d2228cbc9b0fc781c057ba846a1ef28cfeaf5d",
+    "result_sha256": "f563633ae8715387f31a3239f11a0c95074fe9d56e1e0c2c7cf050b130650e77"
+  },
+  "H256_eligible": true,
+  "third_eligible": false,
+  "offers": [],
+  "GPU_H128": {
+    "last_step": 104000,
+    "wall_s": 55.34406352043152,
+    "seconds_per_step": 0.00014502911458324282,
+    "overhead_s": 40.26103560377427,
+    "timing_sha256": "7ee13e88ac2769fc054118dc59ce0ac4fd79f6178d7d26c04eca35dc69e94391",
+    "result_sha256": "6b775d5757afaf482291148b5a4df80e8c8fea4616939c0b5ca5e5d1691b44c4"
+  },
+  "CPU_H128": {
+    "last_step": 104000,
+    "wall_s": 66.49081459999434,
+    "seconds_per_step": 0.00041261800208333926,
+    "overhead_s": 23.578542383327054,
+    "timing_sha256": "784e3cad627d67b55ee3d7ad31e4eb60f3ced7dbbec34b5d87690485edb77b38",
+    "result_sha256": "ff3b29b9e807e5646651acf5589754c020e482d7e983a19d65380c8aeae082e2"
+  },
+  "H128_warm_speedup": 2.845070131394256,
+  "H256_scenarios_s": [
+    100.59314727040328,
+    160.92525893703228,
+    281.5894822702903
+  ],
+  "H256_midpoint_reserve_s": 202,
+  "reason": "H256 registered repeat is pending, failed or infeasible"
+}
