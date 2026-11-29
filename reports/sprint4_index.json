@@ -1,0 +1,12 @@
+{
+  "baseline": "a51f4bd",
+  "stage": "running",
+  "W0": "complete",
+  "W1": "physical audit extension",
+  "W2": "manifest inference",
+  "W3": "compact repeats queued",
+  "W4": "Adam inventory",
+  "W5": "reference and bridge gates",
+  "W6": "registered data workbench",
+  "protocol": "research/sprint4_protocol.md"
+}
