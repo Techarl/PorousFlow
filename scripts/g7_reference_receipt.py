@@ -14,6 +14,8 @@ def main():
     parser.add_argument("--expanded", action="store_true")
     parser.add_argument("--development", action="store_true")
     args = parser.parse_args()
+    if not args.development and not (ROOT / 'reports/g7_models/native/selection.json').is_file():
+        parser.error('Primary model selection seal required before publishing locked outcomes')
     rows = production_rows(
         ROOT
         / "data/metadata"
