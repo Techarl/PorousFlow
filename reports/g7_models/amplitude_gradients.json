@@ -1,9 +1,10 @@
 {
   "checkpoint": "artifacts/g6_models/fno_fill_engineering-42/best.pt",
   "weight_sha": "2d371f0b4a8983a0826f6104a262918674fd4ce5cda34ec5619c2371c981d1d8",
+  "weight_state": "selected checkpoint",
   "parameter_count": 252001,
   "train_cases": 126,
-  "readout": "Per-case unclipped parameter gradient at the selected G6 engineering seed 42 checkpoint. Aligned shares project onto the summed gradient, retain signs and sum to 1. Local diagnostic before Adam updates.",
+  "readout": "Per-case unclipped parameter gradient at the indicated weight state; native gradient sums assign equal total exposure to each group. Aligned shares project onto the summed gradient, retain signs and sum to 1. Local diagnostic before Adam updates.",
   "groups": {
     "absolute": [
       {

@@ -1,0 +1,13 @@
+{
+  "scope": "Observed logical size of independent QA locations. Updated after full clean replay; count once per distinct checkout.",
+  "directories": [
+    {
+      "path": "C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7",
+      "measured_bytes": 279110212
+    },
+    {
+      "path": "C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-geom-4k_h3vy9",
+      "measured_bytes": 76371140
+    }
+  ]
+}

@@ -1,4 +1,7 @@
-"""Measure the parameter-gradient distribution under two pressure losses at one frozen G6 fit."""
+"""Measure unclipped per-case pressure-loss gradients at archived or initialized weights."""
+
+import argparse
+from collections import Counter
 
 import json
 
@@ -7,24 +10,43 @@ import pandas as pd
 import torch
 
 from g6_models import ROOT, json_save, load_predictor, sha
-from g7_models import Fixture, loss_for
+from g7_models import Fixture, Predictor, loss_for
 from g7_training_data import read, train_scales
 
 
-def main():
-    seal = json.loads((ROOT / "reports/g6_models/selection.json").read_bytes())
-    m = next(
-        m
-        for m in seal["members"]
-        if m["model"] == "fno_fill_engineering" and m["seed"] == 42
-    )
-    path = ROOT / m["checkpoint"]
-    if sha(path) != m["weights_sha256"]:
-        raise ValueError("G6 weight digest mismatch")
-    tr = read("g6_diagnostic", {"train"})
-    fix = Fixture(32)
+def main(native=False, initial=False):
+    if native:
+        from g6_models_train import tensor_state_sha
+        from g7_native_data import selected_split
+
+        seal = json.loads((ROOT / "reports/g7_models/native/selection.json").read_bytes())
+        m = next(m for m in seal["members"] if m["recipe"] == "fill_drop" and m["seed"] == 42)
+        split = selected_split(seal, "data/metadata/g7_split.json")
+        tr = read("native", {"train"}, split_path=split)
+        path = ROOT / m["checkpoint"]
+        if sha(path) != m["weights_sha256"]:
+            raise ValueError("Native weights changed")
+        checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+        torch.manual_seed(42)
+        model = Predictor("fill_drop", 128)
+        if initial:
+            if tensor_state_sha(model) != m["initial_sha256"]:
+                raise ValueError("Initialization differs from the actual native training run")
+        else:
+            model.load_state_dict(checkpoint["state"])
+        model.eval()
+        scale = checkpoint["scale"]
+        fix = Fixture(128)
+    else:
+        seal = json.loads((ROOT / "reports/g6_models/selection.json").read_bytes())
+        m = next(m for m in seal["members"] if m["model"] == "fno_fill_engineering" and m["seed"] == 42)
+        path = ROOT / m["checkpoint"]
+        if sha(path) != m["weights_sha256"]:
+            raise ValueError("G6 weight digest mismatch")
+        tr = read("g6_diagnostic", {"train"})
+        fix = Fixture(32)
+        model, scale = load_predictor(path, "cpu")
     scales = train_scales(tr, fix)
-    model, scale = load_predictor(path, "cpu")
     if scale != scales["scale"]:
         raise ValueError("Pressure scales differ")
     # Measure actual parameter gradients at precisely one point in weight space; each
@@ -60,13 +82,18 @@ def main():
         ("absolute", np.ones(len(df))),
         ("mixed", df.multiplier.to_numpy()),
     ]:
+        if native:
+            counts = Counter(df.group_id)
+            weights = weights * np.array([1 / counts[g] for g in df.group_id])
         w = torch.from_numpy(weights.astype("f4"))
         total = w @ G
         df[name + "_gradient_norm"] = (G.norm(dim=1) * w).numpy()
         df[name + "_aligned_share"] = (w * (G @ total) / total.square().sum()).numpy()
     out = ROOT / "reports/g7_models"
+    out = out / "native" if native else out
     out.mkdir(exist_ok=True, parents=True)
-    df.to_csv(out / "amplitude_gradients.csv", index=False)
+    stem = "amplitude_gradients_init" if initial else "amplitude_gradients"
+    df.to_csv(out / (stem + ".csv"), index=False)
     data = {}
     for typ in ["absolute", "mixed"]:
         n = df[typ + "_gradient_norm"]
@@ -81,13 +108,14 @@ def main():
             for i, g in df.groupby("amplitude_tertile")
         ]
     json_save(
-        out / "amplitude_gradients.json",
+        out / (stem + ".json"),
         {
             "checkpoint": m["checkpoint"],
-            "weight_sha": m["weights_sha256"],
+            "weight_sha": m["initial_sha256"] if initial else m["weights_sha256"],
+            "weight_state": "actual initialization" if initial else "selected checkpoint",
             "parameter_count": sum(p.numel() for p in model.parameters()),
             "train_cases": len(df),
-            "readout": "Per-case unclipped parameter gradient at the selected G6 engineering seed 42 checkpoint. Aligned shares project onto the summed gradient, retain signs and sum to 1. Local diagnostic before Adam updates.",
+            "readout": "Per-case unclipped parameter gradient at the indicated weight state; native gradient sums assign equal total exposure to each group. Aligned shares project onto the summed gradient, retain signs and sum to 1. Local diagnostic before Adam updates.",
             "groups": data,
             "train_scales": scales,
         },
@@ -97,4 +125,10 @@ def main():
 
 if __name__ == "__main__":
     torch.set_num_threads(2)
-    main()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--native", action="store_true")
+    cli.add_argument("--initial", action="store_true")
+    args = cli.parse_args()
+    if args.initial and not args.native:
+        cli.error("--initial currently requires --native")
+    main(args.native, args.initial)

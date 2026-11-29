@@ -23,7 +23,14 @@ def disk_bytes(paths):
         elif p.is_file():
             seen.add(p)
     seen.discard(REPORT)
-    return sum(f.stat().st_size for f in seen)
+    total = 0
+    for file in seen:
+        try:
+            total += file.stat().st_size
+        except FileNotFoundError:
+            # Atomic publication may remove a temporary file during a live snapshot.
+            continue
+    return total
 
 
 def main():
@@ -51,6 +58,15 @@ def main():
             [*(ROOT / "reports").glob("g7*"), *(ROOT / "data/metadata").glob("g7*")]
         ),
     }
+    qa_meta = ROOT / "reports/g7_qa_storage.json"
+    qa = read(qa_meta)["directories"] if qa_meta.is_file() else []
+    qa_sizes = {}
+    for record in qa:
+        base = Path(record["path"])
+        # The clean checkout includes its release archives and artifact restores.
+        # Preserve the documented expenditure on other machines without these temporary QA folders.
+        count = disk_bytes([base]) if base.is_dir() else 0
+        qa_sizes[base.name] = max(record["measured_bytes"], count)
     # Count the prior clean checkout separately to conservatively charge restored duplicates.
     prev_disk = sum(
         prior[k]
@@ -86,7 +102,8 @@ def main():
         total_feasibility_s=feas,
         total_gpu_stage_s=all_gpu,
         total_download_bytes=prior["download_bytes"] + downloads,
-        cumulative_product_bytes_including_previous_QA=prev_disk + sum(sizes.values()),
+        g7_independent_QA_bytes=qa_sizes,
+        cumulative_product_bytes_including_previous_QA=prev_disk + sum(sizes.values()) + sum(qa_sizes.values()),
         wall_s_since_G6=(
             now - datetime.fromisoformat(spec["previous_goal_start"])
         ).total_seconds(),
@@ -98,7 +115,7 @@ def main():
             cpu_solver=24 - all_cpu / 3600,
             reference_feasibility=6 - feas / 3600,
         ),
-        definitions="Completed solver worker wall time incl setup, summed for up to two simultaneous jobs. GPU worker wall includes setup/failures and active elapsed at snapshot. Logical G7 data, reports and release copies; excludes Git object store and preexisting environments. Numerical support jobs outside the queue, when present, require their own metered receipt.",
+        definitions="Completed solver worker wall time incl setup, summed for up to two simultaneous jobs. GPU worker wall includes setup/failures and active elapsed at snapshot. Working science tree excludes its Git object store and preexisting environment. Independent QA directories are charged separately by their full logical contents. Numerical support jobs outside the queue, when present, require their own metered receipt.",
     )
     REPORT.write_text(
         json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf8"

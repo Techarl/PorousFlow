@@ -2,7 +2,11 @@
 
 PorousFlow studies how two-dimensional pore geometry affects pressure fields and pressure drop. The historical Smooth dataset targets encoded lattice density. A separate velocity-driven, fixed-grid benchmark provides independent pressure labels across three synthetic geometry families and two material development parents.
 
-## Geometry generalization study
+## Native-geometry pressure and hydraulic resistance
+
+The native study uses the original 128 × 128 binary pore geometries. It registers two primary comparisons on new geometry groups under fixed inlet speed, outlet reference pressure and no-slip walls. Five representative controls passed a 5% two-grid pressure and resistance criterion; supplemental training extremes measured larger discrepancies. The study retains the mesh-specific fields, actual face flow, failures, and paired numerical sensitivity. [Reference and geometries](reports/g7_reference.md) · [Training-extreme sensitivity design](research/g7_reference_sensitivity.md) · [Evaluation protocol](research/g7_evaluation.md) · [Reproduction](research/g7_reproduction.md)
+
+## Historical coarse-grid geometry study
 
 On 35 porosity-matched Voronoi geometries, switching the fill-only FNO to fluid-core and tap-drop supervision lowered pressure RMSE by 11.2% and drop MAE by 30.5%. On 22 higher-porosity geometries from familiar families, adding signed distance with full-grid supervision lowered the same errors by 10.2% and 13.7%. The full study reports the reverse effects, high relative errors on weak flows and missed high-error cases. All results refer to the 40 × 32 discrete reference. [Research findings and failure maps](reports/g6_generalization_study.md) · [Locked comparison tables](reports/g6_study/results.md)
 
