@@ -115,3 +115,24 @@ def test_training_contract_rejects_changed_payload_and_membership(monkeypatch):
     )
     with pytest.raises(ValueError, match="membership"):
         evaluate.verify_training_contract(expected, stored)
+
+
+def test_seeded_fno_arms_match_after_cold_import():
+    import subprocess
+
+    project = Path(__file__).resolve().parents[1]
+    if not (project.parent / "upstream/permFNO/models/fno.py").exists():
+        pytest.skip("Pinned upstream checkout is required for this architecture check")
+    code = """
+import sys
+sys.path.insert(0, 'scripts')
+import torch
+from g6_models import FNO_ARMS, NeuralPressure
+from g6_models_train import tensor_state_sha
+hashes = set()
+for arm in FNO_ARMS:
+    torch.manual_seed(42)
+    hashes.add(tensor_state_sha(NeuralPressure(arm)))
+assert len(hashes) == 1
+"""
+    subprocess.run([sys.executable, "-c", code], cwd=project, check=True)

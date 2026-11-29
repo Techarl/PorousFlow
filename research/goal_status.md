@@ -11,3 +11,9 @@ Start 2026-11-29 12:58:57 +08:00 from reviewed, clean main `c31e20c`. Elapsed de
 | Decision | No unified-label training or test outcomes yet. | Compare field and drop errors by held-out geometry and family, numerical sensitivity, reliability ranking and cost. |
 
 At launch the job counters for this goal are zero. Six historical checkpoints, original data and prior publications remain registered at their existing hashes. The study will track benchmark v1 at a fixed discrete resolution when grid sensitivity prevents a continuum interpretation. Cost updates are based on worker ledgers.
+
+## Qualification and labeling
+
+Updated 2026-11-29T13:15+08:00. The actual panel is frozen at 251 attempts from 203 conservative groups: 126 train, 17 development, 35 same-family test, 35 porosity-matched Voronoi test, 22 same-family porosity extrapolation and 16 previously inspected material slices. Three QSGS controls passed all nine production/half-drive/refinement checks. Maximum half-drive normalized field change is 0.094%; grid refinement changed pressure drop by 46–54%. The learning claim is restricted to the 40 × 32 discrete problem. [Reference](../reports/g6_reference.md) · [Pool and split](../reports/g6_geometry_pool.md)
+
+The queue has 50 terminal production attempts at this update; completed CPU solve process time across probe, validation and production is 0.249 h. Two fixed Smooth scalar models and the independent fluid-only POD study are complete. SDF reduced historical development ridge drop MAE by 22.4%. The new study's three-seed comparisons and untouched test scores are still pending. Next, after all training/development workers report, fit the sealed comparison; use held-out outcomes only after model selection. [Historical diagnostics and fits](../reports/g6_smooth_pressure_modes.md) · [Selection rules](g6_model_comparison.md)

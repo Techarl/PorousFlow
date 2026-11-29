@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import torch
+from g6_workspace import show as geometry_generalization
 from inference import checkpoint_path, export_batch, model_for, predict_fields
 from model_catalog import MODELS, benchmark_rows
 from smoke import ROOT
@@ -229,6 +230,7 @@ st.sidebar.title("PorousFlow")
 pages = {
     "Research lab": lab,
     "Registered geometries": registered_geometries,
+    "Geometry generalization": geometry_generalization,
     "Flow field explorer": explorer,
     "Batch inference": batch_page,
     "Experiment management": tracking,
