@@ -6,6 +6,7 @@ import subprocess
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "artifacts"
@@ -65,7 +66,10 @@ def main():
         for p in sorted((ART / "g7_plus/receipts").glob("receipt_*.json"))
     }
     branch_products = sum(v["product_bytes"] for v in branch_receipts.values())
-    branch_downloads = sum(v["download_bytes"] for v in branch_receipts.values())
+    unmeasured_downloads = sorted(
+        k for k, v in branch_receipts.items() if v["download_bytes"] is None
+    )
+    branch_downloads = sum(v["download_bytes"] or 0 for v in branch_receipts.values())
     sizes = {
         "science_artifacts": disk_bytes(ART.glob("g7*")),
         "independent_modeling_job_outputs": branch_products,
@@ -135,19 +139,26 @@ def main():
                     8 * 3600 - all_gpu,
                 ),
             ),
-            final_receipts=sorted(branch_receipts),
+            final_receipts=sorted(
+                k
+                for k, v in branch_receipts.items()
+                if v["status"] not in ("running", "deferred", "rejected")
+            ),
+            receipt_status={k: v["status"] for k, v in branch_receipts.items()},
             external_output_bytes=branch_products,
-            external_download_bytes=branch_downloads,
+            verified_external_download_bytes=branch_downloads,
+            missing_download_counters=unmeasured_downloads,
             main_meter="artifacts/g7_models/gpu_jobs",
             inbox=branch["inbox"],
         ),
-        total_download_bytes=downloaded,
+        total_download_bytes=downloaded if not unmeasured_downloads else None,
+        measured_download_bytes_lower_bound=downloaded,
         g7_independent_QA_bytes=qa_sizes,
         cumulative_product_bytes_including_previous_QA=work_and_qa,
         primary_git_object_database_bytes_including_pre_G6=object_bytes,
         products_and_QA_plus_all_primary_git_objects_B=work_and_qa + object_bytes,
         remaining_bytes=dict(
-            downloaded=2 * 1024**3 - downloaded,
+            downloaded=2 * 1024**3 - downloaded if not unmeasured_downloads else None,
             products_with_full_primary_git_charge=15 * 1024**3
             - work_and_qa
             - object_bytes,
@@ -165,9 +176,14 @@ def main():
         ),
         definitions="Completed solver worker wall time incl setup, summed for up to two simultaneous jobs. GPU worker wall includes setup/failures and active elapsed at snapshot. Working science tree excludes its Git object store and preexisting environment. Independent QA directories are charged separately by their full logical contents. Numerical support jobs outside the queue, when present, require their own metered receipt.",
     )
-    REPORT.write_text(
-        json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf8"
-    )
+    tmp = REPORT.with_name(f".g7_resources-{uuid4().hex}.tmp")
+    try:
+        tmp.write_text(
+            json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf8"
+        )
+        tmp.replace(REPORT)
+    finally:
+        tmp.unlink(missing_ok=True)
     print(record["remaining_hours"], record["total_download_bytes"], sizes)
 
 
