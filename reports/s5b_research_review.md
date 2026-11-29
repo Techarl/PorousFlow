@@ -59,3 +59,5 @@ python -m pytest -q tests
 ```
 
 The native release files are retained locally with exact publisher hashes and stable file IDs under `artifacts/adam_fvm_reference_v1/raw` and `artifacts/adam-v2/original`. A new checkout can use `scripts/fetch_sandstone.py` for the two historical Smooth HDF5 inputs. The frozen geometry-only model registration and six existing FNO checkpoints were preserved. Additional FNO predictions and training jobs in this review numbered zero. [File and sample manifest](../data/metadata/adam_fvm_reference_v1.json) · [Portable numerical results](adam_fvm_numerics.json) · [Publisher, Adam et al., v2](https://data.mendeley.com/datasets/576dvrrsdx/2)
+
+A fresh Windows checkout with CRLF conversion rebuilt the acquisition index offline from cached publisher bytes, regenerated the same numerical and geometry tables, and reproduced the identical slit result data with the expected failed-bridge exit code 2. Both archived obstacle checks passed offline verification. The complete project test suite passed 36 tests in 24.49 s in the existing porousflow environment.
