@@ -1,0 +1,75 @@
+{
+  "stage": "controls",
+  "split_sha256_lf": "ed0608e70355e3f165844399b41032a789703adf694e2c8bfce5e51f0741031d",
+  "verified_raw_and_mask_pairs": 496,
+  "overlapping_units": 0,
+  "status_counts": {
+    "passed": 9
+  },
+  "rows": [
+    {
+      "id": "adam-qsgs3-00006",
+      "split": "control",
+      "scale": 1,
+      "drive": 1,
+      "status": "passed"
+    },
+    {
+      "id": "adam-qsgs3-00006",
+      "split": "control",
+      "scale": 1,
+      "drive": 0.5,
+      "status": "passed"
+    },
+    {
+      "id": "adam-qsgs3-00006",
+      "split": "control",
+      "scale": 2,
+      "drive": 1,
+      "status": "passed"
+    },
+    {
+      "id": "adam-qsgs1-00245",
+      "split": "control",
+      "scale": 1,
+      "drive": 1,
+      "status": "passed"
+    },
+    {
+      "id": "adam-qsgs1-00245",
+      "split": "control",
+      "scale": 1,
+      "drive": 0.5,
+      "status": "passed"
+    },
+    {
+      "id": "adam-qsgs1-00245",
+      "split": "control",
+      "scale": 2,
+      "drive": 1,
+      "status": "passed"
+    },
+    {
+      "id": "adam-qsgs5-00213",
+      "split": "control",
+      "scale": 1,
+      "drive": 1,
+      "status": "passed"
+    },
+    {
+      "id": "adam-qsgs5-00213",
+      "split": "control",
+      "scale": 1,
+      "drive": 0.5,
+      "status": "passed"
+    },
+    {
+      "id": "adam-qsgs5-00213",
+      "split": "control",
+      "scale": 2,
+      "drive": 1,
+      "status": "passed"
+    }
+  ],
+  "scope": "Recomputes active cells, fields, gauging, tap, macro flux, final face range/ports, link bookkeeping and temporal gate decisions. Full PDF buffers and historical fields are not archived; transported interior-face values and historical field norms are verified as recorded diagnostics."
+}
