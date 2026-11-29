@@ -53,4 +53,3 @@ python scripts/g7_geometry_audit.py
 ```
 
 New source files contributed 11,680,076 response-body bytes in 1,000 successful requests with zero retries. The two fetch passes took 75.82 and 77.51 s. The new source archive occupies 11,526,082 bytes. Native masks are rebuilt from the geometry-only G6 bundle and this source package. [New source bundle](../data/releases/g7/geometry_sources.json) · [Offline replay](g7_geometry_replay.json)
-
