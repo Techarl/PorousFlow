@@ -1,12 +1,11 @@
 """Fit the prespecified loss panel; admit only train/development fields before sealing."""
 
 import argparse
+import hashlib
 import io
 import json
-import math
 import time
 
-import numpy as np
 import torch
 from g6_models import ROOT, json_save, sha, text_sha
 from g6_models_train import atomic_weights, contract_hash, tensor_state_sha, torch_setup
@@ -15,8 +14,9 @@ from g7_models import Fixture, Predictor, RECIPES, loss_for, stratified_metrics
 from g7_training_data import locations, nested, read, train_scales
 
 
-def signature(domain, train, dev, steps, batch):
+def signature(domain, train, dev, steps, batch, split_path):
     _, _, split = locations(domain)
+    split = split if split_path is None else split_path
     return {
         "domain": domain,
         "split": text_sha(split),
@@ -27,7 +27,8 @@ def signature(domain, train, dev, steps, batch):
         "failed": train.failed + dev.failed,
         "code": {
             name: text_sha(ROOT / "scripts" / name)
-            for name in [
+            for name in (["g7_native_training.py"] if domain == "native" else [])
+            + [
                 "g7_train.py",
                 "g7_models.py",
                 "g7_training_data.py",
@@ -36,6 +37,11 @@ def signature(domain, train, dev, steps, batch):
             ]
         },
         "protocol": text_sha(ROOT / "research/g7_model_protocol.md"),
+        **(
+            {"native_protocol": text_sha(ROOT / "research/g7_native_training.md")}
+            if domain == "native"
+            else {}
+        ),
     }
 
 
@@ -44,13 +50,13 @@ def infer_device(model, data, batch):
         return torch.cat([model(x) for x in data.x.split(batch)])
 
 
-def train_member(domain, tr, dv, recipe, seed, steps, name, batch):
+def train_member(domain, tr, dv, recipe, seed, steps, name, batch, split_path=None):
     root, report, _ = locations(domain)
     dest = root / "runs" / name
     dest.mkdir(exist_ok=True, parents=True)
     best_file = dest / "best.pt"
     finished = dest / "finished.json"
-    contract = signature(domain, tr, dv, steps, batch)
+    contract = signature(domain, tr, dv, steps, batch, split_path)
     digest = contract_hash(contract)
     if finished.exists():
         m = json.loads(finished.read_bytes())
@@ -60,13 +66,22 @@ def train_member(domain, tr, dv, recipe, seed, steps, name, batch):
     start = time.perf_counter()
     torch_setup(seed)
     fix = Fixture(tr.x.shape[-1])
-    scales = train_scales(tr, fix)
+    scales = train_scales(tr, fix, equal_groups=domain == "native")
     tr, dv = [d.scaled_to(scales["scale"], "cuda") for d in [tr, dv]]
     model = Predictor(recipe, fix.height).cuda()
     init = tensor_state_sha(model)
     optim = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(optim, steps, eta_min=0.0001)
-    remaining, trace, candidates, batches = steps, [], {}, iter([])
+    trace, candidates, batches = [], {}, iter([])
+    groups = {}
+    for i, row in enumerate(tr.records):
+        groups.setdefault(row["group_id"], []).append(i)
+    group_rows = list(groups.values())
+    offsets = [
+        int(hashlib.sha256((str(seed) + str(key)).encode()).hexdigest()[:8], 16)
+        for key in groups
+    ]
+    equal_groups = domain == "native" and len(group_rows) < len(tr.records)
     epoch = 0
     torch.cuda.reset_peak_memory_stats()
     progress = 0.0
@@ -75,10 +90,18 @@ def train_member(domain, tr, dv, recipe, seed, steps, name, batch):
             ids = next(batches)
         except StopIteration:
             epoch += 1
-            perm = torch.randperm(
-                len(tr.records),
-                generator=torch.Generator().manual_seed(seed * 100000 + epoch),
-            )
+            rng = torch.Generator().manual_seed(seed * 100000 + epoch)
+            if equal_groups:
+                # Rotate siblings across epochs so each group appears once in an epoch.
+                selected = torch.tensor(
+                    [
+                        rows[(epoch + offset - 1) % len(rows)]
+                        for rows, offset in zip(group_rows, offsets, strict=True)
+                    ]
+                )
+                perm = selected[torch.randperm(len(selected), generator=rng)]
+            else:
+                perm = torch.randperm(len(tr.records), generator=rng)
             batches = iter(perm.split(batch))
             ids = next(batches)
         model.train()
@@ -177,44 +200,11 @@ def coarse_steps():
 
 def main(domain):
     root, report, split = locations(domain)
-    if domain == "native":
-        gate = json.loads(
-            (ROOT / "reports/g7_reference_qualification.json").read_bytes()
-        )
-        if gate["qualified"] is not True:
-            raise ValueError("Native reference requires qualification")
+    if domain != "g6_diagnostic":
+        raise ValueError("Use g7_native_training.py for registered native stages")
     tr, dv = read(domain, {"train"}), read(domain, {"dev"})
-    budget = coarse_steps() if domain == "g6_diagnostic" else 800
-    batch = 16 if domain == "g6_diagnostic" else 8
+    budget, batch = coarse_steps(), 16
     screens = []
-    if domain == "native":
-        for n in (budget, budget * 2):
-            screens.append(
-                train_member(domain, tr, dv, "fill_drop", 42, n, f"adequacy-{n}", batch)
-            )
-        a, b = [r["metrics"]["dev"] for r in screens]
-        if (
-            b["balanced"] <= 0.97 * a["balanced"]
-            and b["absolute"] <= 1.10 * a["absolute"]
-        ):
-            budget *= 2
-            c = train_member(
-                domain,
-                tr,
-                dv,
-                "fill_drop",
-                42,
-                2 * budget,
-                f"adequacy-{2 * budget}",
-                batch,
-            )
-            screens.append(c)
-            d = c["metrics"]["dev"]
-            if (
-                d["balanced"] <= 0.97 * b["balanced"]
-                and d["absolute"] <= 1.10 * b["absolute"]
-            ):
-                budget *= 2
     small = []
     for frac in (1 / 3, 2 / 3):
         tt = nested(tr, frac)
@@ -284,7 +274,7 @@ def main(domain):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("domain", choices=["g6_diagnostic", "native"])
+    p.add_argument("domain", choices=["g6_diagnostic"])
     domain = p.parse_args().domain
     with gpu_job("fit-" + domain):
         main(domain)

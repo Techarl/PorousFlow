@@ -1,0 +1,902 @@
+{
+  "schema": "g7-sealed-neural-bundle-v1",
+  "domain": "g6_diagnostic",
+  "parts": [
+    {
+      "archive": "part-01.zip",
+      "bytes": 39931722,
+      "sha256": "ed0ca2c0934ab77c59d7c0625079d7e667685dbceebe8748bcc24f7561f978fc",
+      "members": [
+        "artifacts/g7_models/adequacy/epochs-200/best.pt",
+        "artifacts/g7_models/adequacy/epochs-200/finished.json",
+        "artifacts/g7_models/adequacy/epochs-400/best.pt",
+        "artifacts/g7_models/adequacy/epochs-400/finished.json",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-42-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-42-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-42-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-42-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-42-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-42-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-43-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-43-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-43-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-43-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-43-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-43-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-44-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-44-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-44-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-44-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-44-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-44-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-42-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-42-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-42-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-42-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-42-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-42-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-43-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-43-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-43-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-43-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-43-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-43-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-44-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-44-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-44-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-44-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-44-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_core-44-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-42-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-42-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-42-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-42-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-42-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-42-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-43-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-43-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-43-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-43-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-43-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-43-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-44-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-44-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-44-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-44-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-44-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_drop-44-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-42-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-42-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-42-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-42-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-42-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-42-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-43-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-43-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-43-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-43-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-43-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-43-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-44-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-44-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-44-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-44-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-44-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_full-44-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-42-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-42-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-42-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-42-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-42-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-42-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-43-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-43-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-43-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-43-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-43-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-43-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-44-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-44-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-44-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-44-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-44-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-44-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-42-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-42-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-42-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-42-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-42-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-42-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-43-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-43-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-43-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-43-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-43-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-43-train.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-44-dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-44-real_dev.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-44-test_family.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-44-test_id.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-44-test_porosity.npz",
+        "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-44-train.npz",
+        "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-42/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-42/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-42/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-43/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-43/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-43/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-44/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-44/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-44/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_core-42/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_core-42/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_core-42/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_core-43/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_core-43/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_core-43/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_core-44/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_core-44/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_core-44/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_drop-42/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_drop-42/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_drop-42/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_drop-43/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_drop-43/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_drop-43/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_drop-44/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_drop-44/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_drop-44/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_full-42/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_full-42/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_full-42/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_full-43/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_full-43/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_full-43/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_full-44/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_full-44/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_full-44/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-42/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-42/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-42/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-43/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-43/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-43/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-44/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-44/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-44/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/nested-42-fill_mixed-42/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/nested-42-fill_mixed-42/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/nested-42-fill_mixed-42/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/nested-86-fill_mixed-42/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/nested-86-fill_mixed-42/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/nested-86-fill_mixed-42/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-42/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-42/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-42/finished.json",
+        "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-43/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-43/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-43/finished.json"
+      ]
+    },
+    {
+      "archive": "part-02.zip",
+      "bytes": 954954,
+      "sha256": "c474d3a2a12ca2318bc3c0b49847b3ccda12e2616d7fcaddb4d6f962cf92e51a",
+      "members": [
+        "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-44/best.pt",
+        "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-44/contract.json",
+        "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-44/finished.json",
+        "artifacts/g7_models/gpu_jobs/adequacy-831204c2f8.json",
+        "artifacts/g7_models/gpu_jobs/adequacy-faf30ab97c.json",
+        "artifacts/g7_models/gpu_jobs/export-g6_diagnostic-e62d4edfe3.json",
+        "artifacts/g7_models/gpu_jobs/fit-g6_diagnostic-fd7524b0ca.json"
+      ]
+    }
+  ],
+  "files": {
+    "artifacts/g7_models/g6_diagnostic/runs/fill_full-42/best.pt": {
+      "bytes": 1013605,
+      "sha256": "9fecd2f0598ab9369557e36f967ef14c83ff64cf3a79ceaf4980e033e7969bc3"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_full-42/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_full-42/finished.json": {
+      "bytes": 25840,
+      "sha256": "d03dacfc50b9fa686b1c721fbeb2c67989417081866e790f51a16e70e3c0a261"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_core-42/best.pt": {
+      "bytes": 1013605,
+      "sha256": "610b0b350c5b552ffa5a5cb06213010fe3a61933a367bfb1d3da4300b912f71f"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_core-42/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_core-42/finished.json": {
+      "bytes": 25890,
+      "sha256": "6f19c05a261aae3609d5f15cf64506ea5054c6f149d21fa3d7295ee974eff0c9"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_drop-42/best.pt": {
+      "bytes": 1013605,
+      "sha256": "726a3a1b520dc0989f43f1f67ed4cb172d012c2879439bb851c29b18b95326de"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_drop-42/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_drop-42/finished.json": {
+      "bytes": 25840,
+      "sha256": "fc5ac01d54050854f01d6f49d89a2891f22abcc20f432d7b2c6fe02359a18beb"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-42/best.pt": {
+      "bytes": 1013605,
+      "sha256": "30398af187fa11efa0c37fb25cf432787bbd0ce0f4d10a9ca5b551bf9f746dff"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-42/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-42/finished.json": {
+      "bytes": 25819,
+      "sha256": "04a6c10d1438e29cf29f9610190f54eea23399c644bd6540116d2be191867a1f"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-42/best.pt": {
+      "bytes": 1013605,
+      "sha256": "e96462d49d632fb928650f14e847ea4407903cb95e67c53feed62e43ee0e0f34"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-42/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-42/finished.json": {
+      "bytes": 25871,
+      "sha256": "e4072bfe261ae9776c0944c7863f5e26bdd101ae97f7f11e9808d8ad6ce4177a"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-42/best.pt": {
+      "bytes": 475765,
+      "sha256": "2af363008ae8198551a65184876201ad1e1130134cce40741779dbd7f78209ed"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-42/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-42/finished.json": {
+      "bytes": 25825,
+      "sha256": "16f6a836b9a4a6b926c5b6e2afa10fb2c4b79a58a98bb57ca61f2b01132b9663"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_full-43/best.pt": {
+      "bytes": 1013605,
+      "sha256": "3237163d9a3a43ad5f2d3b05cb0c92943691dd5822805b3d585c228f28753b7f"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_full-43/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_full-43/finished.json": {
+      "bytes": 25844,
+      "sha256": "f132bba77a8426de8489db244875de86d37982c0b369f314ae9e2561cd4dca32"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_core-43/best.pt": {
+      "bytes": 1013605,
+      "sha256": "5277e120292f0190ddad20d2f38929d0d82eea169553a820b8e1f0e15b50c70e"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_core-43/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_core-43/finished.json": {
+      "bytes": 25871,
+      "sha256": "ba72c6c283486cc7781b598d144d3f31a70ad164ed595033be552046d6aff334"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_drop-43/best.pt": {
+      "bytes": 1013605,
+      "sha256": "2359e1c0d5c53e00a7803af06491673ca0a6fb09613e66b1dc10b4a18bad9ac7"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_drop-43/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_drop-43/finished.json": {
+      "bytes": 25864,
+      "sha256": "0bf813069b6f324f723db30f48fb622b9d5f69fda03757a0b24c79317550947e"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-43/best.pt": {
+      "bytes": 1013605,
+      "sha256": "20eeecafd9f2f5f251e24019c389089abaedd245d70505e915bd50c66a10e627"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-43/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-43/finished.json": {
+      "bytes": 25822,
+      "sha256": "416531dbfcf25a0113d4f5a71d91603b53883db2bc09bc259ea0ba71352c8b61"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-43/best.pt": {
+      "bytes": 1013605,
+      "sha256": "9492ecdbd152357a59ff4bf937e2d8737db420de6a7174d69202db0a95d2de10"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-43/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-43/finished.json": {
+      "bytes": 25862,
+      "sha256": "7a3ed50c7ba06cf4a38665d870086ac3e4d00647907a851b2036caed8a6a6deb"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-43/best.pt": {
+      "bytes": 475765,
+      "sha256": "6dbba222396bf88e44fe0a224a228609f8b8ad4f789a07a01472de96af654735"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-43/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-43/finished.json": {
+      "bytes": 25878,
+      "sha256": "36cc2070e6603098a63df59b1e2d82634495682258587029bc4fe154c068e8f2"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_full-44/best.pt": {
+      "bytes": 1013605,
+      "sha256": "0277491c17d15015be3cf25400f3ad533092d103f5de9dbf77c9279ebafdf9a0"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_full-44/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_full-44/finished.json": {
+      "bytes": 25854,
+      "sha256": "96bb64cbb37ae15fb1f92639cdb9c88ef1cd360bf13ac84feebbf53b4e9d4729"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_core-44/best.pt": {
+      "bytes": 1013605,
+      "sha256": "1a46ac259fdf47b86299ad9a39d3f45d232fde3c71a704802bacb1c836e83d76"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_core-44/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_core-44/finished.json": {
+      "bytes": 25868,
+      "sha256": "45f5afefb5accb0180012cc51cfce2e895f9232ed946e76609af5edfabfc3c0c"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_drop-44/best.pt": {
+      "bytes": 1013605,
+      "sha256": "fcf781f7fed066c50ec4e3081959537486332c1699abbf0a25c6923f741a46ff"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_drop-44/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_drop-44/finished.json": {
+      "bytes": 25841,
+      "sha256": "e7ce9d7a6d5c4ad4fe1086d4577c590d21a0542611671edc1eca29c749eb9f65"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-44/best.pt": {
+      "bytes": 1013605,
+      "sha256": "517227f308e5dbc7ad3eedea18c3a8e6721f68051262a3c4ea694c002bc4e5da"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-44/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/sdf_drop-44/finished.json": {
+      "bytes": 25812,
+      "sha256": "8b25c08e8a85095bcd89df4c869ec4719c6257d8e71f53050c28c2ca22572d79"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-44/best.pt": {
+      "bytes": 1013605,
+      "sha256": "617dc1f1bf74dfa9f75a0b288401ed815d1d0ff571cb1de746d0d06f34c7ab02"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-44/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/fill_mixed-44/finished.json": {
+      "bytes": 25820,
+      "sha256": "72c9504425bf6e6881c37e5c2e0bd9c73500e24f7fbd3304cc433a7d14a9dc33"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-44/best.pt": {
+      "bytes": 475765,
+      "sha256": "6e8cb0759493c54ed9608a090bd86636f606035355cc953a4777e25c5a1af77e"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-44/contract.json": {
+      "bytes": 14050,
+      "sha256": "eeb3328833cf7b71bfaa8be4de4a32c14a18cd359b5c2172405c060521633f2d"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/cnn_drop-44/finished.json": {
+      "bytes": 25856,
+      "sha256": "959aaf2229d241b49a7ee2a3fc737f3a32ed6518ea8d6d3e3c9538597eafd991"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/nested-42-fill_mixed-42/best.pt": {
+      "bytes": 1013605,
+      "sha256": "ed76626f2d0bd7df6f855db38afd5d1db449c829e5de1c3fe705d9b51542da05"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/nested-42-fill_mixed-42/contract.json": {
+      "bytes": 6238,
+      "sha256": "d67fbcea9052b0fc7484aff2769709e35fc9c7cf8c9899c9434aef65280edb72"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/nested-42-fill_mixed-42/finished.json": {
+      "bytes": 25912,
+      "sha256": "4ca67329e6c3509ccc33721ac6109847f2127f284e4819642725ca2bff99a098"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/nested-86-fill_mixed-42/best.pt": {
+      "bytes": 1013605,
+      "sha256": "13c26bc56099761b841d87e7cb2bbc54b0ca1b9c1036097936533fd6443d2640"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/nested-86-fill_mixed-42/contract.json": {
+      "bytes": 10330,
+      "sha256": "83c2723160d0bb6c76e8b5a674134f62de0a6f2fc98e2310ece7638810cd6a30"
+    },
+    "artifacts/g7_models/g6_diagnostic/runs/nested-86-fill_mixed-42/finished.json": {
+      "bytes": 25889,
+      "sha256": "dbb11727f2c2fc9b7daaf77bbf6578e93d3a6aac45f3e8608a3abe990ae34552"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-42-train.npz": {
+      "bytes": 602569,
+      "sha256": "db4d9ddd33baa5e8230a465defe13479a702726d87eca0a87e89f8e1520bcb76"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-42-dev.npz": {
+      "bytes": 81718,
+      "sha256": "7d04e0cd8b01e6fe0927a2e31c4c130b5c7f3774db8b76fc86c28c4516118574"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-42-real_dev.npz": {
+      "bytes": 75440,
+      "sha256": "653ea71a73a0e20ed26ea842fb6bc796c87268e2b40751220eb8c3466a008b3f"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-42-test_family.npz": {
+      "bytes": 167845,
+      "sha256": "87e12e2608c9a70cff9ee9393254db6e1323a98a441fa515ba287f7658c6a16f"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-42-test_id.npz": {
+      "bytes": 168101,
+      "sha256": "94dc161421cddfdba6e49f03d36b0f27cd3b4cf82118c748c752d9ae92cc3825"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-42-test_porosity.npz": {
+      "bytes": 103816,
+      "sha256": "275a555450de5e87d24f8495a51a72b45a6cd69f1399c0a5e6f1e03a91674c9d"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-42-train.npz": {
+      "bytes": 596864,
+      "sha256": "3a9acc855002eea70482e54ea045431416927ecf1a67a47f5369ad24ce7dd7bb"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-42-dev.npz": {
+      "bytes": 80699,
+      "sha256": "a6cf678e252ed6aa203bcf28ae99a94570169484785592cf408f0e43bed47f05"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-42-real_dev.npz": {
+      "bytes": 75700,
+      "sha256": "ff132b431856de268d2cb9a5a6f6bec456b04bc73f3ac1c020802da81070d77c"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-42-test_family.npz": {
+      "bytes": 164790,
+      "sha256": "1e0b15b665311b40522018a9c1f982a6b7eca11d34e78e485c66f79c96013c17"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-42-test_id.npz": {
+      "bytes": 165926,
+      "sha256": "330528bd67f3d491a90cc8c3d485ce7a835cc41ab8a2c8e8db1836cb24d606e5"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-42-test_porosity.npz": {
+      "bytes": 104497,
+      "sha256": "f75d7c3ac7e3db171e830f3e4520e445c53e6b5240845dfcfe68a3f06d152774"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-42-train.npz": {
+      "bytes": 596151,
+      "sha256": "0bcf56e3c64bfe7c7e89cdabd117e1bcd8ec1cefc2d2c47a7742de5d15bd211c"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-42-dev.npz": {
+      "bytes": 80916,
+      "sha256": "0e50d011e73a11b1ef97c347194757a03f413653f141f2b4791d6e977f1e856e"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-42-real_dev.npz": {
+      "bytes": 75233,
+      "sha256": "66b8dbd700c85495e06b38b843bd149e33ec2dbfc9546b5a7e4b5eff5c445369"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-42-test_family.npz": {
+      "bytes": 164738,
+      "sha256": "79c15852352f7d9e62e1b295c19796f0490c0afa4842ed5cdc9ce565c7200b4e"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-42-test_id.npz": {
+      "bytes": 165666,
+      "sha256": "1d1c29c0d26b2eaebb30749e932f9043708dbc477c0bc666de1fd0106e41f85d"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-42-test_porosity.npz": {
+      "bytes": 103598,
+      "sha256": "e39d728cf83eeacb379509d7607dbcefc3f50527ddc3c446256a9c4dd1c29210"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-42-train.npz": {
+      "bytes": 596132,
+      "sha256": "fa6d9ba46d6d038a10914081d6ce9acb521272392c2f3d8e2df3a1f269c37ec5"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-42-dev.npz": {
+      "bytes": 80785,
+      "sha256": "3b3e0fb72d1d0c98ba91b2ba840e85885fe1b973025af7f863a739cfa669ce69"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-42-real_dev.npz": {
+      "bytes": 75296,
+      "sha256": "1acec415ab1230dff8b1e5c6a6c38ae30fbfa4c8866eaaeeca30db22f8265348"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-42-test_family.npz": {
+      "bytes": 164760,
+      "sha256": "ee2e22d0c74492bb6ad72b53c9962dc399585e603532960c8d4e1376236bb609"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-42-test_id.npz": {
+      "bytes": 165709,
+      "sha256": "c1ea52c23c191a6eff02a1dd1eaf7072991bc2497f7ac63f5dea1ef0690052a9"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-42-test_porosity.npz": {
+      "bytes": 103892,
+      "sha256": "6cb503bc5208a3a855e664c53ba10e21e1c83b2d9769b4f0653924ae8e11c4d4"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-42-train.npz": {
+      "bytes": 593364,
+      "sha256": "7e67a0463c8a72834a66749cd722f59b51f9878a232aa94cc586708d0713afbe"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-42-dev.npz": {
+      "bytes": 80565,
+      "sha256": "031c98ea18c38fe2f578fbf42f6dd115986e481b20f947f2916dd6486129f0d2"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-42-real_dev.npz": {
+      "bytes": 74959,
+      "sha256": "9a185af912594e435438e20d6703850ecc9de289028b82889abeec5c00f491a1"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-42-test_family.npz": {
+      "bytes": 163881,
+      "sha256": "15f12f63095067d6309052ed41aaafb4e3b1e94608248baaa719b924fd2f805b"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-42-test_id.npz": {
+      "bytes": 164334,
+      "sha256": "119353e81ab727ec9852e03b59935392d0b56309847f51ccb7a001112fcfb19b"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-42-test_porosity.npz": {
+      "bytes": 103453,
+      "sha256": "a5f69176744fd64c0d2c3d71451bd4a9ec7cec42f9976613885cc0054db8c00d"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-42-train.npz": {
+      "bytes": 594866,
+      "sha256": "fceb9aa631b24699e24faa7032cf2fa22b0c77f9feb5f9e5ffbc9ebded692d1a"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-42-dev.npz": {
+      "bytes": 80647,
+      "sha256": "9170f9e3a85072107f7bb66cd5a06585eedbc1761a9288534fd1af9b52981a45"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-42-real_dev.npz": {
+      "bytes": 75646,
+      "sha256": "1cc66449d82941e1e9668bd2e3d2925ef607d958b561f1bcaeef49c4cddce084"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-42-test_family.npz": {
+      "bytes": 164984,
+      "sha256": "1cfcbfc7b522e9291963c33c312cee3109feb195089f0abf7dc6f471da37d57c"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-42-test_id.npz": {
+      "bytes": 165431,
+      "sha256": "3892ea4d15d2a187333bd5b88601f39061beb454aa7e330eb73217c16be36741"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-42-test_porosity.npz": {
+      "bytes": 104599,
+      "sha256": "65bd84f67ca4a01c0b6ceea22097a33056c4b20665ec373c3f2730593df7619c"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-43-train.npz": {
+      "bytes": 602978,
+      "sha256": "13594728d3eb34ccad1f679bcca29e09dee4d39db23638dac5be1d180bd3691c"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-43-dev.npz": {
+      "bytes": 81988,
+      "sha256": "bc8db13010a359c07f32e2395bcec636872317cda3ea478a877fc3e806d94129"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-43-real_dev.npz": {
+      "bytes": 75675,
+      "sha256": "ba94fbfe6557fe85024dd97260ef4571ce7f1044f2b346cf85fd581c8d340ad4"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-43-test_family.npz": {
+      "bytes": 168260,
+      "sha256": "778385ff370b23080988b09a074045c119d73fe3357d1c9caa96030972f8d28d"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-43-test_id.npz": {
+      "bytes": 168519,
+      "sha256": "9af9ea44ff5388409a50adcc6f30cb2019c6a58e3b79384b0607e6b97fd39a8f"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-43-test_porosity.npz": {
+      "bytes": 104196,
+      "sha256": "88c4071d8e9969a683047d1b638a90478f9252fca54d39f47dcbd0a40f8f761f"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-43-train.npz": {
+      "bytes": 595455,
+      "sha256": "3716c909ddbe9075e2ee70d6c96e8593a3125656f2f6f0cd8127a0bd8c0a53a9"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-43-dev.npz": {
+      "bytes": 80386,
+      "sha256": "a9b05c22675d8c8bac57b3973a33872067ea6c2bc04135b9b1d51680ded22791"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-43-real_dev.npz": {
+      "bytes": 75190,
+      "sha256": "5ec35301ae493bc7909d30b8ef6a4b2dfd144941ae3771bf0388a293a6ec56ae"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-43-test_family.npz": {
+      "bytes": 164805,
+      "sha256": "261a9b0ed949856e755c357b502040ba23e4d14bf1f1c4e52079ad127a985d79"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-43-test_id.npz": {
+      "bytes": 165501,
+      "sha256": "90322c9224ef38ded7d73464e01849a847e34de73280ded4ec97584b82e26606"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-43-test_porosity.npz": {
+      "bytes": 104470,
+      "sha256": "790298e34ae2106c24ba63b6e0c85fe619be0ecc254ba042af25fcf446fe176e"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-43-train.npz": {
+      "bytes": 595448,
+      "sha256": "59c3172378888bfc3005876cf3b6e34f5308cf3538bfcc28d04b72b9b424b7ba"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-43-dev.npz": {
+      "bytes": 80626,
+      "sha256": "0eddf251a1e94bbf33973395add15381399d7a83560c8b1b5ac4f9c445d617c2"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-43-real_dev.npz": {
+      "bytes": 75396,
+      "sha256": "585bb5e20d598d7e0d517b373ded1d152a25d9f8275be750a433d61b371f568e"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-43-test_family.npz": {
+      "bytes": 164206,
+      "sha256": "0a8eb11803e395109473183ee82d925a4763a26d384c67c93a33525f97b8367f"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-43-test_id.npz": {
+      "bytes": 165036,
+      "sha256": "55cc38e8ac8f0a704bad5e8d6e681987453d5fe2c7a8086f120222935c5826cf"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-43-test_porosity.npz": {
+      "bytes": 104041,
+      "sha256": "f03305ae67ed0861b45f005bd249ce68eaf9ba761630db0f7eb0488c01a1cc36"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-43-train.npz": {
+      "bytes": 595386,
+      "sha256": "365d0df98b2407b944e4474be1c2cb242ac47dbdbec8592193001c03b82958c2"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-43-dev.npz": {
+      "bytes": 80755,
+      "sha256": "cfba64fbb76a8723d137e9326a9bb7f53c4ac3aae69cef21b21ed26c8fd506f5"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-43-real_dev.npz": {
+      "bytes": 75334,
+      "sha256": "9d6e4c82a28aced389f25312f647ea3182b9123cb855d466ed341a347df85d2a"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-43-test_family.npz": {
+      "bytes": 164379,
+      "sha256": "055227bdec0d66d30b9aab91da9beab2519f3dc7e5bd8683c1f7978d824f22e4"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-43-test_id.npz": {
+      "bytes": 165299,
+      "sha256": "983a325e542edf7d0dfb8034366bd0389e0e74199b5794cb2978830acee28add"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-43-test_porosity.npz": {
+      "bytes": 104466,
+      "sha256": "7140b6417107f7928294541b4e464260db5a6c5e0f7b3d6f4222e68d940b367a"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-43-train.npz": {
+      "bytes": 594043,
+      "sha256": "d8767c061d89280eb380bd795c7168748947cb52e595191004e4e5de8650e1d3"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-43-dev.npz": {
+      "bytes": 80837,
+      "sha256": "96d0ab2b0ef87b4b08ef725c7dd91e2e89d44c5f7117df92d27566419561ee06"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-43-real_dev.npz": {
+      "bytes": 74911,
+      "sha256": "2db6e4ff5155845e72589b0eabbbb5458504b09b3a69db096470da3e648a6bf8"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-43-test_family.npz": {
+      "bytes": 164681,
+      "sha256": "ea9886b0451a1099fa0f8ab793ac5f8047f61f16025e8e5639c6bb7835f4a14e"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-43-test_id.npz": {
+      "bytes": 165134,
+      "sha256": "f795bb85d2254c3dc297d07946faac2ffe400a71e7a4d4f76938046f69d8407f"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-43-test_porosity.npz": {
+      "bytes": 102911,
+      "sha256": "75c7597e83445b8748a3a9c8299aeb660ec1c9dd4fe444c0d3c5737a42c7dfd7"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-43-train.npz": {
+      "bytes": 594095,
+      "sha256": "212199d5137b6b17e39aacf87abd92a4b9c22eebb4502dfd6cd9b1383a3c10b8"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-43-dev.npz": {
+      "bytes": 80661,
+      "sha256": "0f6b928ca6fe4d267f0a94af68ac08902d19b62ac10afe11982649a9c9f7a78b"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-43-real_dev.npz": {
+      "bytes": 75307,
+      "sha256": "ae744be8a48b02d1a85d8659b3ad53297631f0ee6dd438fb59a912e6616e0d04"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-43-test_family.npz": {
+      "bytes": 164341,
+      "sha256": "bc46ab514fedddd0cd01b72245900c7faf2391f88721fe0c736c2fe5bf7aba8d"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-43-test_id.npz": {
+      "bytes": 165850,
+      "sha256": "19584dca4a1738e6191bae9c9c6f52faff36dc6e198f2af84411eeea2d47a97c"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-43-test_porosity.npz": {
+      "bytes": 104568,
+      "sha256": "e4e61724d6ad9ed3e094222f54e4a07c71277dadfd9fb1d01e362b357e0ad9f5"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-44-train.npz": {
+      "bytes": 603214,
+      "sha256": "b455d7a808192974de465f6ce532e339584501578112c0aaf616c42771ff53f0"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-44-dev.npz": {
+      "bytes": 82068,
+      "sha256": "74d41e02fcdc99cedd8259c13cedd9fb01f98e68bb99a899cd868f29ef187df5"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-44-real_dev.npz": {
+      "bytes": 76062,
+      "sha256": "80081c61a4da6b06406a032715b87302a93ded82e5b6c8c5afdf61ec4a2749ce"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-44-test_family.npz": {
+      "bytes": 168113,
+      "sha256": "60e262897ec27cc1229f27c7b812b01267a389603eff16a395b824885e336ef5"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-44-test_id.npz": {
+      "bytes": 168478,
+      "sha256": "50b5ef00a71a2bb704bd5ea513830211901b6fde66b747ef1a57d6789bdcb74c"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_full-44-test_porosity.npz": {
+      "bytes": 104871,
+      "sha256": "db15ce74e5d006c62185376125a92cdad0aa5bbf7d9f59856f03e56007699891"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-44-train.npz": {
+      "bytes": 597438,
+      "sha256": "19de1f835fd2bc37327de75a31686fc1ba45913b32efd24be882ebecc3f5eacc"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-44-dev.npz": {
+      "bytes": 80835,
+      "sha256": "55655ef3e5836d404d8e746d603a178a09bbe96441684dbae1d599c034dab029"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-44-real_dev.npz": {
+      "bytes": 75087,
+      "sha256": "46c8ad1bfdccd4ccf872ce4e114cdeea4b3663db5ccd8ab366da5a07eee470a1"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-44-test_family.npz": {
+      "bytes": 165346,
+      "sha256": "8a01d9c48ebb95ac878f19b006b5e6a85c23321e7cf63638e0effa8b3989d314"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-44-test_id.npz": {
+      "bytes": 166006,
+      "sha256": "49da9cc30536a35b0ca1127bfb1a0cadcafc59734ef69ece1905b0fdfb982e80"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_core-44-test_porosity.npz": {
+      "bytes": 104049,
+      "sha256": "e4822b502088d6303491cd7fab5b9f7082aef17f1d3618430e9fb21821b18173"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-44-train.npz": {
+      "bytes": 597276,
+      "sha256": "d9abd628616dc37b6dc79fe81ed23bed47f129591b8eca00e3c8d2d1b2f11b87"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-44-dev.npz": {
+      "bytes": 80858,
+      "sha256": "aca5b8e380c4f8d58bab27c6bcc86de730aeb5a7874d880a33d080df10f33f57"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-44-real_dev.npz": {
+      "bytes": 76058,
+      "sha256": "9c15e212c470bb237853de5d9c79bd507019fa7cff8e5266b404533713487678"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-44-test_family.npz": {
+      "bytes": 165159,
+      "sha256": "3e5ff79dc5676b080d4c55a6413040ab696c1a5618c6181c25007b3c679e5e23"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-44-test_id.npz": {
+      "bytes": 166008,
+      "sha256": "957688127ccb33c6f936be28c19104bced5b6b4d65e6e9c9853f4bed34c140ae"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_drop-44-test_porosity.npz": {
+      "bytes": 104749,
+      "sha256": "1fc7b05642cd2a7a95a6645b47cfbe94cc9e7a19f52ae8a15c9f6ecabe66217c"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-44-train.npz": {
+      "bytes": 597409,
+      "sha256": "84ed97c686232498b1494cb3dbe601770a84f0e349e75903648aac495cd68435"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-44-dev.npz": {
+      "bytes": 81025,
+      "sha256": "bb532cccfc7413e0d85ffa0c3d20432b0952860dc2165f3fd3d98fdbdc4a0701"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-44-real_dev.npz": {
+      "bytes": 75892,
+      "sha256": "45a474554302ad91f066a5253fa61f9b0b7d05bfedb4e22ebc6a8c3791749b53"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-44-test_family.npz": {
+      "bytes": 165356,
+      "sha256": "07f158b771a0cd075a820907891d0f37d8738b1572036ce8c40c84ae28d7ac78"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-44-test_id.npz": {
+      "bytes": 166108,
+      "sha256": "53f284e8cbd3d8722552792280b639c932cb1b28f12b8ae660eb52c3bc4727b2"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/sdf_drop-44-test_porosity.npz": {
+      "bytes": 104678,
+      "sha256": "63e764f7aaef198d08ad35d2219e3e40f439464d86f5aafbf30d4269f0fb68c5"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-44-train.npz": {
+      "bytes": 596429,
+      "sha256": "9dae5afdd0d04d16e04b8a99c0593f109bfcd366fde26d3f209b35f4601d951f"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-44-dev.npz": {
+      "bytes": 81003,
+      "sha256": "1de67562e06c9b3defae564f0b18228830702a02cbb637759b1bd2ccdcd243c6"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-44-real_dev.npz": {
+      "bytes": 75174,
+      "sha256": "061927028fe93ba4ff7e94443a2725903ad29fc18decd8e7ddcc17c92ceaff38"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-44-test_family.npz": {
+      "bytes": 164941,
+      "sha256": "5fc2f98814d3ace5239faf9d5b28bbbf0df9ebe694d1e90d30681bd031230b42"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-44-test_id.npz": {
+      "bytes": 165935,
+      "sha256": "d351bf9c958bbc8ccada91683723fa1907296fa6553237329cf2e33feb5a7258"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/fill_mixed-44-test_porosity.npz": {
+      "bytes": 103723,
+      "sha256": "63949a07d98b3b44ee96251ea13f269839cce0e51054dc4981ecc5b21122f2fe"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-44-train.npz": {
+      "bytes": 593881,
+      "sha256": "d05a3285c740e62e60e68761e3f9fa8ec418e989d2c36c1e26d9a0eaa2e93dc2"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-44-dev.npz": {
+      "bytes": 80919,
+      "sha256": "18c27baef986f66044e2982341a1b9893e15226d2a1c3aba07cb1c1388656704"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-44-real_dev.npz": {
+      "bytes": 75949,
+      "sha256": "1a3d73f0bdc708eef10b36413bc2292d9e7f5593b37244def1f1be303157005a"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-44-test_family.npz": {
+      "bytes": 164394,
+      "sha256": "14b6473c1ba7ce0641f0b4d314e8922c9da3d656eef77ad1fb8f6c83a7409b73"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-44-test_id.npz": {
+      "bytes": 165192,
+      "sha256": "57a3ed4d7c88c8ed8c0c93eb9f0040acb8e3f46ad4601af4f469b47cd4819f86"
+    },
+    "artifacts/g7_models/g6_diagnostic/exports/cnn_drop-44-test_porosity.npz": {
+      "bytes": 105334,
+      "sha256": "8734340526b0eeea01109b1305f8e5256b34f6fce2acbdd87b330d2c9644b774"
+    },
+    "artifacts/g7_models/gpu_jobs/adequacy-831204c2f8.json": {
+      "bytes": 245,
+      "sha256": "d711de7a99a2c56b5a0740972c5ce07770f7176b0c58a88682a3317a104b183e"
+    },
+    "artifacts/g7_models/gpu_jobs/adequacy-faf30ab97c.json": {
+      "bytes": 230,
+      "sha256": "22bb92f9e20488db383351e2f18158d7830fa30be618da3fa81c8041d234637f"
+    },
+    "artifacts/g7_models/gpu_jobs/export-g6_diagnostic-e62d4edfe3.json": {
+      "bytes": 243,
+      "sha256": "0324fc17a6e703469b0863773b8320c32673054866d4d2134f3f2b1b11354391"
+    },
+    "artifacts/g7_models/gpu_jobs/fit-g6_diagnostic-fd7524b0ca.json": {
+      "bytes": 241,
+      "sha256": "13739df944fcd3bfe7fe30d981de5e90875c478db28ce56783a059fe4134a0c9"
+    },
+    "artifacts/g7_models/adequacy/epochs-200/best.pt": {
+      "bytes": 1014437,
+      "sha256": "ce39c2198cb82ce9595fed2f024bbcbb7ab800d995737552e09f7176c078d7d8"
+    },
+    "artifacts/g7_models/adequacy/epochs-200/finished.json": {
+      "bytes": 18125,
+      "sha256": "32f093af94ace70ed3225d4ed403397c98d1ef141be2f96144af3d8b9e413b3d"
+    },
+    "artifacts/g7_models/adequacy/epochs-400/best.pt": {
+      "bytes": 1014437,
+      "sha256": "f12179be68d13d47fe4689f5e4ef5060fe72bca0d70b4de3cd633a54fc2e4125"
+    },
+    "artifacts/g7_models/adequacy/epochs-400/finished.json": {
+      "bytes": 35925,
+      "sha256": "097055570128c16b784f41dac7c30f650704c1628c7e649f841218583d32df57"
+    }
+  }
+}

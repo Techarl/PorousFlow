@@ -84,6 +84,7 @@ def contrast_summary(rows):
 
 def save_curve(domain, members, tr, dev, name="learning_curve"):
     _, dest, _ = locations(domain)
+    dest.mkdir(parents=True, exist_ok=True)
     rows, common = evaluate_curve(domain, members, tr, dev)
     rows.to_csv(dest / (name + ".csv"), index=False)
     result = contrast_summary(rows)

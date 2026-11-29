@@ -26,10 +26,11 @@ def locations(domain):
     )
 
 
-def read(domain, roles):
+def read(domain, roles, split_path=None):
     if domain == "g6_diagnostic":
         return read_split(set(roles))
     _, _, split = locations(domain)
+    split = split if split_path is None else split_path
     spec = json.loads(split.read_bytes())
     selected = [r for r in spec["rows"] if r["split"] in roles]
     if not selected:
@@ -63,7 +64,16 @@ def read(domain, roles):
         active.append(torch.from_numpy(a.astype(bool)))
         rows.append({**r, "fields_sha256": digest})
     if not rows:
-        raise ValueError(f"No successful references for {roles}")
+        if {"train", "dev"} & set(roles):
+            raise ValueError(f"No successful fitting references for {roles}")
+        shape = (fix.width, fix.height)
+        return Rows(
+            [],
+            failed,
+            torch.empty(0, 2, *shape),
+            torch.empty(0, *shape),
+            torch.empty(0, *shape, dtype=torch.bool),
+        )
     return Rows(
         rows, failed, torch.stack(features), torch.stack(pressure), torch.stack(active)
     )
@@ -79,12 +89,33 @@ def compact(rows, idx):
     )
 
 
-def train_scales(train, fix):
+def train_scales(train, fix, equal_groups=False):
     p = train.p
     s = float((p.square().sum((1, 2)) / train.active.sum((1, 2))).mean().sqrt())
     d = fix.drop(p).numpy().astype("f8") / s
     if s <= 0 or not np.all(np.isfinite(d) & (d > 0)):
         raise ValueError("Invalid train-only pressure normalization")
+    if equal_groups and len({r["group_id"] for r in train.records}) < len(
+        train.records
+    ):
+        from collections import Counter
+
+        count = Counter(r["group_id"] for r in train.records)
+        weights = np.asarray([1 / count[r["group_id"]] for r in train.records])
+        per_case = (p.square().sum((1, 2)) / train.active.sum((1, 2))).double().numpy()
+        s = float(np.sqrt(np.average(per_case, weights=weights)))
+        d = fix.drop(p).numpy().astype("f8") / s
+        idx = np.argsort(d)
+        w = weights[idx]
+        grid = (np.cumsum(w) - 0.5 * w) / sum(w)
+        md, low, a, b = np.interp([0.5, 0.1, 1 / 3, 2 / 3], grid, d[idx])
+        return {
+            "scale": s,
+            "drop_median": float(md),
+            "mix_floor": float(low),
+            "eval_floor": 0.01 * float(md),
+            "tertiles": [float(a), float(b)],
+        }
     return {
         "scale": s,
         "drop_median": float(np.median(d)),

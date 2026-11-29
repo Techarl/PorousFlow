@@ -46,7 +46,7 @@ def main(native=False, initial=False):
         tr = read("g6_diagnostic", {"train"})
         fix = Fixture(32)
         model, scale = load_predictor(path, "cpu")
-    scales = train_scales(tr, fix)
+    scales = train_scales(tr, fix, equal_groups=native)
     if scale != scales["scale"]:
         raise ValueError("Pressure scales differ")
     # Measure actual parameter gradients at precisely one point in weight space; each
@@ -77,14 +77,15 @@ def main(native=False, initial=False):
             }
         )
     df = pd.DataFrame(stats)
+    group_sizes = Counter(df.group_id)
+    exposures = np.array([1 / group_sizes[g] if native else 1 for g in df.group_id])
+    df["exposure_weight"] = exposures
     G = torch.stack(gradients)
     for name, weights in [
         ("absolute", np.ones(len(df))),
         ("mixed", df.multiplier.to_numpy()),
     ]:
-        if native:
-            counts = Counter(df.group_id)
-            weights = weights * np.array([1 / counts[g] for g in df.group_id])
+        weights = weights * exposures
         w = torch.from_numpy(weights.astype("f4"))
         total = w @ G
         df[name + "_gradient_norm"] = (G.norm(dim=1) * w).numpy()
@@ -103,7 +104,7 @@ def main(native=False, initial=False):
                 "n": len(g),
                 "gradient_norm_share": float(g[typ + "_gradient_norm"].sum() / n.sum()),
                 "aligned_share": float(g[typ + "_aligned_share"].sum()),
-                "loss_share": float(g[typ + "_loss"].sum() / df[typ + "_loss"].sum()),
+                "loss_share": float((g[typ + "_loss"] * g.exposure_weight).sum() / (df[typ + "_loss"] * df.exposure_weight).sum()),
             }
             for i, g in df.groupby("amplitude_tertile")
         ]
