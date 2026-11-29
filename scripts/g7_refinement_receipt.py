@@ -1,6 +1,7 @@
 """Disclose common-grid pressure and resistance sensitivity and paired gate eligibility."""
 
 import argparse
+import math
 
 import numpy as np
 from g7_reference_check import compare
@@ -113,6 +114,31 @@ def one(row, expect, frozen_uniform=False):
     return record
 
 
+def replay_equal(prior, reproduced, field=""):
+    """Keep identity and gate outcomes exact across BLAS reduction order."""
+    if type(prior) is not type(reproduced):
+        return False
+    if isinstance(prior, dict):
+        return prior.keys() == reproduced.keys() and all(
+            replay_equal(prior[k], reproduced[k], k) for k in prior
+        )
+    if isinstance(prior, list):
+        return len(prior) == len(reproduced) and all(
+            replay_equal(a, b, field) for a, b in zip(prior, reproduced)
+        )
+    if isinstance(prior, float):
+        if not math.isfinite(prior) or not math.isfinite(reproduced):
+            return False
+        if field == "common_core_relative_L2":
+            # Two norms of identical float64 arrays can differ in a few ULPs
+            # across MKL reductions. Both computed Boolean gates are checked
+            # separately. All raw solver quantities and fingerprints stay exact.
+            return math.isclose(
+                prior, reproduced, rel_tol=32 * np.finfo(float).eps, abs_tol=0.0
+            )
+    return prior == reproduced
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("scope", choices=["extremes8", "extremes16", "fit", "all"])
@@ -175,7 +201,7 @@ def main():
         "purpose": "Sensitivity against finite finer levels, independent physics gates retained; finest qualifying pair requires both solved positive flux and all per-case gates.",
         "rows": results,
     }
-    if dest.is_file() and read(dest) != payload:
+    if dest.is_file() and not replay_equal(read(dest), payload):
         raise ValueError(f"Prior published mesh receipt differs: {dest}")
     if not dest.is_file():
         save(dest, payload)
