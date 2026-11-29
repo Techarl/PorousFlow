@@ -1,0 +1,59 @@
+{
+  "outcome": "complete",
+  "step": 320000,
+  "worker_seconds": 71.09400000001187,
+  "peak_working_set_bytes": 246362112,
+  "gate_status": "passed",
+  "specified_windows": {
+    "313000": true,
+    "314000": true,
+    "315000": true,
+    "316000": true,
+    "317000": true,
+    "318000": true,
+    "319000": true,
+    "320000": true
+  },
+  "whole_confirmation_pass": true,
+  "final_observation": {
+    "step": 320000,
+    "window_pass": true,
+    "drop": 0.009182578657342694,
+    "flux_in": 0.0013019482434840632,
+    "flux_out": 0.0013084067323802413,
+    "flux_imbalance": 0.004960634133116475,
+    "mass": 2644.788792462572,
+    "density_change": 1.540257579940144e-07,
+    "velocity_change": 3.090231179220226e-06,
+    "mass_drift": 2.2370781074930872e-09,
+    "drop_change": 1.465669961716863e-07,
+    "fixed_anchor_changes": {
+      "density_change": 8.337512728389347e-07,
+      "velocity_change": 1.5570775609084193e-05,
+      "mass_drift": 1.210944710658273e-08,
+      "drop_change": 7.933773491584145e-07
+    },
+    "seconds": 71.07800000000861
+  },
+  "fixed_anchor_mass": 2644.7887604356424,
+  "protocol": "independent-lbm-B-fixed-horizon-v1",
+  "wall_seconds": 72.25,
+  "script_sha256_lf": "112e5bfd5f9e70a0e741f34294da65b5079daa48005e96aa94206d27cb645fb0",
+  "spec_sha256_lf": "98c107b450cd16f4be7eafd2af954bfdf089ebd0566bf6491ff5fa205c7b1ea9",
+  "accounting_script_sha256_lf": "96054b94ebd10f667b822a5f4bee4259fe8c9307668f9905c8340ddd2423a385",
+  "cpu_workers": 1,
+  "gpu_workers": 0,
+  "git_head": "e26af5e3967b9145cace57c0d635bdf3f0aca6f8",
+  "evidence_sha256": {
+    "snapshot.npz": "dcf07238fae5f02785d367f1f1656b0fa98506bf2bc332e738d506aec861ef26",
+    "anchor.npz": "740e2dc5c57175103c1e60b1fc8f770b334d27954d1390c3501760ed17e459d9",
+    "history.jsonl": "01d901abba341355e02acc9df6b0ac7b34a4b70503f83512f8faa465998b97a7",
+    "boundary_links.jsonl": "12df318739820832159a46e57867c31a5349dcd6c8a9f4de1941b4a2bbd693bf",
+    "overlap_fields.json": "d749ca87f39ced466666ad6475aa87a26cd1025cef20c107614851b8229e7568"
+  },
+  "text_sha256_lf": {
+    "history.jsonl": "0c2e418c8ee9755543b491818e27da8345bf61fae495a989a43b7b9bc510c229",
+    "boundary_links.jsonl": "6535cf3614ac8bcd7b21caa7b12df318ef81806049b99c1a2c00f6e21d425ee6",
+    "overlap_fields.json": "845813547fca74cda9a186171104dae0a85d243cfb79ddd51a310e2db4578290"
+  }
+}

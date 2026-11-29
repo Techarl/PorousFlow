@@ -1,0 +1,30 @@
+{
+  "case": "B",
+  "status": "continuation_failed",
+  "step": 230000,
+  "seconds": 56.004910299991025,
+  "peak_working_set_bytes": 245522432,
+  "inlet_speed": 1.9999999999999998e-05,
+  "last": {
+    "drop": 0.009181485605711994,
+    "flux_in": 0.0013003271396306697,
+    "flux_out": 0.0013082155796191553,
+    "flux_imbalance": 0.006066504149660556,
+    "mass": 2644.783987279937
+  },
+  "fields_sha256": "080c24f1183b513af46ec8cb6a2406f5f54da0d0b9483119117743615dc9cfc5",
+  "history_sha256": "6ad1715b18573b71eb562049ade23f7f23dcb818b53892f1f9713d64ec350d58",
+  "protocol": "independent-lbm-v1.1-B",
+  "wall_seconds": 57.21799999999348,
+  "spec_sha256_lf": "5f1df55aac8288504033f0394efc516d307c3747e53c5b15bbbb3bcd00d4beb1",
+  "script_sha256_lf": "7db4be91c105d790a6f8c7dee9499c1386fce1491175a2459267c2c33f413554",
+  "cpu_workers": 1,
+  "gpu_workers": 0,
+  "git_head": "10c78caafecb8f1d08f5de3d98457ff62e3a5ff0",
+  "links_sha256": "745282888b2724d2144107d4d2856d4281b92311ab0d486e659254a6ec382616",
+  "text_sha256_lf": {
+    "history.jsonl": "9cb92685f993deeeb7b66e52596348ae322223db3f146552efd10c83f9d82c9d",
+    "boundary_links.jsonl": "29e68666a03c7c36370f58db33e96602ec73240a454297a3554ae75b42bc3941",
+    "overlap_fields.json": "5ba1ab89108f07022363b830bff6ce359638903d82ff89c9b83179ea108edeea"
+  }
+}

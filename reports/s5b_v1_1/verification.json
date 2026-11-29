@@ -1,0 +1,49 @@
+{
+  "status": "continuation_failed",
+  "last_step": 230000,
+  "shared_observations": 161,
+  "identical_shared_nontiming_rows": 161,
+  "first_passing_window": 223000,
+  "passing_windows": 8,
+  "continuation_start": 225000,
+  "last_observation": {
+    "step": 230000,
+    "seconds": 55.99626559999888,
+    "window_pass": true,
+    "drop": 0.009181485605711994,
+    "flux_in": 0.0013003271396306697,
+    "flux_out": 0.0013082155796191553,
+    "flux_imbalance": 0.006066504149660556,
+    "mass": 2644.783987279937,
+    "density_change": 5.1206926041454515e-06,
+    "velocity_change": 6.527206894388098e-06,
+    "mass_drift": 7.436406566552877e-08,
+    "drop_change": 4.87274243029363e-06,
+    "continuation_changes": {
+      "density_change": 2.7718636314092764e-05,
+      "velocity_change": 3.426881416658109e-05,
+      "mass_drift": 4.025375712313698e-07,
+      "drop_change": 2.6377033824561172e-05
+    }
+  },
+  "final_link_observation": {
+    "step": 230000,
+    "fluid_mass_change": 1.9338843634626805e-07,
+    "inward_exchange": {
+      "UBB": 0.0013084081091936563,
+      "FixedDensity": -0.001308214720755129,
+      "NoSlip": 0.0
+    },
+    "link_counts": {
+      "UBB": 190,
+      "FixedDensity": 190,
+      "NoSlip": 5676
+    },
+    "open_exchange": 1.933884385273317e-07,
+    "closure_error": -2.1810636494144184e-15
+  },
+  "max_abs_link_closure_error": 2.4511463779842177e-15,
+  "max_abs_wall_exchange": 0.0,
+  "measured_steps": 230,
+  "consistent_link_counts": true
+}

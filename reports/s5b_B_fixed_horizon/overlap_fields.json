@@ -1,0 +1,10 @@
+{
+  "step": 230000,
+  "matched_solid": true,
+  "max_abs_fluid_density": 0.0,
+  "max_abs_fluid_velocity": 0.0,
+  "identical_history_rows": 231,
+  "compared_history_rows": 231,
+  "identical_link_rows": 230,
+  "compared_link_rows": 230
+}

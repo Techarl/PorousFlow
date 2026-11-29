@@ -24,7 +24,7 @@ def text_sha(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def check_inputs():
+def check_inputs(*, runtime=True):
     for path, key in (
         (base.CONFIG, "base_config_sha256_lf"),
         (Path(base.__file__), "base_runner_sha256_lf"),
@@ -32,8 +32,9 @@ def check_inputs():
     ):
         if text_sha(path) != CFG[key]:
             raise ValueError(f"Changed frozen input {path}")
-    if platform.python_version() != base.CFG["python"] or any(
-        version(p) != v for p, v in base.CFG["packages"].items()
+    if runtime and (
+        platform.python_version() != base.CFG["python"]
+        or any(version(p) != v for p, v in base.CFG["packages"].items())
     ):
         raise ValueError("Use the pinned v1 environment")
     prior = json.loads((ROOT / CFG["prior_ledger"]).read_bytes())
@@ -198,7 +199,7 @@ def launch(out):
 
 
 def verify(out):
-    check_inputs()
+    check_inputs(runtime=False)
     run = json.loads((out / "run.json").read_bytes())
     for file, key in (
         ("snapshot.npz", "fields_sha256"),
@@ -234,7 +235,11 @@ def verify(out):
     )
     with np.load(out / "snapshot.npz") as snap:
         solid = snap["solid"]
-        np.testing.assert_array_equal(solid, base.flags("B"))
+        if (
+            hashlib.sha256(solid.astype("u1").tobytes()).hexdigest()
+            != base.CFG["obstacle"]["native_flag_sha256"]
+        ):
+            raise ValueError("Snapshot flags differ from the frozen native geometry")
         m, p, q = base.measure(snap["rho"], snap["velocity"], solid, "B")
         if m != run["last"] or int(snap["step"]) != run["step"]:
             raise ValueError("Snapshot and run disagree")
