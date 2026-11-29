@@ -359,6 +359,70 @@ def geometry_associations(ensemble_rows, metadata):
     return pd.DataFrame(rows)
 
 
+def field_drop_and_misses(ensembles):
+    associations, decisions = [], []
+    for arm, members in ensembles.groupby("model"):
+        development = members[members.population == "dev"]
+        if development.empty:
+            raise ValueError("Development cases required for descriptive cutoffs")
+        for pop, group in members.groupby("population"):
+            for field, drop in (
+                ("core_rmse", "drop_abs_error"),
+                ("core_relative_l2", "drop_relative_abs"),
+            ):
+                values = group[[field, drop]].dropna()
+                rho = (
+                    spearmanr(values[field], values[drop]).statistic
+                    if min(values.nunique()) > 1
+                    else np.nan
+                )
+                associations.append(
+                    dict(
+                        model=arm,
+                        population=pop,
+                        field=field,
+                        drop=drop,
+                        n=len(values),
+                        spearman=rho,
+                    )
+                )
+            for outcome, spread in (
+                ("core_rmse", "spread_core"),
+                ("drop_abs_error", "spread_drop"),
+            ):
+                error_limit = development[outcome].quantile(0.75)
+                high = group[outcome] > error_limit
+                for signal in (spread, "geometry_distance", "range_fraction"):
+                    signal_limit = development[signal].quantile(0.75)
+                    flag = group[signal] > signal_limit
+                    missed = group.loc[high & ~flag].sort_values(
+                        [outcome, "sample_id"], ascending=[False, True]
+                    )
+                    decisions.append(
+                        dict(
+                            model=arm,
+                            population=pop,
+                            outcome=outcome,
+                            signal=signal,
+                            n=len(group),
+                            dev_outcome_q75=error_limit,
+                            dev_signal_q75=signal_limit,
+                            actual_high=int(high.sum()),
+                            flagged=int(flag.sum()),
+                            caught=int((flag & high).sum()),
+                            missed=len(missed),
+                            false_alarm=int((flag & ~high).sum()),
+                            worst_missed_id=missed.sample_id.iloc[0]
+                            if len(missed)
+                            else None,
+                            worst_missed_error=missed[outcome].iloc[0]
+                            if len(missed)
+                            else np.nan,
+                        )
+                    )
+    return pd.DataFrame(associations), pd.DataFrame(decisions)
+
+
 def cases(ens, base_fields, record):
     records = []
     figdir = OUT / "figures"
@@ -450,6 +514,9 @@ def main():
         OUT / "geometry_associations.csv", index=False
     )
     risk_table(ens).to_csv(OUT / "risk_coverage.csv", index=False)
+    associations, misses = field_drop_and_misses(ens)
+    associations.to_csv(OUT / "field_drop_associations.csv", index=False)
+    misses.to_csv(OUT / "risk_flags.csv", index=False)
     cases(ens, base, record).to_csv(OUT / "failure_cases.csv", index=False)
     print(
         "Scored",

@@ -8,7 +8,12 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from g6_study_analysis import cluster_interval, paired, risk_table
+from g6_study_analysis import (
+    cluster_interval,
+    field_drop_and_misses,
+    paired,
+    risk_table,
+)
 
 
 def test_bootstrap_clusters_move_related_rows_together():
@@ -59,3 +64,24 @@ def test_rank_retention_is_per_geometry():
     q = r[(r.ranking == "spread_drop") & (r.coverage_actual == 0.5)].iloc[0]
     assert q.n_retained == 2 and q.mean_retained_error == 2 and q.spearman == 1
     assert r[r.ranking == "geometry_distance"].spearman.isna().all()
+
+
+def test_error_flags_use_development_cutoffs_on_unseen_cases():
+    t = pd.DataFrame(
+        {
+            "population": ["dev"] * 5 + ["test"] * 2,
+            "model": "fno_fill_base",
+            "sample_id": list("abcdefg"),
+            "core_rmse": [0, 1, 2, 3, 4, 8, 3],
+            "spread_core": [0, 1, 2, 3, 4, 3, 6],
+        }
+    )
+    for k in ("drop_abs_error", "core_relative_l2", "drop_relative_abs"):
+        t[k] = t.core_rmse
+    for k in ("spread_drop", "geometry_distance", "range_fraction"):
+        t[k] = t.spread_core
+    _, flags = field_drop_and_misses(t)
+    sub = flags[flags.population == "test"]
+    assert (sub.dev_outcome_q75 == 3).all() and (sub.actual_high == 1).all()
+    assert (sub.caught == 0).all() and (sub.false_alarm == 1).all()
+    assert (sub.worst_missed_id == "f").all()
