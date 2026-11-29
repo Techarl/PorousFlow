@@ -43,9 +43,17 @@ def scan():
             f.visititems(inspect)
             sources.append(dict(split=split, filename=name, sha256=digest, bounds=f["bounds"][:].tolist(),
                                 rows=count, root_attribute_keys=list(f.attrs), datasets=datasets))
+            core_fractions = {}
             for i, raw_name in enumerate(f["name"]):
-                groups[array_sha(f["input/fill"][i])].append(
+                fill = f["input/fill"][i, 0]
+                key = array_sha(fill)
+                core_fractions[key] = float(1 - fill[32:288].mean(dtype=np.float64))
+                groups[key].append(
                     dict(split=split, row=i, filename=name, vti_name=raw_name.decode()))
+            sources[-1]["unique_geometry_core_fluid_fraction"] = dict(
+                count=len(core_fractions), region_x_half_open=[32, 288],
+                quantiles=[0, .1, .5, .9, 1],
+                values=np.quantile(list(core_fractions.values()), [0, .1, .5, .9, 1]).tolist())
     return sources, {key: rows for key, rows in groups.items() if len(rows) > 1}
 
 

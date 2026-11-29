@@ -21,6 +21,8 @@ We thresholded the original 128 × 128 images and kept the publisher's flow dire
 | Aluminum foam | 0.8350–0.8930 | 4.00–8.06 |
 | Carbon electrode | 0.6962–0.7642 | 2.83–5.00 |
 
+All sixteen external fluid fractions exceed the maximum of the 796 unique Smooth training cores. Across the 256 × 256 stored material region, the training range is 0.2310–0.5106 (median 0.3722). Native Adam-to-model 2 × 2 replication preserves pore fraction exactly. This establishes a shift in the inputs the model actually sees. It does not identify a physical cause or an accuracy loss. Foam has higher pore fractions than carbon, while compact seed 42 had more negative outputs on carbon. A single monotone ordering by pore fraction would miss that parent-level pattern. [Hashed Smooth audit and core definition](../reports/smooth_duplicate_labels.json) · [Frozen pilot predictions](../reports/sprint4_summary.md)
+
 Clearance is Euclidean center-to-nearest-solid-center distance with periodic y. For each possible clearance threshold, retain cells that meet it and test for a face-connected x path. The largest successful threshold measures a bottleneck proxy. It does not establish an actual hydraulic diameter. The per-slice table includes p10/p50/p90 pore clearances, fluid fraction in spanning components and orientation-specific interface-face counts. Run `python scripts/audit_native_geometry.py` on the restored JPEGs. [Per-slice geometry and definitions](../reports/adam_native_geometry.json)
 
 ## Next model comparison after compatible labels exist
