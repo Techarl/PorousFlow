@@ -1,0 +1,159 @@
+{
+  "schema": "g6-smooth-pod-1",
+  "block": 4,
+  "train": {
+    "rows": 798,
+    "sha256": "1f188bb573a73cb1e412d7a6d9af688c867c1470a88a343696a3217eea5667be",
+    "no_through_rows": [],
+    "excluded_nonspanning_pore_cells": 2456
+  },
+  "development": {
+    "rows": 100,
+    "sha256": "1f6690d7183ed09f55072f6b9e5933d7a76d27a7c39560818d8027878b9695c0",
+    "no_through_rows": [],
+    "excluded_nonspanning_pore_cells": 312
+  },
+  "whole": {
+    "training_cumulative_energy": {
+      "1": 0.9939333541929561,
+      "2": 0.9950889939578671,
+      "4": 0.9960009533100954,
+      "8": 0.9968099080132338
+    },
+    "dev_true_projection_rmse": {
+      "1": 0.0002578221400994908,
+      "2": 0.00024172658700703363,
+      "4": 0.00021719326550718543,
+      "8": 0.0002039857971775224
+    },
+    "mode1_train_drop": {
+      "abs_pearson": 0.9995890888097927,
+      "abs_spearman": 0.9995332416992128
+    },
+    "mode1_dev_drop": {
+      "abs_pearson": 0.999508404431945,
+      "abs_spearman": 0.9989918991899188
+    }
+  },
+  "profile": {
+    "training_cumulative_energy": {
+      "1": 0.9978238672951608,
+      "2": 0.9989638560410287,
+      "4": 0.999534363762591,
+      "8": 0.9997538779934501
+    },
+    "dev_true_projection_rmse": {
+      "1": 0.00015253479196452422,
+      "2": 0.00011250585010385734,
+      "4": 9.672305295405413e-05,
+      "8": 6.415657039851389e-05
+    },
+    "mode1_train_drop": {
+      "abs_pearson": 0.9995952250808806,
+      "abs_spearman": 0.9995365890149678
+    },
+    "mode1_dev_drop": {
+      "abs_pearson": 0.999514667881321,
+      "abs_spearman": 0.999147914791479
+    }
+  },
+  "fluid": {
+    "centered_energy_per_observed_pixel": 1.1806581303759145e-05,
+    "ranks": {
+      "1": {
+        "training_explained_observed_variance": 0.991101860213268,
+        "dev_observed_oracle_rmse": 0.0003276281127541382,
+        "iterations": 3,
+        "final_two_unexplained_fractions": [
+          0.008898316703486776,
+          0.008898139786732033
+        ],
+        "mode1_train_drop": {
+          "abs_pearson": 0.999860651653835,
+          "abs_spearman": 0.999706475479167
+        },
+        "mode1_dev_drop": {
+          "abs_pearson": 0.9998351962289307,
+          "abs_spearman": 0.9992919291929192
+        }
+      },
+      "2": {
+        "training_explained_observed_variance": 0.9972411957377062,
+        "dev_observed_oracle_rmse": 0.00018186446605866164,
+        "iterations": 5,
+        "final_two_unexplained_fractions": [
+          0.0027588572630805825,
+          0.002758804262293791
+        ]
+      },
+      "4": {
+        "training_explained_observed_variance": 0.9981828495389514,
+        "dev_observed_oracle_rmse": 0.00015906421416459604,
+        "iterations": 19,
+        "final_two_unexplained_fractions": [
+          0.0018178757022567736,
+          0.0018171504610485286
+        ]
+      },
+      "8": {
+        "training_explained_observed_variance": 0.9987003458991504,
+        "dev_observed_oracle_rmse": 0.00014632302004173782,
+        "iterations": 20,
+        "final_two_unexplained_fractions": [
+          0.0013005907790645114,
+          0.0012996541008496326
+        ]
+      }
+    }
+  },
+  "detrended": {
+    "centered_energy_per_observed_pixel": 1.156957526633396e-07,
+    "ranks": {
+      "1": {
+        "training_explained_observed_variance": 0.6715395937873592,
+        "dev_observed_oracle_rmse": 0.00020185767522873642,
+        "iterations": 4,
+        "final_two_unexplained_fractions": [
+          0.32846042630902544,
+          0.3284604062126409
+        ],
+        "mode1_train_drop": {
+          "abs_pearson": 0.9898432986728817,
+          "abs_spearman": 0.9892157957564289
+        },
+        "mode1_dev_drop": {
+          "abs_pearson": 0.9946263218139673,
+          "abs_spearman": 0.9859105910591057
+        }
+      },
+      "2": {
+        "training_explained_observed_variance": 0.7759021661284944,
+        "dev_observed_oracle_rmse": 0.00017236897172972918,
+        "iterations": 4,
+        "final_two_unexplained_fractions": [
+          0.22409802678210192,
+          0.2240978338715056
+        ]
+      },
+      "4": {
+        "training_explained_observed_variance": 0.8354272441117528,
+        "dev_observed_oracle_rmse": 0.00015741499123123423,
+        "iterations": 23,
+        "final_two_unexplained_fractions": [
+          0.16457360120812506,
+          0.16457275588824716
+        ]
+      },
+      "8": {
+        "training_explained_observed_variance": 0.8852264590409898,
+        "dev_observed_oracle_rmse": 0.00014027525075550328,
+        "iterations": 30,
+        "final_two_unexplained_fractions": [
+          0.11481596585987819,
+          0.11477354095901011
+        ]
+      }
+    }
+  },
+  "seconds": 30.080761600023834
+}
