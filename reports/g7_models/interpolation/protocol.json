@@ -1,0 +1,132 @@
+{
+  "scope": "Post-confirmation mechanism diagnostic on training labels only. The prior scientific selection and confirmation results stay fixed.",
+  "selection_sha256_lf": "2f98a004c1933ab09c22f96a5f5b0420b75ade20f1c4e3a51e8f4f93ab6a7849",
+  "full_split_sha256_lf": "5d33ab0d6f41ee71c3f6458c275c7b5694db8c9ea56a9923f9b9f496a5e535ae",
+  "scale_info": {
+    "scale": 0.0005648839869536459,
+    "drop_median": 0.30520618347958134,
+    "mix_floor": 0.018836025921845783,
+    "eval_floor": 0.0030520618347958136,
+    "tertiles": [
+      0.12535046405155145,
+      0.5092588251405281
+    ]
+  },
+  "selection_rule": "Within each qualified training family, sort ascending native double-precision tap drop, then sample ID. Select zero-index floor(N*(2q+1)/8) for q=0,1,2,3.",
+  "rows": [
+    {
+      "sample_id": "adam-qsgs5-00141",
+      "group_id": "adam-generation-ordinal-00141",
+      "family": "QSGS",
+      "mask_sha256": "874df1474f9429c36c03b9abd3f3b1f682829b74767cf4b83c730ec9e744eebf",
+      "fields_sha256": "74c77a813326c726d4f21684e8773dc101ed68d5d96abae0cfff2932d9efbaa2",
+      "drop": 3.8278314264121564e-05,
+      "rank_one_based": 8,
+      "qualified_in_family": 56,
+      "quartile": 1
+    },
+    {
+      "sample_id": "adam-qsgs4-00132",
+      "group_id": "adam-generation-ordinal-00132",
+      "family": "QSGS",
+      "mask_sha256": "f9f68888d7e392bdf04bae23a2e596b75a5cef635bae1cdb0132354993b5355a",
+      "fields_sha256": "8ca9822b528e154337e4b87e6641ef2e01085e50466bdf0532293d296268b651",
+      "drop": 0.0001735468504248358,
+      "rank_one_based": 22,
+      "qualified_in_family": 56,
+      "quartile": 2
+    },
+    {
+      "sample_id": "adam-qsgs1-00178",
+      "group_id": "adam-generation-ordinal-00178",
+      "family": "QSGS",
+      "mask_sha256": "ef7b40834f995d1c9904987eb97e42cfed50e37592379007821f1a0f6955bbab",
+      "fields_sha256": "ad452a42c646eec3bba1fbbab3c1d3a0f0418dda6e27026cc5f1b725c736d5f4",
+      "drop": 0.00036892393536982,
+      "rank_one_based": 36,
+      "qualified_in_family": 56,
+      "quartile": 3
+    },
+    {
+      "sample_id": "adam-qsgs3-00099",
+      "group_id": "adam-generation-ordinal-00099",
+      "family": "QSGS",
+      "mask_sha256": "cdef9299249ae406c326988089f0e3d66e683dc0e0135e3c28a5923fe35bfc8d",
+      "fields_sha256": "a3193d2bd8c348f5eb46f5762836f0fb7f16f9f6e61309f351f74577891c7612",
+      "drop": 0.0018257963879437413,
+      "rank_one_based": 50,
+      "qualified_in_family": 56,
+      "quartile": 4
+    },
+    {
+      "sample_id": "adam-rspm1-00140",
+      "group_id": "adam-generation-ordinal-00140",
+      "family": "RSPM",
+      "mask_sha256": "cc82f58d1b3975ba5e961d8c442cab7853d496d3da9799b7de30404263c19383",
+      "fields_sha256": "554c5f7a636fbcd58786acac7941e3be0392d0cea8f68951d7f738aebb2cb96b",
+      "drop": 4.448049615522735e-06,
+      "rank_one_based": 7,
+      "qualified_in_family": 55,
+      "quartile": 1
+    },
+    {
+      "sample_id": "adam-rspm1-00286",
+      "group_id": "adam-generation-ordinal-00286",
+      "family": "RSPM",
+      "mask_sha256": "a2b2c6a3796c22944118f7df7eb3126a7dc8b4331d544a32a8d93a7a0067f44d",
+      "fields_sha256": "dd7af7c0d52503f4a14e7a0734b61aea3634266597e2195411c991e461ae773e",
+      "drop": 5.0757677730794e-05,
+      "rank_one_based": 21,
+      "qualified_in_family": 55,
+      "quartile": 2
+    },
+    {
+      "sample_id": "adam-rspm3-00160",
+      "group_id": "adam-generation-ordinal-00160",
+      "family": "RSPM",
+      "mask_sha256": "761a0e6cf1bd80bc024ca22588af2aeeb5f0dbf88d1ec1c76f5daf6d4b3bb5bc",
+      "fields_sha256": "f6868e58b2370935243ddecd001bf18490f8b32367874b5cce3de2fe292d687f",
+      "drop": 0.0001724060908260686,
+      "rank_one_based": 35,
+      "qualified_in_family": 55,
+      "quartile": 3
+    },
+    {
+      "sample_id": "adam-rspm2-00179",
+      "group_id": "adam-generation-ordinal-00179",
+      "family": "RSPM",
+      "mask_sha256": "d461379404ead9f9dbadcdbb1995065a4c01659708baa820ebbcd05cd39215d9",
+      "fields_sha256": "57717c21958a2c86986d749b9210e3d22eb28044411b2035e1d6be54ea5accf6",
+      "drop": 0.0005898294007464143,
+      "rank_one_based": 49,
+      "qualified_in_family": 55,
+      "quartile": 4
+    }
+  ],
+  "seed": 42,
+  "steps": 3200,
+  "batch": 8,
+  "full_models": {
+    "fill_drop": {
+      "checkpoint": "artifacts/g7_models/native/runs/panel-111-fill_drop-42-3200/best.pt",
+      "weights_sha256": "378f5f3b667b3f22d86409d3506310116ec61249cb82dc2eef1d6f9b43a76ff1",
+      "initial_sha256": "a0efb92ea4e5af528d779d1f04d1edbf627e8a1505b9658a8bfb7b281c4f2a8a",
+      "steps": 3200,
+      "selected_step": 3040,
+      "seed": 42
+    },
+    "fill_mixed": {
+      "checkpoint": "artifacts/g7_models/native/runs/expanded-111-fill_mixed-42-3200/best.pt",
+      "weights_sha256": "c28b11012339ed5178caad1e84daf2cad01f16bf84929e355cfe32fdf45b9dd3",
+      "initial_sha256": "a0efb92ea4e5af528d779d1f04d1edbf627e8a1505b9658a8bfb7b281c4f2a8a",
+      "steps": 3200,
+      "selected_step": 1120,
+      "seed": 42
+    }
+  },
+  "fit": "All eight observations per update with torch.randperm(8, seed=42*100000+step), AdamW LR=.002 to .0001 cosine, weight_decay=.0001, clip_grad_norm=2. Exact original pressure normalization and mixed-loss floors from all 111 training groups. Terminal update 3200 is the primary diagnostic. No validation or early selection.",
+  "metrics": "Per case on port-connected fluid core x[16:144], ordinary relative L2 and RMSE. Absolute and ordinary relative upstream-minus-downstream fixed-tap drop errors. Casewise arithmetic means. Identical CPU float32 inference for both stored small and formal full-data members, float64 metric reduction.",
+  "cost_limit_s": 1260,
+  "formal_update_count": 3200,
+  "eight_case_presentations_per_member": 25600
+}
