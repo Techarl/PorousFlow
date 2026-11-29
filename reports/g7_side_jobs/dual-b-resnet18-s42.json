@@ -1,0 +1,104 @@
+{
+  "job_id": "dual-b-resnet18-s42",
+  "status": "complete",
+  "dispatched": true,
+  "request_sha256": "dd36e123adf6e6b5b78c7d055eee977eda4c4f69de7fe03a9bf3e0f0cdc2973b",
+  "review_sha256": "4d57cd0bc518aaabfa57764fa0675ad8c852d2320a7ec28927454099e923ef74",
+  "head": "a3837d31fb3ad48f2348adcd731110754b3bbd2f",
+  "tree_sha256": "64f8700eee185b9300aee9fc8c50bab3d4e8259f5524e9f68810fddc331b058c",
+  "kind": "gpu",
+  "argv": [
+    "C:\\Users\\10664\\.conda\\envs\\qa_agent_mineru\\python.exe",
+    "-B",
+    "scripts/dual_b_neural.py",
+    "resnet18",
+    "--cohort",
+    "published_sensitivity"
+  ],
+  "estimate_s": 400.0,
+  "hard_s": 950.0,
+  "main_reserved_s": 8636.0,
+  "meter_path": "artifacts/g7_models/gpu_jobs/side-g7plus-dual-b-resnet18-s42-f98fc57b10.json",
+  "exit_code": 0,
+  "started_unix": 1795949365.6179242,
+  "worker_finished_unix": 1795949457.9310098,
+  "finished_unix": 1795949457.964266,
+  "gpu_wall_seconds": 92.34845995903015,
+  "product_bytes": 44916439,
+  "download_bytes": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "worktree": "dual-task",
+  "worker_sha256": "6301f77ffde0484f2ad05d6f66a01b4afbdf4c874b8fbf52319b7d43c08439c6",
+  "input_files_bound": 5151,
+  "products": {
+    "artifacts/dual_b_neural/published_sensitivity/resnet18/best.pt": {
+      "bytes": 44755531,
+      "sha256": "98eed4be4c4a2d3bb5640d43767ad3dc564c60d2dd7e4a036a3595262b930f34"
+    },
+    "artifacts/dual_b_neural/published_sensitivity/resnet18/predictions.csv": {
+      "bytes": 160145,
+      "sha256": "aa38c24c8e2e4c35508ce5405c65cbadd86d9cd1c0131535ac302412569de3f4"
+    },
+    "artifacts/dual_b_neural/published_sensitivity/resnet18/run.json": {
+      "bytes": 763,
+      "sha256": "43869cd459600122799636734915a4e505428697e64a377421251028c73edb58"
+    }
+  },
+  "review": {
+    "question": "Agreement with the released permeability scalar, published_sensitivity; no synthetic Tier 1 rows.",
+    "roles": {
+      "external": 376,
+      "external_dev": 8,
+      "train": 3147,
+      "internal": 675,
+      "dev": 675,
+      "external_failed_continuity": 259,
+      "external_dev_failed_continuity": 8
+    },
+    "synthetic_groups": {
+      "train": 210,
+      "internal": 45,
+      "dev": 45
+    },
+    "source_images": 5148,
+    "external_failed_continuity": "Separate diagnostic stratum only",
+    "versions": {
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "Pillow": "12.2.0"
+    },
+    "frozen_main_reserve_seconds": 8636,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    }
+  },
+  "fits": {
+    "artifacts/dual_b_neural/published_sensitivity/resnet18": {
+      "train_seconds": 78.75291959999595,
+      "parameter_count": 11170753,
+      "counts": {
+        "train": 3147,
+        "dev": 675,
+        "internal": 675,
+        "external": 376,
+        "external_dev": 8,
+        "external_failed_continuity": 259,
+        "external_dev_failed_continuity": 8
+      },
+      "seed": 42,
+      "target": "train-standardized raw published K",
+      "selected_epoch": 7,
+      "mae_against_published_numeric_k": {
+        "dev": 3.9592923559124275e-05,
+        "external": 7.349279292524346e-05,
+        "external_dev_failed_continuity": 2.0140375580809627e-05,
+        "external_failed_continuity": 3.87977004875373e-05,
+        "external_dev": 6.344981473083473e-05,
+        "internal": 3.9418441620513285e-05
+      }
+    }
+  }
+}

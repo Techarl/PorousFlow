@@ -1,0 +1,104 @@
+{
+  "job_id": "dual-b-small-cnn-s42",
+  "status": "complete",
+  "dispatched": true,
+  "request_sha256": "57e1f7ce24bd7bd374c87d36d0981a4e6e0b989cafaac7c6f8cffed9902bce5b",
+  "review_sha256": "da357b7aa05b24686429be51b22e583eac8e966d44ec92bf18b611a6a8ed308d",
+  "head": "a3837d31fb3ad48f2348adcd731110754b3bbd2f",
+  "tree_sha256": "64f8700eee185b9300aee9fc8c50bab3d4e8259f5524e9f68810fddc331b058c",
+  "kind": "gpu",
+  "argv": [
+    "C:\\Users\\10664\\.conda\\envs\\qa_agent_mineru\\python.exe",
+    "-B",
+    "scripts/dual_b_neural.py",
+    "small_cnn",
+    "--cohort",
+    "published_sensitivity"
+  ],
+  "estimate_s": 125.0,
+  "hard_s": 450.0,
+  "main_reserved_s": 8636.0,
+  "meter_path": "artifacts/g7_models/gpu_jobs/side-g7plus-dual-b-small-cnn-s42-0986daa255.json",
+  "exit_code": 0,
+  "started_unix": 1795949337.333041,
+  "worker_finished_unix": 1795949362.7276597,
+  "finished_unix": 1795949362.7536047,
+  "gpu_wall_seconds": 25.429428815841675,
+  "product_bytes": 258561,
+  "download_bytes": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "worktree": "dual-task",
+  "worker_sha256": "6301f77ffde0484f2ad05d6f66a01b4afbdf4c874b8fbf52319b7d43c08439c6",
+  "input_files_bound": 5151,
+  "products": {
+    "artifacts/dual_b_neural/published_sensitivity/small_cnn/best.pt": {
+      "bytes": 97571,
+      "sha256": "6bd6381518879286d4bd7389f53dfe5d657af939ca7359a5f2e90a14d50d5d4a"
+    },
+    "artifacts/dual_b_neural/published_sensitivity/small_cnn/predictions.csv": {
+      "bytes": 160232,
+      "sha256": "346f56d07ae1235817fa20ccf23259a8d3b002285952d0bda80e139a3ee91eef"
+    },
+    "artifacts/dual_b_neural/published_sensitivity/small_cnn/run.json": {
+      "bytes": 758,
+      "sha256": "73d4c03e180216603b9ea38b9f77437a1314328dbe99eb836e1b93f6654d6552"
+    }
+  },
+  "review": {
+    "question": "Agreement with the released permeability scalar, published_sensitivity; no synthetic Tier 1 rows.",
+    "roles": {
+      "external": 376,
+      "external_dev": 8,
+      "train": 3147,
+      "internal": 675,
+      "dev": 675,
+      "external_failed_continuity": 259,
+      "external_dev_failed_continuity": 8
+    },
+    "synthetic_groups": {
+      "train": 210,
+      "internal": 45,
+      "dev": 45
+    },
+    "source_images": 5148,
+    "external_failed_continuity": "Separate diagnostic stratum only",
+    "versions": {
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "Pillow": "12.2.0"
+    },
+    "frozen_main_reserve_seconds": 8636,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    }
+  },
+  "fits": {
+    "artifacts/dual_b_neural/published_sensitivity/small_cnn": {
+      "train_seconds": 14.132972299994435,
+      "parameter_count": 23553,
+      "counts": {
+        "train": 3147,
+        "dev": 675,
+        "internal": 675,
+        "external": 376,
+        "external_dev": 8,
+        "external_failed_continuity": 259,
+        "external_dev_failed_continuity": 8
+      },
+      "seed": 42,
+      "target": "train-standardized raw published K",
+      "selected_epoch": 9,
+      "mae_against_published_numeric_k": {
+        "dev": 6.59610410088139e-05,
+        "external": 7.667937578088056e-05,
+        "external_dev_failed_continuity": 4.313102003035798e-05,
+        "external_failed_continuity": 3.5908542055504035e-05,
+        "external_dev": 5.756680338952043e-05,
+        "internal": 6.156490124878588e-05
+      }
+    }
+  }
+}

@@ -13,3 +13,16 @@ Across the three fits on the same 22 groups, the mean core error was 61.17% agai
 The three jobs consumed 469.37 GPU job-seconds in the main G7 meter and wrote 9,847,352 bytes of registered outputs, with zero downloads. An initial review for seed 44 expired when an unrelated worktree file changed. Dispatch rechecked the source and all 283 bound input files before its single GPU run. Each linked receipt includes the source revision, input manifest, output hashes and central meter identity. [Shared budget and resource ledger](../g7_resources.json)
 
 The paired summary was read from the independent worktree at `reports/g7_plus/residual-s42-43-44/seed_summary.csv`, SHA-256 `bed6f7692509b6462b60d9f630332fe3d04a46a708bd1b7f2ea66a6ada116df6`. The normalized metrics above can also be obtained from the three signed prediction exports and the original geometry baseline.
+
+## Dual-task modeling window
+
+Four independent requests ran serially on the primary GPU meter. The scheduler reserved 8,636 seconds for the four outstanding H512 assignments at every dispatch. The four workers used 1,146.83 seconds in total, produced 25 registered files (132,893,547 bytes), and downloaded zero bytes. Each receipt records the measured duration, output hashes, source identity and evaluation cohort.
+
+| Request | Evaluation | GPU job seconds |
+|---|---|---:|
+| [Pressure-field comparison](dual-a-native-s42.json) | Four seed-42 models, 100 Smooth and 57 Rough published validation rows | 620.48 |
+| [Small CNN](dual-b-small-cnn-s42.json) | Released numeric K, published-scalar sensitivity | 25.43 |
+| [ResNet18](dual-b-resnet18-s42.json) | Same split and training protocol | 92.35 |
+| [VGG19 control](dual-b-vgg19-control-s42.json) | Same split and training protocol | 408.57 |
+
+The permeability workers selected their epoch on 675 synthetic development rows. They scored 675 internal test rows and exported the external strata separately. The audit found zero synthetic Tier 1 labels. These scores measure agreement with the released K values.
