@@ -1,0 +1,265 @@
+{
+  "split_sha256_lf": "1fc0f0083ba9afbebc1d07c25421dfaa3c3a6898a4fb4e96fc3f9037aa4a8388",
+  "code": {
+    "g7_reference_protocol.json": "6e3a870e1c50ea165ae6b2833f067f0cd18b0190ebd7909d998a85df9a31dbbc",
+    "g7_mac.py": "ecc114ecbbb29e09c6a6a7344855fbe9e77247861a166d97ae67e13ed866aec7"
+  },
+  "purpose": "Sensitivity against finite finer levels, independent physics gates retained; finest qualifying pair requires both solved positive flux and all per-case gates.",
+  "rows": [
+    {
+      "id": "adam-qsgs1-00074",
+      "sample_id": "adam-qsgs1-00074",
+      "split": "train",
+      "group_id": "adam-generation-ordinal-00074",
+      "family": "QSGS",
+      "mask_sha256": "4e8182353888d8de8de23f782d804b753842fc639c5e2d5d01d609b530c41cb2",
+      "levels": {
+        "2": {
+          "status": "passed",
+          "fields_sha256": "743aa5c8979e4f32b604e576e23aaaa443d59bf3cda98f294aa2deaa4b62335c",
+          "R": 73.48380007014832,
+          "Q": 3.1999999999960974e-05,
+          "Q_command": 3.2e-05,
+          "drop": 0.0023514816022418786,
+          "mach": 0.00022941816061326867,
+          "equivalent_density_excursion": 0.007075126790177808,
+          "Q_section_range_over_inlet": 1.348899968502473e-12,
+          "rss_peak_B": 235352064,
+          "process_wall_s": 2.242662999982713,
+          "folder": "artifacts/g7_reference/labels/adam-qsgs1-00074",
+          "id": "adam-qsgs1-00074"
+        },
+        "4": {
+          "status": "passed",
+          "fields_sha256": "dc35b70d2ca7bc6c334eadbd076b079b9e4874b4d7a5482f006f7801dd375458",
+          "R": 86.0813729737045,
+          "Q": 3.1999999999974276e-05,
+          "Q_command": 3.2e-05,
+          "drop": 0.0027546039351563295,
+          "mach": 0.0002969166502159162,
+          "equivalent_density_excursion": 0.008293816306191259,
+          "Q_section_range_over_inlet": 8.957373417214225e-13,
+          "rss_peak_B": 994316288,
+          "process_wall_s": 9.512600200017914,
+          "folder": "artifacts/g7_reference/train_mesh/adam-qsgs1-00074/x4-nominal",
+          "id": "adam-qsgs1-00074"
+        },
+        "8": {
+          "status": "passed",
+          "fields_sha256": "e94a7e0f8fe89f5c41dc4643c77e983e3356a4c2fec6ce15d23a59b9feb96b4e",
+          "R": 90.9075984564675,
+          "Q": 3.2000000000004966e-05,
+          "Q_command": 3.2e-05,
+          "drop": 0.002909043150607411,
+          "mach": 0.0003227338740591543,
+          "equivalent_density_excursion": 0.008775749286475742,
+          "Q_section_range_over_inlet": 9.173578577000885e-12,
+          "rss_peak_B": 4806000640,
+          "process_wall_s": 118.65720629997668,
+          "folder": "artifacts/g7_reference/train_mesh/adam-qsgs1-00074/x8-nominal",
+          "id": "adam-qsgs1-00074"
+        }
+      },
+      "changes": {
+        "2_to_4": {
+          "R_relative_change": -0.14634493466320986,
+          "drop_relative_change": -0.14634493466356457,
+          "common_active_core_pixels": 4752,
+          "common_core_relative_L2": 0.14904314304866617,
+          "core_rmse": 0.00018328935223319023,
+          "both_pass_physics": true,
+          "below_five_percent": false
+        },
+        "4_to_8": {
+          "R_relative_change": -0.053089351877160254,
+          "drop_relative_change": -0.0530893518780684,
+          "common_active_core_pixels": 4752,
+          "common_core_relative_L2": 0.05401218173394008,
+          "core_rmse": 7.020974255922052e-05,
+          "both_pass_physics": true,
+          "below_five_percent": false
+        }
+      },
+      "finest_available_level": 8,
+      "finest_qualified_physics_level": 8,
+      "finest_adjacent_pair_within_gate": null,
+      "R_relative_change": -0.053089351877160254,
+      "drop_relative_change": -0.0530893518780684,
+      "common_active_core_pixels": 4752,
+      "common_core_relative_L2": 0.05401218173394008,
+      "core_rmse": 7.020974255922052e-05,
+      "both_pass_physics": true,
+      "below_five_percent": false
+    },
+    {
+      "id": "adam-rspm4-00054",
+      "sample_id": "adam-rspm4-00054",
+      "split": "train",
+      "group_id": "adam-generation-ordinal-00054",
+      "family": "RSPM",
+      "mask_sha256": "aed3b3b1869d7c6e9118b1fe0681301654b92e81dfd470f9be5421fa0bdb55c8",
+      "levels": {
+        "2": {
+          "status": "passed",
+          "fields_sha256": "f9bfff9838bf4066eea6ba8a9e7175b14ece8cb2511073aa56af2f4551821001",
+          "R": 93.67911123614984,
+          "Q": 3.199999999995555e-05,
+          "Q_command": 3.2e-05,
+          "drop": 0.002997731559552631,
+          "mach": 0.00010707419765830509,
+          "equivalent_density_excursion": 0.009005218779904518,
+          "Q_section_range_over_inlet": 2.0023858873091656e-12,
+          "rss_peak_B": 280612864,
+          "process_wall_s": 2.546841300005326,
+          "folder": "artifacts/g7_reference/labels/adam-rspm4-00054",
+          "id": "adam-rspm4-00054"
+        },
+        "4": {
+          "status": "gates_failed",
+          "fields_sha256": "fae3b6cdf6c5ef2fd3d5403fa0ee4ad63d28fffaba666e8d72469525135e7676",
+          "R": 105.06710448846695,
+          "Q": 3.199999999994094e-05,
+          "Q_command": 3.2e-05,
+          "drop": 0.003362147343624737,
+          "mach": 0.00012506485231996768,
+          "equivalent_density_excursion": 0.010107891865451427,
+          "Q_section_range_over_inlet": 4.6559283528200746e-12,
+          "rss_peak_B": 1225125888,
+          "process_wall_s": 13.325681399990572,
+          "folder": "artifacts/g7_reference/train_mesh/adam-rspm4-00054/x4-nominal",
+          "id": "adam-rspm4-00054"
+        },
+        "8": {
+          "status": "gates_failed",
+          "fields_sha256": "271938e32d59631e19a4b5ba927e3470d6d6fc8d491e2dfab974e64e456189e6",
+          "R": 110.4998443548898,
+          "Q": 3.199999999986702e-05,
+          "Q_command": 3.2e-05,
+          "drop": 0.0035359950193417796,
+          "mach": 0.00013197075439854016,
+          "equivalent_density_excursion": 0.010656598197266902,
+          "Q_section_range_over_inlet": 4.156814188650478e-12,
+          "rss_peak_B": 5973966848,
+          "process_wall_s": 100.56346689999918,
+          "folder": "artifacts/g7_reference/train_mesh/adam-rspm4-00054/x8-nominal",
+          "id": "adam-rspm4-00054"
+        }
+      },
+      "changes": {
+        "2_to_4": {
+          "R_relative_change": -0.10838780898894151,
+          "drop_relative_change": -0.10838780898853435,
+          "common_active_core_pixels": 9331,
+          "common_core_relative_L2": 0.10933526126872999,
+          "core_rmse": 0.0002273455629702123,
+          "both_pass_physics": false,
+          "below_five_percent": false
+        },
+        "4_to_8": {
+          "R_relative_change": -0.04916513591616151,
+          "drop_relative_change": -0.04916513591396521,
+          "common_active_core_pixels": 9331,
+          "common_core_relative_L2": 0.050082041519186174,
+          "core_rmse": 0.0001096264351898743,
+          "both_pass_physics": false,
+          "below_five_percent": false
+        }
+      },
+      "finest_available_level": 8,
+      "finest_qualified_physics_level": 2,
+      "finest_adjacent_pair_within_gate": null,
+      "R_relative_change": -0.04916513591616151,
+      "drop_relative_change": -0.04916513591396521,
+      "common_active_core_pixels": 9331,
+      "common_core_relative_L2": 0.050082041519186174,
+      "core_rmse": 0.0001096264351898743,
+      "both_pass_physics": false,
+      "below_five_percent": false
+    },
+    {
+      "id": "adam-qsgs4-00135",
+      "sample_id": "adam-qsgs4-00135",
+      "split": "train",
+      "group_id": "adam-generation-ordinal-00135",
+      "family": "QSGS",
+      "mask_sha256": "c3ad0765485331376186f13db7504f34cee001481bab1b244f9dce3ad47ad2c0",
+      "levels": {
+        "2": {
+          "status": "passed",
+          "fields_sha256": "e0cc06f4aaa1a8605e01cfa5099b42f0b9ff37dd6233ba7d0525ae7c59566f26",
+          "R": 89.0230772944178,
+          "Q": 3.199999999994928e-05,
+          "Q_command": 3.2e-05,
+          "drop": 0.0028487384734168543,
+          "mach": 0.0002243920371813095,
+          "equivalent_density_excursion": 0.008567149272694304,
+          "Q_section_range_over_inlet": 1.6343500717271723e-12,
+          "rss_peak_B": 262369280,
+          "process_wall_s": 2.750709999992978,
+          "folder": "artifacts/g7_reference/labels/adam-qsgs4-00135",
+          "id": "adam-qsgs4-00135"
+        },
+        "4": {
+          "status": "passed",
+          "fields_sha256": "cb1d816961fc2bf3e6d0cf7482c8246d2c924343c99b2b422119dca89a1b24b4",
+          "R": 100.62280693702456,
+          "Q": 3.1999999999910084e-05,
+          "Q_command": 3.2e-05,
+          "drop": 0.0032199298219757386,
+          "mach": 0.0002942684386663678,
+          "equivalent_density_excursion": 0.009690083543220986,
+          "Q_section_range_over_inlet": 3.799578043145977e-12,
+          "rss_peak_B": 1123368960,
+          "process_wall_s": 12.103049900004407,
+          "folder": "artifacts/g7_reference/train_mesh/adam-qsgs4-00135/x4-nominal",
+          "id": "adam-qsgs4-00135"
+        },
+        "8": {
+          "status": "gates_failed",
+          "fields_sha256": "f8456a0dbb1e25936e2cac5acaaf4735cb45351561ba6657eabc1930540903b1",
+          "R": 105.340920138883,
+          "Q": 3.1999999999877165e-05,
+          "Q_command": 3.2e-05,
+          "drop": 0.003370909444431317,
+          "mach": 0.0003225186193892158,
+          "equivalent_density_excursion": 0.01017498445902818,
+          "Q_section_range_over_inlet": 4.119121222497662e-12,
+          "rss_peak_B": 5481209856,
+          "process_wall_s": 122.14862969997921,
+          "folder": "artifacts/g7_reference/train_mesh/adam-qsgs4-00135/x8-nominal",
+          "id": "adam-qsgs4-00135"
+        }
+      },
+      "changes": {
+        "2_to_4": {
+          "R_relative_change": -0.11527932876953559,
+          "drop_relative_change": -0.11527932876845201,
+          "common_active_core_pixels": 7247,
+          "common_core_relative_L2": 0.11667561931479493,
+          "core_rmse": 0.0002571355921472731,
+          "both_pass_physics": true,
+          "below_five_percent": false
+        },
+        "4_to_8": {
+          "R_relative_change": -0.04478898794160915,
+          "drop_relative_change": -0.04478898794062651,
+          "common_active_core_pixels": 7247,
+          "common_core_relative_L2": 0.04533173100839091,
+          "core_rmse": 0.00010463423743428683,
+          "both_pass_physics": false,
+          "below_five_percent": true
+        }
+      },
+      "finest_available_level": 8,
+      "finest_qualified_physics_level": 4,
+      "finest_adjacent_pair_within_gate": null,
+      "R_relative_change": -0.04478898794160915,
+      "drop_relative_change": -0.04478898794062651,
+      "common_active_core_pixels": 7247,
+      "common_core_relative_L2": 0.04533173100839091,
+      "core_rmse": 0.00010463423743428683,
+      "both_pass_physics": false,
+      "below_five_percent": true
+    }
+  ]
+}

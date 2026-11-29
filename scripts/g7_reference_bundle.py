@@ -19,9 +19,37 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def items(extension):
+def items(kind):
+    if kind == "reference_adaptive":
+        record = read(ROOT / "reports/g7_reference_refined_all.json")
+        available = [
+            OUT / "refine8" / r["id"] / "x8-nominal"
+            for r in record["rows"]
+            if r["levels"]
+            .get("8", {})
+            .get("folder", "")
+            .startswith("artifacts/g7_reference/refine8/")
+        ]
+        if not available:
+            raise ValueError("No adaptive references at receipt")
+        return sorted(p for d in available for p in d.rglob("*") if p.is_file())
+    if kind == "reference_refined":
+        rows = production_rows(ROOT / "data/metadata/g7_split.json")
+        for row in rows:
+            path = OUT / "refine4" / row["id"] / "x4-nominal"
+            previously = OUT / "train_mesh" / row["id"] / "x4-nominal"
+            if (
+                not (path / "result.json").exists()
+                and not (previously / "result.json").exists()
+            ):
+                raise ValueError("Missing second-resolution worker " + row["id"])
+        return sorted(p for p in (OUT / "refine4").rglob("*") if p.is_file())
+    if kind == "reference_mesh":
+        if not (ROOT / "reports/g7_training_mesh_sensitivity.json").is_file():
+            raise ValueError("Complete the supplementary study first")
+        return sorted(p for p in (OUT / "train_mesh").rglob("*") if p.is_file())
     baseline = production_rows(ROOT / "data/metadata/g7_split.json")
-    if extension:
+    if kind == "reference_extension":
         old = {r["id"] for r in baseline}
         rows = [
             r
@@ -88,7 +116,7 @@ def publish(path, temp):
 def pack(kind):
     RELEASE.mkdir(exist_ok=True, parents=True)
     archives = []
-    for i, group in enumerate(parts(items(kind == "reference_extension")), 1):
+    for i, group in enumerate(parts(items(kind)), 1):
         arc = RELEASE / f"{kind}_{i:02}.zip"
         with tempfile.NamedTemporaryFile(dir=RELEASE, delete=False) as fh:
             temp = Path(fh.name)
@@ -192,10 +220,24 @@ def restore(kind, root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("pack", "restore"))
-    parser.add_argument("--extension", action="store_true")
+    flags = parser.add_mutually_exclusive_group()
+    flags.add_argument("--extension", action="store_true")
+    flags.add_argument("--mesh", action="store_true")
+    flags.add_argument("--refined", action="store_true")
+    flags.add_argument("--adaptive", action="store_true")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
-    stage = "reference_extension" if args.extension else "reference"
+    stage = (
+        "reference_adaptive"
+        if args.adaptive
+        else "reference_refined"
+        if args.refined
+        else "reference_mesh"
+        if args.mesh
+        else "reference_extension"
+        if args.extension
+        else "reference"
+    )
     if args.action == "pack":
         pack(stage)
     else:

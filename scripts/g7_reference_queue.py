@@ -177,6 +177,8 @@ def main():
             "projection",
             "failed_train_drive",
             "train_mesh",
+            "refine4",
+            "refine8",
         ],
     )
     p.add_argument("path", nargs="?")
@@ -187,6 +189,7 @@ def main():
     p.add_argument("--quarter", action="store_true")
     p.add_argument("--restart", action="store_true")
     p.add_argument("--ids", nargs="+")
+    p.add_argument("--role", choices=("all", "fit", "locked"), default="all")
     args = p.parse_args()
     if args.mode == "worker":
         worker(Path(args.path))
@@ -206,9 +209,78 @@ def main():
             raise ValueError("Production reference not qualified")
         rows = production_rows(Path(args.path))
     elif args.mode == "train_mesh":
-        if args.factor != 4:
-            raise ValueError("Supplementary training mesh uses factor four")
+        if args.factor not in (4, 8, 16):
+            raise ValueError("Supplementary training mesh uses 4x, 8x or 16x")
         rows = read(ROOT / "data/metadata/g7_train_mesh_panel.json")["rows"]
+        if args.factor > 4:
+            report = (
+                ROOT
+                / "reports"
+                / (
+                    "g7_training_mesh_sensitivity.json"
+                    if args.factor == 8
+                    else "g7_training_mesh_x8.json"
+                )
+            )
+            targets = {
+                r["id"]
+                for r in read(report)["rows"]
+                if max(
+                    abs(r.get("R_relative_change", 0)),
+                    r.get("common_core_relative_L2", 0),
+                )
+                > 0.05
+            }
+            rows = [r for r in rows if r["id"] in targets]
+    elif args.mode == "refine4":
+        if args.factor != 4 or args.role == "all":
+            raise ValueError("Select one role for the 4x companion reference")
+        rows = production_rows(Path(args.path))
+        rows = [
+            r for r in rows if (r["split"] in ("train", "dev")) == (args.role == "fit")
+        ]
+        for r in rows:
+            ext = OUT / "train_mesh" / r["id"] / "x4-nominal"
+            if ext.is_dir():
+                result = read(ext / "result.json")
+                if (
+                    result["code"] != identity()
+                    or result["mask_sha256"] != r["mask_sha256"]
+                    or result["U"] != 1e-6
+                    or mac.sha(ext / "fields.npz") != result["fields_sha256"]
+                ):
+                    raise ValueError("Reused fine training job changed")
+        rows = [
+            r
+            for r in rows
+            if not (OUT / "train_mesh" / r["id"] / "x4-nominal").is_dir()
+        ]
+    elif args.mode == "refine8":
+        if args.factor != 8 or args.ids or not args.path:
+            raise ValueError("Adaptive x8 requires an intact, registered scope")
+        registry = Path(args.path).resolve()
+        if registry not in [
+            ROOT / "data/metadata" / ("g7_refine8_" + scope + ext + ".json")
+            for scope in ("fit", "locked")
+            for ext in ("", "_expanded")
+        ]:
+            raise ValueError("Unregistered adaptive x8 allocation")
+        enrollment = read(registry)
+        rows = enrollment["rows"]
+        base = (
+            ROOT
+            / "data/metadata"
+            / (
+                "g7_split_expanded.json"
+                if registry.stem.endswith("_expanded")
+                else "g7_split.json"
+            )
+        )
+        if enrollment["production_split_sha256_lf"] != mac.digest_text(base):
+            raise ValueError("Allocation changed")
+        frozen = {r["id"]: r for r in production_rows(base)}
+        if any(r != frozen[r["id"]] for r in rows):
+            raise ValueError("Invalid enrollment row")
     elif args.mode == "analytic":
         rows = [dict(id="analytic-parabola")]
     elif args.mode == "bridge":
@@ -255,16 +327,67 @@ def main():
         FileLock(str(OUT / "queue.lock"), timeout=0),
         ThreadPoolExecutor(max_workers=args.jobs) as pool,
     ):
-        for i in range(0, len(jobs), args.jobs):
-            batch = jobs[i : i + args.jobs]
-            times = {q:read(q)["process_wall_s"] for q in OUT.rglob("result.json")}
+        remaining = list(jobs)
+        while remaining:
+            batch = remaining[: args.jobs]
+            if args.factor > 4 and args.mode in ("train_mesh", "refine8"):
+                import ctypes
+
+                class MemoryState(ctypes.Structure):
+                    _fields_ = [
+                        ("length", ctypes.c_uint32),
+                        ("load", ctypes.c_uint32),
+                        ("total", ctypes.c_uint64),
+                        ("available", ctypes.c_uint64),
+                        ("rest", ctypes.c_uint64 * 5),
+                    ]
+
+                memory = MemoryState()
+                memory.length = ctypes.sizeof(memory)
+                if not ctypes.windll.kernel32.GlobalMemoryStatusEx(
+                    ctypes.byref(memory)
+                ):
+                    raise ctypes.WinError()
+                allowed = memory.available - 4 * 1024**3
+
+                def estimate(item):
+                    if item[0].exists():
+                        return 0
+                    previous = (
+                        OUT
+                        / "train_mesh"
+                        / item[1]["id"]
+                        / f"x{args.factor // 2}-nominal"
+                    )
+                    if not previous.is_dir():
+                        previous = (
+                            OUT
+                            / f"refine{args.factor // 2}"
+                            / item[1]["id"]
+                            / f"x{args.factor // 2}-nominal"
+                        )
+                    return 8 * read(previous / "result.json")["rss_peak_B"]
+
+                if sum(map(estimate, batch)) > allowed:
+                    batch = batch[:1]
+                if estimate(batch[0]) > allowed:
+                    raise MemoryError(
+                        f"Per-job reservation {estimate(batch[0])} exceeds accessible limit {allowed}, next id {batch[0][1]['id']}"
+                    )
+            times = {q: read(q)["process_wall_s"] for q in OUT.rglob("result.json")}
             reserved = sum(not q[0].exists() for q in batch) * CAP
-            feasible = sum(s for q,s in times.items() if q.relative_to(OUT).parts[0] != "labels")
-            if sum(times.values()) + reserved > 24*3600 - 3969.592 or (
-                args.mode != "labels" and feasible + reserved > 6*3600 - 177.501
+            feasible = sum(
+                s
+                for q, s in times.items()
+                if q.relative_to(OUT).parts[0] not in ("labels", "refine4")
+            )
+            if sum(times.values()) + reserved > 24 * 3600 - 3969.592 or (
+                args.mode not in ("labels", "refine4")
+                and feasible + reserved > 6 * 3600 - 177.501
             ):
                 raise ValueError("Reserved time exceeds cumulative allowance")
             list(pool.map(execute, batch))
+            del remaining[: len(batch)]
 
 
 if __name__ == "__main__":

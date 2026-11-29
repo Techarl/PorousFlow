@@ -54,3 +54,22 @@ The first frozen panel attempted 206 production cases. The workers accepted 189 
 Among the failed training geometries, RSPM3/00072 had the highest equivalent density excursion. A secondary fixed-geometry experiment repeated the production mesh at half and quarter speed. The nominal, half and quarter responses all yielded R=271.093523 to the reported precision. Their outlet-referenced equivalent density excursions were 2.605%, 1.302% and 0.651%; only the quarter-speed run satisfied the 1% gate. Residual and face flux convergence were already adequate at the nominal drive. The cause of exclusion in this case is the nominal driving protocol's weak-compressibility screen for a high-resistance structure. Its original failure remains in the primary panel. The two extra workers cost 4.462 s. Across all new qualification and supplementary diagnostics the total was 367.736 process seconds.
 
 The archived reference release includes nominal and failed production runs, all original control grids, declared masks and cross-checks, the manufactured corner input/output construction, and both secondary drive runs. Restore with `python scripts/g7_reference_bundle.py restore`. Its manifest checks every raw entry as well as each archive. [Reference release index](../data/releases/g7/reference.json)
+
+## Additional training extremes
+
+We froze six successful training rows using lowest resistance, highest resistance and narrowest native widest-path clearance within each family. All six received the same nominal drive and a 4× solve. The original five-control result remains the qualification of the registered panel. The larger changes on these training extremes show where that panel gave limited coverage. [Frozen deterministic enrollment](../data/metadata/g7_train_mesh_panel.json) · [Per-row x2/x4 data](g7_training_mesh_sensitivity.json)
+
+| Training geometry | Selection | x2 → x4 change in R¹ | Core pressure relative L2 | x4 physics |
+|---|---|---:|---:|---|
+| QSGS2/00004 | Lowest R | −0.16% | 0.19% | Pass |
+| QSGS4/00135 | Highest R | −11.53% | 11.67% | Pass |
+| QSGS1/00074 | Narrowest | −14.63% | 14.90% | Pass |
+| RSPM1/00050 | Lowest R | −0.10% | 0.14% | Pass |
+| RSPM4/00054 | Highest R | −10.84% | 10.93% | Failed density gate |
+| RSPM1/00034 | Narrowest | −4.52% | 4.48% | Pass |
+
+¹ Signed (coarse − fine) / fine on the same native raster. Pressure L2 uses the same active native core cells and the downstream gauge. An x2 pass and a small solver residual alone do not bound the discretization error.
+
+Three native geometries above the 5% threshold also received x8 solves. For QSGS1/00074, x4→x8 changed R by −5.31% and core pressure by 5.40%. The x8 physics gates passed. For QSGS4/00135 the changes were −4.48% and 4.53%, but x8 crossed the equivalent-density ceiling (1.0175%). For RSPM4/00054 the changes were −4.92% and 5.01%, with x8 density excursion 1.0657%. The six x4 and three x8 checks cost 140.987 and 341.369 summed worker seconds. On the two cases still above 5%, reserving eight times prior peak resident memory for x16 requires 35.8 and 44.5 GiB per worker. The measured system had 33.2 GiB free before the 4 GiB safety reserve. Both finer checks remain unverified. [x8 receipts](g7_training_mesh_x8.json) · [Supplementary archive](../data/releases/g7/reference_mesh.json)
+
+We registered an independent uniform x4 companion for all 206 original geometries, keeping the x2 references, sampling, physical gates and model-selection record. The queue reuses identical supplementary fields. Model comparisons against a finer target must report paired eligibility and preserve the original attempted denominator. [Refinement protocol](../data/metadata/g7_refinement_protocol.json)

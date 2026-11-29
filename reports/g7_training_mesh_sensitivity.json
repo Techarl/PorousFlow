@@ -1,0 +1,125 @@
+{
+  "panel_sha256_lf": "211bb277e907c3cc028bd2170a10f804a79ea3a2bafec656a0b69a9f53064844",
+  "rows": [
+    {
+      "id": "adam-qsgs2-00004",
+      "roles": [
+        "weakest"
+      ],
+      "family": "QSGS",
+      "R2": 0.1074834582838984,
+      "status4": "passed",
+      "process_wall_s": 30.114608500007307,
+      "R4": 0.1076531553434307,
+      "eq_density4": 3.753838634141623e-05,
+      "momentum4": 1.4962390693058461e-13,
+      "face_spread4": 1.4611318340136678e-14,
+      "R_relative_change": -0.0015763314971209664,
+      "drop_relative_change": -0.001576331497117502,
+      "common_active_core_pixels": 9032,
+      "common_core_relative_L2": 0.0019472944978837293,
+      "core_rmse": 2.0684767746577975e-09,
+      "within_five_percent": true
+    },
+    {
+      "id": "adam-qsgs4-00135",
+      "roles": [
+        "strongest"
+      ],
+      "family": "QSGS",
+      "R2": 89.0230772944178,
+      "status4": "passed",
+      "process_wall_s": 12.103049900004407,
+      "R4": 100.62280693702456,
+      "eq_density4": 0.009690083543220986,
+      "momentum4": 5.380018271119416e-10,
+      "face_spread4": 3.799578043145977e-12,
+      "R_relative_change": -0.11527932876953559,
+      "drop_relative_change": -0.11527932876845201,
+      "common_active_core_pixels": 7247,
+      "common_core_relative_L2": 0.11667561931479493,
+      "core_rmse": 0.0002571355921472731,
+      "within_five_percent": false
+    },
+    {
+      "id": "adam-qsgs1-00074",
+      "roles": [
+        "narrowest"
+      ],
+      "family": "QSGS",
+      "R2": 73.48380007014832,
+      "status4": "passed",
+      "process_wall_s": 9.512600200017914,
+      "R4": 86.0813729737045,
+      "eq_density4": 0.008293816306191259,
+      "momentum4": 7.728666259948359e-11,
+      "face_spread4": 8.957373417214225e-13,
+      "R_relative_change": -0.14634493466320986,
+      "drop_relative_change": -0.14634493466356457,
+      "common_active_core_pixels": 4752,
+      "common_core_relative_L2": 0.14904314304866617,
+      "core_rmse": 0.00018328935223319023,
+      "within_five_percent": false
+    },
+    {
+      "id": "adam-rspm1-00050",
+      "roles": [
+        "weakest"
+      ],
+      "family": "RSPM",
+      "R2": 0.05115676022570601,
+      "status4": "passed",
+      "process_wall_s": 63.31361169999582,
+      "R4": 0.05120730369097679,
+      "eq_density4": 2.372888381281446e-05,
+      "momentum4": 2.318801434543745e-13,
+      "face_spread4": 2.9646153153900506e-14,
+      "R_relative_change": -0.0009870362551365223,
+      "drop_relative_change": -0.00098703625511869,
+      "common_active_core_pixels": 12491,
+      "common_core_relative_L2": 0.001364532006511234,
+      "core_rmse": 1.3855906489853602e-09,
+      "within_five_percent": true
+    },
+    {
+      "id": "adam-rspm4-00054",
+      "roles": [
+        "strongest"
+      ],
+      "family": "RSPM",
+      "R2": 93.67911123614984,
+      "status4": "gates_failed",
+      "process_wall_s": 13.325681399990572,
+      "R4": 105.06710448846695,
+      "eq_density4": 0.010107891865451427,
+      "momentum4": 2.841902445811362e-10,
+      "face_spread4": 4.6559283528200746e-12,
+      "R_relative_change": -0.10838780898894151,
+      "drop_relative_change": -0.10838780898853435,
+      "common_active_core_pixels": 9331,
+      "common_core_relative_L2": 0.10933526126872999,
+      "core_rmse": 0.0002273455629702123,
+      "within_five_percent": false
+    },
+    {
+      "id": "adam-rspm1-00034",
+      "roles": [
+        "narrowest"
+      ],
+      "family": "RSPM",
+      "R2": 46.55340385936435,
+      "status4": "passed",
+      "process_wall_s": 12.61706220000633,
+      "R4": 48.75492881311278,
+      "eq_density4": 0.004710629976209276,
+      "momentum4": 3.035070698052944e-11,
+      "face_spread4": 1.3247595295057255e-12,
+      "R_relative_change": -0.045154920893994185,
+      "drop_relative_change": -0.04515492089370085,
+      "common_active_core_pixels": 6303,
+      "common_core_relative_L2": 0.0447977715229907,
+      "core_rmse": 3.892575728640778e-05,
+      "within_five_percent": true
+    }
+  ]
+}
