@@ -14,6 +14,7 @@ from g7_side_job import get, save, sha, windows_worker
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "data/metadata/g7_gpu_kinetic_protocol.json"
 WORKER = ROOT / "scripts/g7_kinetic_gpu_worker.py"
+COMPILER = ROOT / "scripts/g7_kinetic_nvcc.py"
 OUT = ROOT / "artifacts/g7_reference/kinetic_gpu"
 PY = ROOT / "artifacts/s4_solver/env/Scripts/python.exe"
 
@@ -96,7 +97,7 @@ def recover(out, rec):
 def dispatch(stage, retry, reserve):
     config = get(SPEC)["stages"][stage]
     cap = config["hard_seconds"]
-    fingerprints = {p.name: sha(p) for p in [SPEC, WORKER, Path(__file__)]}
+    fingerprints = {p.name: sha(p) for p in [SPEC, WORKER, COMPILER, Path(__file__)]}
     base = OUT / stage
     base.mkdir(parents=True, exist_ok=True)
     with FileLock(str(OUT / "dispatcher.lock"), timeout=0):

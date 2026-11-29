@@ -13,6 +13,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import g7_kinetic_gpu_queue as queue
 import g7_kinetic_gpu_worker as worker
+import g7_kinetic_nvcc as native_compile
 
 
 def test_mirrored_link_sampling():
@@ -118,3 +119,59 @@ def test_scheduler_meter_and_cached_outputs(tmp_path, monkeypatch):
         and r["exit_code"] == 0
         and r["meter_stage"] == "reference-kinetic-gpu-native"
     )
+
+
+def test_native_compiler_command_and_binary_reuse(tmp_path, monkeypatch):
+    """Mock native compiler and raw module. Use no compiler process or device."""
+    import json
+    from types import ModuleType
+
+    include = tmp_path / "include with spaces"
+    include.mkdir()
+    (include / "gpu_defines.h").write_text("// dummy")
+    module = ModuleType("pystencils.include")
+    module.get_pystencils_include_path = lambda: str(include)
+    monkeypatch.setitem(sys.modules, "pystencils.include", module)
+    monkeypatch.setattr(
+        native_compile,
+        "toolchain",
+        lambda _: (Path("fake-nvcc.exe"), {}, {"checked": "mock"}),
+    )
+    calls = []
+
+    def fake_run(argv, **kwargs):
+        calls.append(argv)
+        Path(argv[-1]).write_bytes(b"mock-binary")
+        return SimpleNamespace(returncode=0, check_returncode=lambda: None)
+
+    monkeypatch.setattr(native_compile.subprocess, "run", fake_run)
+    cp = SimpleNamespace(
+        cuda=SimpleNamespace(Device=lambda: SimpleNamespace(compute_capability="86")),
+        RawKernel=lambda *a, **kw: "ordinary-kernel",
+        RawModule=lambda **kw: SimpleNamespace(get_function=lambda name: name),
+    )
+    src = '#include "gpu_defines.h"\n#include <cstdint>\n extern "C" __global__ void parity() {}\n'
+    for n in [1, 2]:
+        out = tmp_path / "tiny" / f"attempt-{n:03d}"
+        out.mkdir(parents=True)
+        with native_compile.compiler(cp, out):
+            assert (
+                cp.RawKernel(
+                    src,
+                    "parity",
+                    jitify=True,
+                    backend="nvrtc",
+                    options=("-w", "-std=c++11", "-I" + str(include)),
+                )
+                == "parity"
+            )
+            assert cp.RawKernel("other()", "other") == "ordinary-kernel"
+        (stored,) = out.glob("kernel-*.cu")
+        assert stored.read_bytes() == src.encode()
+        meta = json.loads(stored.with_suffix(".json").read_bytes())
+        assert (
+            meta["source_sha256"] == native_compile.digest(stored)
+            and meta["returncode"] == 0
+        )
+        assert ("reused_from" in meta) == (n == 2)
+    assert len(calls) == 1 and calls[0][1:3] == ["--cubin", "-arch=sm_86"]

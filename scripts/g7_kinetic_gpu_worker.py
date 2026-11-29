@@ -1,6 +1,7 @@
 """Run an operator-metered CPU/CUDA comparison of the fixed-density kinetic reference."""
 
 import argparse
+import faulthandler
 import inspect
 import json
 import os
@@ -12,6 +13,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import g6_reference as k
+import g7_kinetic_nvcc as nvcc
 import g7_native_trt_worker as native
 import numpy as np
 from scipy.ndimage import binary_dilation
@@ -156,14 +158,18 @@ def tiny(out):
     spec = P["tiny"]
     solid = np.zeros(spec["shape"], dtype=bool)
     solid[slice(*spec["solid_x"]), slice(*spec["solid_y"])] = True
+    nvcc.note(out, "cpu_setup")
     cpu = CPU_SETUP(solid, spec["U"])
+    nvcc.note(out, "gpu_setup")
     gpu = gpu_setup(solid, spec["U"])
     rows = []
     previous = 0
     for step in spec["steps"]:
         for model in (cpu, gpu):
+            nvcc.note(out, "advance", device="gpu" if model._gpu else "cpu", step=step)
             model.run(step - previous)
         previous = step
+        nvcc.note(out, "read_buffers", step=step)
         cf, cs, ci = sample(cpu, solid, False)
         gf, gs, gi = sample(gpu, solid, True)
         flags = set(ci) == set(gi) and all(np.array_equal(ci[i], gi[i]) for i in ci)
@@ -331,6 +337,9 @@ def main():
         != (ROOT / "artifacts/g7_models/gpu_jobs").resolve()
     ):
         raise ValueError("Missing matching active main GPU meter")
+    faulthandler.enable()
+    faulthandler.dump_traceback_later(25, repeat=True)
+    nvcc.note(args.out, "worker_started", stage=args.stage)
     import cupy as cp
 
     if version("cupy-cuda12x") != "13.6.0" or any(
@@ -350,9 +359,10 @@ def main():
             "protocol_sha256_lf": k.sha_text(SPEC),
         },
     )
-    return (
-        0 if (tiny(args.out) if args.stage == "tiny" else native_check(args.out)) else 2
-    )
+    with nvcc.compiler(cp, args.out):
+        passed = tiny(args.out) if args.stage == "tiny" else native_check(args.out)
+    faulthandler.cancel_dump_traceback_later()
+    return 0 if passed else 2
 
 
 if __name__ == "__main__":
