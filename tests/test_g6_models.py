@@ -1,0 +1,89 @@
+"""Small manufactured examples for the unified-reference evaluation protocol."""
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from g6_models import (
+    SHAPE,
+    feature_tensor,
+    loss_function,
+    near_wall,
+    outlet_gauge,
+    tap_drop,
+)
+from g6_models_evaluate import metric_row
+
+
+def test_features_and_wall_geometry():
+    solid = np.zeros(SHAPE, dtype=bool)
+    solid[20, 10] = True
+    features = feature_tensor(solid).numpy()
+    assert features[1, 20, 10] == -1 / 32 and features[1, 20, 11] == 1 / 32
+    assert features[1, 15, 0] == 1 / 32 and features[1, 0, 15] > 1 / 32
+    assert near_wall(solid)[20, 11] and not near_wall(solid)[20, 10]
+
+
+def test_fixed_taps_gauge_and_masked_metrics():
+    p = torch.arange(40, dtype=torch.float64).unsqueeze(1).expand(SHAPE)
+    zero = outlet_gauge(p)
+    assert torch.equal(zero, outlet_gauge(p + 20))
+    assert tap_drop(zero) == -36
+    solid = np.zeros(SHAPE, dtype=bool)
+    solid[20, 20] = True
+    delta = zero.clone()
+    delta[20, 20] += 3
+    meta = {
+        "sample_id": "example",
+        "group_id": "example",
+        "family": "example",
+        "split": "dev",
+        "porosity": 0.9,
+    }
+    measured = metric_row(
+        meta,
+        delta.numpy(),
+        zero.numpy(),
+        ~solid,
+        solid,
+        {"weak_drop_floor": 0.1, "p_train_min": -40, "p_train_max": 40},
+    )
+    assert (
+        measured["core_rmse"] == 0
+        and measured["drop_error"] == 0
+        and measured["full_rmse"] > 0
+    )
+    assert (
+        loss_function(delta[None], zero[None], torch.from_numpy(~solid)[None], True)
+        == 0
+    )
+    assert (
+        loss_function(delta[None], zero[None], torch.from_numpy(~solid)[None], False)
+        > 0
+    )
+
+
+def test_scalar_weak_drop_and_field_unavailable():
+    solid = np.zeros(SHAPE, dtype=bool)
+    meta = {
+        "sample_id": "example",
+        "group_id": "example",
+        "family": "example",
+        "split": "dev",
+        "porosity": 1.0,
+    }
+    r = metric_row(
+        meta,
+        0.01,
+        np.zeros(SHAPE),
+        ~solid,
+        solid,
+        {"weak_drop_floor": 1e-4},
+        scalar=True,
+    )
+    assert r["drop_relative_abs"] is None and r["drop_error"] == pytest.approx(0.01)
+    assert "full_rmse" not in r

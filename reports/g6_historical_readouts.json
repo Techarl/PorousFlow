@@ -1,0 +1,17 @@
+{
+  "historical_matched_slit": {
+    "continuum_K": 4.5,
+    "cell_sampled_analytic_K": 4.515625,
+    "same_operator_K": 4.515625000000001,
+    "lbm_K": 4.51535942857105,
+    "relative_to_sampled": -5.881166592691667e-05,
+    "relative_to_continuum": 0.003413206349122122
+  },
+  "historical_obstacle_644": {
+    "drop": 0.009182578657342694,
+    "mean_tap_density_difference": 0.027547735972028083,
+    "direct_density_difference": 0.027547735972028198,
+    "max_active_density_excursion": 0.027579817868596868,
+    "max_active_mach": 0.0005572251187248647
+  }
+}

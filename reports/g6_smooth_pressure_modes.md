@@ -14,3 +14,14 @@ The first two rows use standard centered snapshot POD. The last two use separate
 Active cells belong to an eight-link connected component spanning both x ends on the stored mask. The analysis excluded 2,456 nonspanning pore-cell observations in training and 312 in development. All 898 geometries had a spanning path. Decode the published square-root target using the verified bounds, convert density to lattice gauge pressure, and subtract the active-fluid mean over the registered downstream tap. The linear trend passes through each row's two weighted domain taps at their actual mean x coordinates. The historical encoded-space 98.936% first-mode result used another observable. [Historical POD measurements](experiment_summary.md) · [Stored-grid readouts](../data/metadata/s4_readouts.json)
 
 The development coefficients use the reference pressure and therefore give reconstruction diagnostics. They provide no geometry-only predictions. In the unified study, geometry must predict pressure and its amplitude without any reference-derived test scaling. A scalar predictor trained to predict drop and a low-rank coefficient predictor test whether the predictable variation is as compact as the observed pressure variation. Run `python scripts/g6_smooth_pod.py` in porousflow; the recorded CPU analysis took 30.08 s with three linear-algebra threads.
+
+## Can geometry predict the amplitude?
+
+Two prespecified scalar ridge fits used the original 798 training rows with their released weights and 100 official development rows. Both used 16 × 16 average pooling, train-only feature standardization and the same ridge penalty. One received fill and a zero second channel; one received fill and its signed distance. The measured target was the published-domain lattice pressure drop. There was no tuning. Both predictors accept geometry alone.
+
+| Geometry representation | Drop MAE | Signed bias | p90 absolute error | R² | Spearman ρ |
+|---|---:|---:|---:|---:|---:|
+| Pooled fill | 0.0032163 | +0.0000318 | 0.0066419 | 0.417 | 0.751 |
+| Pooled fill + SDF | 0.0024954 | −0.0003335 | 0.0049808 | 0.611 | 0.816 |
+
+SDF lowered development MAE by 22.4% for this fixed linear predictor while increasing the magnitude of signed bias. This historical trial motivates measuring both field and drop errors on the new numerical reference. It does not identify a cross-family effect. The two CPU fits took 0.084 and 0.042 s excluding preprocessing, and the full worker took 21.0 s. Run `python scripts/g6_smooth_scalar.py`. [Trained weights, every development prediction and costs](g6_smooth_scalar/) · [Frozen specification](../data/metadata/g6_smooth_scalar.json)
