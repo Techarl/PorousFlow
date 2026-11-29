@@ -1,0 +1,1492 @@
+{
+  "scope": "all",
+  "rule": "Both previous levels passed physical gates and one or both numerical responses changed >5 percent. Exclude the three previously measured x8 training extremes. Sort by id within registered split, cycle splits alphabetically. Outcomes of predictors are never consulted.",
+  "production_split_sha256_lf": "5d33ab0d6f41ee71c3f6458c275c7b5694db8c9ea56a9923f9b9f496a5e535ae",
+  "rows": [
+    {
+      "id": "adam-qsgs1-00245",
+      "sample_id": "adam-qsgs1-00245",
+      "folder": "QSGS1",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00245",
+      "file_id": "2867941c-eee9-454c-98d7-221334d2b339",
+      "jpeg_sha256": "2517fb4d17fb79b0e3a81f39ab616071fa5077075132cb883e9e75482adb5390",
+      "g6_role": "control",
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs1-00245.npy",
+      "mask_sha256": "3137ff549853ce5a1b8cf471aecc66cc0fc8de952fd3b266ff89e0c1ff86b3bb",
+      "canonical_d4_sha256": "2d5893cc2ae8344c506cb45d8f277b5e211334a8ba14fde529d0831dbca15ae1",
+      "metrics": {
+        "128": {
+          "porosity": 0.72760009765625,
+          "through_fraction": 0.68121337890625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.4142135623730951,
+          "clearance_height_fraction": 0.011048543456039806
+        },
+        "64": {
+          "porosity": 0.656494140625,
+          "through_fraction": 0.631591796875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.7333984375,
+          "through_fraction": 0.7255859375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "dev",
+      "prefix_rank": 24,
+      "porosity": 0.72760009765625,
+      "clearance_px": 1.4142135623730951
+    },
+    {
+      "id": "adam-qsgs1-00133",
+      "sample_id": "adam-qsgs1-00133",
+      "folder": "QSGS1",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00133",
+      "file_id": "c6d03cd4-4a7a-4c2e-bd54-94910ce69e3d",
+      "jpeg_sha256": "058605b239e5d05ff680db95fd8518f4d4f715a1d3f5fcf7375dd4bb7b85f6c0",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs1-00133.npy",
+      "mask_sha256": "ba81fd0ed1e6c301f410dd5d9b47422537a37fd35d7e3b34b5943ff730186e8e",
+      "canonical_d4_sha256": "353cf1c0c077aef77d83afe2507a3c3eff8d37c15c18a5a0203ee5c532fe2672",
+      "metrics": {
+        "128": {
+          "porosity": 0.66925048828125,
+          "through_fraction": 0.597900390625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.600341796875,
+          "through_fraction": 0.5537109375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.6416015625,
+          "through_fraction": 0.5595703125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "test_id",
+      "prefix_rank": 15,
+      "porosity": 0.66925048828125,
+      "clearance_px": 1.0
+    },
+    {
+      "id": "adam-qsgs2-00029",
+      "sample_id": "adam-qsgs2-00029",
+      "folder": "QSGS2",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00029",
+      "file_id": "c2459f17-f606-4296-b3d1-0b8c83827192",
+      "jpeg_sha256": "6d2d4a208aedabd8051d0889b0133dd8541d9408cc5f628892f77a0bde0b0d53",
+      "g6_role": "train",
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs2-00029.npy",
+      "mask_sha256": "2dc1f51345db46f9e6614e50bf790df9eb417e9a816fbf97e4325549cdd4bede",
+      "canonical_d4_sha256": "354b87bf0da69f3a0a1080b0f0cf8d170f4997350ba402a1093b6c6e268f5d1d",
+      "metrics": {
+        "128": {
+          "porosity": 0.6558837890625,
+          "through_fraction": 0.5936279296875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.599365234375,
+          "through_fraction": 0.561279296875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.6298828125,
+          "through_fraction": 0.5478515625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 92,
+      "porosity": 0.6558837890625,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-qsgs2-00042",
+      "sample_id": "adam-qsgs2-00042",
+      "folder": "QSGS2",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00042",
+      "file_id": "5e945106-08ba-485b-85dc-55789435d724",
+      "jpeg_sha256": "bbff809ebfe112b7da32be9a84f98f3e1de7e21390bcaf952e50fd33bfbca360",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs2-00042.npy",
+      "mask_sha256": "ccab1d92680cfc119e456eb5a6e1846080620620e60c1413c5bf3211615a5448",
+      "canonical_d4_sha256": "04a0e1f40461cb8eb9727263cb30e8e68206d508261aadb0691024d680691de1",
+      "metrics": {
+        "128": {
+          "porosity": 0.55633544921875,
+          "through_fraction": 0.4315185546875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.498779296875,
+          "through_fraction": 0.165283203125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.515625,
+          "through_fraction": 0.4287109375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "dev",
+      "prefix_rank": 14,
+      "porosity": 0.55633544921875,
+      "clearance_px": 1.0
+    },
+    {
+      "id": "adam-qsgs1-00172",
+      "sample_id": "adam-qsgs1-00172",
+      "folder": "QSGS1",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00172",
+      "file_id": "9943ce8c-9e3e-44e1-b319-a5a02e60bcef",
+      "jpeg_sha256": "24f02d5f9fd0f09a3ed2243adaff4ce34e2a1e4546422f72fa1192714f9918b3",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs1-00172.npy",
+      "mask_sha256": "3b4c87baaeabc5864007ab43f9196348507cb74803eb031993d9e350e287bb60",
+      "canonical_d4_sha256": "0b600549721b5cf1f685ea4172fee3ebb076344a608b20f590f8babda6726191",
+      "metrics": {
+        "128": {
+          "porosity": 0.65887451171875,
+          "through_fraction": 0.60791015625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.591552734375,
+          "through_fraction": 0.502197265625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.6533203125,
+          "through_fraction": 0.62890625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "test_id",
+      "prefix_rank": 3,
+      "porosity": 0.65887451171875,
+      "clearance_px": 1.0
+    },
+    {
+      "id": "adam-qsgs3-00099",
+      "sample_id": "adam-qsgs3-00099",
+      "folder": "QSGS3",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00099",
+      "file_id": "0d68b7c8-6251-4907-95ec-3f8d84b749d6",
+      "jpeg_sha256": "92d2448cecac1353d78f69dbd11e48774ea40b842ee9959edb47192fda6a2e7c",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs3-00099.npy",
+      "mask_sha256": "cdef9299249ae406c326988089f0e3d66e683dc0e0135e3c28a5923fe35bfc8d",
+      "canonical_d4_sha256": "24c29e1d895516b854f7b0269f1100cc652ef1737edc13503811d07a67d3c087",
+      "metrics": {
+        "128": {
+          "porosity": 0.41815185546875,
+          "through_fraction": 0.19219970703125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.301025390625,
+          "through_fraction": 0.177490234375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.31640625,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "split": "train",
+      "prefix_rank": 19,
+      "porosity": 0.41815185546875,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-qsgs2-00107",
+      "sample_id": "adam-qsgs2-00107",
+      "folder": "QSGS2",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00107",
+      "file_id": "89b875b7-a5ee-4fb9-a326-379f8aebff04",
+      "jpeg_sha256": "8adf4d747ce54a2f9ad4b5c476ddb26bb2495af1bf932ad40a3f4b1b73449c3a",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs2-00107.npy",
+      "mask_sha256": "65aa98c7f0ea56cf13b28aa23d9bd703c1d7f9aea9f455e5d83b32637109095b",
+      "canonical_d4_sha256": "0ed9b08938859aad3eee71319b0a0c2e8fd13d29c0d473a346e7bf2786cf57cf",
+      "metrics": {
+        "128": {
+          "porosity": 0.60040283203125,
+          "through_fraction": 0.45068359375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.534423828125,
+          "through_fraction": 0.4267578125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.564453125,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "split": "dev",
+      "prefix_rank": 8,
+      "porosity": 0.60040283203125,
+      "clearance_px": 1.0
+    },
+    {
+      "id": "adam-qsgs2-00259",
+      "sample_id": "adam-qsgs2-00259",
+      "folder": "QSGS2",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00259",
+      "file_id": "6d2130b7-91ea-4e0a-939e-419a6281b734",
+      "jpeg_sha256": "aa9f44340d46945b33fd496889719bee8a9bde5bc18679742f17d9fef61d5d44",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs2-00259.npy",
+      "mask_sha256": "0e502f36f2f4216c5b5d67f721e0290863a5428e97cc8e50008dbd6d0f0e6dfd",
+      "canonical_d4_sha256": "007ef9cd78543edd262607bfda4583fc90e8539992fefe5f860d929d0975a83c",
+      "metrics": {
+        "128": {
+          "porosity": 0.46722412109375,
+          "through_fraction": 0.27252197265625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.39404296875,
+          "through_fraction": 0.24609375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.4140625,
+          "through_fraction": 0.2626953125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "test_id",
+      "prefix_rank": 11,
+      "porosity": 0.46722412109375,
+      "clearance_px": 1.0
+    },
+    {
+      "id": "adam-qsgs3-00231",
+      "sample_id": "adam-qsgs3-00231",
+      "folder": "QSGS3",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00231",
+      "file_id": "68db724d-bf7b-4f62-b2ec-235b6beefacf",
+      "jpeg_sha256": "116dc24805c6605a8f94848d09e12881d8b75d2ff8a66d275b0166bd0356d66f",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs3-00231.npy",
+      "mask_sha256": "ea99633316312257e0f80b2eb1a6e84a7331b7c3b4335d10eda8d670fc88cde8",
+      "canonical_d4_sha256": "33e9f0bbf8784c52f09450a8921ce05a17cef63265e5ffd5719e8d4d3a8df0ce",
+      "metrics": {
+        "128": {
+          "porosity": 0.397216796875,
+          "through_fraction": 0.328369140625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.358642578125,
+          "through_fraction": 0.308349609375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.3720703125,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "split": "train",
+      "prefix_rank": 104,
+      "porosity": 0.397216796875,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-qsgs4-00263",
+      "sample_id": "adam-qsgs4-00263",
+      "folder": "QSGS4",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00263",
+      "file_id": "261866b4-5872-4e1e-807b-f377983d0a23",
+      "jpeg_sha256": "780c539273cb0bf62f2b815187aea86e16a6cd122877f23f435a5e42497dabdb",
+      "g6_role": "dev",
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs4-00263.npy",
+      "mask_sha256": "fb2a2cd8bd5e7317c69bcec75064e4f74eff8cf1ff3592507079c406e23ecb91",
+      "canonical_d4_sha256": "0dc950f77e22b7c469cb9eab532ac3e19cdcf7fa74509b862d59bb29e2613c98",
+      "metrics": {
+        "128": {
+          "porosity": 0.54376220703125,
+          "through_fraction": 0.29656982421875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.458740234375,
+          "through_fraction": 0.277099609375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.490234375,
+          "through_fraction": 0.4501953125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "dev",
+      "prefix_rank": 2,
+      "porosity": 0.54376220703125,
+      "clearance_px": 1.0
+    },
+    {
+      "id": "adam-qsgs4-00228",
+      "sample_id": "adam-qsgs4-00228",
+      "folder": "QSGS4",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00228",
+      "file_id": "9b61cca0-b41e-4edb-81bc-c149d32bb364",
+      "jpeg_sha256": "64b4db65413e74dd8e5a56320d310bbeed8a73b684f675675d3a8bd4bd26e30f",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs4-00228.npy",
+      "mask_sha256": "13c49de56d62918a8f8692f01f50f1f3ca7e838cf076887bca4579e55a42a8e3",
+      "canonical_d4_sha256": "10d74f3e0bf1467fae7c3a51ad0c0ebd474fdb05a5683b740ff45a0e78448c6b",
+      "metrics": {
+        "128": {
+          "porosity": 0.4678955078125,
+          "through_fraction": 0.306396484375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.410888671875,
+          "through_fraction": 0.28662109375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.4306640625,
+          "through_fraction": 0.310546875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "test_id",
+      "prefix_rank": 17,
+      "porosity": 0.4678955078125,
+      "clearance_px": 1.0
+    },
+    {
+      "id": "adam-qsgs3-00270",
+      "sample_id": "adam-qsgs3-00270",
+      "folder": "QSGS3",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00270",
+      "file_id": "7ef3060c-c290-4211-8caf-326194ab3b8d",
+      "jpeg_sha256": "8c422a0062a501ef6f5ca0a01436413a1be08a304909030d6ad048c426dbcc5c",
+      "g6_role": "train",
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs3-00270.npy",
+      "mask_sha256": "5ab0ad6e8268b4e8cfb96b6ecaa5a7a955474b92ece77c9fd299439fdb5ae548",
+      "canonical_d4_sha256": "30732af4296bcc9df9d383104be2289e8c1f3f4de9baa897bbb0c0d5941b0460",
+      "metrics": {
+        "128": {
+          "porosity": 0.434326171875,
+          "through_fraction": 0.36212158203125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.3857421875,
+          "through_fraction": 0.34423828125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.4052734375,
+          "through_fraction": 0.365234375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 13,
+      "porosity": 0.434326171875,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-qsgs4-00274",
+      "sample_id": "adam-qsgs4-00274",
+      "folder": "QSGS4",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00274",
+      "file_id": "3d22f123-9da9-4001-9094-31697e5169a9",
+      "jpeg_sha256": "78aecd17421636a1a513866edc3ea813cfc192e5242bd13bdba4e17932742c3d",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs4-00274.npy",
+      "mask_sha256": "2d3a21efc1fcebf2f404878e833f3635541d58b784acc971ef2e33380de45aee",
+      "canonical_d4_sha256": "28939814bb31b98a4ae9aa8701c550e3f61065bd59d58a26d26b2f361eac32a4",
+      "metrics": {
+        "128": {
+          "porosity": 0.3919677734375,
+          "through_fraction": 0.2667236328125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.356689453125,
+          "through_fraction": 0.25634765625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.3720703125,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "split": "dev",
+      "prefix_rank": 7,
+      "porosity": 0.3919677734375,
+      "clearance_px": 1.0
+    },
+    {
+      "id": "adam-rspm1-00143",
+      "sample_id": "adam-rspm1-00143",
+      "folder": "RSPM1",
+      "family": "RSPM",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00143",
+      "file_id": "d41c1064-95f7-4cf2-b161-1703cf64d452",
+      "jpeg_sha256": "7ea42fdd0ff904390f1066d8bb47673b15ca9342d0d441f23795e3e79975ab35",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-rspm1-00143.npy",
+      "mask_sha256": "d549ca795ed84d431c9c2c800c03257ce0485f933936f5f6fcb43e26fd9b859f",
+      "canonical_d4_sha256": "231a92a1fde5bcbc2506ea4236d198d9a7d8889022af53a10bd46a412c16887e",
+      "metrics": {
+        "128": {
+          "porosity": 0.37158203125,
+          "through_fraction": 0.27459716796875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.35546875,
+          "through_fraction": 0.261474609375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.3583984375,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 0,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "split": "test_id",
+      "prefix_rank": 10,
+      "porosity": 0.37158203125,
+      "clearance_px": 1.0
+    },
+    {
+      "id": "adam-qsgs4-00218",
+      "sample_id": "adam-qsgs4-00218",
+      "folder": "QSGS4",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00218",
+      "file_id": "c173df3a-4c5d-4c4b-9791-453b440af0a1",
+      "jpeg_sha256": "dcee21689df556b7f16a20446b7fbcdcbc8fb409446a575dc9553c2e14737b13",
+      "g6_role": "train",
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs4-00218.npy",
+      "mask_sha256": "ffa8abc0e927650bd3c20d76b8bdaa9afc12ae58798117c4dc2a8eb60191758b",
+      "canonical_d4_sha256": "261a6503d17468ff5e7acf8812518828c5df2a51eeeeaac6076722e74e93a153",
+      "metrics": {
+        "128": {
+          "porosity": 0.73931884765625,
+          "through_fraction": 0.7158203125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.4142135623730951,
+          "clearance_height_fraction": 0.011048543456039806
+        },
+        "64": {
+          "porosity": 0.684814453125,
+          "through_fraction": 0.674560546875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.744140625,
+          "through_fraction": 0.724609375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 91,
+      "porosity": 0.73931884765625,
+      "clearance_px": 1.4142135623730951,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-qsgs5-00191",
+      "sample_id": "adam-qsgs5-00191",
+      "folder": "QSGS5",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00191",
+      "file_id": "378fc105-3925-46af-9b3a-3a101150037c",
+      "jpeg_sha256": "518e55666c0665a07e3c7d90633931f2a012a6118d8a3e9d9455da28d66163a6",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs5-00191.npy",
+      "mask_sha256": "9a890fef0e45e5800b4e5ca5062b5d56d217cfb7a625f74e8f9b58d2cee37c39",
+      "canonical_d4_sha256": "10c0b34c6089d708523a5e4aefc1112ea05e981a0eb643d7d84561b2c53e2dfb",
+      "metrics": {
+        "128": {
+          "porosity": 0.4560546875,
+          "through_fraction": 0.4197998046875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.4150390625,
+          "through_fraction": 0.4033203125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.421875,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "split": "dev",
+      "prefix_rank": 13,
+      "porosity": 0.4560546875,
+      "clearance_px": 1.0
+    },
+    {
+      "id": "adam-qsgs4-00233",
+      "sample_id": "adam-qsgs4-00233",
+      "folder": "QSGS4",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00233",
+      "file_id": "2c3d2055-ec16-48a0-8ec5-772a0941ea73",
+      "jpeg_sha256": "0b6867169108877fc41f3ae3daef1991f05f5bb91c7ba4691d574849651dc20c",
+      "g6_role": "train",
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs4-00233.npy",
+      "mask_sha256": "e0def76799bef79ce15b5fbb16eb27f65799e698bb3dd29a6e6a26bb946a7d0c",
+      "canonical_d4_sha256": "1f8a78a8a36ccf35a0928d8311ec26d12b40aacd8a32808c0d58841b6724bacf",
+      "metrics": {
+        "128": {
+          "porosity": 0.73321533203125,
+          "through_fraction": 0.70343017578125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.677001953125,
+          "through_fraction": 0.641357421875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.7314453125,
+          "through_fraction": 0.689453125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 27,
+      "porosity": 0.73321533203125,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-rspm1-00067",
+      "sample_id": "adam-rspm1-00067",
+      "folder": "RSPM1",
+      "family": "RSPM",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00067",
+      "file_id": "5684e047-8119-4d74-aae3-7b3ced517c3a",
+      "jpeg_sha256": "a63a128fef1bab096ee7bdcc1484b860b4b6b745bbbd8af821346f5f836ae0a5",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-rspm1-00067.npy",
+      "mask_sha256": "0235caed4197c4f9f76d3985556d5c315ee38b38f0659c9eab496913d6805cd1",
+      "canonical_d4_sha256": "06bc10669ec3233922820884f89ba67ef560d94dc8f34ba3724fcdfc5e917bb8",
+      "metrics": {
+        "128": {
+          "porosity": 0.59759521484375,
+          "through_fraction": 0.59649658203125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.565673828125,
+          "through_fraction": 0.5595703125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.57421875,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "split": "dev",
+      "prefix_rank": 11,
+      "porosity": 0.59759521484375,
+      "clearance_px": 1.0
+    },
+    {
+      "id": "adam-qsgs4-00236",
+      "sample_id": "adam-qsgs4-00236",
+      "folder": "QSGS4",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00236",
+      "file_id": "86a71725-d340-473a-b42f-33abe82538d8",
+      "jpeg_sha256": "e64a91519abd06c9f0f2357819db555e0ba9624a8a196b2c6ed82e9b3bd361a4",
+      "g6_role": "train",
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs4-00236.npy",
+      "mask_sha256": "5c33561af7434b238898fa5b583f8ca58cf392ce19249405d4b16f1b9b053a81",
+      "canonical_d4_sha256": "232b727fb4c2c945ce08f846254a6581df5a18a9d9b2a388072d1aac8ab6fcb5",
+      "metrics": {
+        "128": {
+          "porosity": 0.64910888671875,
+          "through_fraction": 0.501708984375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.591796875,
+          "through_fraction": 0.450927734375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.6142578125,
+          "through_fraction": 0.4697265625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 51,
+      "porosity": 0.64910888671875,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-rspm2-00269",
+      "sample_id": "adam-rspm2-00269",
+      "folder": "RSPM2",
+      "family": "RSPM",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00269",
+      "file_id": "25d9967a-5d51-4adf-8a3e-bf678719ec4f",
+      "jpeg_sha256": "3c63f4ca343ea710d4009089b86598a17cecec39cdb08a0c4bdb5d2b54e43501",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-rspm2-00269.npy",
+      "mask_sha256": "512f4a7bcb7b9faf5f71797e43f500088bd0c723e1f86bc04169ffaa2e5817c1",
+      "canonical_d4_sha256": "19bf25ef4ead01bd7a6ef6d9bc8c0379c8e1a23fd5b05433994175a402ea462d",
+      "metrics": {
+        "128": {
+          "porosity": 0.42010498046875,
+          "through_fraction": 0.34613037109375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.36474609375,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        },
+        "32": {
+          "porosity": 0.373046875,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "split": "dev",
+      "prefix_rank": 16,
+      "porosity": 0.42010498046875,
+      "clearance_px": 1.0
+    },
+    {
+      "id": "adam-qsgs5-00033",
+      "sample_id": "adam-qsgs5-00033",
+      "folder": "QSGS5",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00033",
+      "file_id": "b176891a-73b0-4f60-8b6b-edf8f18bf42c",
+      "jpeg_sha256": "aa7da8c7665d161d7f5603930202fdefb94f2f917d9c284993bdcfec51b4faa8",
+      "g6_role": "train",
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs5-00033.npy",
+      "mask_sha256": "05042ccd6fa2f21b207b5ea27ffff9f8da4a9c30bf8b9140fa1bdfad89077cc9",
+      "canonical_d4_sha256": "0989680613a6f384eb3d34b6403e90f469fdbddcfc3e1b8990efbbd8fac406c2",
+      "metrics": {
+        "128": {
+          "porosity": 0.5858154296875,
+          "through_fraction": 0.301513671875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.51123046875,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        },
+        "32": {
+          "porosity": 0.5498046875,
+          "through_fraction": 0.25,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 14,
+      "porosity": 0.5858154296875,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-qsgs5-00149",
+      "sample_id": "adam-qsgs5-00149",
+      "folder": "QSGS5",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00149",
+      "file_id": "c95fe749-6a46-45bc-b4e6-99409cf49851",
+      "jpeg_sha256": "2da45c7fe05866d2aecb159a45785bc14c8f6b3c69ce546f5680ccbd53d63d89",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs5-00149.npy",
+      "mask_sha256": "47faa25f4e0b320a7d6ab1ce12217575f01137e294dc06027fdb8e06517f15a7",
+      "canonical_d4_sha256": "9289061e41835058b1080673dbcee727dc16b31311460344d5357598d32c99cb",
+      "metrics": {
+        "128": {
+          "porosity": 0.6058349609375,
+          "through_fraction": 0.5081787109375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.533203125,
+          "through_fraction": 0.4638671875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.5634765625,
+          "through_fraction": 0.5244140625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 111,
+      "porosity": 0.6058349609375,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-qsgs5-00199",
+      "sample_id": "adam-qsgs5-00199",
+      "folder": "QSGS5",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00199",
+      "file_id": "8130ae27-8d96-4aae-a83c-02f0516e2a26",
+      "jpeg_sha256": "d19211b4acfc54a529fb7250da94a6aae598efc636c60031bb7da1149c6465b2",
+      "g6_role": "train",
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs5-00199.npy",
+      "mask_sha256": "44d6a8e2b872d063c3f02232c80e29f7e04647f98cd87ace9a2680596cf47527",
+      "canonical_d4_sha256": "26913639bb4a52e063cd90710d139f7f73aabd85f8e1c575eba1264d8190dc49",
+      "metrics": {
+        "128": {
+          "porosity": 0.728515625,
+          "through_fraction": 0.684326171875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 2.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "64": {
+          "porosity": 0.664794921875,
+          "through_fraction": 0.52587890625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.7275390625,
+          "through_fraction": 0.7177734375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 3,
+      "porosity": 0.728515625,
+      "clearance_px": 2.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-qsgs5-00234",
+      "sample_id": "adam-qsgs5-00234",
+      "folder": "QSGS5",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00234",
+      "file_id": "f7571aa0-bf14-43ca-acdd-638d9842a076",
+      "jpeg_sha256": "3494542a5d68ea80e87ce8f300fd775467db28f8abd583525c39eea117d4dfa5",
+      "g6_role": "train",
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs5-00234.npy",
+      "mask_sha256": "8e66d6b3e20a864c3383cfed1af2e4c2b48b2b8e795517d71f89c40400a04748",
+      "canonical_d4_sha256": "184d3d24c265f4cdb8d415a2c8205a096915523d1fabe5527360cd1a20160cf7",
+      "metrics": {
+        "128": {
+          "porosity": 0.49267578125,
+          "through_fraction": 0.305419921875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.42236328125,
+          "through_fraction": 0.243896484375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.4521484375,
+          "through_fraction": 0.3173828125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 50,
+      "porosity": 0.49267578125,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-qsgs5-00285",
+      "sample_id": "adam-qsgs5-00285",
+      "folder": "QSGS5",
+      "family": "QSGS",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00285",
+      "file_id": "0a478787-ced8-46bf-8282-6a468300de28",
+      "jpeg_sha256": "cb7594d62958b861f8f932713555562fcf7873f3755c5cce0e7a7f823d230a73",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-qsgs5-00285.npy",
+      "mask_sha256": "33f370b2fa1ed792c06bf02dc17fddaef467a281fb40ef40a1f265bd513f59c6",
+      "canonical_d4_sha256": "13e320e08cd66146b78766c547946e5a4d6618281371d4fc3f739f6ec72411cd",
+      "metrics": {
+        "128": {
+          "porosity": 0.6214599609375,
+          "through_fraction": 0.486083984375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.550537109375,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        },
+        "32": {
+          "porosity": 0.5810546875,
+          "through_fraction": 0.4931640625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 106,
+      "porosity": 0.6214599609375,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-rspm2-00018",
+      "sample_id": "adam-rspm2-00018",
+      "folder": "RSPM2",
+      "family": "RSPM",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00018",
+      "file_id": "5eda66ee-b000-4717-934b-ac192e8f6a46",
+      "jpeg_sha256": "d82ab75e4638599379f7a905238da6e7fc25d66d82a5df0a3e8076d0a4cc9de4",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-rspm2-00018.npy",
+      "mask_sha256": "4e14309613817e75e74e5b4ed8d08a39e3dbe63c32163fc7e7ac3ddef0fda5fd",
+      "canonical_d4_sha256": "0ae9734bf0c43c7e3aed67757c9a1af329296ae3c3cd51a123595883f23882ff",
+      "metrics": {
+        "128": {
+          "porosity": 0.4471435546875,
+          "through_fraction": 0.421142578125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.41357421875,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        },
+        "32": {
+          "porosity": 0.4228515625,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "split": "train",
+      "prefix_rank": 34,
+      "porosity": 0.4471435546875,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-rspm2-00179",
+      "sample_id": "adam-rspm2-00179",
+      "folder": "RSPM2",
+      "family": "RSPM",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00179",
+      "file_id": "466efa64-38f8-42ca-8adc-72846c2d20eb",
+      "jpeg_sha256": "91f7396d8b1575b816df77b7e46599712b384623cba6e30b2286c559e8c4c2a5",
+      "g6_role": "train",
+      "mask_path": "artifacts/g7/geometry/native/adam-rspm2-00179.npy",
+      "mask_sha256": "d461379404ead9f9dbadcdbb1995065a4c01659708baa820ebbcd05cd39215d9",
+      "canonical_d4_sha256": "447499e0387174254cf5d66f3c6530c21a180333c6c425739414adab1ddf1a64",
+      "metrics": {
+        "128": {
+          "porosity": 0.6427001953125,
+          "through_fraction": 0.63818359375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.5498046875,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        },
+        "32": {
+          "porosity": 0.642578125,
+          "through_fraction": 0.60546875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 74,
+      "porosity": 0.6427001953125,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-rspm3-00058",
+      "sample_id": "adam-rspm3-00058",
+      "folder": "RSPM3",
+      "family": "RSPM",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00058",
+      "file_id": "2e06f303-515a-474c-aa67-235d9481b1a8",
+      "jpeg_sha256": "48a355a09e3b31b90ab15fa71edf0893c7f37c749e1f9f4e7eb0396133bcf0c8",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-rspm3-00058.npy",
+      "mask_sha256": "b79f973b5b965c74087d7375755ea28fa0ba47d3ef146ff38d0dc79dce24b953",
+      "canonical_d4_sha256": "09cf1662f6f789bef11c066d8c2c5202d87134e081e638f9ce9ef367a1d99af9",
+      "metrics": {
+        "128": {
+          "porosity": 0.3826904296875,
+          "through_fraction": 0.35870361328125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.36474609375,
+          "through_fraction": 0.33349609375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.37890625,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "split": "train",
+      "prefix_rank": 67,
+      "porosity": 0.3826904296875,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-rspm3-00273",
+      "sample_id": "adam-rspm3-00273",
+      "folder": "RSPM3",
+      "family": "RSPM",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00273",
+      "file_id": "277ee94d-de4a-4d61-9077-6cac7cf56b8b",
+      "jpeg_sha256": "70ee47536385aafb9fd63dc3dce0623056c03a71ffb7a04e8e254a879ef80f90",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-rspm3-00273.npy",
+      "mask_sha256": "5b0ee21dd18823e45d88580368d332d6c1a98b36c266c56d1042ec2a9acd3032",
+      "canonical_d4_sha256": "084c719d42c623fff411fbf85bb077a381d304066d98ddb5da48def223dbe89f",
+      "metrics": {
+        "128": {
+          "porosity": 0.48101806640625,
+          "through_fraction": 0.430908203125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.43359375,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        },
+        "32": {
+          "porosity": 0.4521484375,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "split": "train",
+      "prefix_rank": 23,
+      "porosity": 0.48101806640625,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-rspm4-00076",
+      "sample_id": "adam-rspm4-00076",
+      "folder": "RSPM4",
+      "family": "RSPM",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00076",
+      "file_id": "fc208cde-3eeb-48a0-9b9b-67144000602b",
+      "jpeg_sha256": "984f6cccc8b3d46e476daf6afbae3b76fc9d19a763665d520f8386ac9eb55ca0",
+      "g6_role": "train",
+      "mask_path": "artifacts/g7/geometry/native/adam-rspm4-00076.npy",
+      "mask_sha256": "17fb3f0a03a9af0d57fe81ee70283d0c24ab79b2b699450b85037f9f325a054d",
+      "canonical_d4_sha256": "0244d9ce882b45f8f112ba557d80f779b0b6b4c953408543a9780064616a1e2c",
+      "metrics": {
+        "128": {
+          "porosity": 0.5733642578125,
+          "through_fraction": 0.55908203125,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.533935546875,
+          "through_fraction": 0.476806640625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.5732421875,
+          "through_fraction": 0.4873046875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 73,
+      "porosity": 0.5733642578125,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-rspm4-00138",
+      "sample_id": "adam-rspm4-00138",
+      "folder": "RSPM4",
+      "family": "RSPM",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00138",
+      "file_id": "10a65f00-2509-4fc2-8109-c73e1f8c6819",
+      "jpeg_sha256": "2ee8ef9a07856a941e6ba1a99adaee43ab6275d07e44927ccdd2fab07feb1704",
+      "g6_role": "train",
+      "mask_path": "artifacts/g7/geometry/native/adam-rspm4-00138.npy",
+      "mask_sha256": "8c93d0cf17ca5a44f6954f9ffbc461d514845d30cb89b96da4ded167df461243",
+      "canonical_d4_sha256": "06359ce8e55acae04edf502c556fbbfc64b905090e49d9f5b70142b5f1fbda43",
+      "metrics": {
+        "128": {
+          "porosity": 0.6510009765625,
+          "through_fraction": 0.64617919921875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.4142135623730951,
+          "clearance_height_fraction": 0.011048543456039806
+        },
+        "64": {
+          "porosity": 0.61669921875,
+          "through_fraction": 0.58349609375,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.6572265625,
+          "through_fraction": 0.576171875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 24,
+      "porosity": 0.6510009765625,
+      "clearance_px": 1.4142135623730951,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-rspm4-00206",
+      "sample_id": "adam-rspm4-00206",
+      "folder": "RSPM4",
+      "family": "RSPM",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00206",
+      "file_id": "24d1c8c4-40c1-434f-9a0b-c4683655697b",
+      "jpeg_sha256": "72fdaa575fb15e2764413e1d7143012d38418b2dd0e350c20974fa760b666f7a",
+      "g6_role": "train",
+      "mask_path": "artifacts/g7/geometry/native/adam-rspm4-00206.npy",
+      "mask_sha256": "713df94146e5240f46d7d2a5e3d6767c7494630aa73fbce61f0cd3eb3e143248",
+      "canonical_d4_sha256": "41f7a73500fdf7feda51400cc18825f72efeb6b7a69d29115137a004e7b32def",
+      "metrics": {
+        "128": {
+          "porosity": 0.66839599609375,
+          "through_fraction": 0.65008544921875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.6591796875,
+          "through_fraction": 0.64404296875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.6357421875,
+          "through_fraction": 0.5732421875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.03125
+        }
+      },
+      "split": "train",
+      "prefix_rank": 84,
+      "porosity": 0.66839599609375,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    },
+    {
+      "id": "adam-rspm4-00221",
+      "sample_id": "adam-rspm4-00221",
+      "folder": "RSPM4",
+      "family": "RSPM",
+      "parent_id": null,
+      "group_id": "adam-generation-ordinal-00221",
+      "file_id": "c717ded7-d601-4744-b63b-d4a36cdb8998",
+      "jpeg_sha256": "61c48bba45d472d8d79ef013d1bf7fad5b8018fbb6b745b40ecf309f921e0a00",
+      "g6_role": null,
+      "mask_path": "artifacts/g7/geometry/native/adam-rspm4-00221.npy",
+      "mask_sha256": "2bb4426b11228f707246985373acbf7ab518d4ca77b954358c601026b629f1b9",
+      "canonical_d4_sha256": "338b0ff2c861ad354124e5f9fa444e862febd9152265793ca94985ae2db7e43d",
+      "metrics": {
+        "128": {
+          "porosity": 0.625,
+          "through_fraction": 0.62164306640625,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.0078125
+        },
+        "64": {
+          "porosity": 0.599365234375,
+          "through_fraction": 0.561279296875,
+          "face_spans": 1,
+          "eight_link_spans": 1,
+          "clearance_px": 1.0,
+          "clearance_height_fraction": 0.015625
+        },
+        "32": {
+          "porosity": 0.59765625,
+          "through_fraction": 0.0,
+          "face_spans": 0,
+          "eight_link_spans": 1,
+          "clearance_px": 0.0,
+          "clearance_height_fraction": 0.0
+        }
+      },
+      "split": "train",
+      "prefix_rank": 109,
+      "porosity": 0.625,
+      "clearance_px": 1.0,
+      "group_weight": 1.0
+    }
+  ],
+  "measured_extreme_x8_x4_wall_ratios": [
+    12.473687930220512,
+    10.09238420969699,
+    7.546590968329045
+  ],
+  "measured_extreme_peak_ratios": [
+    4.833472706825456,
+    4.879260555677095,
+    4.876206524173947
+  ],
+  "estimated_total_s_from_median_ratio": 7066.863627574477,
+  "estimated_total_s_from_max_ratio": 8734.294068104713,
+  "max_single_worker_RSS_reservation_B": 14329970688
+}

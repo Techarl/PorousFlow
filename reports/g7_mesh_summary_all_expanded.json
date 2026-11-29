@@ -1,0 +1,512 @@
+{
+  "purpose": "Mesh sensitivity between two finite approximations. Higher levels share the native pixel shape, gauge, domain and inflow. Gate comparison uses outlets and numerical residuals at each level. Percentiles are descriptive on the physics-pass intersection.",
+  "source": "reports/g7_reference_refined_all_expanded.json",
+  "all": {
+    "attempted": 230,
+    "finest_pair_counts": {
+      "adjacent_pair_available": 171,
+      "no_accepted_adjacent_pair": 59
+    },
+    "refinements": {
+      "2_to_4": {
+        "attempted": 230,
+        "measured": 230,
+        "both_pass_physics": 206,
+        "both_within_five_percent": 171,
+        "statuses": {
+          "gates_failed/gates_failed": 20,
+          "passed/gates_failed": 4,
+          "passed/passed": 206
+        },
+        "relative_differences_common_physics_pass": {
+          "absolute_R_change": {
+            "p50": 0.015607862576924616,
+            "p90": 0.06150972341647121,
+            "p95": 0.0848699514272185,
+            "max": 0.1467591141725379
+          },
+          "active_core_relative_L2": {
+            "p50": 0.015749623346594344,
+            "p90": 0.0633236639893531,
+            "p95": 0.0860750056034945,
+            "max": 0.15467829020522597
+          }
+        }
+      },
+      "4_to_8": {
+        "attempted": 3,
+        "measured": 3,
+        "both_pass_physics": 1,
+        "both_within_five_percent": 0,
+        "statuses": {
+          "gates_failed/gates_failed": 1,
+          "passed/gates_failed": 1,
+          "passed/passed": 1
+        },
+        "relative_differences_common_physics_pass": {
+          "absolute_R_change": {
+            "p50": 0.053089351877160254,
+            "p90": 0.053089351877160254,
+            "p95": 0.053089351877160254,
+            "max": 0.053089351877160254
+          },
+          "active_core_relative_L2": {
+            "p50": 0.05401218173394008,
+            "p90": 0.05401218173394008,
+            "p95": 0.05401218173394008,
+            "max": 0.05401218173394008
+          }
+        }
+      }
+    }
+  },
+  "by_split": {
+    "dev": {
+      "attempted": 27,
+      "finest_pair_counts": {
+        "no_accepted_adjacent_pair": 14,
+        "adjacent_pair_available": 13
+      },
+      "refinements": {
+        "2_to_4": {
+          "attempted": 27,
+          "measured": 27,
+          "both_pass_physics": 21,
+          "both_within_five_percent": 13,
+          "statuses": {
+            "gates_failed/gates_failed": 5,
+            "passed/gates_failed": 1,
+            "passed/passed": 21
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.03741574988966741,
+              "p90": 0.07558198763209423,
+              "p95": 0.08236413213337757,
+              "max": 0.09803387911352508
+            },
+            "active_core_relative_L2": {
+              "p50": 0.035916381103229866,
+              "p90": 0.07321352218945565,
+              "p95": 0.08710190488887212,
+              "max": 0.09871217585460805
+            }
+          }
+        }
+      }
+    },
+    "real_dev": {
+      "attempted": 14,
+      "finest_pair_counts": {
+        "adjacent_pair_available": 14
+      },
+      "refinements": {
+        "2_to_4": {
+          "attempted": 14,
+          "measured": 14,
+          "both_pass_physics": 14,
+          "both_within_five_percent": 14,
+          "statuses": {
+            "passed/passed": 14
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.011768112824148167,
+              "p90": 0.015056425127504191,
+              "p95": 0.015840603964532712,
+              "max": 0.016482552013039962
+            },
+            "active_core_relative_L2": {
+              "p50": 0.01235692220373466,
+              "p90": 0.015464078591847109,
+              "p95": 0.016193154127744493,
+              "max": 0.017543073162278426
+            }
+          }
+        }
+      }
+    },
+    "test_family": {
+      "attempted": 21,
+      "finest_pair_counts": {
+        "adjacent_pair_available": 21
+      },
+      "refinements": {
+        "2_to_4": {
+          "attempted": 21,
+          "measured": 21,
+          "both_pass_physics": 21,
+          "both_within_five_percent": 21,
+          "statuses": {
+            "passed/passed": 21
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.010384157925424287,
+              "p90": 0.018672794927823012,
+              "p95": 0.018904003542583547,
+              "max": 0.019344296209612494
+            },
+            "active_core_relative_L2": {
+              "p50": 0.01026014629419698,
+              "p90": 0.018898727966222172,
+              "p95": 0.019017263532070092,
+              "max": 0.019366731851347796
+            }
+          }
+        }
+      }
+    },
+    "test_id": {
+      "attempted": 21,
+      "finest_pair_counts": {
+        "no_accepted_adjacent_pair": 10,
+        "adjacent_pair_available": 11
+      },
+      "refinements": {
+        "2_to_4": {
+          "attempted": 21,
+          "measured": 21,
+          "both_pass_physics": 16,
+          "both_within_five_percent": 11,
+          "statuses": {
+            "gates_failed/gates_failed": 5,
+            "passed/passed": 16
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.02024691914285591,
+              "p90": 0.10695424942237347,
+              "p95": 0.13659299820990758,
+              "max": 0.14433776780469704
+            },
+            "active_core_relative_L2": {
+              "p50": 0.02222978877432871,
+              "p90": 0.11185538635654833,
+              "p95": 0.144697804138596,
+              "max": 0.14491864934905055
+            }
+          }
+        }
+      }
+    },
+    "test_porosity": {
+      "attempted": 18,
+      "finest_pair_counts": {
+        "adjacent_pair_available": 18
+      },
+      "refinements": {
+        "2_to_4": {
+          "attempted": 18,
+          "measured": 18,
+          "both_pass_physics": 18,
+          "both_within_five_percent": 18,
+          "statuses": {
+            "passed/passed": 18
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.005447605178930048,
+              "p90": 0.01036760797409849,
+              "p95": 0.013488145738013846,
+              "max": 0.015011098124492526
+            },
+            "active_core_relative_L2": {
+              "p50": 0.0055793295290845184,
+              "p90": 0.010745799432824117,
+              "p95": 0.013306715407041666,
+              "max": 0.014715973386626249
+            }
+          }
+        }
+      }
+    },
+    "test_topology": {
+      "attempted": 8,
+      "finest_pair_counts": {
+        "adjacent_pair_available": 8
+      },
+      "refinements": {
+        "2_to_4": {
+          "attempted": 8,
+          "measured": 8,
+          "both_pass_physics": 8,
+          "both_within_five_percent": 8,
+          "statuses": {
+            "passed/passed": 8
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.042521423658032714,
+              "p90": 0.04351400078928072,
+              "p95": 0.04375657006640224,
+              "max": 0.04399913934352376
+            },
+            "active_core_relative_L2": {
+              "p50": 0.04221540836914607,
+              "p90": 0.04368586143551885,
+              "p95": 0.043829480328718376,
+              "max": 0.04397309922191791
+            }
+          }
+        }
+      }
+    },
+    "train": {
+      "attempted": 121,
+      "finest_pair_counts": {
+        "adjacent_pair_available": 86,
+        "no_accepted_adjacent_pair": 35
+      },
+      "refinements": {
+        "2_to_4": {
+          "attempted": 121,
+          "measured": 121,
+          "both_pass_physics": 108,
+          "both_within_five_percent": 86,
+          "statuses": {
+            "gates_failed/gates_failed": 10,
+            "passed/gates_failed": 3,
+            "passed/passed": 108
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.02050770702497204,
+              "p90": 0.06413846444070397,
+              "p95": 0.08844489867212282,
+              "max": 0.1467591141725379
+            },
+            "active_core_relative_L2": {
+              "p50": 0.020203113916489317,
+              "p90": 0.06721330743637427,
+              "p95": 0.0978148954343545,
+              "max": 0.15467829020522597
+            }
+          }
+        },
+        "4_to_8": {
+          "attempted": 3,
+          "measured": 3,
+          "both_pass_physics": 1,
+          "both_within_five_percent": 0,
+          "statuses": {
+            "gates_failed/gates_failed": 1,
+            "passed/gates_failed": 1,
+            "passed/passed": 1
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.053089351877160254,
+              "p90": 0.053089351877160254,
+              "p95": 0.053089351877160254,
+              "max": 0.053089351877160254
+            },
+            "active_core_relative_L2": {
+              "p50": 0.05401218173394008,
+              "p90": 0.05401218173394008,
+              "p95": 0.05401218173394008,
+              "max": 0.05401218173394008
+            }
+          }
+        }
+      }
+    }
+  },
+  "by_family": {
+    "QSGS": {
+      "attempted": 96,
+      "finest_pair_counts": {
+        "adjacent_pair_available": 58,
+        "no_accepted_adjacent_pair": 38
+      },
+      "refinements": {
+        "2_to_4": {
+          "attempted": 96,
+          "measured": 96,
+          "both_pass_physics": 82,
+          "both_within_five_percent": 58,
+          "statuses": {
+            "gates_failed/gates_failed": 11,
+            "passed/gates_failed": 3,
+            "passed/passed": 82
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.02803935033705124,
+              "p90": 0.08515400258801227,
+              "p95": 0.11441705628673511,
+              "max": 0.1467591141725379
+            },
+            "active_core_relative_L2": {
+              "p50": 0.030067693484781284,
+              "p90": 0.08602466400421212,
+              "p95": 0.11612837984553634,
+              "max": 0.15467829020522597
+            }
+          }
+        },
+        "4_to_8": {
+          "attempted": 2,
+          "measured": 2,
+          "both_pass_physics": 1,
+          "both_within_five_percent": 0,
+          "statuses": {
+            "passed/gates_failed": 1,
+            "passed/passed": 1
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.053089351877160254,
+              "p90": 0.053089351877160254,
+              "p95": 0.053089351877160254,
+              "max": 0.053089351877160254
+            },
+            "active_core_relative_L2": {
+              "p50": 0.05401218173394008,
+              "p90": 0.05401218173394008,
+              "p95": 0.05401218173394008,
+              "max": 0.05401218173394008
+            }
+          }
+        }
+      }
+    },
+    "RSPM": {
+      "attempted": 91,
+      "finest_pair_counts": {
+        "adjacent_pair_available": 70,
+        "no_accepted_adjacent_pair": 21
+      },
+      "refinements": {
+        "2_to_4": {
+          "attempted": 91,
+          "measured": 91,
+          "both_pass_physics": 81,
+          "both_within_five_percent": 70,
+          "statuses": {
+            "gates_failed/gates_failed": 9,
+            "passed/gates_failed": 1,
+            "passed/passed": 81
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.01060347546545362,
+              "p90": 0.055482704839506035,
+              "p95": 0.06729311013696751,
+              "max": 0.11942699073241314
+            },
+            "active_core_relative_L2": {
+              "p50": 0.011644458584700985,
+              "p90": 0.05500712655304154,
+              "p95": 0.0710718302515322,
+              "max": 0.11788847594125876
+            }
+          }
+        },
+        "4_to_8": {
+          "attempted": 1,
+          "measured": 1,
+          "both_pass_physics": 0,
+          "both_within_five_percent": 0,
+          "statuses": {
+            "gates_failed/gates_failed": 1
+          },
+          "relative_differences_common_physics_pass": {}
+        }
+      }
+    },
+    "Voronoi": {
+      "attempted": 29,
+      "finest_pair_counts": {
+        "adjacent_pair_available": 29
+      },
+      "refinements": {
+        "2_to_4": {
+          "attempted": 29,
+          "measured": 29,
+          "both_pass_physics": 29,
+          "both_within_five_percent": 29,
+          "statuses": {
+            "passed/passed": 29
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.01115537796786962,
+              "p90": 0.04269925265047415,
+              "p95": 0.04313627508005883,
+              "max": 0.04399913934352376
+            },
+            "active_core_relative_L2": {
+              "p50": 0.01125629919478197,
+              "p90": 0.04251660777569853,
+              "p95": 0.04328006423644523,
+              "max": 0.04397309922191791
+            }
+          }
+        }
+      }
+    },
+    "aluminum_foam_CT": {
+      "attempted": 7,
+      "finest_pair_counts": {
+        "adjacent_pair_available": 7
+      },
+      "refinements": {
+        "2_to_4": {
+          "attempted": 7,
+          "measured": 7,
+          "both_pass_physics": 7,
+          "both_within_five_percent": 7,
+          "statuses": {
+            "passed/passed": 7
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.0056139853234946245,
+              "p90": 0.009596380544648122,
+              "p95": 0.010425378306859327,
+              "max": 0.011254376069070537
+            },
+            "active_core_relative_L2": {
+              "p50": 0.005578781803292424,
+              "p90": 0.01036279527331047,
+              "p95": 0.011524547478679554,
+              "max": 0.012686299684048644
+            }
+          }
+        }
+      }
+    },
+    "carbon_electrode_reconstruction": {
+      "attempted": 7,
+      "finest_pair_counts": {
+        "adjacent_pair_available": 7
+      },
+      "refinements": {
+        "2_to_4": {
+          "attempted": 7,
+          "measured": 7,
+          "both_pass_physics": 7,
+          "both_within_five_percent": 7,
+          "statuses": {
+            "passed/passed": 7
+          },
+          "relative_differences_common_physics_pass": {
+            "absolute_R_change": {
+              "p50": 0.014016804638018878,
+              "p90": 0.015889984583648653,
+              "p95": 0.016186268298344308,
+              "max": 0.016482552013039962
+            },
+            "active_core_relative_L2": {
+              "p50": 0.015126195612841474,
+              "p90": 0.016296994053477874,
+              "p95": 0.016920033607878148,
+              "max": 0.017543073162278426
+            }
+          }
+        }
+      }
+    }
+  }
+}
