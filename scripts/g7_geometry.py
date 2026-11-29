@@ -124,4 +124,3 @@ if __name__ == "__main__":
     controls(rows)
     for r in json.loads(PANEL.read_bytes())["rows"]:
         print(r["id"],r["metrics"]["128"],r["metrics"]["32"]["face_spans"])
-

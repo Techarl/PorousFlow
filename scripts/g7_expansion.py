@@ -164,4 +164,3 @@ if __name__=="__main__":
         print(len(res["independent_first"]),len(res["train_siblings"]),len(res["test_topology"]),res["cumulative_max_distinct"])
     else:
         activate(a.activate)
-

@@ -161,4 +161,3 @@ if __name__=="__main__":
     else:
         r=reserve()
         print({k:len(v) for k,v in r["panels"].items()},r["cumulative_max_distinct"])
-
