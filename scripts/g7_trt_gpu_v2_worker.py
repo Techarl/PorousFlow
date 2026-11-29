@@ -1,5 +1,7 @@
 """Record v1 and prespecified dimensional v2 on the prospective RSPM1 device run."""
 
+import faulthandler
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import g7_kinetic_gpu_extension_worker as v1
@@ -20,7 +22,9 @@ def prospective(out, stage):
         return data
 
     def observed_setup(solid, speed):
+        v1.nvcc.note(out, "construct_scenario_start")
         sc = original_setup(solid, speed)
+        v1.nvcc.note(out, "construct_scenario_ready")
         rho = np.asarray(sc.density[:, :]).squeeze()
         # At this point the source-assigned host macroscopic state initializes the PDFs.
         # This is the exact density array that the frozen monitor reads at step zero.
@@ -42,6 +46,15 @@ def prospective(out, stage):
                 "drop": float(q[a].mean() - q[b].mean()),
             },
         )
+        original_run = sc.run
+
+        def monitored_run(steps):
+            v1.nvcc.note(out, "window_start", start_step=sc.time_steps_run, steps=steps)
+            value = original_run(steps)
+            v1.nvcc.note(out, "window_finished", step=sc.time_steps_run)
+            return value
+
+        sc.run = monitored_run
         return sc
 
     with (
@@ -58,6 +71,20 @@ def prospective(out, stage):
     return report["passed"]
 
 
+def run_with_synchronous_diagnostics(solve):
+    # Keep Python's fatal error handler on the faulting thread. This subprocess
+    # does not schedule a timer that traverses live Python stacks from another thread.
+    diagnostics = SimpleNamespace(
+        enable=lambda: faulthandler.enable(all_threads=False),
+        dump_traceback_later=lambda *_args, **_kwargs: None,
+        cancel_dump_traceback_later=lambda: None,
+    )
+    with (
+        patch.object(v1, "faulthandler", diagnostics),
+        patch.object(v1, "solve_third", solve),
+    ):
+        return v1.main()
+
+
 if __name__ == "__main__":
-    with patch.object(v1, "solve_third", prospective):
-        raise SystemExit(v1.main())
+    raise SystemExit(run_with_synchronous_diagnostics(prospective))
