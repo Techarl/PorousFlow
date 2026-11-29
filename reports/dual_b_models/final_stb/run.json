@@ -1,0 +1,21 @@
+{
+  "manifest_sha256": "ec1be9089fa76b77c43e0c5b978f3328381e3a4dd1fc70f2fda93946b75666bd",
+  "feature_wall_s": 46.612800699978834,
+  "near_search_wall_s": 17.415493400010746,
+  "rows": 5200,
+  "eligible": 4897,
+  "seed": 42,
+  "split_unit": "release ordinal connected by D4 native pore and solid IoU >= 0.95",
+  "target": "raw",
+  "split_counts": {
+    "dev": 675,
+    "external": 684,
+    "external_dev": 16,
+    "internal": 675,
+    "train": 3150
+  },
+  "quality_counts": {
+    "2": 4897,
+    "3": 303
+  }
+}

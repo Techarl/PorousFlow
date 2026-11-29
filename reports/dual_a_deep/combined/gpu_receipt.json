@@ -1,0 +1,134 @@
+{
+  "schema": "g7-side-receipt-v1",
+  "job_id": "dual-a-native-s42",
+  "request_sha256": "29aed814378d85e626c3b1edc713753f3bffc579e0f4f76ba79a9f20fddd6eef",
+  "review_sha256": "2d7c6235aacc90c081c3cc267b0268167d76d929f1b28ddb3249b02a411e7f62",
+  "request_path": "C:\\PorousFLow\\parallel_jobs\\g7_plus\\request_dual-a-native-s42.json",
+  "review_path": "C:\\PorousFLow\\repo\\artifacts\\g7_plus\\reviews\\dual-a-native-s42.json",
+  "kind": "gpu",
+  "status": "complete",
+  "dispatched": true,
+  "product_bytes": 7158060,
+  "download_bytes": 0,
+  "download_accounting": "no_network",
+  "meter_path": "artifacts/g7_models/gpu_jobs/side-g7plus-dual-a-native-s42-c7fc25a241.json",
+  "gpu_wall_seconds": 620.4834086894989,
+  "exit_code": 0,
+  "expected_outputs": [
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\inputs.json",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\cnn_tuning.json",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\tuning-0.001.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\tuning-0.0003.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\smooth_fill.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\smooth_fill.pt",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\smooth_fill.json",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_fill.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_fill.pt",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_fill.json",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_fill_sdf.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_fill_sdf.pt",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_fill_sdf.json",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_unet.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_unet.pt",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_unet.json"
+  ],
+  "download_files": [],
+  "preexisting_files": {},
+  "argv": [
+    "C:\\Users\\10664\\.conda\\envs\\porousflow\\python.exe",
+    "-B",
+    "scripts/dual_a_deep_train.py",
+    "--source",
+    "C:/PorousFLow/repo",
+    "--upstream",
+    "C:/PorousFLow/upstream"
+  ],
+  "executable_sha256": "214c014a3f7891c7c34dfdb7027051e4d1a26e2ca2427bc568c8918ff1c4146e",
+  "worktree": "C:\\PorousFLow\\dual-task",
+  "head": "b88569639bcc311f31ca534a5575792de11c5ec4",
+  "tree_sha256": "dcd40e1080a2caa09214aeeb491aecae2286e2a89decbfcdc9328c467cab6753",
+  "estimate_s": 750.0,
+  "hard_s": 1500.0,
+  "main_reserved_s": 8636.0,
+  "budget": {
+    "side_remaining_s": 6730.627446889877,
+    "global_after_main_reserve_s": 9960.722587108612,
+    "study_after_main_reserve_s": 143790.10124492645
+  },
+  "log_path": "C:\\PorousFLow\\parallel_jobs\\g7_plus\\log_dual-a-native-s42.txt",
+  "allocation_started_unix": 1795948710.8653004,
+  "started_unix": 1795948710.898755,
+  "pid": 2044,
+  "worker_status": "complete",
+  "worker_finished_unix": 1795949331.3476322,
+  "finished_unix": 1795949331.3808947,
+  "wall_seconds": 620.4821395874023,
+  "products": {
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\inputs.json": {
+      "bytes": 655,
+      "sha256": "e33fe55081bb1502599e34e72e1f2ede201cab3a8d39f4c2a14aaba49314bb68"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\cnn_tuning.json": {
+      "bytes": 701,
+      "sha256": "9e633c68b30454538a826e09557b4d92ea37dfd62c6f5da3a97623f96d277237"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\tuning-0.001.csv": {
+      "bytes": 47949,
+      "sha256": "26d242923512e16fdf0280001f4f05fd290794cfa764cf266092c0ae6b02466b"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\tuning-0.0003.csv": {
+      "bytes": 45926,
+      "sha256": "da640d9284c99717bf50f56f482fc750fe32415c71ac983d8bef64f8b9361f8d"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\smooth_fill.csv": {
+      "bytes": 46578,
+      "sha256": "e108531caa12598a433b752d67b4c00a0b0047af7d25e680e95a8d84d1eb61f7"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\smooth_fill.pt": {
+      "bytes": 2131404,
+      "sha256": "17aa8fccf46949e7383e5b598c157f310864a3dd2aa95fe956945998f967e081"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\smooth_fill.json": {
+      "bytes": 1000,
+      "sha256": "934c8dfc69f4c70a145058822627ce8a3c37b0e4e181ae2374ff8aea96cc947c"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_fill.csv": {
+      "bytes": 46871,
+      "sha256": "bb05d05542266f0535ccbf78edd075ba758842e532d4db50de8dc51d7b16233d"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_fill.pt": {
+      "bytes": 2131450,
+      "sha256": "f50343dac04cac457ebf3ddea49fb472d19b8317e05c3d503180acb5dfe0d8b3"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_fill.json": {
+      "bytes": 671,
+      "sha256": "3a1efd3903da3cc74924c54b212e1da0873113d6aee033b9901522cb0734b346"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_fill_sdf.csv": {
+      "bytes": 46920,
+      "sha256": "e786b7dc11c1ddca8120d7411017f57e01ff8762dbb37dbabb27572c7ddf6eee"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_fill_sdf.pt": {
+      "bytes": 2131542,
+      "sha256": "0ec53931c6f162ab311fa9023f668497666f68ce28a3bb9ce4371d059ac22f74"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_fill_sdf.json": {
+      "bytes": 673,
+      "sha256": "4e8cdb4badf51a0db0fae4d917fb352ab1198d86cff089dfbfb0391d7dcd7a12"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_unet.csv": {
+      "bytes": 46436,
+      "sha256": "7cf70fc87a23386733a1cc27df772641a108b921c5c68071595fbd0e40bc8a5d"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_unet.pt": {
+      "bytes": 478613,
+      "sha256": "c3c8e2833d47571a5a7870b77cf79b1909e2db8343ba6c0c17db80217b4c5ee3"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_a_deep\\dual-a-native-s42\\combined_unet.json": {
+      "bytes": 671,
+      "sha256": "e1bf31302203cb54b9b6ed08101997fed44619ca6beb2fbbf70c36c2f3641d7b"
+    }
+  },
+  "downloads": {},
+  "log_sha256": "577d7e507d7f6944965197b2dc01c069a0ab1730fc70e16c3e82ce93196ce6b9"
+}

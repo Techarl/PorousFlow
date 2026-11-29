@@ -1,0 +1,13 @@
+{
+  "sources": {
+    "rough_train_2D.h5": "b333946d2fcc647667397fa24a0661bc1b590c7c7835faea02ec6463e3051b5e",
+    "rough_validation_2D.h5": "90fb5caa35a51b9f553179ff905cbed3ad55d2a6a9b46ddad515c0546775d252",
+    "smooth_train_2D.h5": "1f188bb573a73cb1e412d7a6d9af688c867c1470a88a343696a3217eea5667be",
+    "smooth_validation_2D.h5": "1f6690d7183ed09f55072f6b9e5933d7a76d27a7c39560818d8027878b9695c0"
+  },
+  "manifest_sha256": "6a0f8010f6540f88b859dd6ce34227b0c130b6c588825df25fe15dbaf9046935",
+  "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "seed": 42
+}

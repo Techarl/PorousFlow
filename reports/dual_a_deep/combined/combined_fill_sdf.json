@@ -1,0 +1,31 @@
+{
+  "steps": 1640,
+  "lr": 0.001,
+  "trace": [
+    {
+      "step": 328,
+      "mean_batch_loss": 0.08731148137693952
+    },
+    {
+      "step": 656,
+      "mean_batch_loss": 0.04180530968751111
+    },
+    {
+      "step": 984,
+      "mean_batch_loss": 0.029148662187408927
+    },
+    {
+      "step": 1312,
+      "mean_batch_loss": 0.025078270338914393
+    },
+    {
+      "step": 1640,
+      "mean_batch_loss": 0.022541708697312195
+    }
+  ],
+  "train_rows": 1311,
+  "seconds": 161.6634182999842,
+  "checkpoint_sha256": "0ec53931c6f162ab311fa9023f668497666f68ce28a3bb9ce4371d059ac22f74",
+  "parameters": 531009,
+  "state_tensor_bytes": 2124036
+}
