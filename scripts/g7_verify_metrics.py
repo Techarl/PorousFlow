@@ -249,15 +249,22 @@ def verify(root):
         raise ValueError("Nonunique result index")
     seen = set()
     largest = {}
-    hybrid_path = tabledir / "geometry_amplitude_neural_shape.parquet"
-    hybrid = (
-        pd.read_parquet(hybrid_path)
-        .set_index(["sample_id", "model", "seed"])
-        .sort_index()
-        if hybrid_path.is_file()
-        else None
-    )
-    hybrid_seen = set()
+    hybrids = {}
+    for recipe, suffix in (
+        ("fill_drop", ""),
+        ("sdf_drop", "_sdf_drop"),
+        ("fill_mixed", "_fill_mixed"),
+    ):
+        path = tabledir / f"geometry_amplitude_neural_shape{suffix}.parquet"
+        if path.is_file():
+            rows = (
+                pd.read_parquet(path)
+                .set_index(["sample_id", "model", "seed"])
+                .sort_index()
+            )
+            if not rows.index.is_unique:
+                raise ValueError("Repeated residual diagnostic member")
+            hybrids[recipe] = (rows, set())
     hybrid_errors = {}
     ridge_amplitudes = {}
     for key, (p, active, solid, q) in data.items():
@@ -290,14 +297,15 @@ def verify(root):
                     seen,
                     largest,
                 )
-                if hybrid is not None and model == "fill_drop":
+                if model in hybrids:
+                    hybrid, hybrid_seen = hybrids[model]
                     # Both active tap slabs contain only open fluid. Their unit profile differs by one.
                     unit = active * ((151.5 - np.arange(len(active))) / 144.0)[:, None]
                     amplitude = ridge_amplitudes[key]
                     ridge = amplitude * unit
                     corrected = pred.astype("f8") + (amplitude - tap(pred)) * unit
                     for label, field in (
-                        ("fill_drop_neural", pred),
+                        (f"{model}_neural", pred),
                         ("geometry_amplitude_neural_residual", corrected),
                         ("geometry_amplitude_linear_profile", ridge),
                     ):
@@ -308,8 +316,11 @@ def verify(root):
                             hybrid_seen,
                             hybrid_errors,
                         )
-    if hybrid is not None and hybrid_seen != set(hybrid.index):
-        raise ValueError("Incomplete same-amplitude residual diagnostic")
+    for recipe, (rows, checked) in hybrids.items():
+        if checked != set(rows.index):
+            raise ValueError(
+                f"Incomplete same-amplitude residual diagnostic for {recipe}"
+            )
     if set(df.index) != seen:
         raise ValueError("Missing native verification row(s)")
     ensemble_table = (
@@ -360,8 +371,10 @@ def verify(root):
         cases=len(data),
         rows=len(seen),
         per_geometry_outputs=len(largest),
-        diagnostic_hybrid_rows=len(hybrid_seen),
-        diagnostic_hybrid_values_verified=len(hybrid_seen) * len(hybrid_errors),
+        diagnostic_hybrid_rows=sum(len(checked) for _, checked in hybrids.values()),
+        diagnostic_hybrid_rows_by_recipe={k: len(x[1]) for k, x in hybrids.items()},
+        diagnostic_hybrid_values_verified=sum(len(x[1]) for x in hybrids.values())
+        * len(hybrid_errors),
         diagnostic_hybrid_max_abs_difference_per_metric=hybrid_errors,
         ensemble_rows=len(ensemble_seen),
         ensemble_values_verified=len(ensemble_seen) * len(ensemble_largest),

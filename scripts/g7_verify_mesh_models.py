@@ -236,6 +236,7 @@ def verify(refined):
     }:
         raise ValueError("Missing registered geometry in mesh comparison")
     targets = {}
+    supported = {}
     for r in finer["rows"]:
         k = r["id"]
         meta = catalog[k]
@@ -244,30 +245,58 @@ def verify(refined):
             raise ValueError("Wrong native mask")
         solid = np.pad(np.load(path), ((16, 16), (0, 0)))
         observed = eligible.loc[k]
-        values = {j: reference(r["levels"][str(j)], solid, k, meta) for j in (2, 4)}
-        both = all(x is not None for x in values.values())
+        values = {
+            int(level): reference(record, solid, k, meta)
+            for level, record in r["levels"].items()
+        }
+        both = all(values[level] is not None for level in (2, 4))
+        highest = max(values)
+        if int(observed.finest_attempt) != highest:
+            raise ValueError(
+                "Finest resolution in eligibility differs from stored arrays"
+            )
         if bool(observed.eligible_both) != both:
             raise ValueError("Eligibility mismatch")
-        if not both:
-            continue
-        targets[k] = values
-        p2, a2, q2 = values[2]
-        p4, a4, q4 = values[4]
-        support = (a2 & a4)[CORE]
-        p = p2[CORE][support]
-        f = p4[CORE][support]
-        r2 = tap(p2) / q2
-        r4 = tap(p4) / q4
-        np.testing.assert_allclose(
-            [observed.R_change, observed.core_pressure_change],
-            [(r2 - r4) / r4, np.linalg.norm(p - f) / np.linalg.norm(f)],
-            rtol=1e-9,
-            atol=1e-14,
-        )
+        accepted = False
+        for grid in sorted(values):
+            previous = grid // 2
+            if (
+                previous not in values
+                or values[previous] is None
+                or values[grid] is None
+            ):
+                continue
+            p, a, q = values[previous]
+            finer_p, finer_a, finer_q = values[grid]
+            support = (a & finer_a)[CORE]
+            left = p[CORE][support]
+            right = finer_p[CORE][support]
+            R_change = (tap(p) / q) / (tap(finer_p) / finer_q) - 1
+            core_change = np.linalg.norm(left - right) / np.linalg.norm(right)
+            if grid == 4:
+                np.testing.assert_allclose(
+                    [observed.R_change, observed.core_pressure_change],
+                    [R_change, core_change],
+                    rtol=1e-9,
+                    atol=1e-14,
+                )
+            if grid == highest:
+                accepted = bool(both and max(abs(R_change), core_change) <= 0.05)
+        if bool(observed.finest_pair_supported) != accepted:
+            raise ValueError("Raw finest consecutive pressure/resistance gate differs")
+        if both:
+            targets[k] = values
+        if accepted:
+            supported[k] = highest
     index = ["sample_id", "model", "seed", "target_factor"]
     indexed = table[table.seed.isin([42, 43, 44])].set_index(index).sort_index()
     if not indexed.index.is_unique:
         raise ValueError("Repeated mesh result")
+    finest = pd.read_parquet(out / "finest_supported_fields.parquet")
+    finest = finest[finest.seed.isin([42, 43, 44])].set_index(index).sort_index()
+    if not finest.index.is_unique:
+        raise ValueError("Duplicate finest-reference model prediction")
+    finest_checks = set()
     checks = set()
     fields = 0
     maxerr = np.zeros(len(SCORES))
@@ -286,15 +315,29 @@ def verify(refined):
                 if k not in targets:
                     continue
                 fields += 1
-                for factor in (2, 4):
+                grids = {2, 4}
+                if k in supported:
+                    grids.add(supported[k])
+                for factor in sorted(grids):
                     key = (k, model_name, int(seed), factor)
                     p, a, q = targets[k][factor]
                     got = metrics(pred, p, a, q, limits)
                     expected = np.array([got[m] for m in SCORES])
-                    have = indexed.loc[key, SCORES].to_numpy(dtype="f8")
-                    np.testing.assert_allclose(have, expected, rtol=2e-9, atol=3e-15)
-                    maxerr = np.maximum(maxerr, np.abs(have - expected))
-                    checks.add(key)
+                    if factor <= 4:
+                        have = indexed.loc[key, SCORES].to_numpy(dtype="f8")
+                        np.testing.assert_allclose(
+                            have, expected, rtol=2e-9, atol=3e-15
+                        )
+                        maxerr = np.maximum(maxerr, np.abs(have - expected))
+                        checks.add(key)
+                    if supported.get(k) == factor:
+                        have = finest.loc[key, SCORES].to_numpy(dtype="f8")
+                        np.testing.assert_allclose(
+                            have, expected, rtol=2e-9, atol=3e-15
+                        )
+                        finest_checks.add(key)
+    if finest_checks != set(finest.index):
+        raise ValueError("Different case or mesh in finest-pair sensitivity")
     if checks != set(indexed.index) or len(checks) != 2 * fields:
         raise ValueError("Different prediction membership across the two target meshes")
     contrasts = pd.read_csv(out / "paired_effects.csv")
@@ -304,7 +347,19 @@ def verify(refined):
         rows += paired_effects(
             contrasts[contrasts.target_factor == factor], catalog, part
         )
+    finest_contrasts = paired_effects(
+        pd.read_csv(out / "finest_supported_effects.csv"),
+        catalog,
+        finest.reset_index().set_index(index[:3]).sort_index(),
+    )
     return {
+        "finest_supported_levels": {
+            str(factor): sum(x == factor for x in supported.values())
+            for factor in sorted(set(supported.values()))
+        },
+        "finest_supported_cases": len(supported),
+        "verified_finest_member_values": len(finest_checks) * len(SCORES),
+        "verified_finest_paired_intervals": finest_contrasts,
         "prediction_selection_sha256": audit["selection_sha256"],
         "refinement_receipt_sha256_lf": sha(refined, True),
         "registered_cases": len(eligible),
