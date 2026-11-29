@@ -132,6 +132,7 @@ def main():
             xlabel="Per-geometry encoded field RMSE",
         )
     axes[0].set_ylabel("Absolute domain drop error (lattice pressure)")
+    (REPORT / "figures").mkdir(exist_ok=True)
     fig.savefig(REPORT / "figures/s4_field_drop.png", dpi=155)
     plt.close(fig)
     sections = [

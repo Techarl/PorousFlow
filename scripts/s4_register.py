@@ -104,9 +104,12 @@ def register(run, key, seed):
     )
     REGISTRY.mkdir(parents=True, exist_ok=True)
     target = REGISTRY / (file_id + ".json")
-    if target.exists() and read(target) != result:
-        raise ValueError(f"Conflicting manifest: {target}")
-    target.write_text(json.dumps(result, indent=2) + "\n")
+    if target.exists():
+        if read(target) != result:
+            raise ValueError(f"Conflicting manifest: {target}")
+    else:
+        with target.open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps(result, indent=2) + "\n")
     return file_id
 
 
