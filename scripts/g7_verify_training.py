@@ -150,30 +150,7 @@ def initial_fingerprint(recipe, seed):
     return fingerprint.hexdigest()
 
 
-def verify_curve(path, dev_ids):
-    proposal = read(path)
-    curve = pd.read_csv(path.with_suffix(".csv"), float_precision="round_trip")
-    if set(curve.sample_id) != set(dev_ids):
-        raise ValueError(
-            "Curve was not evaluated exclusively on registered development cases"
-        )
-    scores = []
-    for m, g in curve.groupby("n_train", sort=True):
-        if len(g) != len(dev_ids) or g.sample_id.duplicated().any():
-            raise ValueError("Unpaired development curves")
-        balanced = (g.core_rel + g.drop_rel).groupby(g.amplitude_bin).mean().mean()
-        absolute = (g.core_rmse + g.drop_abs).mean()
-        rec = proposal["scores"][str(m)]
-        np.testing.assert_allclose(
-            [balanced, absolute], [rec["balanced"], rec["absolute"]], rtol=2e-9
-        )
-        scores.append((balanced, absolute))
-    moderate, full = scores[-2:]
-    trigger = bool(full[0] <= 0.97 * moderate[0] and full[1] <= 1.10 * moderate[1])
-    if trigger != proposal["trigger"]:
-        raise ValueError("Expansion decision inconsistent with the registered curve")
-    ns = sorted(curve.n_train.unique())
-    a, b = [curve[curve.n_train == size].sort_values("sample_id") for size in ns[-2:]]
+def intervals(a, b):
     if not np.array_equal(
         a[["sample_id", "group_id", "amplitude_bin"]],
         b[["sample_id", "group_id", "amplitude_bin"]],
@@ -204,28 +181,119 @@ def verify_curve(path, dev_ids):
         )
     boot = np.mean(fractions, axis=0)
     valid = np.isfinite(boot)
-    if valid.sum() != proposal["accepted_draws"]:
-        raise ValueError("Different count of valid stratified whole-group draws")
     boot_abs = (case_weights[valid] @ abs_diff) / case_weights[valid].sum(axis=1)
-    np.testing.assert_allclose(
+    return (
+        int(valid.sum()),
         np.quantile(boot[valid], [0.025, 0.975]),
-        proposal["delta_balanced_ci95"],
-        rtol=1e-8,
-        atol=2e-12,
+        np.quantile(boot_abs, [0.025, 0.975]),
+    )
+
+
+def verify_curve(path, dev_ids):
+    proposal = read(path)
+    curve = pd.read_csv(path.with_suffix(".csv"), float_precision="round_trip")
+    if set(curve.sample_id) != set(dev_ids):
+        raise ValueError(
+            "Curve was not evaluated exclusively on registered development cases"
+        )
+    scores = []
+    for m, g in curve.groupby("n_train", sort=True):
+        if len(g) != len(dev_ids) or g.sample_id.duplicated().any():
+            raise ValueError("Unpaired development curves")
+        balanced = (g.core_rel + g.drop_rel).groupby(g.amplitude_bin).mean().mean()
+        absolute = (g.core_rmse + g.drop_abs).mean()
+        rec = proposal["scores"][str(m)]
+        np.testing.assert_allclose(
+            [balanced, absolute], [rec["balanced"], rec["absolute"]], rtol=2e-9
+        )
+        scores.append((balanced, absolute))
+    moderate, full = scores[-2:]
+    trigger = bool(full[0] <= 0.97 * moderate[0] and full[1] <= 1.10 * moderate[1])
+    if trigger != proposal["trigger"]:
+        raise ValueError("Expansion decision inconsistent with the registered curve")
+    ns = sorted(curve.n_train.unique())
+    a, b = [curve[curve.n_train == size].sort_values("sample_id") for size in ns[-2:]]
+    draws, balanced_ci, absolute_ci = intervals(a, b)
+    if draws != proposal["accepted_draws"]:
+        raise ValueError("Different count of valid stratified whole-group draws")
+    np.testing.assert_allclose(
+        balanced_ci, proposal["delta_balanced_ci95"], rtol=1e-8, atol=2e-12
     )
     np.testing.assert_allclose(
-        np.quantile(boot_abs, [0.025, 0.975]),
-        proposal["delta_absolute_ci95"],
-        rtol=1e-8,
-        atol=2e-12,
+        absolute_ci, proposal["delta_absolute_ci95"], rtol=1e-8, atol=2e-12
     )
     return {
         "curve": path.name,
         "sizes": [int(v) for v in ns],
-        "qualified_draws": int(valid.sum()),
+        "qualified_draws": draws,
         "last_two_balanced_ratio": full[0] / moderate[0],
         "last_two_absolute_ratio": full[1] / moderate[1],
         "meets_predeclared_expansion_condition": trigger,
+    }
+
+
+def verify_replication(directory, dev_ids):
+    cases = pd.read_csv(directory / "per_case.csv", float_precision="round_trip")
+    scores = pd.read_csv(
+        directory / "scores_by_seed.csv", float_precision="round_trip"
+    ).set_index(["seed", "n_train"])
+    changes = pd.read_csv(
+        directory / "paired_changes.csv", float_precision="round_trip"
+    )
+    if set(cases.seed) != {42, 43, 44}:
+        raise ValueError("Missing data-size replication seeds")
+    for key, rows in cases.groupby(["seed", "n_train"]):
+        if len(rows) != len(dev_ids) or set(rows.sample_id) != set(dev_ids):
+            raise ValueError("Replication dev cohort changed")
+        absolute = (rows.core_rmse + rows.drop_abs).mean()
+        balanced = (
+            (rows.core_rel + rows.drop_rel).groupby(rows.amplitude_bin).mean().mean()
+        )
+        np.testing.assert_allclose(
+            [absolute, balanced],
+            scores.loc[key, ["absolute", "balanced"]].to_numpy(),
+            rtol=1e-9,
+        )
+    avg = cases.groupby(
+        ["sample_id", "group_id", "amplitude_bin", "n_train"], as_index=False
+    )[["core_rel", "drop_rel", "core_rmse", "drop_abs"]].mean()
+    intervals_checked = 0
+    for (a, b), chosen in changes.groupby(["n_from", "n_to"]):
+        seq = [avg[avg.n_train == k].sort_values("sample_id") for k in (a, b)]
+        draws, bc, ac = intervals(*seq)
+        for row in chosen.itertuples():
+            expected = bc if row.metric == "balanced" else ac
+            np.testing.assert_allclose(
+                [row.group_low95, row.group_high95], expected, rtol=1e-8, atol=2e-12
+            )
+            if row.accepted_draws != draws:
+                raise ValueError("Different valid replication bootstrap draws")
+            delta = (
+                (
+                    scores.xs(b, level="n_train")[row.metric]
+                    - scores.xs(a, level="n_train")[row.metric]
+                )
+                .sort_index()
+                .to_numpy()
+            )
+            np.testing.assert_allclose(
+                delta,
+                [row.delta_seed42, row.delta_seed43, row.delta_seed44],
+                rtol=1e-9,
+                atol=1e-12,
+            )
+            np.testing.assert_allclose(
+                delta.mean(), row.mean_delta, rtol=1e-9, atol=1e-12
+            )
+            if int((delta < 0).sum()) != row.observed_seeds_improved:
+                raise ValueError("Seed directions differ")
+            intervals_checked += 1
+    if intervals_checked != len(changes):
+        raise ValueError("Missing replicated coverage contrasts")
+    return {
+        "per_case_rows": len(cases),
+        "seed_by_size_scores": len(scores),
+        "seed_averaged_intervals": intervals_checked,
     }
 
 
@@ -240,6 +308,17 @@ def verify():
         + selection["learning_curve"]
         + selection.get("expansion", [])
     )
+    replication = REPORT / "curve_replication"
+    repeated = None
+    if (replication / "fit.json").is_file():
+        included = read(replication / "fit.json")
+        if (
+            included["test_fields_opened"] != 0
+            or included["dev_ids"] != selection["dev_ids"]
+        ):
+            raise ValueError("Replication changed the primary evaluation cohort")
+        repeated = verify_replication(replication, selection["dev_ids"])
+        all_runs.extend(included["members"])
     unique = {m["checkpoint"]: m for m in all_runs}
     memo = {}
     records = []
@@ -296,6 +375,7 @@ def verify():
         "distinct_fits_checked": len(records),
         "records": records,
         "registered_data_size_decisions": curves,
+        "across_seed_data_size_replication": repeated,
         "initializations_rebuilt_from_seed_and_recipe": len(hashes),
         "updates": winner,
     }
