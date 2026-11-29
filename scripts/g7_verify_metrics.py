@@ -270,6 +270,46 @@ def verify(root):
                 )
     if set(df.index) != seen:
         raise ValueError("Missing native verification row(s)")
+    ensemble_table = (
+        pd.read_parquet(tabledir / "ensembles.parquet")
+        .set_index(["sample_id", "model", "seed"])
+        .sort_index()
+    )
+    ensemble_seen = set()
+    ensemble_largest = {}
+    for role, expected_keys in evalrec["labels"].items():
+        for model in sorted({m["recipe"] for m in sel["members"]}):
+            members = {}
+            for seed in (42, 43, 44):
+                path = (
+                    root
+                    / f"artifacts/g7_models/native/exports/{model}-{seed}-{role}.npz"
+                )
+                with np.load(path) as f:
+                    for key, field in zip(f["sample_id"], f["pressure"], strict=True):
+                        members.setdefault(str(key), []).append(field)
+            if set(members) != set(expected_keys):
+                raise ValueError("Ensemble population changed")
+            for key, fields in members.items():
+                if len(fields) != 3:
+                    raise ValueError("Incomplete ensemble")
+                array = np.stack(fields).astype("f8")
+                p, active, _, q = data[key]
+                obs = metrics(np.mean(array, axis=0), p, active, q, fd)
+                obs["drop_spread"] = np.std([tap(x) for x in array], ddof=1)
+                # Per-cell sample standard deviation, then a mean over the active core.
+                pixels = array[:, CORE, :][:, active[CORE]]
+                deviations = pixels - pixels.mean(axis=0)
+                obs["core_spread"] = np.mean(np.sqrt(np.sum(deviations**2, axis=0) / 2))
+                compare(
+                    ensemble_table,
+                    (key, model, -1),
+                    obs,
+                    ensemble_seen,
+                    ensemble_largest,
+                )
+    if ensemble_seen != set(ensemble_table.index):
+        raise ValueError("Missing native ensemble verification rows")
     effects = paired_effects(
         pd.read_csv(tabledir / "paired_effects.csv"), population, df
     )
@@ -278,6 +318,9 @@ def verify(root):
         cases=len(data),
         rows=len(seen),
         per_geometry_outputs=len(largest),
+        ensemble_rows=len(ensemble_seen),
+        ensemble_values_verified=len(ensemble_seen) * len(ensemble_largest),
+        ensemble_max_abs_difference_per_metric=ensemble_largest,
         values_verified=len(largest) * len(seen),
         max_abs_difference_per_metric=largest,
         primary_paired_rows_verified=effects,
