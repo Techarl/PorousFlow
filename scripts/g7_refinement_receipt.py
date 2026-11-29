@@ -55,7 +55,7 @@ def native_case(row, level, mask):
     return out, (p, active, r)
 
 
-def one(row, expect):
+def one(row, expect, frozen_uniform=False):
     id_ = row["id"]
     mask = np.load(ROOT / row["mask_path"])
     assert mac.sha(ROOT / row["mask_path"]) == row["mask_sha256"]
@@ -73,6 +73,17 @@ def one(row, expect):
     passing = []
     pair_ok = []
     for n in (2, 4, 8, 16):
+        # The primary x2/x4 mesh trigger used three already registered x8
+        # training extremes. Later adaptive outcomes have a separate receipt.
+        if (
+            frozen_uniform
+            and n > 4
+            and not (
+                n == 8
+                and (OUT / "train_mesh" / id_ / "x8-nominal" / "result.json").is_file()
+            )
+        ):
+            continue
         if not (folder_for(id_, n) / "result.json").exists():
             if n <= expect:
                 raise ValueError(f"Pending {id_} x{n}")
@@ -106,6 +117,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("scope", choices=["extremes8", "extremes16", "fit", "all"])
     p.add_argument("--expanded", action="store_true")
+    p.add_argument("--adaptive", action="store_true")
     args = p.parse_args()
     src = (
         ROOT
@@ -138,23 +150,35 @@ def main():
         rows = [r for r in rows if r["split"] in ("train", "dev")]
     elif not (ROOT / "reports/g7_confirmation_lock.json").is_file():
         raise ValueError("Sealed confirmation lock required for locked numeric outputs")
-    results = [one(r, expected) for r in rows]
+    if args.adaptive and args.scope.startswith("extremes"):
+        p.error("Use separate extreme study scope")
+    results = [
+        one(
+            r,
+            expected,
+            frozen_uniform=(args.scope in ("fit", "all") and not args.adaptive),
+        )
+        for r in rows
+    ]
     if args.scope.startswith("extremes"):
         for item in results:
             item.update(item["changes"][f"{expected // 2}_to_{expected}"])
         dest = ROOT / "reports" / f"g7_training_mesh_x{expected}.json"
     else:
-        suffix = "_expanded" if args.expanded else ""
+        suffix = ("_expanded" if args.expanded else "") + (
+            "_adaptive" if args.adaptive else ""
+        )
         dest = ROOT / "reports" / f"g7_reference_refined_{args.scope}{suffix}.json"
-    save(
-        dest,
-        {
-            "split_sha256_lf": mac.digest_text(src),
-            "code": identity(),
-            "purpose": "Sensitivity against finite finer levels, independent physics gates retained; finest qualifying pair requires both solved positive flux and all per-case gates.",
-            "rows": results,
-        },
-    )
+    payload = {
+        "split_sha256_lf": mac.digest_text(src),
+        "code": identity(),
+        "purpose": "Sensitivity against finite finer levels, independent physics gates retained; finest qualifying pair requires both solved positive flux and all per-case gates.",
+        "rows": results,
+    }
+    if dest.is_file() and read(dest) != payload:
+        raise ValueError(f"Prior published mesh receipt differs: {dest}")
+    if not dest.is_file():
+        save(dest, payload)
     print(dest.relative_to(ROOT), "rows", len(results))
 
 

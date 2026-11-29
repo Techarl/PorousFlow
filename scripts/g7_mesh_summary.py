@@ -62,8 +62,13 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("scope", choices=("fit", "all"))
     p.add_argument("--expanded", action="store_true")
+    p.add_argument("--adaptive", action="store_true")
     args = p.parse_args()
-    suffix = args.scope + ("_expanded" if args.expanded else "")
+    suffix = (
+        args.scope
+        + ("_expanded" if args.expanded else "")
+        + ("_adaptive" if args.adaptive else "")
+    )
     path = ROOT / "reports" / ("g7_reference_refined_" + suffix + ".json")
     raw = read(path)
     rows = raw["rows"]

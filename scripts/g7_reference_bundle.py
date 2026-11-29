@@ -28,9 +28,9 @@ def items(kind):
             "Finalize the confirmation lock before distributing locked companion outputs"
         )
     if kind == "reference_adaptive":
-        receipt = ROOT / "reports/g7_reference_refined_all_expanded.json"
+        receipt = ROOT / "reports/g7_reference_refined_all_expanded_adaptive.json"
         if not receipt.is_file():
-            receipt = ROOT / "reports/g7_reference_refined_all.json"
+            receipt = ROOT / "reports/g7_reference_refined_all_adaptive.json"
         record = read(receipt)
         available = [
             OUT / "refine8" / r["id"] / "x8-nominal"
