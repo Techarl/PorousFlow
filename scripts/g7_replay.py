@@ -57,6 +57,7 @@ def main():
         call("g7_population_coverage", "all")
         call("g7_selective_solve")
         call("g7_hybrid_pressure", "--tag", "expanded", "--recipe", "all")
+        call("g7_wall_distance")
         refined = "reports/g7_reference_refined_all_expanded_adaptive.json"
         if not (ROOT / refined).is_file():
             refined = "reports/g7_reference_refined_all_expanded.json"
