@@ -151,6 +151,13 @@ def main():
         local_output_bytes_g7=sizes,
         total_solver_process_s=all_cpu,
         total_feasibility_s=feas,
+        reference_cost_breakdown=dict(
+            registered_qualification_seconds=feas,
+            uniform_x4_production_seconds=solver.get("refine4", 0.0),
+            qualification_plus_uniform_x4_seconds=feas + solver.get("refine4", 0.0),
+            protocol="data/metadata/g7_refinement_protocol.json",
+            definition="The full-cohort second-resolution label set counts once in total solver time; targeted controls and adaptive checks count in qualification. GPU kinetic validation also consumes its actual time on the shared GPU meter.",
+        ),
         total_gpu_stage_s=all_gpu,
         independent_modeling=dict(
             gpu_job_seconds_in_main_total=side_gpu,
