@@ -1,0 +1,13 @@
+{
+  "authorization": "Main G7 user instruction, 2026-11-29. Independent modeling requests are exploratory and share the existing total resource caps.",
+  "inbox": "C:/PorousFLow/parallel_jobs/g7_plus",
+  "request_glob": "request_*.json",
+  "receipt_glob": "receipt_*.json",
+  "gpu_stage_prefix": "side-g7plus-",
+  "max_exploratory_gpu_job_seconds": 7200,
+  "total_gpu_job_seconds": 28800,
+  "max_gpu_concurrency": 1,
+  "max_host_reference_solver_concurrency": 2,
+  "main_solver_priority": true,
+  "frozen_confirmation_sha256_lf": "dfc08354cf88f94428600d415f11a90b357ef043f7b559a83fcbaeb46d397e71"
+}

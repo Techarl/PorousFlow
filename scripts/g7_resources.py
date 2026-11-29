@@ -52,8 +52,23 @@ def main():
     gpu_spent = sum(
         j.get("wall_seconds", max(0, now.timestamp() - j["start"])) for j in g7_jobs
     )
+    branch = read(ROOT / "data/metadata/g7_plus_budget.json")
+    side_gpu = sum(
+        j.get("wall_seconds", max(0, now.timestamp() - j["start"]))
+        for j in g7_jobs
+        if j["stage"].startswith(branch["gpu_stage_prefix"])
+    )
+    # Only primary-scheduler receipts carry measured output and download costs.
+    # GPU time is already in g7_jobs and must never be charged again here.
+    branch_receipts = {
+        p.stem.removeprefix("receipt_"): read(p)
+        for p in sorted((ART / "g7_plus/receipts").glob("receipt_*.json"))
+    }
+    branch_products = sum(v["product_bytes"] for v in branch_receipts.values())
+    branch_downloads = sum(v["download_bytes"] for v in branch_receipts.values())
     sizes = {
         "science_artifacts": disk_bytes(ART.glob("g7*")),
+        "independent_modeling_job_outputs": branch_products,
         "published_archives": disk_bytes([ROOT / "data/releases/g7"]),
         "metadata_and_results": disk_bytes(
             [*(ROOT / "reports").glob("g7*"), *(ROOT / "data/metadata").glob("g7*")]
@@ -98,7 +113,7 @@ def main():
     # Include the complete primary object database as a conservative upper bound.
     # Separating it avoids assigning pre-G6 Git objects to newly produced research data.
     object_bytes = disk_bytes([ROOT / git_dir / "objects"])
-    downloaded = prior["download_bytes"] + downloads
+    downloaded = prior["download_bytes"] + downloads + branch_downloads
     record = dict(
         as_of=now.isoformat(),
         deadline=deadline.isoformat(),
@@ -110,6 +125,22 @@ def main():
         total_solver_process_s=all_cpu,
         total_feasibility_s=feas,
         total_gpu_stage_s=all_gpu,
+        independent_modeling=dict(
+            gpu_job_seconds_in_main_total=side_gpu,
+            gpu_limit_seconds=branch["max_exploratory_gpu_job_seconds"],
+            remaining_branch_seconds=max(
+                0,
+                min(
+                    branch["max_exploratory_gpu_job_seconds"] - side_gpu,
+                    8 * 3600 - all_gpu,
+                ),
+            ),
+            final_receipts=sorted(branch_receipts),
+            external_output_bytes=branch_products,
+            external_download_bytes=branch_downloads,
+            main_meter="artifacts/g7_models/gpu_jobs",
+            inbox=branch["inbox"],
+        ),
         total_download_bytes=downloaded,
         g7_independent_QA_bytes=qa_sizes,
         cumulative_product_bytes_including_previous_QA=work_and_qa,

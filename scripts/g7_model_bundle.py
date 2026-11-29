@@ -108,7 +108,7 @@ def inspect(domain):
     ledger = ROOT / "artifacts/g7_models/gpu_jobs"
     for p in ledger.glob("*.json"):
         rec = json.loads(p.read_bytes())
-        if rec["stage"].startswith("supplement-"):
+        if rec["stage"].startswith(("supplement-", "side-g7plus-")):
             continue
         belong = (
             ("native" in rec["stage"])

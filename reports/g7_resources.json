@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T16:25:32.520031+08:00",
+  "as_of": "2026-11-29T17:06:29.393073+08:00",
   "deadline": "2026-12-01T12:58:57+08:00",
   "prior": {
     "gpu_job_s": 416.3376131057739,
@@ -22,7 +22,7 @@
     "projection": 41.43512139993254,
     "queue_yields": 33.6330681,
     "refine4": 9775.52048199976,
-    "refine8": 460.700451599987,
+    "refine8": 4866.636377699964,
     "train_mesh": 482.3559167999774
   },
   "numerical_job_counts": {
@@ -38,7 +38,7 @@
     "queue_yields/queued_before_solve": 2,
     "refine4/gates_failed": 23,
     "refine4/passed": 201,
-    "refine8/passed": 2,
+    "refine8/passed": 29,
     "train_mesh/passed": 6,
     "train_mesh/gates_failed": 3
   },
@@ -121,7 +121,8 @@
       "started_utc": "2026-11-29T08:22:15.619666+00:00",
       "allowance": 21456.01391029358,
       "pid": 31756,
-      "status": "running"
+      "status": "complete",
+      "wall_seconds": 220.68247747421265
     },
     {
       "stage": "native-expansion",
@@ -142,6 +143,15 @@
       "wall_seconds": 2867.1917815208435
     },
     {
+      "stage": "native-precision-deployment",
+      "start": 1795940770.0643723,
+      "started_utc": "2026-11-29T08:26:10.092595+00:00",
+      "allowance": 21235.331432819366,
+      "pid": 20056,
+      "status": "complete",
+      "wall_seconds": 15.03818964958191
+    },
+    {
       "stage": "native-schedule",
       "start": 1795935333.0273812,
       "started_utc": "2026-11-29T06:55:33.029348+00:00",
@@ -149,36 +159,56 @@
       "pid": 22304,
       "status": "complete",
       "wall_seconds": 318.7078905105591
+    },
+    {
+      "stage": "supplement-eight-interpolation",
+      "start": 1795941194.8762395,
+      "started_utc": "2026-11-29T08:33:14.878911+00:00",
+      "allowance": 21220.293243169785,
+      "pid": 36412,
+      "status": "complete",
+      "wall_seconds": 340.39679861068726
     }
   ],
   "local_output_bytes_g7": {
-    "science_artifacts": 905356797,
-    "published_archives": 206087060,
-    "metadata_and_results": 21450239
+    "science_artifacts": 943687333,
+    "independent_modeling_job_outputs": 0,
+    "published_archives": 907872847,
+    "metadata_and_results": 24502570
   },
-  "total_solver_process_s": 15931.29189089916,
-  "total_feasibility_s": 1521.926718499875,
-  "total_gpu_stage_s": 7240.910923719406,
+  "total_solver_process_s": 20337.227816999137,
+  "total_feasibility_s": 5927.8626445998525,
+  "total_gpu_stage_s": 7620.103555440903,
+  "independent_modeling": {
+    "gpu_job_seconds_in_main_total": 0,
+    "gpu_limit_seconds": 7200,
+    "remaining_branch_seconds": 7200,
+    "final_receipts": [],
+    "external_output_bytes": 0,
+    "external_download_bytes": 0,
+    "main_meter": "artifacts/g7_models/gpu_jobs",
+    "inbox": "C:/PorousFLow/parallel_jobs/g7_plus"
+  },
   "total_download_bytes": 28302834,
   "g7_independent_QA_bytes": {
-    "pf-g7-final-9l4cg5i7": 569609930,
+    "pf-g7-final-9l4cg5i7": 1979807323,
     "pf-g7-geom-4k_h3vy9": 76371140
   },
-  "cumulative_product_bytes_including_previous_QA": 2015992049,
-  "primary_git_object_database_bytes_including_pre_G6": 269520862,
-  "products_and_QA_plus_all_primary_git_objects_B": 2285512911,
+  "cumulative_product_bytes_including_previous_QA": 4169358096,
+  "primary_git_object_database_bytes_including_pre_G6": 972669451,
+  "products_and_QA_plus_all_primary_git_objects_B": 5142027547,
   "remaining_bytes": {
     "downloaded": 2119180814,
-    "products_with_full_primary_git_charge": 13820614449
+    "products_with_full_primary_git_charge": 10964099813
   },
-  "wall_s_since_G6": 12395.520031,
-  "g7_wall_s": 7532.520030975342,
-  "volume_free_B": 78586064896,
+  "wall_s_since_G6": 14852.393073,
+  "g7_wall_s": 9989.39307308197,
+  "volume_free_B": 74213965824,
   "remaining_hours": {
-    "elapsed": 44.55679999138889,
-    "gpu": 5.9886358545223874,
-    "cpu_solver": 19.5746411414169,
-    "reference_feasibility": 5.577242578194479
+    "elapsed": 43.87433525749999,
+    "gpu": 5.883304567933083,
+    "cpu_solver": 18.350770050833574,
+    "reference_feasibility": 4.3533714876111524
   },
   "definitions": "Completed solver worker wall time incl setup, summed for up to two simultaneous jobs. GPU worker wall includes setup/failures and active elapsed at snapshot. Working science tree excludes its Git object store and preexisting environment. Independent QA directories are charged separately by their full logical contents. Numerical support jobs outside the queue, when present, require their own metered receipt."
 }
