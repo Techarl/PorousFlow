@@ -109,14 +109,14 @@ def run_joint(allocation):
                 )
                 if caps[a["id"]] + 5 > available_for_row:
                     obj["decisions"].append(
-                        dict(
-                            id=a["id"],
-                            backend="cpu",
-                            decision="resource_reservation_exceeded",
-                            reserve_s=caps[a["id"]],
-                            available_before_wave_s=available_for_row,
-                            remaining_allocations_reserved_s=others,
-                        )
+                        {
+                            "id": a["id"],
+                            "backend": "cpu",
+                            "decision": "resource_reservation_exceeded",
+                            "reserve_s": caps[a["id"]],
+                            "available_before_wave_s": available_for_row,
+                            "remaining_allocations_reserved_s": others,
+                        }
                     )
                 else:
                     admitted.append(a)
