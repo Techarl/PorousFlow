@@ -19,6 +19,7 @@ from g6_models import (
 )
 from g6_models_evaluate import verify_seal
 from g7_scoring import Case, Fixture, SimpleFits, port_active, score, summarized
+from g7_amplitude_shape import AmplitudeShape
 from threadpoolctl import threadpool_limits
 
 OUT = ROOT / "reports/g7_historical"
@@ -78,6 +79,11 @@ def main():
         for name in SimpleFits.names
         for c in cases
     )
+    shape_model = AmplitudeShape(train, fit)
+    rows.extend(
+        score(c, shape_model.predict(c), "geometry_amplitude_pod", 0, fit)
+        for c in cases
+    )
     df = pd.DataFrame(rows)
     expected = {c.meta["sample_id"] for c in cases}
     if any(set(s.sample_id) != expected for _, s in df.groupby(["model", "seed"])):
@@ -111,7 +117,11 @@ def main():
         "scope": "Archived G6 pilot only. All old test groups are now historical diagnostics.",
         "implementation_sha256_lf": {
             n: text_sha(Path(__file__).with_name(n))
-            for n in ("g7_scoring.py", "g7_historical_models.py")
+            for n in (
+                "g7_scoring.py",
+                "g7_historical_models.py",
+                "g7_amplitude_shape.py",
+            )
         },
         "historical_selection_sha256_lf": text_sha(REPORT / "selection.json"),
         "data_split_sha256_lf": text_sha(SPLIT),

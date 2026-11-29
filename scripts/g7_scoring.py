@@ -202,7 +202,13 @@ def score(case, prediction, model, seed, fit):
     a = case.active[fixture.core]
     core_rmse = np.sqrt(np.mean(delta[fixture.core][a] ** 2))
     core_true = np.sqrt(np.mean(case.pressure[fixture.core][a] ** 2))
+    # Diagnostic identity for already-computed predictions only. It avoids dividing by predicted drop.
+    amplitude_error = (error / drop) * case.pressure[fixture.core][a]
+    shape_error = delta[fixture.core][a] - amplitude_error
     row.update(
+        amplitude_component_mse=np.mean(amplitude_error**2),
+        shape_component_mse=np.mean(shape_error**2),
+        amplitude_shape_cross_mse=2.0 * np.mean(amplitude_error * shape_error),
         core_rmse=core_rmse,
         core_rel=core_rmse / core_true if core_true else np.nan,
         core_rel_floored=core_rmse / max(core_true, fit.rms_floor),
