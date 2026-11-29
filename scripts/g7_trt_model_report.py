@@ -92,7 +92,7 @@ def report():
     lines = [
         "# How the pressure models score against the fixed-density outlet",
         "",
-        "Five original numerical controls supplied one geometry each from QSGS, RSPM, Voronoi, aluminum foam and carbon electrode. The controls were excluded from the native model fit and validation sets. Their frozen predictions come from the same 128 × 128 masks. The neural values below average the three prespecified seeds within each geometry, then give each geometry equal weight. All pressure, flow per unit depth and resistance values use common numerical fixture units. [Frozen analysis](../../research/g7_trt_frozen_models.md) · [Archived fields and weights](predictions.json)",
+        "Five original numerical controls supplied one geometry each from QSGS, RSPM, Voronoi, aluminum foam and carbon electrode. The controls were excluded from the native model fit and validation sets. Their frozen predictions come from the same 128 × 128 masks. The neural values below average the three prespecified seeds within each geometry, then give each geometry equal weight. All pressure, flow per unit depth and resistance values use common numerical fixture units. [Frozen analysis](../../research/g7_trt_frozen_models.md) · [Formal solver and higher-grid readouts](../../research/g7_trt_frozen_model_followup.md) · [Archived fields and weights](predictions.json)",
         "",
         "## Reference availability",
         "",
@@ -141,7 +141,8 @@ def report():
     )
     # Display matched levels and one production comparator for an unmatched third level.
     show = table[
-        (table.MAC_H == table.TRT_H) | ((table.TRT_H == 384) & (table.MAC_H == 256))
+        (table.MAC_H == table.TRT_H)
+        | ((~table.TRT_H.isin([128, 256, 512])) & (table.MAC_H == 256))
     ]
     for d in show.itertuples():
         lines.append(

@@ -47,7 +47,28 @@ def ratio(x, y):
     return x / y if y else np.nan
 
 
-def heights(row):
+def terminal_records():
+    formal_path = ROOT / "reports/g7_native_trt_bridge.json"
+    next_path = ROOT / "reports/g7_native_trt_followup.json"
+    formal = document(formal_path) if formal_path.is_file() else {}
+    if not formal.get("terminal"):
+        return {}, {}, {}
+    source = {k["id"]: k for k in formal["rows"]}
+    extra = document(next_path) if next_path.is_file() else {}
+    if extra and extra["source_report_sha256_lf"] != digest(formal_path, text=True):
+        raise ValueError("Fourth-grid receipt changed formal references")
+    return (
+        source,
+        extra,
+        {
+            path.relative_to(ROOT).as_posix(): digest(path, text=True)
+            for path in (formal_path, next_path)
+            if path.is_file()
+        },
+    )
+
+
+def heights(row, certified, fourth):
     key = row["id"]
     ledger256 = TRT / "h256_decisions.json"
     resolution = (
@@ -66,11 +87,32 @@ def heights(row):
     stops = {r["id"]: r["decision"] for r in third.get("decisions", [])}
     if key in third.get("H256_ineligible", []):
         stops[key] = "no_eligible_H256"
-    return [(g, "MAC", "registered", "nominal") for g in (128, 256, 512)] + [
+    slots = [(g, "MAC", "registered", "nominal") for g in (128, 256, 512)] + [
         (128, "TRT", "registered", "nominal"),
         (256, "TRT", resolution.get(key, "not_completed"), "nominal"),
         (h, "TRT", stops.get(key, "not_completed"), "registered_third_grid"),
     ]
+    result = [
+        (
+            *slot,
+            certified.get(key, {}).get("kinetic_levels", {}).get(str(slot[0]))
+            if slot[1] == "TRT"
+            else None,
+        )
+        for slot in slots
+    ]
+    if fourth:
+        [choice] = [x for x in fourth["rows"] if x["id"] == key]
+        result.append(
+            (
+                fourth["selected_H"],
+                "TRT",
+                choice["decision"],
+                "conditional_fourth_grid",
+                choice.get("worker"),
+            )
+        )
+    return result
 
 
 def check_tags(tags):
@@ -80,7 +122,7 @@ def check_tags(tags):
             raise ValueError(f"Changed reference source {name}")
 
 
-def target(row, height, solver, pending, request, solid):
+def target(row, height, solver, pending, request, solid, official=None):
     key = row["id"]
     info = {
         "id": key,
@@ -97,14 +139,68 @@ def target(row, height, solver, pending, request, solid):
         if solver == "MAC"
         else TRT / key / f"H{height}"
     )
+    if official:
+        path = (ROOT / official["folder"]).resolve()
+        if not path.is_relative_to(REF):
+            raise ValueError("Unexpected physics archive location")
+    elif request == "conditional_fourth_grid":
+        return {**info, "status": pending}, None
     info["folder"] = path.relative_to(ROOT).as_posix()
     result = path / "result.json"
     if not result.exists():
+        if official:
+            raise FileNotFoundError(
+                f"Restore the published source for {official['folder']}"
+            )
         return {
             **info,
             "status": "in_progress" if (path / "job.json").exists() else pending,
         }, None
     obj = document(result)
+    backend = "gpu" if path.is_relative_to(REF / "kinetic_gpu") else "cpu"
+    info["reference_backend"] = backend
+    if official and (
+        official["status"] != obj["status"] or official["backend"] != backend
+    ):
+        raise ValueError("Published kinetic status or backend mismatch")
+    if backend == "gpu":
+        if not official:
+            raise ValueError("GPU array absent from the formal physical receipt")
+        worker = path / "worker.json"
+        if not obj.get("numerically_passed") or obj["status"] != "passed":
+            return {
+                **info,
+                "status": obj["status"],
+                "result_sha256_lf": digest(result, text=True),
+            }, None
+        comparison = document(path / "comparison.json")
+        job = document(path / "job.json")
+        allocation = TRT / (
+            "next_backend_assignment.json"
+            if request == "conditional_fourth_grid"
+            else "third_backend_assignment.json"
+        )
+        if (
+            job["allocation_sha256"] != digest(allocation)
+            or not comparison["passed"]
+            or comparison["worker_sha256"] != digest(worker)
+            or comparison["allocation_sha256"] != job["allocation_sha256"]
+        ):
+            raise ValueError("Qualified formal GPU scientific receipt changed")
+        env = document(path / "environment.json")
+        check_tags(env["sources"])
+        info.update(
+            worker_sha256=digest(worker),
+            backend_source_sha256_lf=json.dumps(env["sources"], sort_keys=True),
+        )
+        obj = document(worker)
+    if official and any(
+        obj.get(k) != official.get(k)
+        for k in ("fields_sha256", "common_fields_sha256", "status")
+    ):
+        raise ValueError(
+            "Different reference field or scientific status in archived registration"
+        )
     if obj["id"] != key or obj["mask_sha256"] != row["mask_sha256"]:
         raise ValueError("Source mask mismatch")
     info.update(status=obj["status"], result_sha256_lf=digest(result, text=True))
@@ -245,6 +341,7 @@ def compare():
     for path, signature in seal["source_sha256_lf"].items():
         if digest(ROOT / path, text=True) != signature:
             raise ValueError(f"Changed prediction source {path}")
+    certified, fourth, receipts = terminal_records()
     results = []
     paired = []
     geometry = []
@@ -263,8 +360,10 @@ def compare():
             solid = np.pad(np.load(mask_path), ((16, 16), (0, 0)))
             mac_support = port_active(solid, False)
             T = {}
-            for h, method, pending, requested in heights(row):
-                meta, t = target(row, h, method, pending, requested, solid)
+            for h, method, pending, requested, official in heights(
+                row, certified, fourth
+            ):
+                meta, t = target(row, h, method, pending, requested, solid, official)
                 refs.append(meta)
                 if t is not None:
                     T[method, h] = t
@@ -408,6 +507,10 @@ def compare():
         "member_own_support_rows": len(results),
         "member_paired_rows": len(paired),
         "signed_model_hydraulics": len(geometry),
+        "terminal_kinetic_source_receipts_sha256_lf": receipts,
+        "extended_grid_protocol_sha256_lf": digest(
+            ROOT / "research/g7_trt_frozen_model_followup.md", text=True
+        ),
         "original_kinetic_configuration_sha256_lf": KINETIC_CONFIG_SHA256_LF,
         "scope": "Five original numerical development controls, reused frozen models; no fits, no solver runs and no external confirmation.",
     }
