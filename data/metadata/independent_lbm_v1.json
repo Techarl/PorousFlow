@@ -1,0 +1,69 @@
+{
+  "id": "independent-lbm-v1",
+  "python": "3.11.18",
+  "packages": {
+    "lbmpy": "1.3.7",
+    "pystencils": "1.3.7",
+    "numpy": "1.26.4",
+    "sympy": "1.12.1",
+    "scipy": "1.17.1",
+    "h5py": "3.16.0",
+    "joblib": "1.6.0",
+    "appdirs": "1.4.4"
+  },
+  "solver": {
+    "device": "CPU",
+    "threads": 1,
+    "stencil": "D2Q9",
+    "method": "TRT",
+    "omega_even": 1,
+    "omega_odd": 1.1428571428571428,
+    "magic": 0.1875,
+    "cs2": 0.3333333333333333,
+    "nu": 0.16666666666666666,
+    "rho_out": 1,
+    "Re_H": 0.00768
+  },
+  "cases": {
+    "A16": [
+      128,
+      16
+    ],
+    "A32": [
+      256,
+      32
+    ],
+    "B": [
+      80,
+      64
+    ]
+  },
+  "obstacle": {
+    "file": "data/raw/smooth_train_2D.h5",
+    "sha256": "1f188bb573a73cb1e412d7a6d9af688c867c1470a88a343696a3217eea5667be",
+    "row": 3,
+    "id": "2D_porous_644_00125000.vti",
+    "block": 4,
+    "threshold": 0.5,
+    "native_flag_sha256": "57d4ad817108127c2e64235cf52a24f8062b7d0e2d90bcf83b92c932669879af"
+  },
+  "window": 1000,
+  "min_steps": 15000,
+  "consecutive": 3,
+  "continuation": 5000,
+  "max_steps": {
+    "A16": 80000,
+    "A32": 80000,
+    "B": 160000
+  },
+  "wall_seconds": 1200,
+  "gates": {
+    "density_change": 0.005,
+    "velocity_change": 0.005,
+    "mass_drift": 1e-7,
+    "flux_imbalance": 0.02,
+    "drop_change": 0.01,
+    "analytic": 0.05,
+    "mesh": 0.05
+  }
+}
