@@ -21,7 +21,10 @@ def digest(data):
 
 def items(kind):
     if kind == "reference_adaptive":
-        record = read(ROOT / "reports/g7_reference_refined_all.json")
+        receipt = ROOT / "reports/g7_reference_refined_all_expanded.json"
+        if not receipt.is_file():
+            receipt = ROOT / "reports/g7_reference_refined_all.json"
+        record = read(receipt)
         available = [
             OUT / "refine8" / r["id"] / "x8-nominal"
             for r in record["rows"]
@@ -30,25 +33,63 @@ def items(kind):
             .get("folder", "")
             .startswith("artifacts/g7_reference/refine8/")
         ]
+        final = ROOT / "reports/g7_final_x16_reservation.json"
+        if final.is_file():
+            extra = (
+                read(final)
+                .get("measurement", {})
+                .get("levels", {})
+                .get("16", {})
+                .get("folder")
+            )
+            if extra:
+                available.append(ROOT / extra)
+        if (OUT / "refine8_reservations").is_dir():
+            available.append(OUT / "refine8_reservations")
         if not available:
             raise ValueError("No adaptive references at receipt")
         return sorted(p for d in available for p in d.rglob("*") if p.is_file())
-    if kind == "reference_refined":
+    if kind in (
+        "reference_refined",
+        "reference_refined_extension_024",
+        "reference_refined_extension_100",
+    ):
         rows = production_rows(ROOT / "data/metadata/g7_split.json")
+        sources = []
+        if kind == "reference_refined":
+            sources.append(OUT / "queue_yields")
+        else:
+            stage = kind.rsplit("_", 1)[1]
+            prior = (
+                rows
+                if stage == "024"
+                else production_rows(ROOT / "data/metadata/g7_split_expanded_024.json")
+            )
+            old = {r["id"] for r in prior}
+            rows = [
+                r
+                for r in production_rows(
+                    ROOT / f"data/metadata/g7_split_expanded_{stage}.json"
+                )
+                if r["id"] not in old
+            ]
         for row in rows:
             path = OUT / "refine4" / row["id"] / "x4-nominal"
-            previously = OUT / "train_mesh" / row["id"] / "x4-nominal"
-            if (
-                not (path / "result.json").exists()
-                and not (previously / "result.json").exists()
-            ):
-                raise ValueError("Missing second-resolution worker " + row["id"])
-        return sorted(
-            p
-            for name in ("refine4", "queue_yields")
-            for p in (OUT / name).rglob("*")
-            if p.is_file()
-        )
+            previous = OUT / "train_mesh" / row["id"] / "x4-nominal"
+            if (path / "result.json").is_file():
+                result = read(path / "result.json")
+                if (
+                    result.get("fields_sha256")
+                    and digest((path / "fields.npz").read_bytes())
+                    != result["fields_sha256"]
+                ):
+                    raise ValueError("Fine fields changed")
+                sources.append(path)
+            elif not (previous / "result.json").exists():
+                raise ValueError(
+                    "Missing registered second-resolution run " + row["id"]
+                )
+        return sorted(p for d in sources for p in d.rglob("*") if p.is_file())
     if kind == "reference_mesh":
         if not (ROOT / "reports/g7_training_mesh_sensitivity.json").is_file():
             raise ValueError("Complete the supplementary study first")
@@ -242,6 +283,7 @@ if __name__ == "__main__":
     flags.add_argument("--extension-stage", choices=("024", "100"))
     flags.add_argument("--mesh", action="store_true")
     flags.add_argument("--refined", action="store_true")
+    flags.add_argument("--refined-extension", choices=("024", "100"))
     flags.add_argument("--adaptive", action="store_true")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
@@ -259,7 +301,9 @@ if __name__ == "__main__":
                 restore(kind, args.root)
         raise SystemExit(0)
     stage = (
-        "reference_adaptive"
+        "reference_refined_extension_" + args.refined_extension
+        if args.refined_extension
+        else "reference_adaptive"
         if args.adaptive
         else "reference_refined"
         if args.refined

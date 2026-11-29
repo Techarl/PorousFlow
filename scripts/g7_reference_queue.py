@@ -1,6 +1,7 @@
 """Meter resumable, bounded, independent single-threaded MAC reference jobs."""
 
 import argparse
+import ctypes
 import json
 import os
 import subprocess
@@ -18,6 +19,26 @@ from s5b_run import peak_rss
 ROOT = mac.ROOT
 OUT = ROOT / "artifacts/g7_reference"
 CONTROLS = ROOT / "data/metadata/g7_controls.json"
+
+
+def free_physical():
+    if os.name == "nt":
+
+        class MemoryState(ctypes.Structure):
+            _fields_ = [
+                ("length", ctypes.c_uint32),
+                ("load", ctypes.c_uint32),
+                ("total", ctypes.c_uint64),
+                ("available", ctypes.c_uint64),
+                ("rest", ctypes.c_uint64 * 5),
+            ]
+
+        state = MemoryState()
+        state.length = ctypes.sizeof(state)
+        if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(state)):
+            raise ctypes.WinError()
+        return state.available
+    return os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
 
 
 def read(path):
@@ -410,24 +431,8 @@ def main():
         while remaining:
             batch = remaining[: args.jobs]
             if args.factor > 4 and args.mode in ("train_mesh", "refine8"):
-                import ctypes
-
-                class MemoryState(ctypes.Structure):
-                    _fields_ = [
-                        ("length", ctypes.c_uint32),
-                        ("load", ctypes.c_uint32),
-                        ("total", ctypes.c_uint64),
-                        ("available", ctypes.c_uint64),
-                        ("rest", ctypes.c_uint64 * 5),
-                    ]
-
-                memory = MemoryState()
-                memory.length = ctypes.sizeof(memory)
-                if not ctypes.windll.kernel32.GlobalMemoryStatusEx(
-                    ctypes.byref(memory)
-                ):
-                    raise ctypes.WinError()
-                allowed = memory.available - 4 * 1024**3
+                available = free_physical()
+                allowed = available - 4 * 1024**3
 
                 def estimate(item):
                     if item[0].exists():
@@ -458,7 +463,7 @@ def main():
                         rec = {
                             "state": "insufficient_reserved_ram",
                             "id": batch[0][1]["id"],
-                            "available_B": memory.available,
+                            "available_B": available,
                             "worker_estimate_B": estimate(batch[0]),
                             "reserve_B": 4 * 1024**3,
                         }
