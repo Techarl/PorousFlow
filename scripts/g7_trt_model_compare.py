@@ -1,5 +1,6 @@
 """Pair sealed geometry-only predictions with available MAC and fixed-density TRT controls."""
 
+import itertools
 import json
 from dataclasses import dataclass
 
@@ -347,6 +348,7 @@ def compare():
     geometry = []
     refs = []
     pair_refs = []
+    adjacent = []
     with np.load(RELEASE, allow_pickle=False) as fields:
         controls = document(CONTROLS)["rows"]
         if fields["sample_id"].tolist() != [v["id"] for v in controls]:
@@ -367,6 +369,35 @@ def compare():
                 refs.append(meta)
                 if t is not None:
                     T[method, h] = t
+            trt_slots = [v for v in refs if v["id"] == key and v["source"] == "TRT"]
+            for first, second in itertools.pairwise(trt_slots):
+                lo, hi = first.get("H"), second.get("H")
+                left, right = T.get(("TRT", lo)), T.get(("TRT", hi))
+                row_pair = {
+                    **identity,
+                    "coarse_H": lo,
+                    "fine_H": hi,
+                    "requested_stage": second["request"],
+                    "coarse_status": first["status"],
+                    "fine_status": second["status"],
+                    "both_passed": left is not None and right is not None,
+                }
+                if row_pair["both_passed"]:
+                    support = left.active & right.active
+                    rmse, relative = rms_metrics(left.pressure, right.pressure, support)
+                    change = (left.resistance - right.resistance) / right.resistance
+                    row_pair.update(
+                        common_core_pixels=int(support[CORE].sum()),
+                        core_rmse=rmse,
+                        core_relative_l2_vs_finer=relative,
+                        signed_R_change_over_finer=change,
+                        coarse_R=left.resistance,
+                        fine_R=right.resistance,
+                        both_within_five_percent=bool(
+                            max(abs(change), relative) <= 0.05
+                        ),
+                    )
+                adjacent.append(row_pair)
             common_sets = {}
             for (method, h), trt in T.items():
                 if method != "TRT":
@@ -477,6 +508,7 @@ def compare():
         ("model_hydraulics", geometry),
         ("own_support", results),
         ("reference_pairs", pair_refs),
+        ("trt_adjacent_controls", adjacent),
         ("common_support_pairs", paired),
     ):
         pd.DataFrame(data).to_csv(
@@ -485,6 +517,9 @@ def compare():
     from g7_trt_model_report import report
 
     report()
+    from g7_trt_model_figure import render
+
+    render()
     provenance = {
         "protocol_sha256_lf": digest(
             ROOT / "research/g7_trt_frozen_models.md", text=True
@@ -495,8 +530,10 @@ def compare():
             for p in (
                 ROOT / "scripts/g7_trt_model_compare.py",
                 ROOT / "scripts/g7_trt_model_report.py",
+                ROOT / "scripts/g7_trt_model_figure.py",
             )
         },
+        "control_figure_sha256": digest(OUT / "reference_discrepancy.png"),
         "published_csv_sha256_lf": {
             x.name: digest(x, text=True) for x in sorted(OUT.glob("*.csv"))
         },

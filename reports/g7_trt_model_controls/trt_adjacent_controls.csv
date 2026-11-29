@@ -1,0 +1,11 @@
+id,family,coarse_H,fine_H,requested_stage,coarse_status,fine_status,both_passed,common_core_pixels,core_rmse,core_relative_l2_vs_finer,signed_R_change_over_finer,coarse_R,fine_R,both_within_five_percent
+adam-qsgs3-00161,QSGS,128,256.0,nominal,passed,passed,True,5988.0,6.56210570235775e-05,0.1719525105396146,-0.17059822957365034,20.83664503817104,25.122498867418706,False
+adam-qsgs3-00161,QSGS,256,,registered_third_grid,passed,not_completed,False,,,,,,,
+adam-rspm1-00077,RSPM,128,256.0,nominal,passed,passed,True,14046.0,7.72877881484185e-08,0.03210409480031706,-0.031499709460979866,0.12594601904395386,0.13004231415755016,True
+adam-rspm1-00077,RSPM,256,,registered_third_grid,passed,not_completed,False,,,,,,,
+adam-voronoi5-00121,Voronoi,128,256.0,nominal,passed,not_completed,False,,,,,,,
+adam-voronoi5-00121,Voronoi,256,,registered_third_grid,not_completed,not_completed,False,,,,,,,
+adam-real-half1-00175,aluminum_foam_CT,128,256.0,nominal,passed,not_completed,False,,,,,,,
+adam-real-half1-00175,aluminum_foam_CT,256,,registered_third_grid,not_completed,not_completed,False,,,,,,,
+adam-real-rec_729_permeability-00131,carbon_electrode_reconstruction,128,256.0,nominal,passed,in_progress,False,,,,,,,
+adam-real-rec_729_permeability-00131,carbon_electrode_reconstruction,256,,registered_third_grid,in_progress,not_completed,False,,,,,,,

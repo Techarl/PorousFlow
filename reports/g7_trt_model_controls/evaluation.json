@@ -2,16 +2,19 @@
   "protocol_sha256_lf": "8fa64debefc667b26512483b5296b9b941f55fde69829403fc28e57537113950",
   "frozen_predictions_sha256": "e3f320209e473b850dbae4161b8a752d9e7a190f314c23e12e83075e66be8077",
   "scoring_source_sha256_lf": {
-    "g7_trt_model_compare.py": "a3056faed3c4a4827674659dca8efc3335ac2e7a10b919f3925782f4cd996f31",
-    "g7_trt_model_report.py": "8fd5394cdd51f96b6b77e9e80f12c490b3e5139272fe5e30b3020605a6f5970f"
+    "g7_trt_model_compare.py": "cafb81f55f8ce21589efe77f98696232efea3bb0f4702c728befd00ccb9e65e8",
+    "g7_trt_model_report.py": "84cd34ba670bed41527eec8a4f989d38f3485bb7da10c1ea59c9858f01ae26d1",
+    "g7_trt_model_figure.py": "4faa4d41e3ce0599a808a1e1de50b3e5caec8f454abba1c230e5b2e2a93ab629"
   },
+  "control_figure_sha256": "20f651a15ffc558b85b0f59ab4a011c87b6ba2c96f690b9d18b5baa29217fa39",
   "published_csv_sha256_lf": {
     "common_support_pairs.csv": "b0792d3d5c2548e0b542f7b5e009c4192277e224d3b358553ba169c26e1e12a0",
     "model_hydraulics.csv": "167a15f7eb42de681ab6865463f5de2f535fe65e3c62d9224d5bc0b7c6eb17fd",
     "own_support.csv": "563e5f93a098cfbd36b5e4c918520c498d8aedd2c90fef8e75e532725a5ad99e",
     "paired_summary.csv": "20203b12fffd62e52636c499dc2888424c16a839eb72f2231fe66dad1a654bb9",
     "reference_pairs.csv": "e4baaf5419de3492f94810c1f643e2a776488d04e4762b94b1749475e23d6c71",
-    "references.csv": "109ff5d1d6c55f76e8991a2dcab3f4a811baa2a160d4fe301804e0267c71a52f"
+    "references.csv": "109ff5d1d6c55f76e8991a2dcab3f4a811baa2a160d4fe301804e0267c71a52f",
+    "trt_adjacent_controls.csv": "3d3662f3b205cdb6bfafaf7e0be5b14d599f2fa283284c7770e98b5507a94656"
   },
   "assigned_controls": 5,
   "registered_reference_slots": 30,

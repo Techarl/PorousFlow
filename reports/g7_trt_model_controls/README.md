@@ -15,6 +15,10 @@ Five original numerical controls supplied one geometry each from QSGS, RSPM, Vor
 
 [All assigned levels, exclusions, gauges, actual flows and source hashes](references.csv)
 
+![Same-height boundary models and successive kinetic grids on the same five controls](reference_discrepancy.png)
+
+Each marker represents one control and one mesh comparison. For MAC versus TRT, the denominator is the same-height TRT resistance or common-core pressure norm. For TRT versus TRT it is the finer kinetic reference. A cross below zero denotes an unavailable pair. The 5% line locates the registered numerical sensitivity target. [Mesh changes and per-case availability](trt_adjacent_controls.csv) · [Per-case same-grid values](reference_pairs.csv)
+
 ## Same-grid hydraulic and pressure changes
 
 The MAC and TRT pressures have the same downstream-tap reference. The common-core discrepancy is relative L2 with TRT in the denominator. The resistance column divides the actual TRT-minus-MAC resistance by the TRT value. Each reference uses its own outlet flow. The signed flow discrepancy compares the measured TRT outlet flow with the imposed 32×10⁻⁶. Extra pixels are the TRT-only / MAC-only active core counts.
