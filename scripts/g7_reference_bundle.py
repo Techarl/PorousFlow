@@ -24,10 +24,14 @@ def items(kind):
         doc = read(ROOT / "reports/g7_native_trt_bridge.json")
         root = OUT / "native_trt"
         paths = [root / "h256_decisions.json", root / "third_grid_pricing.json"]
+        if (root / "third_backend_assignment.json").is_file():
+            paths.append(root / "third_backend_assignment.json")
         for row in doc["rows"]:
             for case in row["kinetic_levels"].values():
                 src = ROOT / case["folder"]
                 raw = read(src / "result.json")
+                if case.get("backend") == "gpu" and (src / "worker.json").is_file():
+                    raw = read(src / "worker.json")
                 for name, key in (
                     ("fields.npz", "fields_sha256"),
                     ("common_fields.npz", "common_fields_sha256"),

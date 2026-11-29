@@ -41,8 +41,15 @@ def forecast(row, height):
 
 def main():
     import time
-    while (OUT / 'kinetic_third_pending_coordination.json').is_file():
+
+    while (OUT / "kinetic_third_pending_coordination.json").is_file():
         time.sleep(5)
+    assignment = BASE / "third_backend_assignment.json"
+    if assignment.is_file():
+        from g7_trt_joint_execute import run_joint
+
+        run_joint(assignment)
+        return
     if not (BASE / "h256_decisions.json").is_file():
         raise ValueError("H256 decision ledger required")
     rows = read(ROOT / "data/metadata/g7_controls.json")["rows"]

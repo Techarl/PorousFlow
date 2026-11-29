@@ -7,6 +7,7 @@ import numpy as np
 from g7_native_trt_queue import BASE, OUT, ROOT, SPEC, job_folder, mac, read, save
 from g7_reference_check import compare
 from g7_refinement_receipt import replay_equal
+from g7_trt_joint_execute import gpu_folder, kinetic_result
 from threadpoolctl import threadpool_limits
 
 
@@ -15,7 +16,7 @@ def area_average(a, f):
 
 
 def value(folder, row, h, kinetic):
-    r = read(folder / "result.json")
+    r = kinetic_result(folder) if kinetic else read(folder / "result.json")
     name, digest = (
         ("common_fields.npz", "common_fields_sha256")
         if kinetic
@@ -40,6 +41,17 @@ def value(folder, row, h, kinetic):
     )
     if kinetic:
         job = read(folder / "job.json")
+        if r.get("backend") == "gpu":
+            frozen = BASE / "third_backend_assignment.json"
+            envelope = read(folder / "result.json")
+            if mac.sha(frozen) != job["allocation_sha256"]:
+                raise ValueError("GPU solve not in final allocation")
+            for filename, expected_hash in envelope["files"].items():
+                if (folder / filename).is_file() and mac.sha(
+                    folder / filename
+                ) != expected_hash:
+                    raise ValueError("GPU payload mismatch: " + filename)
+
         assert job["protocol_sha256_lf"] == mac.digest_text(SPEC) and job[
             "worker_sha256_lf"
         ] == mac.digest_text(ROOT / "scripts/g7_native_trt_worker.py")
@@ -123,6 +135,9 @@ def main():
     if mac.digest_text(parent_config) != frozen_parent:
         raise ValueError("Indirect kinetic solver base configuration changed")
     base = read(parent_config)
+    assignment = BASE / "third_backend_assignment.json"
+    joint = read(assignment) if assignment.is_file() else {}
+    assigned = {v["id"]: v["backend"] for v in joint.get("assignments", [])}
     all_rows = []
     for row in controls:
         id_ = row["id"]
@@ -138,6 +153,12 @@ def main():
         solved = {}
         for h in (128, 256, 384, 512):
             folder = job_folder(row, h)
+            if joint.get("selected_H") == h and assigned.get(id_) == "gpu":
+                if folder.exists():
+                    raise ValueError("Duplicate height on CPU and GPU")
+                folder = gpu_folder(id_, h)
+                if folder is None:
+                    continue
             if not (folder / "result.json").is_file():
                 continue
             r, v = value(folder, row, h, True)
@@ -152,9 +173,10 @@ def main():
                     )
                     if mac.digest_text(path) != hash_:
                         raise ValueError("Kinetic worker dependency changed: " + name)
+            trace = folder / "timing.jsonl"
             timing = [
                 json.loads(line)
-                for line in (folder / "timing.jsonl").read_bytes().splitlines()
+                for line in (trace.read_bytes().splitlines() if trace.is_file() else [])
             ]
             o = {
                 k: r.get(k)
@@ -181,6 +203,7 @@ def main():
                 )
             }
             o["folder"] = folder.relative_to(ROOT).as_posix()
+            o["backend"] = r.get("backend", "cpu")
             o["area_sites_per_update"] = h * h * 5 // 4
             if len(timing) > 1:
                 first, end = timing[0], timing[-1]
@@ -229,6 +252,8 @@ def main():
         "terminal": args.final,
         "rows": all_rows,
     }
+    if joint:
+        doc["joint_backend_allocation"] = joint
     doc["indirect_base_configuration"] = {
         "file": parent_config.relative_to(ROOT).as_posix(),
         "sha256_lf": frozen_parent,
