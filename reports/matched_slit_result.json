@@ -1,0 +1,152 @@
+{
+  "protocol_sha256": "0a839968a5b84fd982ee05071ac39f87ed37281c6e88233f36c8df2bb40ad6b0",
+  "solid_sha256_yx_u1": "598f8913af52c465485d03086e86793c3eabd0bba10ba061ca36aa6defc56e4b",
+  "comparison_sha256": "e9e3a570db34a6f88c2be91331de6bd2b3b3c83e5438dc707a707ae3d8f3ea8f",
+  "history_audit_sha256": "3f912aed82b748537030405ff6d6d949cb5d1af360d4cbf87a5fc3fe4e5d37d0",
+  "continuum_K": 4.5,
+  "continuum_K_over_Hdomain_squared": 0.00439453125,
+  "cross_K_difference_over_analytic": 0.25334609047935114,
+  "cross_K_pass": false,
+  "bridge_pass": false,
+  "runs": {
+    "fvm": {
+      "ok": true,
+      "protocol_sha256": "0a839968a5b84fd982ee05071ac39f87ed37281c6e88233f36c8df2bb40ad6b0",
+      "implementation_sha256": "ed141506d244affdd1b601349b55f869f8155be59135e79a765d256612701253",
+      "numpy": "1.26.4",
+      "iterations": 2401,
+      "native_stop": "permeability_plateau_inferred_from_loop",
+      "publisher_max_cell_residual": 3.629e-05,
+      "native_K_column": 0.003572,
+      "native_wall_s": 387.585598,
+      "build": {
+        "source_sha256": {
+          "Perm2D.cu": "14582dd9f8c222b03a4197178d05d50a20717799abd583739a11c9c25b62c998",
+          "Perm2D.cuh": "0e511ba19b637579d98bca46ac260588f6ff1cce6e6d7cca41b7444cfb36146f"
+        },
+        "vcvars": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat",
+        "compile_command": "\"C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.5\\bin\\nvcc.exe\" -arch=sm_86 -O2 -Xcompiler /openmp Perm2D.cu -o adam_control.exe",
+        "nvcc_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2024 NVIDIA Corporation\nBuilt on Thu_Jun__6_03:03:05_Pacific_Daylight_Time_2024\nCuda compilation tools, release 12.5, V12.5.82\nBuild cuda_12.5.r12.5/compiler.34385749_0",
+        "returncode": 0,
+        "wall_seconds": 11.550476800010074,
+        "build_sha256": {
+          "Perm2D.cu": "de112f4dc654ec86fd58d81b7373d98449815487cc36ab676e28e2581271c3fe",
+          "Perm2D.cuh": "0e511ba19b637579d98bca46ac260588f6ff1cce6e6d7cca41b7444cfb36146f",
+          "stb_image.h": "16e66e617ba7178c7f44914cc44f1094677628d0dda14d7c1dd45d5f769e7c90"
+        },
+        "executable_sha256": "75239298b612347d3a48889e32d84af271bf111f2c83c55f404fe7b1015dd1a7"
+      },
+      "input_sha256": "8dfb3626f3061ab25ce8fb1765d5cffc5b2309bacd77225b3cffbabaf7ea1372",
+      "wall_s": 387.9552834999922,
+      "files_sha256": {
+        "00000.jpg": "90f0d26fbc89e49b64a710cf7943fa2fa6ea39736094647b1151f14290f32a03",
+        "batch.csv": "99d74587941251af93d5a38aacf4d6bfdba374b468dddb8736179379161f49ae",
+        "build.json": "99eb2da1df080ad74fd9485b41cb53b74b3ddf52f06c24bdf5462ae5dc844a7b",
+        "ConvData_00000.csv": "f02ec5567801d3b25b4d46a7a62ca47279e1d5e519aa8952c39637f72cb37131",
+        "fields.npz": "dfff1f9eb6d108b79fae3f09675c91d950d19000785ca97d05196b1eaba00cf7",
+        "input.txt": "8dfb3626f3061ab25ce8fb1765d5cffc5b2309bacd77225b3cffbabaf7ea1372",
+        "PUV_00000.csv": "8d8551e9955646f5c667b946f7fb715f2fae5dbbdc53a72da6a55b11478bbad7",
+        "solver.log": "d1774a9c60512e28d3e29033decfef952b806b0c4c1515fc4463d700544bfa18",
+        "state.bin": "9dcb31c27a928663b1127b2d56ef96e334c0a773aa9079f8d2525d5692ff7a9c"
+      },
+      "termination_audit": {
+        "iterations": 2401,
+        "final_index": 2400,
+        "trace_rows": 5000,
+        "zero_padding": 2599,
+        "all_active_values_finite": true,
+        "final_K": 0.003572,
+        "final_R": 3.629e-05,
+        "final_logged_prior_Kchange": 0.00102,
+        "Kchange_100_interval": [
+          0.0005599888002238984,
+          0.0011196641007698016
+        ],
+        "interval_vs_source_threshold": "straddles_threshold",
+        "global_cap_reached": false,
+        "continuity_criterion_met": false,
+        "termination_evidence": "permeability_plateau_inferred_from_loop"
+      },
+      "metrics": {
+        "positive_drop_and_flux": true,
+        "center_section_mass_spread": 0.269232937682061,
+        "delta_p": 0.00048564811974453426,
+        "U_superficial_interior": 0.00109861702105718,
+        "tap_error": 0.35246917367395425,
+        "K": 5.65541683572813,
+        "K_over_Hdomain_squared": 0.005522868003640752,
+        "K_error": 0.2567592968284733,
+        "profile_error": 0.22453468638494517,
+        "boundary_drop": 0.001550000044517219,
+        "max_solid_ux_abs": 0.0,
+        "interior_mass_spread": 0.0001429654511240267,
+        "face_section_mass_spread": 0.542198826701403,
+        "normalized_local_residual": 0.012386819199384422,
+        "face_flux_in": 0.01671275612898171,
+        "face_flux_out": 0.017003971443045884,
+        "face_flux_interior_mean": 0.03512423706706613,
+        "native_K_reconstructed": 0.0035720361269291887
+      },
+      "checks": {
+        "native_interior_local_mass": false,
+        "positive": true,
+        "conservation": false,
+        "pressure": false,
+        "permeability": false,
+        "velocity_profile": false,
+        "native_stop": true
+      },
+      "wall_location_diagnostic": {
+        "role": "secondary, source-derived wall-location diagnostic; frozen gates unchanged",
+        "K_if_tangential_zero_at_first_solid_centers": 5.6875,
+        "K_relative_difference_vs_node_wall": -0.005640995915933145,
+        "midplane_u_L2_at_measured_gradient_vs_midlink": 0.2312625865030251,
+        "midplane_u_L2_at_measured_gradient_vs_node_wall": 0.005668312882710166
+      }
+    },
+    "lbm": {
+      "ok": true,
+      "protocol_sha256": "0a839968a5b84fd982ee05071ac39f87ed37281c6e88233f36c8df2bb40ad6b0",
+      "implementation_sha256": "ed141506d244affdd1b601349b55f869f8155be59135e79a765d256612701253",
+      "numpy": "1.26.4",
+      "iterations": 2000,
+      "steady_streak": 3,
+      "native_stop": "steady",
+      "peak_mach": 0.009308711593746183,
+      "wall_s": 0.8769616000063252,
+      "files_sha256": {
+        "fields.npz": "c0386f75ca86dbf9dd21da774608ddf03ec1067fea92ae8092b46e479e3fbe12",
+        "history.csv": "5d10426d7cb9d1d5bec4d4f0f9de7b4474c044823a71241f445cd27b78e19181"
+      },
+      "metrics": {
+        "positive_drop_and_flux": true,
+        "center_section_mass_spread": 4.760211041508299e-13,
+        "delta_p": 0.0007500719427498322,
+        "U_superficial_interior": 0.001354737767520824,
+        "tap_error": 9.592366644306516e-05,
+        "K": 4.51535942857105,
+        "K_over_Hdomain_squared": 0.004409530691963916,
+        "K_error": 0.003413206349122122,
+        "profile_error": 0.00011057942963508337,
+        "boundary_drop": 0.0015499999999999958,
+        "max_solid_ux_abs": 0.0,
+        "interior_mass_spread": 2.436126834289047e-13
+      },
+      "checks": {
+        "positive": true,
+        "conservation": true,
+        "pressure": true,
+        "permeability": true,
+        "velocity_profile": true,
+        "native_stop": true
+      },
+      "wall_location_diagnostic": {
+        "role": "secondary, source-derived wall-location diagnostic; frozen gates unchanged",
+        "K_if_tangential_zero_at_first_solid_centers": 5.6875,
+        "K_relative_difference_vs_node_wall": -0.20609064992157367,
+        "midplane_u_L2_at_measured_gradient_vs_midlink": 1.4955946032902794e-05,
+        "midplane_u_L2_at_measured_gradient_vs_node_wall": 0.19460508522173614
+      }
+    }
+  }
+}

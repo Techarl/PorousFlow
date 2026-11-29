@@ -21,6 +21,10 @@ The carbon deck gives W = H = 0.1 m, mesh amplification 1, density 1000 kg/m³, 
 
 The last column allows one pressure print digit outside the measured port range. The values document features of the released fields. No pressure clipping enters the audit. Smooth uses an x-min velocity inlet, a fixed-density outlet, no-slip lateral walls, and stores a transformed lattice-density target on a different grid. The two groups of fields have separate variable definitions, forcing and boundary conditions. [Smooth solver audit](s4_solver_bridge.md) · [Native field extrema and masks](adam_fvm_numerics.json)
 
+![Native FVM pressure and speed fields on the first frozen slice of each parent](figures/adam_native_fields.png)
+
+The native PUV maps above show the first preselected slice per parent. Gray pixels are solid. Each pressure map uses (P − outlet pore mean) / (inlet pore mean − outlet pore mean) without clipping. Each speed map divides by that slice's mean pore speed. The color bars show each panel's range. Reproduce with `python scripts/plot_adam_fields.py`.
+
 ## What reported K measures
 
 For each staggered x face plane j, `PermCalc` computes Qⱼ = dx·dy·Σᵢuᵢⱼ in m³/s. This is the solver's slice extruded by a thickness of dx. It averages all Nₓ + 1 face planes, including both external faces, to obtain Q̄. The executed expression gives
