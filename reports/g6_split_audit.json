@@ -1,0 +1,66 @@
+{
+  "doi": "10.17632/576dvrrsdx.2",
+  "split_sha256_lf": "ed0608e70355e3f165844399b41032a789703adf694e2c8bfce5e51f0741031d",
+  "verified_images": 496,
+  "verified_mask_files": 496,
+  "assigned_unique_D4_masks": 251,
+  "independent_group_proxy_count": 203,
+  "count_crossing_split": 0,
+  "groups_by_split": {
+    "test_id": 35,
+    "test_porosity": 22,
+    "train": 97,
+    "dev": 12,
+    "real_dev": 2,
+    "test_family": 35
+  },
+  "matched_pair_count": 35,
+  "contrasts": {
+    "porosity": {
+      "id_median": 0.521484375,
+      "heldout_median": 0.51953125,
+      "median_paired_difference": 0.0,
+      "heldout_larger": 15,
+      "equal": 10,
+      "heldout_smaller": 10,
+      "unpaired_rank_AUC_larger_is_heldout": 0.4995918367346939
+    },
+    "interface_faces_per_cell": {
+      "id_median": 0.3349609375,
+      "heldout_median": 0.5283203125,
+      "median_paired_difference": 0.1435546875,
+      "heldout_larger": 26,
+      "equal": 0,
+      "heldout_smaller": 9,
+      "unpaired_rank_AUC_larger_is_heldout": 0.8151020408163265
+    },
+    "axial_face_share": {
+      "id_median": 0.4980544747081712,
+      "heldout_median": 0.5072115384615384,
+      "median_paired_difference": 0.004070226596197102,
+      "heldout_larger": 19,
+      "equal": 0,
+      "heldout_smaller": 16,
+      "unpaired_rank_AUC_larger_is_heldout": 0.5820408163265306
+    },
+    "widest_clearance": {
+      "id_median": 1.0,
+      "heldout_median": 1.0,
+      "median_paired_difference": 0.0,
+      "heldout_larger": 0,
+      "equal": 29,
+      "heldout_smaller": 6,
+      "unpaired_rank_AUC_larger_is_heldout": 0.42653061224489797
+    },
+    "nonspanning_fraction_of_pores": {
+      "id_median": 0.11165048543689315,
+      "heldout_median": 0.0,
+      "median_paired_difference": -0.11165048543689315,
+      "heldout_larger": 0,
+      "equal": 0,
+      "heldout_smaller": 35,
+      "unpaired_rank_AUC_larger_is_heldout": 0.06938775510204082
+    }
+  },
+  "interpretation": "Geometry-only, no fit and no flow fields opened. AUC is P(held-out descriptor exceeds same-family descriptor) with ties valued at 1/2."
+}
