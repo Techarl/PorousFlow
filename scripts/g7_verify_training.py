@@ -132,6 +132,103 @@ def fields(contract, groups, dev, weights_sha, memo):
     }
 
 
+def initial_fingerprint(recipe, seed):
+    import torch
+    from g7_models import Predictor
+
+    # Parameter tensors are initialized on CPU before the training model moves to CUDA.
+    torch.manual_seed(seed)
+    state = Predictor(recipe, 128).state_dict()
+    fingerprint = hashlib.sha256()
+    for key, value in state.items():
+        data = value.detach().contiguous().numpy()
+        fingerprint.update(
+            key.encode() + bytes(1) + str(data.dtype).encode() + bytes(1)
+        )
+        fingerprint.update(np.asarray(data.shape, dtype="<i8").tobytes())
+        fingerprint.update(data.tobytes())
+    return fingerprint.hexdigest()
+
+
+def verify_curve(path, dev_ids):
+    proposal = read(path)
+    curve = pd.read_csv(path.with_suffix(".csv"), float_precision="round_trip")
+    if set(curve.sample_id) != set(dev_ids):
+        raise ValueError(
+            "Curve was not evaluated exclusively on registered development cases"
+        )
+    scores = []
+    for m, g in curve.groupby("n_train", sort=True):
+        if len(g) != len(dev_ids) or g.sample_id.duplicated().any():
+            raise ValueError("Unpaired development curves")
+        balanced = (g.core_rel + g.drop_rel).groupby(g.amplitude_bin).mean().mean()
+        absolute = (g.core_rmse + g.drop_abs).mean()
+        rec = proposal["scores"][str(m)]
+        np.testing.assert_allclose(
+            [balanced, absolute], [rec["balanced"], rec["absolute"]], rtol=2e-9
+        )
+        scores.append((balanced, absolute))
+    moderate, full = scores[-2:]
+    trigger = bool(full[0] <= 0.97 * moderate[0] and full[1] <= 1.10 * moderate[1])
+    if trigger != proposal["trigger"]:
+        raise ValueError("Expansion decision inconsistent with the registered curve")
+    ns = sorted(curve.n_train.unique())
+    a, b = [curve[curve.n_train == size].sort_values("sample_id") for size in ns[-2:]]
+    if not np.array_equal(
+        a[["sample_id", "group_id", "amplitude_bin"]],
+        b[["sample_id", "group_id", "amplitude_bin"]],
+    ):
+        raise ValueError("Changed learning-curve stratum or geometry")
+    labels, inverse = np.unique(a.group_id, return_inverse=True)
+    group_draws = np.random.default_rng(7201).choice(
+        len(labels), size=(5000, len(labels)), replace=True
+    )
+    multiplicity = np.zeros((5000, len(labels)), dtype="f8")
+    np.add.at(multiplicity, (np.arange(5000)[:, None], group_draws), 1)
+    case_weights = multiplicity[:, inverse]
+    diff = (b.core_rel + b.drop_rel).to_numpy() - (a.core_rel + a.drop_rel).to_numpy()
+    abs_diff = (b.core_rmse + b.drop_abs).to_numpy() - (
+        a.core_rmse + a.drop_abs
+    ).to_numpy()
+    fractions = []
+    for bin_id in np.unique(a.amplitude_bin):
+        mask = a.amplitude_bin.to_numpy() == bin_id
+        denominator = case_weights[:, mask].sum(axis=1)
+        fractions.append(
+            np.divide(
+                case_weights[:, mask] @ diff[mask],
+                denominator,
+                out=np.full(5000, np.nan),
+                where=denominator > 0,
+            )
+        )
+    boot = np.mean(fractions, axis=0)
+    valid = np.isfinite(boot)
+    if valid.sum() != proposal["accepted_draws"]:
+        raise ValueError("Different count of valid stratified whole-group draws")
+    boot_abs = (case_weights[valid] @ abs_diff) / case_weights[valid].sum(axis=1)
+    np.testing.assert_allclose(
+        np.quantile(boot[valid], [0.025, 0.975]),
+        proposal["delta_balanced_ci95"],
+        rtol=1e-8,
+        atol=2e-12,
+    )
+    np.testing.assert_allclose(
+        np.quantile(boot_abs, [0.025, 0.975]),
+        proposal["delta_absolute_ci95"],
+        rtol=1e-8,
+        atol=2e-12,
+    )
+    return {
+        "curve": path.name,
+        "sizes": [int(v) for v in ns],
+        "qualified_draws": int(valid.sum()),
+        "last_two_balanced_ratio": full[0] / moderate[0],
+        "last_two_absolute_ratio": full[1] / moderate[1],
+        "meets_predeclared_expansion_condition": trigger,
+    }
+
+
 def verify():
     selection = read(REPORT / "selection.json")
     if selection["domain"] != "native" or selection["heldout_labels_opened"] != 0:
@@ -149,27 +246,21 @@ def verify():
     for m in unique.values():
         contract = read((ROOT / m["checkpoint"]).with_name("contract.json"))
         records.append(fields(contract, rows, selection["dev_ids"], m, memo))
-    proposal = read(REPORT / "base_curve.json")
-    curve = pd.read_csv(REPORT / "base_curve.csv")
-    if set(curve.sample_id) != set(selection["dev_ids"]):
-        raise ValueError(
-            "Curve was not evaluated exclusively on registered development cases"
+    curves = [verify_curve(REPORT / "base_curve.json", selection["dev_ids"])]
+    for m in selection.get("expansion", []):
+        curves.append(
+            verify_curve(
+                REPORT / f"expanded_curve_{m['train_n']}.json", selection["dev_ids"]
+            )
         )
-    scores = []
-    for m, g in curve.groupby("n_train", sort=True):
-        if len(g) != len(selection["dev_ids"]) or g.sample_id.duplicated().any():
-            raise ValueError("Unpaired development curves")
-        balanced = (g.core_rel + g.drop_rel).groupby(g.amplitude_bin).mean().mean()
-        absolute = (g.core_rmse + g.drop_abs).mean()
-        rec = proposal["scores"][str(m)]
-        np.testing.assert_allclose(
-            [balanced, absolute], [rec["balanced"], rec["absolute"]], rtol=2e-9
-        )
-        scores.append((balanced, absolute))
-    moderate, full = scores[-2:]
-    trigger = bool(full[0] <= 0.97 * moderate[0] and full[1] <= 1.10 * moderate[1])
-    if trigger != proposal["trigger"]:
-        raise ValueError("Expansion decision inconsistent with the registered curve")
+    hashes = {
+        (m["recipe"], m["seed"]): m["initial_sha256"] for m in selection["members"]
+    }
+    for (recipe, seed), fingerprint in hashes.items():
+        if initial_fingerprint(recipe, seed) != fingerprint:
+            raise ValueError(
+                f"Initial weights do not match seed and recipe: {recipe}/{seed}"
+            )
     schedules = {m["steps"]: m["metrics"]["dev"] for m in selection["adequacy"]}
 
     def gain(old, new):
@@ -204,9 +295,8 @@ def verify():
         "audit_sources": "Native train arrays, fit contracts, development metrics and traces. No test outputs are read.",
         "distinct_fits_checked": len(records),
         "records": records,
-        "full_over_two_thirds_balanced": full[0] / moderate[0],
-        "full_over_two_thirds_absolute": full[1] / moderate[1],
-        "expansion_condition_met": trigger,
+        "registered_data_size_decisions": curves,
+        "initializations_rebuilt_from_seed_and_recipe": len(hashes),
         "updates": winner,
     }
 
