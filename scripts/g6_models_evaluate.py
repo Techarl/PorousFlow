@@ -26,7 +26,7 @@ from g6_models import (
     sha,
     text_sha,
 )
-from g6_models_train import read_split, torch_setup
+from g6_models_train import contract_hash, feature_record, read_split, torch_setup
 
 
 def metric_row(meta, pred, true, active, solid, scale_info, scalar=False):
@@ -97,7 +97,19 @@ def timing(model, x, scale, scalar):
     return (time.perf_counter() - t) * 10  # milliseconds per forward
 
 
+def verify_training_contract(expected, contract):
+    payload = {k: v for k, v in contract.items() if k != "hash"}
+    if contract["hash"] != expected or contract_hash(payload) != expected:
+        raise ValueError("Stored training contract digest does not match its contents")
+    current = feature_record(read_split({"train"}), read_split({"dev"}))
+    if current != payload:
+        raise ValueError(
+            "Live train/dev membership, input digest, fit implementation or scaling changed"
+        )
+
+
 def verify_seal(seal, contract):
+    verify_training_contract(seal["contract"], contract)
     expected = {(arm, seed) for arm in [*FNO_ARMS, "cnn"] for seed in CFG["seeds"]} | {
         ("low_rank", 0),
         ("scalar", 0),

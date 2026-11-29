@@ -87,3 +87,31 @@ def test_scalar_weak_drop_and_field_unavailable():
     )
     assert r["drop_relative_abs"] is None and r["drop_error"] == pytest.approx(0.01)
     assert "full_rmse" not in r
+
+
+def test_training_contract_rejects_changed_payload_and_membership(monkeypatch):
+    import g6_models_evaluate as evaluate
+    from g6_models_train import contract_hash
+
+    original = {
+        "data": {"train": {"example-a": "sha-a"}, "dev": {"example-b": "sha-b"}},
+        "scale": 1.0,
+    }
+    expected = contract_hash(original)
+    stored = {**original, "hash": expected}
+    roles_seen = []
+
+    def read(roles):
+        roles_seen.append(roles)
+
+    monkeypatch.setattr(evaluate, "read_split", read)
+    monkeypatch.setattr(evaluate, "feature_record", lambda train, dev: original)
+    evaluate.verify_training_contract(expected, stored)
+    assert roles_seen == [{"train"}, {"dev"}]
+    with pytest.raises(ValueError, match="digest"):
+        evaluate.verify_training_contract(expected, {**stored, "scale": 2.0})
+    monkeypatch.setattr(
+        evaluate, "feature_record", lambda train, dev: {**original, "data": {}}
+    )
+    with pytest.raises(ValueError, match="membership"):
+        evaluate.verify_training_contract(expected, stored)

@@ -113,7 +113,9 @@ class NeuralPressure(nn.Module):
                     "Expected the registered Permeability-from-FNO checkout"
                 )
             sys.path.insert(0, str(upstream / "permFNO"))
-            from models.fno import FNO2DEncoder
+            # Upstream defines a randomly initialized default decoder during its first import.
+            with torch.random.fork_rng(devices=[]):
+                from models.fno import FNO2DEncoder
 
             c = CFG["fno"]
             encoder = FNO2DEncoder(

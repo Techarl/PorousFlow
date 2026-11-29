@@ -77,7 +77,10 @@ def read_split(roles):
             solid = data["solid"]
             active = data["active"].astype(bool)
             p = data["pressure"].astype("float32")
-        source = np.load(ROOT / s["mask_path"], allow_pickle=False)
+        mask_path = ROOT / s["mask_path"]
+        if sha(mask_path) != s["mask_sha256"]:
+            raise ValueError(f"Changed frozen input mask for {item}")
+        source = np.load(mask_path, allow_pickle=False)
         if not np.array_equal(source, solid[4:36]) or np.any(solid & active):
             raise ValueError(f"Reference geometry/active disagreement for {item}")
         if p.shape != SHAPE or not np.isfinite(p).all() or np.any(p[~active] != 0):
@@ -112,7 +115,14 @@ def atomic_weights(path, record):
     tmp.replace(path)
 
 
+def contract_hash(payload):
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, allow_nan=False).encode()
+    ).hexdigest()
+
+
 def feature_record(train, dev):
+    torch.set_num_threads(2)
     scale = (
         (train.p.square().sum((1, 2)) / train.active.sum((1, 2))).mean().sqrt().item()
     )
@@ -146,6 +156,16 @@ def torch_setup(seed):
     torch.backends.cudnn.allow_tf32 = False
 
 
+def tensor_state_sha(model):
+    digest = hashlib.sha256()
+    for key, value in model.state_dict().items():
+        a = value.detach().cpu().contiguous().numpy()
+        digest.update(key.encode() + b"\0" + str(a.dtype).encode() + b"\0")
+        digest.update(np.asarray(a.shape, dtype="<i8").tobytes())
+        digest.update(a.tobytes())
+    return digest.hexdigest()
+
+
 def fit_one(arm, seed, lr, epochs, train, dev, contract, name):
     directory = RUNS / name
     path, done = directory / "best.pt", directory / "finished.json"
@@ -159,6 +179,7 @@ def fit_one(arm, seed, lr, epochs, train, dev, contract, name):
     torch.cuda.reset_peak_memory_stats()
     started = time.perf_counter()
     net = NeuralPressure(arm).cuda()
+    initial_sha = tensor_state_sha(net)
     optim = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optim, epochs, eta_min=lr * 0.05
@@ -220,6 +241,7 @@ def fit_one(arm, seed, lr, epochs, train, dev, contract, name):
         "lr": lr,
         "epoch": chosen,
         "epochs_run": epochs,
+        "initial_state_sha256": initial_sha,
         "parameters": sum(p.numel() for p in net.parameters()),
         "dev_score": best,
         "weights_sha256": sha(path),
@@ -241,9 +263,7 @@ def train_study():
     if len(train.records) < 8 or len(dev.records) < 2:
         raise ValueError("Insufficient accepted training/development references")
     contract = feature_record(train, dev)
-    contract["hash"] = hashlib.sha256(
-        json.dumps(contract, sort_keys=True).encode()
-    ).hexdigest()
+    contract["hash"] = contract_hash(contract)
     json_save(REPORT / "train_contract.json", contract)
     train, dev = (
         train.scaled_to(contract["scale"], "cuda"),
@@ -279,6 +299,14 @@ def train_study():
                     f"{arm}-{seed}",
                 )
             )
+    for seed in CFG["seeds"]:
+        hashes = {
+            m["initial_state_sha256"]
+            for m in selected
+            if m["model"] in FNO_ARMS and m["seed"] == seed
+        }
+        if len(hashes) != 1:
+            raise ValueError(f"Matched FNO initialization failed for seed {seed}")
     for arm in ("low_rank", "scalar"):
         path = RUNS / f"{arm}-0" / "best.pt"
         done = path.with_name("finished.json")
