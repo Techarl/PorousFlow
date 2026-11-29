@@ -116,6 +116,13 @@ def main():
     p.add_argument("--final", action="store_true")
     args = p.parse_args()
     controls = read(ROOT / "data/metadata/g7_controls.json")["rows"]
+    parent_config = ROOT / "data/metadata/independent_lbm_v1.json"
+    frozen_parent = read(ROOT / "data/metadata/independent_lbm_v1_1.json")[
+        "base_config_sha256_lf"
+    ]
+    if mac.digest_text(parent_config) != frozen_parent:
+        raise ValueError("Indirect kinetic solver base configuration changed")
+    base = read(parent_config)
     all_rows = []
     for row in controls:
         id_ = row["id"]
@@ -134,6 +141,17 @@ def main():
             if not (folder / "result.json").is_file():
                 continue
             r, v = value(folder, row, h, True)
+            if r.get("kinetic_status"):
+                if r["packages"] != base["packages"]:
+                    raise ValueError("Pinned kinetic libraries changed")
+                for name, hash_ in r["code_and_protocol_sha256_lf"].items():
+                    path = (
+                        ROOT
+                        / ("data/metadata" if name.endswith(".json") else "scripts")
+                        / name
+                    )
+                    if mac.digest_text(path) != hash_:
+                        raise ValueError("Kinetic worker dependency changed: " + name)
             timing = [
                 json.loads(line)
                 for line in (folder / "timing.jsonl").read_bytes().splitlines()
@@ -210,6 +228,14 @@ def main():
         "bridge_protocol_sha256_lf": mac.digest_text(SPEC),
         "terminal": args.final,
         "rows": all_rows,
+    }
+    doc["indirect_base_configuration"] = {
+        "file": parent_config.relative_to(ROOT).as_posix(),
+        "sha256_lf": frozen_parent,
+        "prior_hash_source": "data/metadata/independent_lbm_v1_1.json",
+        "solver": base["solver"],
+        "python": base["python"],
+        "packages": base["packages"],
     }
     if third.is_file():
         doc["third_grid_decisions"] = read(third)
