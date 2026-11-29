@@ -1,0 +1,21 @@
+{
+  "dataset_id": "adam-576dvrrsdx-v2-pilot16",
+  "source": "https://doi.org/10.17632/576dvrrsdx.2",
+  "role": "development_pilot",
+  "h5_path": "artifacts/adam-v2/pilot.h5",
+  "sha256": "6d8eacdc50cd81aa29027028b8b87ff0ea8d863981c7e66093e5cac0164ea634",
+  "axes": [
+    "row",
+    "channel",
+    "x",
+    "y"
+  ],
+  "fill_semantics": "solid_fraction",
+  "flow_axis": "+x",
+  "geometry_origin": "external",
+  "bc": "unknown",
+  "label": null,
+  "counterfactual_requested_bc": "D2Q9-TRT-u8e-5-rho1-noslip",
+  "native_fvm": "pressure-driven with periodic transverse boundaries in published code",
+  "row_manifest": "reports/adam_pilot_rows.json"
+}

@@ -1,0 +1,153 @@
+{
+  "dataset": "10.17632/576dvrrsdx.2",
+  "version": 2,
+  "license": "CC BY 4.0",
+  "role": "development pilot",
+  "rule": "Four midpoint ranks in each aluminum half and eight in the carbon folder. Sort released JPEG filenames ascending, select floor((2*i+1)*N/(2*K)) for i=0..K-1, with no replacement or fallback.",
+  "selection": [
+    {
+      "folder": "Half1",
+      "parent_id": "aluminum_foam_CT",
+      "filename": "00025.jpg",
+      "file_id": "bfbe6b4d-4cb8-4998-9d72-b59832c498ff",
+      "size": 8974,
+      "sha256": "9c47680f45b2bc2d22e7ecc750485b2a2ad1699ae4e69171a0299d225675a933",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bfbe6b4d-4cb8-4998-9d72-b59832c498ff/file_downloaded"
+    },
+    {
+      "folder": "Half1",
+      "parent_id": "aluminum_foam_CT",
+      "filename": "00075.jpg",
+      "file_id": "60d7366e-2b49-4946-a94f-dd1117fca759",
+      "size": 8745,
+      "sha256": "8507866583dd83b7c353ea760aaac7418e510ec59c9a4cdd8fab021c71eb310b",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/60d7366e-2b49-4946-a94f-dd1117fca759/file_downloaded"
+    },
+    {
+      "folder": "Half1",
+      "parent_id": "aluminum_foam_CT",
+      "filename": "00125.jpg",
+      "file_id": "cd97173d-f556-493d-9fb8-1fbb33552400",
+      "size": 10687,
+      "sha256": "9db9966a50c6da9f2ad45c0a769bc437a43e2c90555068fa0aec843cc52b77df",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/cd97173d-f556-493d-9fb8-1fbb33552400/file_downloaded"
+    },
+    {
+      "folder": "Half1",
+      "parent_id": "aluminum_foam_CT",
+      "filename": "00175.jpg",
+      "file_id": "4723e016-f42e-464d-beb0-6c16d57fc76c",
+      "size": 9049,
+      "sha256": "6da2e8226564f116c8ac7931220517917abb2d16a27b722bb947c149702d3f5f",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/4723e016-f42e-464d-beb0-6c16d57fc76c/file_downloaded"
+    },
+    {
+      "folder": "Half2",
+      "parent_id": "aluminum_foam_CT",
+      "filename": "00025.jpg",
+      "file_id": "1b48d458-9fe7-4d4f-9dc1-12f6236e01f2",
+      "size": 8430,
+      "sha256": "6c1ed9c3d8ce1368e45f7657054bb3ced578a9494c547c122b8ef81a904b9ada",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/1b48d458-9fe7-4d4f-9dc1-12f6236e01f2/file_downloaded"
+    },
+    {
+      "folder": "Half2",
+      "parent_id": "aluminum_foam_CT",
+      "filename": "00075.jpg",
+      "file_id": "fd4af0b2-a33a-4b5d-8a21-4f8d3ae1213a",
+      "size": 9115,
+      "sha256": "7ab926d33f6e99917c170f5954918757b040687b588dba9d563a9ec0b3a90f46",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/fd4af0b2-a33a-4b5d-8a21-4f8d3ae1213a/file_downloaded"
+    },
+    {
+      "folder": "Half2",
+      "parent_id": "aluminum_foam_CT",
+      "filename": "00125.jpg",
+      "file_id": "f6602f02-6398-4f3f-bdc8-712219202a38",
+      "size": 9140,
+      "sha256": "00c9dcffbd4ffd968761d518ac15b0812df72cca466d8160701291d0611b2d4a",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/f6602f02-6398-4f3f-bdc8-712219202a38/file_downloaded"
+    },
+    {
+      "folder": "Half2",
+      "parent_id": "aluminum_foam_CT",
+      "filename": "00175.jpg",
+      "file_id": "effec43e-a7f9-4c61-89a4-14d701a614cc",
+      "size": 9315,
+      "sha256": "a4409adf3c5fe387e387e395f8b8dd334983af18e73748e6ab1b9a52f3c09b53",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/effec43e-a7f9-4c61-89a4-14d701a614cc/file_downloaded"
+    },
+    {
+      "folder": "rec_729_Permeability",
+      "parent_id": "carbon_electrode_reconstruction",
+      "filename": "00018.jpg",
+      "file_id": "e079b49c-8d1f-47c1-8dd1-ac6bd836eabc",
+      "size": 11765,
+      "sha256": "8a14fbc2b2107b85296a5aaca77dc6bf111beafd9f66371e10507e68ef6d84b0",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/e079b49c-8d1f-47c1-8dd1-ac6bd836eabc/file_downloaded"
+    },
+    {
+      "folder": "rec_729_Permeability",
+      "parent_id": "carbon_electrode_reconstruction",
+      "filename": "00056.jpg",
+      "file_id": "67ff9917-b4e0-4e14-8cb3-5b7f581ec3bf",
+      "size": 12791,
+      "sha256": "07eca74709f1e75b9cb8f1e776e106f994e509a21dc5add8d4d054bdfb0b4087",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/67ff9917-b4e0-4e14-8cb3-5b7f581ec3bf/file_downloaded"
+    },
+    {
+      "folder": "rec_729_Permeability",
+      "parent_id": "carbon_electrode_reconstruction",
+      "filename": "00093.jpg",
+      "file_id": "f01e6515-90c8-461a-a46b-4771b5050f58",
+      "size": 11874,
+      "sha256": "4c4a76198109a3deab9d5f49710a58f7be5681f7b083091e698ffe32d3ad6247",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/f01e6515-90c8-461a-a46b-4771b5050f58/file_downloaded"
+    },
+    {
+      "folder": "rec_729_Permeability",
+      "parent_id": "carbon_electrode_reconstruction",
+      "filename": "00131.jpg",
+      "file_id": "1e13812c-80bf-4257-a188-d97821db9cc8",
+      "size": 12453,
+      "sha256": "87f3628c0737c0c500cb22db91f5b4c757a229b15ff7a7d51d1cbaa6ccb5829e",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/1e13812c-80bf-4257-a188-d97821db9cc8/file_downloaded"
+    },
+    {
+      "folder": "rec_729_Permeability",
+      "parent_id": "carbon_electrode_reconstruction",
+      "filename": "00168.jpg",
+      "file_id": "49720f20-079d-4009-9044-f6c9cd975506",
+      "size": 12078,
+      "sha256": "53ea891f0b82d161a3c0573ebed5b82dcfac3223d63415e42c2a9861ee695f55",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/49720f20-079d-4009-9044-f6c9cd975506/file_downloaded"
+    },
+    {
+      "folder": "rec_729_Permeability",
+      "parent_id": "carbon_electrode_reconstruction",
+      "filename": "00206.jpg",
+      "file_id": "78d5bb9f-2965-46a1-8776-ce1ff0155fa1",
+      "size": 13671,
+      "sha256": "5da58fcae08aa95f1bb216fba3e6677298c614d4aaaa9a4e7da3744e01dd818a",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/78d5bb9f-2965-46a1-8776-ce1ff0155fa1/file_downloaded"
+    },
+    {
+      "folder": "rec_729_Permeability",
+      "parent_id": "carbon_electrode_reconstruction",
+      "filename": "00243.jpg",
+      "file_id": "da8f1733-21db-4435-8a04-f9ec28f115ca",
+      "size": 12426,
+      "sha256": "7aaeb9eb0e4838c57300ca23c0e204d13e058e1d03c507aafdb65b00dfe9212d",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/da8f1733-21db-4435-8a04-f9ec28f115ca/file_downloaded"
+    },
+    {
+      "folder": "rec_729_Permeability",
+      "parent_id": "carbon_electrode_reconstruction",
+      "filename": "00281.jpg",
+      "file_id": "eac65971-8058-4dfb-b2b0-5ce64f11e606",
+      "size": 13540,
+      "sha256": "6b7ed4b8003ef370780361b845fcce31bc4897252045fa613fe07929be324f4c",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/eac65971-8058-4dfb-b2b0-5ce64f11e606/file_downloaded"
+    }
+  ]
+}

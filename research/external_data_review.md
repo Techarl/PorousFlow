@@ -1,0 +1,30 @@
+# Adam external geometry pilot
+
+**Sixteen slices from two documented parent materials are ready for geometry-only inference.** They come from one independent publishing group. Every attempted slice loaded successfully, had a distinct projected grid, and retained a four-neighbor path through the sample in the requested left-to-right flow direction. This development panel supports ingestion and paired diagnostics if matched reference fields become available. The panel cannot establish external accuracy on 16 independent materials. [Registered dataset](../data/metadata/adam_pilot_dataset.json) · [All attempts](../reports/adam_pilot_rows.json)
+
+## Source, ancestry and access
+
+Adam, Stallard, Fang and Li published version 2 on 23 September 2025 under CC BY 4.0. Their paper describes one aluminum-foam tomography specimen yielding 400 slices and one carbon-electrode reconstruction yielding 300 slices. The external geometry folders contain 200 JPEGs in each of Half1 and Half2, and 300 JPEGs in rec_729_Permeability. The subfolder counts, CE metadata folder and paper identify the two material collections. Half1 and Half2 remain grouped under one foam parent. Each filename identifies a released slice. Its physical position, slice axis, original physical index, parent acquisition identifier and any earlier crop remain unknown. For a later held-out-material study, reserve new parents before inspecting predictions. [Publisher and license](https://data.mendeley.com/datasets/576dvrrsdx/2) · [Paper](https://doi.org/10.1007/s11242-025-02239-4)
+
+The publisher reports a 1,005,631,116-byte compressed full collection. We requested only metadata for that archive. Before any image reads we listed the 2,110 files in the three candidate folders and froze 16 filenames, file IDs, sizes and publisher SHA-256 values. We sorted released JPEG filenames within folder and took equally spaced midpoint ranks. Four slices from each foam half and eight from the electrode yield equal parent counts. The native FVM tables, maps and convergence logs played no part in the selection. [Candidate-folder inventory](../data/metadata/adam_v2_file_inventory.tsv) · [Selection rule and frozen 16](../data/metadata/adam_v2_selection.json)
+
+| Released folder | All listed files | Total listed bytes | Geometry JPEGs | JPEG bytes available | Frozen IDs (five-digit filenames) |
+|---|---:|---:|---:|---:|---|
+| Half1 | 601 | 146,056,778 | 200 | 1,856,585 | 00025, 00075, 00125, 00175 |
+| Half2 | 601 | 146,096,889 | 200 | 1,789,687 | 00025, 00075, 00125, 00175 |
+| rec_729_Permeability | 908 | 220,595,971 | 300 | 3,812,651 | 00018, 00056, 00093, 00131, 00168, 00206, 00243, 00281 |
+
+## Physics and pixel convention
+
+We inspected the carbon-folder solver and input deck available in the release as well as the authors' separate repository at commit 4e89c648fb40eace21e2660ddef46953668c1582. The carbon-folder deck sets PL=100, PR=99.99 and mesh amplification 1. Its code imposes north/south periodicity. The source treats intensity <150 as fluid and the complement as solid. It associates columns with x. The GitHub GPU code confirms this threshold. The example settings do not establish individual run configurations for all foam slices. These FVM boundary conditions differ from the PorousFlow velocity inlet, fixed-density outlet and no-slip side walls. FVM pressure, velocity and permeability files were left at the provider. Only geometry entered inference. [Release code hashes and file URLs](../reports/adam_intake.json) · [Authors' pinned GPU implementation](https://github.com/adama-wzr/PixelBasedPermeability/tree/4e89c648fb40eace21e2660ddef46953668c1582/Perm2DGPU)
+
+For each 128 × 128 JPEG we retained the entire frame, thresholded in native pixel coordinates, and rotated the mask clockwise into the model convention so x increases rightward along source columns and y increases upward. The eight foam JPEGs have three exactly equal color channels. The eight electrode images are grayscale. A 2 × 2 repetition of each thresholded pixel yields a 256 × 256 core without smoothing. Thirty-two empty planes on each x side yield the 320 × 256 model grid. Both raw and projected cores were checked for face-connected left/right flow paths with nonperiodic transverse boundaries. The repeated-pixel embedding creates no additional spatial information and is not a substitute for the historical solver, VTI writer and resampling chain. Archived HDF5 contains only input/fill and name. Physical source-coordinate registration and simulation-label compatibility remain separate questions.
+
+| Parent | Attempted | Projected | Disconnected or format failures | Native pore fraction range | Geometry payload bytes |
+|---|---:|---:|---:|---:|---:|
+| Aluminum foam CT | 8 | 8 | 0 | 0.8350–0.8930 | 73,455 |
+| Carbon electrode reconstruction | 8 | 8 | 0 | 0.6962–0.7642 | 100,598 |
+
+Projected HDF5 size was 119,490 bytes. It has SHA-256 6d8eacdc50cd81aa29027028b8b87ff0ea8d863981c7e66093e5cac0164ea634. Raw data integrity checks matched all 16 publisher digests. A second serialization in a temporary directory reproduced the HDF5 digest. Local HTTP response payloads totaled 1,931,777 bytes including 174,053 image bytes, 115,604 method-file bytes and 1,642,120 bytes of listing, revision and archive metadata. This counts successful decoded response bodies and excludes TLS/HTTP overhead and web search. Measured elapsed time from first metadata capture to HDF5 creation, including checks and preparation, was 252.7 s. [Intake measurements](../reports/adam_intake.json)
+
+To rebuild from cached JPEGs, run `python scripts/s4_adam.py` in the porousflow environment. In a clean checkout use `python scripts/s4_adam.py --fetch`; only missing frozen JPEGs are requested. The pinned selection includes all hashes and download URLs. File and row identities remain traceable even when two halves reuse a filename. A retried transfer retains its original attempt ID. W4 reports intake and connectivity only. Solver trials, convergence decisions and field comparisons belong to W5.

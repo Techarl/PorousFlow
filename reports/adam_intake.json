@@ -1,0 +1,42 @@
+{
+  "stage": "W4 intake; solver outcomes are separate",
+  "dataset": "10.17632/576dvrrsdx.2",
+  "license": "CC BY 4.0",
+  "split_role": "development_pilot",
+  "source_count": 1,
+  "documented_parent_count": 2,
+  "candidate_archive_bytes": 1005631116,
+  "archive_sha256_publisher": "e603ab510786d7dc32738973c57dff8c0421738ac4f802090804a386668465ca",
+  "frozen_attempts": 16,
+  "geometry_ready": 16,
+  "format_failure": 0,
+  "disconnected_native_or_projected": 0,
+  "retrieved_native_field_labels": 0,
+  "download_bytes": {
+    "catalog_and_code_metadata": 1642120,
+    "selected_jpegs": 174053,
+    "method_files": 115604,
+    "total_response_payload_bytes": 1931777,
+    "counter": "bytes of successful local HTTP response bodies after content decoding; excludes HTTP overhead and web-tool retrieval; archive metadata only"
+  },
+  "generated_h5_bytes": 119490,
+  "seconds_first_metadata_to_h5_including_analysis": 252.7,
+  "author_code_reference": "4e89c648fb40eace21e2660ddef46953668c1582",
+  "release_carbon_method": {
+    "input.txt": {
+      "bytes": 292,
+      "sha256": "5d7de35ed2fb4390b4e013b1bbdc0d0c69f5b86b786f544c9dcbc6febf049f16",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/2bd65791-3ad3-478c-8c82-abdbeee50316/file_downloaded"
+    },
+    "Perm2D.cu": {
+      "bytes": 7656,
+      "sha256": "14582dd9f8c222b03a4197178d05d50a20717799abd583739a11c9c25b62c998",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/b5b1a3e2-2595-48b1-a2c7-1faa31e1fe3a/file_downloaded"
+    },
+    "Perm2D.cuh": {
+      "bytes": 46002,
+      "sha256": "0e511ba19b637579d98bca46ac260588f6ff1cce6e6d7cca41b7444cfb36146f",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bb7e79e1-9b62-43b9-8e02-66480759dfae/file_downloaded"
+    }
+  }
+}
