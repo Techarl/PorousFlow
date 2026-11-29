@@ -77,3 +77,17 @@ def test_group_weighted_fits_are_invariant_to_duplicating_one_training_case():
         )
     sa, sb = AmplitudeShape(train, a), AmplitudeShape(duplicate, b)
     np.testing.assert_allclose(sa.predict(cases[-1]), sb.predict(cases[-1]), atol=1e-13)
+
+
+def test_geometry_amplitude_substitution_preserves_negative_drop_residual():
+    from g7_hybrid_pressure import replace_linear_amplitude
+    fix, cases = population()
+    fit = SimpleFits(cases[:-1], fix)
+    c = cases[-1]
+    unit = np.where(c.active, fix.unit_profile(c.solid), 0)
+    residual = np.zeros_like(unit)
+    residual[20:22] = 1e-7
+    pred = -2e-5 * unit + residual
+    out, base = replace_linear_amplitude(pred, c, fit)
+    np.testing.assert_allclose(out - base, residual, atol=1e-16)
+    assert fix.drop(out) > 0
