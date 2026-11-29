@@ -92,3 +92,16 @@ The lightweight baseline entry point reconstructs native throat clearance from t
 The original default CUDA export failed the registered CPU comparison in 1,890 of 1,890 primary FNO member-cases. The maximum pixel difference divided by the original prediction peak had median 0.0580%, 95th percentile 0.1718% and maximum 0.3759%, against a cutoff of 0.0100%. RSPM1/00243 at ordinary seed 43 was the most scale-sensitive case. Cross-device core discrepancy reached 48.45% of the tiny reference norm and 0.092% of the original model’s core error. CPU and original CUDA predictions gave the same Δp sign in every primary member-case. Across eight strata, all 32 original mean contrast directions, all 96 paired seed directions, and all registered favorable decisions agreed. [Original failures and scientific-impact audit](g7_device_impact/summary.json) · [Differences by contrast](g7_device_impact/paired_impact.csv)
 
 A matched-batch repeat covered the three primary FNOs and the multiscale CNN, each at three seeds on 210 cases. Default CUDA reproduced all 2,520 archived pressure arrays bit for bit. The original exporter enabled cuDNN TF32 while training used stricter arithmetic. With TF32 disabled and deterministic cuDNN, 0/2,520 strict-CUDA/CPU comparisons exceeded the original 10⁻⁴ peak-relative threshold. The largest such difference was 2.24×10⁻⁵. The worst device Δp discrepancy relative to the floored true drop decreased from 1.71% to 0.00862%. Both the original and strict predictions remain archived. The public inference command records its requested device and precision flags. The scope is the tested GPU, library versions, batch modes and checkpoints. [Precision settings, library versions and array hashes](g7_models/native/precision/receipt.json) · [All four recipes](g7_models/native/precision/cohort_summary.csv)
+
+## Independent replay and run commands
+
+An isolated Windows checkout restored the native pressure study from an empty artifacts directory and ran the published CPU replay in 374.57 s. It verified 6,591 restored files by SHA-256, reproduced all 865,330 cells of the 38 comparison tables, and regenerated ten PNGs byte for byte. Independent calculations from raw arrays recovered the same 201 geometries at the finest supported level (171 at x4, 30 at x8), 25,326 associated numerical values and 112 primary contrast rows. The original cross-device failures, development-only material groups and failed reference cases stay in the record. [Clean replay and versioned commands](g7_clean_replay.md) · [Machine-readable receipt](g7_clean_replay.json)
+
+From the project root, activate the existing Conda environment and use the following entries. Both inference commands accept a 128 × 128 native Boolean mask and save the pressure field, gauge, tap drop and fixture resistance. Supply a fresh output filename for each run.
+
+```powershell
+conda activate porousflow
+python scripts/g7_replay.py --restore --recompute
+python scripts/g7_geometry_predict.py --mask artifacts/g7/geometry/native/adam-rspm1-00243.npy --output artifacts/g7_demo/geometry_baselines.npz
+python scripts/g7_infer.py --id adam-rspm1-00243 --recipe fill_mixed --device cpu --output artifacts/g7_demo/mixed_weak.npz
+```
