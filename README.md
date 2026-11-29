@@ -2,6 +2,38 @@
 
 PorousFlow predicts an encoded lattice-density field from two-dimensional porous geometry. Frozen FNO, compact FNO, U-Net and POD predictors can be compared on field accuracy, lattice pressure drop and inference cost.
 
+## Sprint 4 registered inference
+
+Use the existing `porousflow` environment from the project root. The registered workspace opens Smooth validation or the Adam development pilot, reads one of six frozen epoch-50 checkpoints, and shows encoded density, lattice density and lattice gauge pressure. Open **Registered geometries** in the sidebar. Select a parent or sort by error to inspect a geometry and export its batch. The three-member disagreement shown alongside a member is an uncalibrated diagnostic.
+
+```powershell
+conda activate porousflow
+python scripts/s4_adam.py --fetch
+python scripts/s4_infer.py --model data/metadata/s4_models/compact-42.json --data data/metadata/adam_pilot_dataset.json --device cpu --batch 4 --output artifacts/s4_demo --resume
+python scripts/s4_exports.py artifacts/s4_jobs/exports --device cuda
+python -m streamlit run scripts/workbench.py --server.address 127.0.0.1
+```
+
+`--resume` checks the model, dataset, implementation and saved checksums. An interrupted export reuses complete row chunks. A completed export verifies its stored fields, Parquet and CSV. Use the same device, batch, limit and manifests for recovery. Each model manifest names the expected local checkpoint, upstream commit and SHA-256. On another machine, restore those checkpoints at their listed paths, clone the pinned upstream as described below and fetch the official data. Raw HDF5 and full model binaries are local artifacts. For historical model retraining, the manifest contains the full configuration, ordered rows and source revision.
+
+The two new compact seeds share one training run. To recreate that run, use the following command on its recorded trainer revision (`aa76ad7`). For an interrupted training run, use the same checkout, inputs and arguments with `--resume artifacts/decoder-603fb06c56`. The training restore validates the revision before loading. A fresh training run creates another run ID. Register it with the new ID in a separate reproduction checkout.
+
+```powershell
+python scripts/decoder_trial.py --models C --rows 798 --epochs 50 --seeds 43 44 --batch 4 --modes 8 8 --lr 0.0025 --schedule thesis
+```
+
+From the Sprint 4 software revision, the following commands register the actual repeats, reproduce the official ensemble and read the Git-tracked result tables. Each ensemble invocation writes a new directory. Publishing uses `python scripts/s4_exports.py artifacts/s4_jobs/exports --publish-ensemble <ensemble-directory>` and protects existing portable measurements.
+
+```powershell
+python scripts/s4_register.py --compact-repeat decoder-603fb06c56
+python scripts/s4_ensemble.py --device cuda
+python scripts/s4_report.py
+python scripts/s4_verify_results.py
+python scripts/s4_ui_check.py
+```
+
+The report generator needs the committed tables and plotting dependencies. The verifier additionally checks hashes and fields against the original local outputs. The UI check exercises the registered archived pairs. [Sprint 4 summary](reports/sprint4_summary.md) · [Member and pilot tables](reports/sprint4_results.md) · [Artifact index](reports/sprint4_index.json) · [External source and license](research/external_data_review.md) · [Solver bridge and recovery](reports/s4_solver_bridge.md).
+
 ## Local engineering workbench
 
 Activate the porousflow Conda environment in the repository root, then run:

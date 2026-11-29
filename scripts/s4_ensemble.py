@@ -66,6 +66,9 @@ def evaluate(family, device, out):
         for seed in (42, 43, 44)
     ]
     data = ROOT / "data/raw/smooth_validation_2D.h5"
+    official = read(ROOT / "data/metadata/s4_smooth.json")
+    if digest(data) != official["sha256"]:
+        raise ValueError("Wrong Smooth validation hash")
     records = []
     with h5py.File(data, "r") as f, h5py.File(out / f"{family}.h5", "x") as sink:
         bounds = manifests[0]["source_bounds"]
@@ -175,4 +178,14 @@ if __name__ == "__main__":
     for family in ("standard", "compact"):
         result[family] = evaluate(family, args.device, out)
     result["seconds"] = time.perf_counter() - start
+    result["upstream_commit"] = read(REGISTRY / "standard-42.json")["upstream_commit"]
+    result["source_sha256"] = read(ROOT / "data/metadata/s4_smooth.json")["sha256"]
+    result["readout_sha256"] = digest(ROOT / "data/metadata/s4_readouts.json")
+    result["script_sha256"] = digest(ROOT / "scripts/s4_ensemble.py")
+    result["weights_sha256"] = {
+        p.stem: read(p)["weights_sha256"] for p in REGISTRY.glob("*.json")
+    }
+    result["output_sha256"] = {
+        p.name: digest(p) for p in sorted(out.iterdir()) if p.is_file()
+    }
     (out / "summary.json").write_text(json.dumps(result, indent=2, allow_nan=False))

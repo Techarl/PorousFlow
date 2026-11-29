@@ -62,8 +62,8 @@ def plot_fields(fill, pred, truth, bands, unit):
 
 
 def show():
-    from s4_infer import read_data_manifest, run_export
-    from s4_protocol import REGIONS
+    from s4_infer import read_artifact, read_data_manifest, run_export
+    from s4_protocol import PROTOCOL, REGIONS, decode_density
 
     st.title("Registered geometries")
     meta = ROOT / "data/metadata"
@@ -151,16 +151,35 @@ def show():
         h5py.File(dataset["h5_path"], "r") as f,
         h5py.File(out / "predictions.h5", "r") as p,
     ):
-        y = None
-        if "raw_encoded_rmse" in df and pd.notna(row.get("raw_encoded_rmse")):
-            y = f[dataset["label"]["path"]][selected, 0]
-        fig = plot_fields(
-            f["input/fill"][selected, 0],
-            p["prediction"][selected, 0],
-            y,
-            REGIONS,
-            "encoded",
+        model = read_artifact(artifact)
+        label = (
+            dataset["label"] if row.evaluation_status == "labeled_comparable" else None
         )
+        encoded_comparable = label is None or (
+            label["quantity"] == "encoded_density"
+            and label.get("transform_id") == model["target_transform_id"]
+            and label.get("bounds") == model["source_bounds"]
+        )
+        choices = (["Encoded density"] if encoded_comparable else []) + [
+            "Lattice density",
+            "Lattice gauge pressure",
+        ]
+        space = st.selectbox("Field quantity", choices)
+        y = None if label is None else f[label["path"]][selected, 0]
+        pred = p["prediction"][selected, 0]
+        if space != "Encoded density":
+            pred = decode_density(
+                pred, model["source_bounds"], model["target_transform_id"]
+            )
+            if label is not None and label["quantity"] == "encoded_density":
+                y = decode_density(y, label["bounds"], label["transform_id"])
+            if space == "Lattice gauge pressure":
+                base = PROTOCOL["gauge_reference_density"]
+                factor = PROTOCOL["lattice_cs_squared"]
+                pred = (pred - base) * factor
+                if y is not None:
+                    y = (y - base) * factor
+        fig = plot_fields(f["input/fill"][selected, 0], pred, y, REGIONS, space)
         st.pyplot(fig)
         plt.close(fig)
     st.caption(
@@ -183,6 +202,32 @@ def show():
     st.caption(
         "Pa requires physical calibration. Permeability also requires matched flow, viscosity, length, cross-section and a verified Darcy regime."
     )
+    family = artifact.stem.split("-")[0]
+    diagnostics = (
+        ROOT
+        / "reports/sprint4"
+        / (
+            "pilot_disagreement.parquet"
+            if dataset["geometry_origin"] == "external"
+            else family + ".parquet"
+        )
+    )
+    if diagnostics.exists():
+        diag = pd.read_parquet(diagnostics)
+        matched = diag[
+            (diag.family == family)
+            & (diag.row == selected)
+            & (diag.name == row["name"])
+        ]
+        if "member" in matched:
+            matched = matched[matched.member == "ensemble"]
+        if len(matched) == 1:
+            d = matched.iloc[0]
+            st.caption(
+                f"Three frozen {family} members · uncalibrated disagreement · "
+                f"encoded field RMS spread {d.encoded_field_spread:.5g} · "
+                f"domain drop SD {d.drop_spread:.5g} lattice pressure"
+            )
     st.dataframe(df, hide_index=True)
     for col, filename in zip(
         st.columns(3), ["index.csv", "index.parquet", "summary.json"], strict=True

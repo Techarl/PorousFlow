@@ -1,0 +1,376 @@
+{
+  "channel16": {
+    "height": 16,
+    "series": [
+      {
+        "step": 5000,
+        "drop": 3.9090839948796585e-05,
+        "expected_drop": 3.90433359833893e-05,
+        "profile_relative_l2": 0.0018482719657588807,
+        "left_mass_flux": 0.0012483170780892294,
+        "right_mass_flux": 0.0012513124665221175,
+        "flux_imbalance": 0.002399541338866432,
+        "drop_fraction": 1.0012166984252446
+      },
+      {
+        "step": 10000,
+        "drop": 3.90906482803377e-05,
+        "expected_drop": 3.909463871008459e-05,
+        "profile_relative_l2": 0.0017834886182314864,
+        "left_mass_flux": 0.0012505501444111716,
+        "right_mass_flux": 0.0012521594455396998,
+        "flux_imbalance": 0.0012868745293584099,
+        "drop_fraction": 0.9998979289775132
+      },
+      {
+        "step": 15000,
+        "drop": 3.909050897725012e-05,
+        "expected_drop": 3.912514997244438e-05,
+        "profile_relative_l2": 0.0018188515355298533,
+        "left_mass_flux": 0.0012518216380036145,
+        "right_mass_flux": 0.001252686376967811,
+        "flux_imbalance": 0.0006907844839425284,
+        "drop_fraction": 0.9991146105454252
+      },
+      {
+        "step": 20000,
+        "drop": 3.909042845936147e-05,
+        "expected_drop": 3.914274059468722e-05,
+        "profile_relative_l2": 0.0018632843680908135,
+        "left_mass_flux": 0.001252554277044039,
+        "right_mass_flux": 0.0012529903390452613,
+        "flux_imbalance": 0.0003481382078318455,
+        "drop_fraction": 0.9986635546072916
+      }
+    ],
+    "continuation_fraction": 2.0597810249656234e-06,
+    "passed": true,
+    "case": "channel16",
+    "mask_mode": "empty",
+    "device": "cpu",
+    "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+    "seconds": 34.74322689999826
+  },
+  "channel32": {
+    "height": 32,
+    "series": [
+      {
+        "step": 5000,
+        "drop": 2.002533309264365e-05,
+        "expected_drop": 2.0011425307645048e-05,
+        "profile_relative_l2": 0.000537643856956447,
+        "left_mass_flux": 0.002541923492988341,
+        "right_mass_flux": 0.0025740368861488887,
+        "flux_imbalance": 0.01263350106686122,
+        "drop_fraction": 1.000694992224931
+      },
+      {
+        "step": 10000,
+        "drop": 1.977625863454809e-05,
+        "expected_drop": 1.975139450194687e-05,
+        "profile_relative_l2": 0.0007232231127582045,
+        "left_mass_flux": 0.0025261534035530882,
+        "right_mass_flux": 0.002530697233475861,
+        "flux_imbalance": 0.0017987149618000058,
+        "drop_fraction": 1.001258854538031
+      },
+      {
+        "step": 15000,
+        "drop": 1.978223225436911e-05,
+        "expected_drop": 1.9756930406879855e-05,
+        "profile_relative_l2": 0.0006831323138297899,
+        "left_mass_flux": 0.0025275132188796105,
+        "right_mass_flux": 0.0025311113107059024,
+        "flux_imbalance": 0.0014235699340424438,
+        "drop_fraction": 1.0012806568109611
+      },
+      {
+        "step": 20000,
+        "drop": 1.9782142032835164e-05,
+        "expected_drop": 1.97607565005304e-05,
+        "profile_relative_l2": 0.0006249227598653131,
+        "left_mass_flux": 0.0025283676581718973,
+        "right_mass_flux": 0.002531282965978324,
+        "flux_imbalance": 0.001153039510295953,
+        "drop_fraction": 1.001082222348329
+      }
+    ],
+    "continuation_fraction": 4.560735754499667e-06,
+    "passed": true,
+    "case": "channel32",
+    "mask_mode": "empty",
+    "device": "cpu",
+    "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+    "seconds": 32.55128820001846
+  },
+  "geometry": {
+    "source": "https://github.com/gengshaoyang/2D-porous-media-images/blob/1f5b79e392e5580fb73bb8d3eb6f0ea582fefc5a/porous_media_images/26.png",
+    "sha256": "9db161ad262f1139b5bc1c01186e56c0839411dfbdc444064acd206fd614ea83",
+    "raw_bytes": 264672,
+    "shape_native": [
+      638,
+      510
+    ],
+    "source_row": 0,
+    "source_name": "2D_porous_26_00640000.vti",
+    "solid_iou": 0.9427111350188273,
+    "mean_abs_fill": 0.03783407272960787,
+    "fraction_intermediate_replay": 0.716162109375,
+    "fraction_intermediate_release": 0.0,
+    "nearest_vs_aa_mae": 0.023009409451622748,
+    "passed": false,
+    "case": "geometry",
+    "mask_mode": "public-callback",
+    "device": "cpu",
+    "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+    "seconds": 24.192477100004908
+  },
+  "pre_registered_gate": "research/s4_solver_gate_protocol.md",
+  "source_commit": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "prior_project_commit": "a51f4bd6e5da947ec7272ca0b75caae03bdbfc0d",
+  "source_row_selection": "first stored Smooth training row",
+  "literal_call_error": "AttributeError: LatticeBoltzmannBoundaryHandling has no attribute set_boundary_from_mask",
+  "source_flow_attempted": false,
+  "external_solver_attempted": 0,
+  "source_bridge": "blocked",
+  "warm_start_used": false,
+  "normalized_drop_grid_difference": 0.0024186677410374946,
+  "downloads": {
+    "solver_wheels_fetched": 141143300,
+    "solver_wheels_from_existing_cache": 31447781,
+    "wheelhouse_total": 172591081,
+    "source_png": 264672,
+    "github_metadata": 1148276,
+    "other_PyPI_inspection_known_payload_bytes": 1813352,
+    "notes": "File payload counts from pip download log, wheel file sizes, and HTTP response bodies. Transport headers, PyPI index/metadata traffic, a failed auxiliary version lookup and pip retries were not metered."
+  },
+  "wheelhouse": {
+    "appdirs-1.4.4-py2.py3-none-any.whl": {
+      "bytes": 9566,
+      "sha256": "a841dacd6b99318a741b166adb07e19ee71a274450e68237b4650ca1055ab128"
+    },
+    "cloudpickle-3.1.3-py3-none-any.whl": {
+      "bytes": 22399,
+      "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb"
+    },
+    "cupy_cuda12x-13.6.0-cp311-cp311-win_amd64.whl": {
+      "bytes": 89885526,
+      "sha256": "a20b7acdc583643a623c8d8e3efbe0db616fbcf5916e9c99eedf73859b6133af"
+    },
+    "fastrlock-0.8.4-cp311-cp311-win_amd64.whl": {
+      "bytes": 32235,
+      "sha256": "7bc9078e7626556096306133f5080d84c54ce0d97bb013c8e05cd6eeb3144648"
+    },
+    "imageio-2.36.0-py3-none-any.whl": {
+      "bytes": 315414,
+      "sha256": "471f1eda55618ee44a3c9960911c35e647d9284c68f077e868df633398f137f0"
+    },
+    "joblib-1.6.0-py3-none-any.whl": {
+      "bytes": 306115,
+      "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba"
+    },
+    "lazy_loader-0.6-py3-none-any.whl": {
+      "bytes": 8791,
+      "sha256": "77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056"
+    },
+    "lbmpy-1.3.7-py3-none-any.whl": {
+      "bytes": 281906,
+      "sha256": "62510dd7c933f89032bb3e7c8b327ddcc58e9859fb3ef9f094ded4177a85969f"
+    },
+    "mpmath-1.3.0-py3-none-any.whl": {
+      "bytes": 536198,
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+    },
+    "networkx-3.6.1-py3-none-any.whl": {
+      "bytes": 2068504,
+      "sha256": "d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762"
+    },
+    "numpy-1.26.4-cp311-cp311-win_amd64.whl": {
+      "bytes": 15811913,
+      "sha256": "cd25bcecc4974d09257ffcd1f098ee778f7834c3ad767fe5db785be9a4aa9cb2"
+    },
+    "packaging-26.4-py3-none-any.whl": {
+      "bytes": 140049,
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    "pillow-13.0.0-cp311-cp311-win_amd64.whl": {
+      "bytes": 7278471,
+      "sha256": "d7710eb676e9bb68965cb045be0d333b4c0d7f9dfbaa7fbf121385b1588683d3"
+    },
+    "pyevtk-1.6.0-py3-none-any.whl": {
+      "bytes": 20521,
+      "sha256": "057415512ab902785c72251df8f8450e4bbc9eab16677f091a4b8ee53b9cc775"
+    },
+    "pystencils-1.3.7-py3-none-any.whl": {
+      "bytes": 273547,
+      "sha256": "c952b678d6991980613fc581d1de8f766ba140bd8090e525ec9ab043edfb4519"
+    },
+    "pyyaml-6.0.4-cp311-cp311-win_amd64.whl": {
+      "bytes": 161819,
+      "sha256": "0db75f402e99c25239003a499c214a61947b4ef5312af34711d4c63e5c179318"
+    },
+    "scikit_image-0.24.0-cp311-cp311-win_amd64.whl": {
+      "bytes": 12843506,
+      "sha256": "dacf591ac0c272a111181afad4b788a27fe70d213cfddd631d151cbc34f8ca2c"
+    },
+    "scipy-1.17.1-cp311-cp311-win_amd64.whl": {
+      "bytes": 36607512,
+      "sha256": "d30e57c72013c2a4fe441c2fcb8e77b14e152ad48b5464858e07e2ad9fbfceff"
+    },
+    "sympy-1.12.1-py3-none-any.whl": {
+      "bytes": 5743129,
+      "sha256": "9b2cbc7f1a640289430e13d2a56f02f867a1da0190f2f99d8968c2f74da0e515"
+    },
+    "tifffile-2026.3.3-py3-none-any.whl": {
+      "bytes": 243960,
+      "sha256": "e8be15c94273113d31ecb7aa3a39822189dd11c4967e3cc88c178f1ad2fd1170"
+    }
+  },
+  "local_solver_directory_bytes": 450676568,
+  "final_harness_replay": {
+    "channel16": {
+      "file": "channel16-cpu-1795918482988344300.json",
+      "height": 16,
+      "series": [
+        {
+          "step": 5000,
+          "drop": 3.9090839948796585e-05,
+          "expected_drop": 3.90433359833893e-05,
+          "profile_relative_l2": 0.0018482719657588807,
+          "left_mass_flux": 0.0012483170780892294,
+          "right_mass_flux": 0.0012513124665221175,
+          "flux_imbalance": 0.002399541338866432,
+          "drop_fraction": 1.0012166984252446
+        },
+        {
+          "step": 10000,
+          "drop": 3.90906482803377e-05,
+          "expected_drop": 3.909463871008459e-05,
+          "profile_relative_l2": 0.0017834886182314864,
+          "left_mass_flux": 0.0012505501444111716,
+          "right_mass_flux": 0.0012521594455396998,
+          "flux_imbalance": 0.0012868745293584099,
+          "drop_fraction": 0.9998979289775132
+        },
+        {
+          "step": 15000,
+          "drop": 3.909050897725012e-05,
+          "expected_drop": 3.912514997244438e-05,
+          "profile_relative_l2": 0.0018188515355298533,
+          "left_mass_flux": 0.0012518216380036145,
+          "right_mass_flux": 0.001252686376967811,
+          "flux_imbalance": 0.0006907844839425284,
+          "drop_fraction": 0.9991146105454252
+        },
+        {
+          "step": 20000,
+          "drop": 3.909042845936147e-05,
+          "expected_drop": 3.914274059468722e-05,
+          "profile_relative_l2": 0.0018632843680908135,
+          "left_mass_flux": 0.001252554277044039,
+          "right_mass_flux": 0.0012529903390452613,
+          "flux_imbalance": 0.0003481382078318455,
+          "drop_fraction": 0.9986635546072916
+        }
+      ],
+      "continuation_fraction": 2.0597810249656234e-06,
+      "passed": true,
+      "executable_sha256": "bbeb814a2b6da9d0702fe2b9a0ef8b4a5311f6649870e517ef3be97ad21d8fe8",
+      "gate_spec_sha256": "cc8afe01a4ce5e875e44a664019650547ca0e8ac12eb4ffc25301ab4c41738d7",
+      "checkout_at_run": "3cf00f465e952951a7c8070a2e44ff8fd7a7c635",
+      "gate_script_git_status": "?? scripts/s4_solver_gate.py",
+      "case": "channel16",
+      "mask_mode": "empty",
+      "device": "cpu",
+      "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+      "seconds": 24.512945999973454
+    },
+    "channel32": {
+      "file": "channel32-cpu-1795918512454443000.json",
+      "height": 32,
+      "series": [
+        {
+          "step": 5000,
+          "drop": 2.002533309264365e-05,
+          "expected_drop": 2.0011425307645048e-05,
+          "profile_relative_l2": 0.000537643856956447,
+          "left_mass_flux": 0.002541923492988341,
+          "right_mass_flux": 0.0025740368861488887,
+          "flux_imbalance": 0.01263350106686122,
+          "drop_fraction": 1.000694992224931
+        },
+        {
+          "step": 10000,
+          "drop": 1.977625863454809e-05,
+          "expected_drop": 1.975139450194687e-05,
+          "profile_relative_l2": 0.0007232231127582045,
+          "left_mass_flux": 0.0025261534035530882,
+          "right_mass_flux": 0.002530697233475861,
+          "flux_imbalance": 0.0017987149618000058,
+          "drop_fraction": 1.001258854538031
+        },
+        {
+          "step": 15000,
+          "drop": 1.978223225436911e-05,
+          "expected_drop": 1.9756930406879855e-05,
+          "profile_relative_l2": 0.0006831323138297899,
+          "left_mass_flux": 0.0025275132188796105,
+          "right_mass_flux": 0.0025311113107059024,
+          "flux_imbalance": 0.0014235699340424438,
+          "drop_fraction": 1.0012806568109611
+        },
+        {
+          "step": 20000,
+          "drop": 1.9782142032835164e-05,
+          "expected_drop": 1.97607565005304e-05,
+          "profile_relative_l2": 0.0006249227598653131,
+          "left_mass_flux": 0.0025283676581718973,
+          "right_mass_flux": 0.002531282965978324,
+          "flux_imbalance": 0.001153039510295953,
+          "drop_fraction": 1.001082222348329
+        }
+      ],
+      "continuation_fraction": 4.560735754499667e-06,
+      "passed": true,
+      "executable_sha256": "bbeb814a2b6da9d0702fe2b9a0ef8b4a5311f6649870e517ef3be97ad21d8fe8",
+      "gate_spec_sha256": "cc8afe01a4ce5e875e44a664019650547ca0e8ac12eb4ffc25301ab4c41738d7",
+      "checkout_at_run": "3cf00f465e952951a7c8070a2e44ff8fd7a7c635",
+      "gate_script_git_status": "?? scripts/s4_solver_gate.py",
+      "case": "channel32",
+      "mask_mode": "empty",
+      "device": "cpu",
+      "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+      "seconds": 25.816027699998813
+    },
+    "geometry": {
+      "file": "geometry-cpu-1795918454962812400.json",
+      "source": "https://github.com/gengshaoyang/2D-porous-media-images/blob/1f5b79e392e5580fb73bb8d3eb6f0ea582fefc5a/porous_media_images/26.png",
+      "sha256": "9db161ad262f1139b5bc1c01186e56c0839411dfbdc444064acd206fd614ea83",
+      "raw_bytes": 264672,
+      "shape_native": [
+        638,
+        510
+      ],
+      "source_row": 0,
+      "source_name": "2D_porous_26_00640000.vti",
+      "solid_iou": 0.9427111350188273,
+      "mean_abs_fill": 0.03783407272960787,
+      "fraction_intermediate_replay": 0.716162109375,
+      "fraction_intermediate_release": 0.0,
+      "nearest_vs_aa_mae": 0.023009409451622748,
+      "passed": false,
+      "executable_sha256": "bbeb814a2b6da9d0702fe2b9a0ef8b4a5311f6649870e517ef3be97ad21d8fe8",
+      "gate_spec_sha256": "cc8afe01a4ce5e875e44a664019650547ca0e8ac12eb4ffc25301ab4c41738d7",
+      "checkout_at_run": "3cf00f465e952951a7c8070a2e44ff8fd7a7c635",
+      "gate_script_git_status": "?? scripts/s4_solver_gate.py",
+      "case": "geometry",
+      "mask_mode": "public-callback",
+      "device": "cpu",
+      "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+      "seconds": 21.220946499990532
+    }
+  },
+  "measured_successful_probe_seconds_including_replay": 163.03691239998443,
+  "w5_gpu_seconds": 0,
+  "minimum_counted_fresh_payload_bytes": 144369600
+}

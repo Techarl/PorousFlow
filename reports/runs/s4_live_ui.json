@@ -1,0 +1,13 @@
+{
+  "source": "adam_pilot_dataset",
+  "model": "compact-42",
+  "ui_cpu_export": "artifacts/s4-ui-46d4c0875b",
+  "parent": "aluminum_foam_CT",
+  "filtered_rows": 8,
+  "downloads": [
+    "index.csv",
+    "index.parquet",
+    "summary.json",
+    "Download prediction fields"
+  ]
+}

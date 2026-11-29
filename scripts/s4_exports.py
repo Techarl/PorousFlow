@@ -3,10 +3,15 @@
 import argparse
 import json
 import shutil
+from contextlib import ExitStack
+
+import h5py
+import numpy as np
 from pathlib import Path
 
 import pandas as pd
 from s4_infer import run_export
+from s4_protocol import decode_density
 from s4_register import REGISTRY, read
 from smoke import ROOT
 
@@ -32,6 +37,51 @@ def collect(destination, device):
                 print(key, flush=True)
     (destination / "exports.json").write_text(json.dumps(paths, indent=2))
     return paths
+
+
+def summarize_pilot_spread(external, paths):
+    rows = []
+    for family in ("standard", "compact"):
+        members = [f"{family}-{s}" for s in (42, 43, 44)]
+        manifest = read(REGISTRY / (members[0] + ".json"))
+        with ExitStack() as stack:
+            predictions = [
+                stack.enter_context(
+                    h5py.File(
+                        ROOT / paths["adam_pilot_dataset/" + m] / "predictions.h5", "r"
+                    )
+                )["prediction"]
+                for m in members
+            ]
+            for index, g in external[external.model.isin(members)].groupby("row"):
+                if set(g.model) != set(members) or len(g) != 3 or g.name.nunique() != 1:
+                    raise ValueError("Missing or unpaired pilot members")
+                fields = np.stack([f[index, 0] for f in predictions]).astype(np.float64)
+                density = decode_density(
+                    fields, manifest["source_bounds"], manifest["target_transform_id"]
+                )
+                rows.append(
+                    {
+                        "row": int(index),
+                        "name": g.name.iloc[0],
+                        "family": family,
+                        "parent_id": g.parent_id.iloc[0],
+                        "members": ",".join(members),
+                        "encoded_field_spread": np.sqrt(
+                            np.mean(fields.std(axis=0, ddof=0) ** 2)
+                        ),
+                        "gauge_field_spread": np.sqrt(
+                            np.mean(density.std(axis=0, ddof=0) ** 2)
+                        )
+                        / 3,
+                        "drop_mean_lattice": g.pressure_drop_lattice.mean(),
+                        "drop_spread": g.pressure_drop_lattice.std(ddof=0),
+                        "material_drop_spread": g.material_pressure_drop_lattice.std(
+                            ddof=0
+                        ),
+                    }
+                )
+    return pd.DataFrame(rows)
 
 
 def publish(destination, ensemble, repeat):
@@ -75,7 +125,18 @@ def publish(destination, ensemble, repeat):
         .drop(columns=["parent_id", "folder"], errors="ignore")
         .merge(m[fields], left_on="row", right_on="h5_row", validate="many_to_one")
     )
+    solver = read(ROOT / "reports/s4_solver_gate.json")
+    if solver["external_solver_attempted"] != 0:
+        raise ValueError("Pilot outcome requires an updated solver manifest")
+    external["solver_status"] = "withheld_before_solve"
+    external["solver_reason"] = "source_geometry_gate_failed"
+    external["solver_gate_report"] = "reports/s4_solver_gate.json"
+    external["reference_quality"] = "none"
+    external["source_bounds_id"] = "smooth-v2-sqrt-density"
     external.to_parquet(target / "pilot_predictions.parquet", index=False)
+    summarize_pilot_spread(external, paths).to_parquet(
+        target / "pilot_disagreement.parquet", index=False
+    )
     idx = read(ROOT / "reports/sprint4_index.json")
     idx.update(
         exports=paths,
@@ -87,6 +148,7 @@ def publish(destination, ensemble, repeat):
         ],
         ensemble_summary="reports/sprint4/summary.json",
         pilot_predictions="reports/sprint4/pilot_predictions.parquet",
+        pilot_spread="reports/sprint4/pilot_disagreement.parquet",
         models=[
             p.relative_to(ROOT).as_posix() for p in sorted(REGISTRY.glob("*.json"))
         ],
