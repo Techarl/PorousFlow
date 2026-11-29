@@ -1,0 +1,8 @@
+{
+  "purpose": "Evaluate x16 feasibility on every final cohort case with a measured x8 level. Use the unchanged steady Navier-Stokes scheme, nominal inlet, gauge, walls, segmentation, resistance definition and physical gates.",
+  "eligible": "Both x4 and x8 pass their registered per-case physics screens, and absolute relative resistance change or common-active-core pressure relative L2 exceeds 5 percent. Record x8 cases already inside both thresholds, failures, and gate crossings as separate states.",
+  "order": "First recheck the originally nominated narrow QSGS1/00074 when eligible. Then order remaining numerical candidates by ascending native pixel clearance, with sample ID as the tie-break. No model outputs influence ordering, admission, or resource reservation.",
+  "memory": "After the x8 campaign releases its lanes, use one CPU process at a time. Immediately before each case measure actual available physical RAM, reserve 4 GiB, and admit only if the remaining bytes cover eight times that case's measured x8 peak RSS.",
+  "wall_reservation": "Reserve max(1800 seconds, ceil(case x8 process-wall time times the largest observed x8/x4 process-wall ratio from the three previously completed training extremes)) in both the remaining 6 h feasibility and 24 h cumulative CPU budgets. Run a qualifying case within that cap, retain failures and measured costs, then recompute the remaining budgets for the next case.",
+  "timing": "Extended beyond the original three training controls during the x8 campaign by the project lead's explicit instruction. Four new x8 worker completions had been observed when the policy was recorded. This follow-up checks numerical reference sensitivity; primary membership, fitted models and decision thresholds stay frozen."
+}

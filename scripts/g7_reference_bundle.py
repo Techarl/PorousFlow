@@ -40,17 +40,14 @@ def items(kind):
             .get("folder", "")
             .startswith("artifacts/g7_reference/refine8/")
         ]
-        final = ROOT / "reports/g7_final_x16_reservation.json"
-        if final.is_file():
-            extra = (
-                read(final)
-                .get("measurement", {})
-                .get("levels", {})
-                .get("16", {})
-                .get("folder")
-            )
-            if extra:
-                available.append(ROOT / extra)
+        final = read(ROOT / "reports/g7_final_x16_reservation.json")
+        if not final["complete"]:
+            raise ValueError("Wait for all registered x16 decisions")
+        for row in final["candidates"]:
+            if row.get("measurement"):
+                available.append(ROOT / row["measurement"]["folder"])
+        if (OUT / "refine16_reservations").is_dir():
+            available.append(OUT / "refine16_reservations")
         if (OUT / "refine8_reservations").is_dir():
             available.append(OUT / "refine8_reservations")
         if not available:

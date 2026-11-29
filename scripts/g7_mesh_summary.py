@@ -10,7 +10,7 @@ from g7_reference_queue import ROOT, read, save
 def group(rows):
     totals = Counter()
     metrics = {}
-    for previous, fine in ((2, 4), (4, 8)):
+    for previous, fine in ((2, 4), (4, 8), (8, 16)):
         pair = f"{previous}_to_{fine}"
         present = [r for r in rows if str(fine) in r["levels"]]
         if not present:
