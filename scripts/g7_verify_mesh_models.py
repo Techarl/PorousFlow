@@ -123,6 +123,92 @@ def verify_fit_reference(refined):
     }
 
 
+def verify_dev_trigger(refined):
+    ref = verify_fit_reference(refined)
+    model = ROOT / "reports/g7_models/native"
+    expected = read(model / "reference_sensitivity_decision.json")
+    dev_export = read(model / "development_exports.json")
+    if (
+        sha(refined, True) != expected["x4_fit_receipt_sha256"]
+        or dev_export["selection_sha256"] != expected["selection_sha256"]
+    ):
+        raise ValueError("Invalid numerical decision or CPU export receipt")
+    seal = read(model / "selection.json")
+    catalog = {r["id"]: r for r in read(ROOT / seal["split_path"])["rows"]}
+    by_id = {}
+    for row in read(refined)["rows"]:
+        if row["split"] != "dev" or any(
+            row["levels"][j]["status"] != "passed" for j in ("2", "4")
+        ):
+            continue
+        k = row["id"]
+        v = catalog[k]
+        mask = np.pad(np.load(ROOT / v["mask_path"]), ((16, 16), (0, 0)))
+        by_id[k] = [reference(row["levels"][j], mask, k, v) for j in ("2", "4")]
+    scores = {}
+    arms = ("fill_drop", "sdf_drop", "fill_mixed")
+    for arm in arms:
+        errors = []
+        for seed in (42, 43, 44):
+            name = (
+                f"artifacts/g7_models/native/development_exports/{arm}-{seed}-dev.npz"
+            )
+            if sha(ROOT / name) != dev_export["export_sha256"][name]:
+                raise ValueError("CPU predictions changed")
+            with np.load(ROOT / name) as f:
+                keys = f["sample_id"].tolist()
+                if set(keys) != set(seal["dev_ids"]):
+                    raise ValueError("Foreign development prediction IDs")
+                for k, field in zip(keys, f["pressure"].astype("f8"), strict=True):
+                    if k not in by_id:
+                        continue
+                    case = []
+                    for p, a, _ in by_id[k]:
+                        residual = (p[CORE] - field[CORE])[a[CORE]]
+                        case.append(
+                            [np.sqrt(np.mean(residual**2)), abs(tap(field) - tap(p))]
+                        )
+                    errors.append(case)
+        if len(errors) != len(by_id) * 3:
+            raise ValueError("Missing seed/case crossing")
+        scores[arm] = np.mean(errors, axis=0)
+    # Rows are reference factors 2 and 4. Columns are core RMSE and drop MAE.
+    shift = max(np.abs(v[1] / v[0] - 1).max() for v in scores.values())
+    reversals = []
+    for m, metric in enumerate(("core_rmse", "drop_abs")):
+        for arm in arms[1:]:
+            d = (scores[arm] / scores[arms[0]] - 1)[:, m]
+            if d[0] * d[1] < 0 and max(abs(d)) >= 0.05:
+                reversals.append((arm, metric))
+    incidence = ref["double_passes_above_five_percent"] / ref["double_passes"]
+    np.testing.assert_allclose(
+        [shift, incidence],
+        [
+            expected["max_neural_dev_absolute_error_fraction_shift"],
+            expected["fraction_over_mesh_gate"],
+        ],
+        rtol=2e-6,
+        atol=2e-10,
+    )
+    if sorted(reversals) != sorted(
+        (a[0], a[1]) for a in expected["qualifying_reversals"]
+    ):
+        raise ValueError("Different qualifying development mesh reversals")
+    trigger = bool(incidence >= 0.20 and (shift >= 0.10 or reversals))
+    if trigger != expected["trigger"]:
+        raise ValueError("Different matched-target refitting decision")
+    return {
+        "scope": "Three primary recipes on the presealed development exports",
+        "paired_development_geometries": len(by_id),
+        "member_geometry_fields": len(by_id) * 9,
+        "fraction_over_mesh_gate": incidence,
+        "max_absolute_endpoint_fraction_shift": float(shift),
+        "distance_to_relative_shift_trigger": float(0.10 - shift),
+        "qualifying_reversals": reversals,
+        "matched_target_refit_trigger": trigger,
+    }
+
+
 def verify(refined):
     out = ROOT / "reports/g7_mesh_models/all"
     model = ROOT / "reports/g7_models/native"
@@ -241,13 +327,19 @@ if __name__ == "__main__":
         action="store_true",
         help="Verify paired train and development references before opening locked predictions",
     )
+    parser.add_argument(
+        "--verify-dev-trigger",
+        action="store_true",
+        help="Recompute the development-only x2/x4 refitting decision from sealed CPU exports",
+    )
     args = parser.parse_args()
     with threadpool_limits(1):
-        result = (
-            verify_fit_reference(args.refined)
-            if args.fit_only
-            else verify(args.refined)
-        )
+        if args.verify_dev_trigger:
+            result = verify_dev_trigger(args.refined)
+        elif args.fit_only:
+            result = verify_fit_reference(args.refined)
+        else:
+            result = verify(args.refined)
     args.output.write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf8"
     )

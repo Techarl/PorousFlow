@@ -1,0 +1,10 @@
+{
+  "scope": "Three primary recipes on the presealed development exports",
+  "paired_development_geometries": 21,
+  "member_geometry_fields": 189,
+  "fraction_over_mesh_gate": 0.23255813953488372,
+  "max_absolute_endpoint_fraction_shift": 0.0984721488792597,
+  "distance_to_relative_shift_trigger": 0.0015278511207403034,
+  "qualifying_reversals": [],
+  "matched_target_refit_trigger": false
+}
