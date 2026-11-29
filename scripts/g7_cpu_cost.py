@@ -59,27 +59,54 @@ def main():
                         single = elapsed(t)
                 ensemble_drop = FIX.drop(np.mean(fields, axis=0, dtype="f8"))
                 dt = elapsed(t)
-                solver = document(ROOT / "artifacts/g7_reference/labels" / key / "result.json")["process_wall_s"]
-                rows.append(dict(sample_id=key, recipe=recipe, prepare_s=prep, single_s=single,
-                                 ensemble_s=dt, solver_s=solver, single_drop=one_drop, ensemble_drop=ensemble_drop))
+                solver = document(
+                    ROOT / "artifacts/g7_reference/labels" / key / "result.json"
+                )["process_wall_s"]
+                rows.append(
+                    dict(
+                        sample_id=key,
+                        recipe=recipe,
+                        prepare_s=prep,
+                        single_s=single,
+                        ensemble_s=dt,
+                        solver_s=solver,
+                        single_drop=one_drop,
+                        ensemble_drop=ensemble_drop,
+                    )
+                )
         clock = elapsed(start)
-        actual = rows[-len(ids):]
+        actual = rows[-len(ids) :]
         solver_sum = sum(v["solver_s"] for v in actual)
-        totals.append(dict(recipe=recipe, cases=len(actual), load_weights_s=setup,
-                           measured_loop_s=clock, cold_three_member_batch_s=setup+clock,
-                           three_member_batch_time_ratio=solver_sum/(setup+clock),
-                           solver_sum_s=solver_sum, median_single_s=float(np.median([v["single_s"] for v in actual])),
-                           median_ensemble_s=float(np.median([v["ensemble_s"] for v in actual]))))
-    output = dict(hardware=platform.processor(), torch=str(torch.__version__), num_threads=torch.get_num_threads(),
-                  scope="Single CPU inference thread on the same local workstation as one-thread reference workers. "
-                        "Each solver value includes worker setup. Batched totals load all three models once, then "
-                        "include serial per-case input preparation and readouts. OS process creation, output export "
-                        "and network are excluded. Timings use accepted development cases and can vary with load.",
-                  totals=totals, rows=rows)
-    out=ROOT/"reports/g7_results/native/cpu_cost.json"
-    out.parent.mkdir(exist_ok=True,parents=True)
-    out.write_text(json.dumps(output,indent=2,allow_nan=False)+"\n",encoding="utf8")
-    print([(r["recipe"], round(r["three_member_batch_time_ratio"],2)) for r in totals])
+        totals.append(
+            dict(
+                recipe=recipe,
+                cases=len(actual),
+                load_weights_s=setup,
+                measured_loop_s=clock,
+                cold_three_member_batch_s=setup + clock,
+                three_member_batch_time_ratio=solver_sum / (setup + clock),
+                solver_sum_s=solver_sum,
+                median_single_s=float(np.median([v["single_s"] for v in actual])),
+                median_ensemble_s=float(np.median([v["ensemble_s"] for v in actual])),
+            )
+        )
+    output = dict(
+        hardware=platform.processor(),
+        torch=str(torch.__version__),
+        num_threads=torch.get_num_threads(),
+        scope="Single CPU inference thread on the same local workstation as one-thread reference workers. "
+        "Each solver value includes worker setup. Batched totals load all three models once, then "
+        "include serial per-case input preparation and readouts. OS process creation, output export "
+        "and network are excluded. Timings use accepted development cases and can vary with load.",
+        totals=totals,
+        rows=rows,
+    )
+    out = ROOT / "reports/g7_results/native/cpu_cost.json"
+    out.parent.mkdir(exist_ok=True, parents=True)
+    out.write_text(
+        json.dumps(output, indent=2, allow_nan=False) + "\n", encoding="utf8"
+    )
+    print([(r["recipe"], round(r["three_member_batch_time_ratio"], 2)) for r in totals])
 
 
 if __name__ == "__main__":

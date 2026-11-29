@@ -19,7 +19,11 @@ def skill_intervals(members, ensembles):
                 key = ["sample_id", "group_id"]
                 per_case = rows.groupby(key)[list(metrics)].mean().sort_index()
                 for baseline in baselines:
-                    base = reference[reference.model == baseline].set_index(key).sort_index()
+                    base = (
+                        reference[reference.model == baseline]
+                        .set_index(key)
+                        .sort_index()
+                    )
                     if not base.index.equals(per_case.index):
                         raise ValueError("Unpaired geometry for baseline skill")
                     group = per_case.index.get_level_values("group_id")
@@ -31,23 +35,41 @@ def skill_intervals(members, ensembles):
                     if len(a) > 1 and not population.startswith("real_dev"):
                         rng = np.random.default_rng(6101)
                         draws = rng.integers(len(a), size=(5000, len(a)))
-                        intervals = np.quantile(1 - a[draws].sum(axis=1) / b[draws].sum(axis=1),
-                                                [0.025, 0.975], axis=0)
+                        intervals = np.quantile(
+                            1 - a[draws].sum(axis=1) / b[draws].sum(axis=1),
+                            [0.025, 0.975],
+                            axis=0,
+                        )
                     for j, metric in enumerate(metrics):
-                        out.append(dict(population=population, prediction=kind, model=model,
-                                        baseline=baseline, metric=metric, n=len(per_case), groups=len(a),
-                                        skill=ratio[metric], low95=intervals[0, j], high95=intervals[1, j]))
+                        out.append(
+                            dict(
+                                population=population,
+                                prediction=kind,
+                                model=model,
+                                baseline=baseline,
+                                metric=metric,
+                                n=len(per_case),
+                                groups=len(a),
+                                skill=ratio[metric],
+                                low95=intervals[0, j],
+                                high95=intervals[1, j],
+                            )
+                        )
     return pd.DataFrame(out)
 
 
 def matched_geometry(ensembles, registrations):
     """Keep the original ID/Voronoi porosity pairs and the within-ordinal topology matches."""
     rows = pd.DataFrame(registrations).set_index("sample_id")
-    candidates = rows[rows.split == "test_family"].reset_index().set_index("prefix_rank")
+    candidates = (
+        rows[rows.split == "test_family"].reset_index().set_index("prefix_rank")
+    )
     planned = []
     for idx, row in rows.iterrows():
         if row.split == "test_id":
-            planned.append(("matched_porosity", idx, candidates.loc[row.prefix_rank, "sample_id"]))
+            planned.append(
+                ("matched_porosity", idx, candidates.loc[row.prefix_rank, "sample_id"])
+            )
         elif row.split == "test_topology":
             planned.append(("shared_ordinal_topology", row.paired_main_family_id, idx))
     detail = []
@@ -56,13 +78,25 @@ def matched_geometry(ensembles, registrations):
         frame = frame.set_index("sample_id")
         for contrast, left, right in planned:
             a, b = rows.loc[left], rows.loc[right]
-            result = dict(contrast=contrast, model=model, left=left, right=right,
-                          group_left=a.group_id, group_right=b.group_id, porosity_left=a.porosity,
-                          porosity_right=b.porosity, throat_left=a.clearance_px, throat_right=b.clearance_px,
-                          eligible_left=left in frame.index, eligible_right=right in frame.index)
+            result = dict(
+                contrast=contrast,
+                model=model,
+                left=left,
+                right=right,
+                group_left=a.group_id,
+                group_right=b.group_id,
+                porosity_left=a.porosity,
+                porosity_right=b.porosity,
+                throat_left=a.clearance_px,
+                throat_right=b.clearance_px,
+                eligible_left=left in frame.index,
+                eligible_right=right in frame.index,
+            )
             if left in frame.index and right in frame.index:
                 for metric in metrics:
-                    result[metric + "_difference"] = frame.at[right, metric] - frame.at[left, metric]
+                    result[metric + "_difference"] = (
+                        frame.at[right, metric] - frame.at[left, metric]
+                    )
             detail.append(result)
     detail = pd.DataFrame(detail)
     stats = []
@@ -71,8 +105,18 @@ def matched_geometry(ensembles, registrations):
         for metric in metrics:
             differences = both[metric + "_difference"]
             lo, hi = cluster_interval(differences, both.group_right)
-            stats.append(dict(model=model, contrast=contrast, metric=metric, planned=len(group),
-                              paired=len(both), right_minus_left=differences.mean(), low95=lo, high95=hi))
+            stats.append(
+                dict(
+                    model=model,
+                    contrast=contrast,
+                    metric=metric,
+                    planned=len(group),
+                    paired=len(both),
+                    right_minus_left=differences.mean(),
+                    low95=lo,
+                    high95=hi,
+                )
+            )
     return detail, pd.DataFrame(stats)
 
 
@@ -80,7 +124,19 @@ def field_drop_association(ensembles):
     records = []
     for (model, split), group in ensembles.groupby(["model", "split"]):
         for field, drop in (("core_rmse", "drop_abs"), ("core_rel", "drop_rel")):
-            rank = spearmanr(group[field], group[drop]).statistic if len(group) > 2 else np.nan
-            records.append(dict(model=model, population=split, n=len(group), field=field,
-                                hydraulic=drop, spearman=rank))
+            rank = (
+                spearmanr(group[field], group[drop]).statistic
+                if len(group) > 2
+                else np.nan
+            )
+            records.append(
+                dict(
+                    model=model,
+                    population=split,
+                    n=len(group),
+                    field=field,
+                    hydraulic=drop,
+                    spearman=rank,
+                )
+            )
     return pd.DataFrame(records)

@@ -57,13 +57,13 @@ def main(domain):
     curve = read(curve_file)
     scores = {int(n): r for n, r in curve["scores"].items()}
     sizes = sorted(scores)
-    fig, axes = plt.subplots(1, 2, figsize=(8, 3.4), constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.7), constrained_layout=True)
     for ax, key, y in zip(
         axes,
         ("absolute", "balanced"),
         (
-            "Core RMSE + drop MAE (lattice pressure)",
-            "Mean relative field + drop error across strata",
+            "Core RMSE + drop MAE\n(common pressure units)",
+            "Relative field + drop error\n(equal stratum weight)",
         ),
     ):
         ax.plot(sizes, [scores[n][key] for n in sizes], marker="o", color="#23766d")

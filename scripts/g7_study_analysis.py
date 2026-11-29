@@ -153,7 +153,9 @@ def run(domain, tag):
         or seal["heldout_labels_opened"] != 0
     ):
         raise ValueError("Missing or changed fitting seal")
-    fallback = "data/metadata/" + ("g6_split.json" if domain == "g6_diagnostic" else "g7_split.json")
+    fallback = "data/metadata/" + (
+        "g6_split.json" if domain == "g6_diagnostic" else "g7_split.json"
+    )
     split = selected_split(seal, fallback)
     by_role = {}
     if domain == "g6_diagnostic":
@@ -248,14 +250,20 @@ def run(domain, tag):
     ens.to_parquet(out / "ensembles.parquet", index=False)
     detail = pd.concat([df, ens], ignore_index=True)
     detail.groupby(["split", "model", "seed"]).agg(
-        n=("sample_id", "size"), groups=("group_id", "nunique"),
-        full_rmse=("full_rmse", "mean"), full_rel=("full_rel", "mean"),
+        n=("sample_id", "size"),
+        groups=("group_id", "nunique"),
+        full_rmse=("full_rmse", "mean"),
+        full_rel=("full_rel", "mean"),
         full_rel_p90=("full_rel", lambda x: x.quantile(0.9)),
         core_absolute_p90=("core_rmse", lambda x: x.quantile(0.9)),
-        core_rel_floored=("core_rel_floored", "mean"), core_floor_used=("core_clamped", "sum"),
-        drop_floor_used=("drop_clamped", "sum"), median_Q=("q_actual", "median"),
-        min_Q=("q_actual", "min"), max_Q=("q_actual", "max"),
-        mean_R=("R_true", "mean"), mean_predicted_R=("R_pred", "mean"),
+        core_rel_floored=("core_rel_floored", "mean"),
+        core_floor_used=("core_clamped", "sum"),
+        drop_floor_used=("drop_clamped", "sum"),
+        median_Q=("q_actual", "median"),
+        min_Q=("q_actual", "min"),
+        max_Q=("q_actual", "max"),
+        mean_R=("R_true", "mean"),
+        mean_predicted_R=("R_pred", "mean"),
         R_relative_p90=("R_rel", lambda x: x.quantile(0.9)),
     ).to_csv(out / "field_and_flow_summary.csv")
     sums = summarized(df)
@@ -273,7 +281,9 @@ def run(domain, tag):
     skill_intervals(df, ens).to_csv(out / "paired_baseline_skill.csv", index=False)
     field_drop_association(ens).to_csv(out / "field_drop_association.csv", index=False)
     ensemble_summary = summarized(pd.concat([ens, df[df.seed == 0]], ignore_index=True))
-    ensemble_summary[ensemble_summary.seed == -1].to_csv(out / "ensemble_by_bin.csv", index=False)
+    ensemble_summary[ensemble_summary.seed == -1].to_csv(
+        out / "ensemble_by_bin.csv", index=False
+    )
     if domain == "native":
         pairs, family_stats = matched_geometry(ens, document(split)["rows"])
         pairs.to_csv(out / "matched_geometry_cases.csv", index=False)

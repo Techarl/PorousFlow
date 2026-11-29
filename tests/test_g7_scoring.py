@@ -72,6 +72,8 @@ def test_group_weighted_fits_are_invariant_to_duplicating_one_training_case():
     b = SimpleFits(duplicate, fix, group_equal=True)
     assert np.isclose(a.training_weights.sum(), b.training_weights.sum())
     for name in a.names:
-        np.testing.assert_allclose(a.predict(name, cases[-1]), b.predict(name, cases[-1]), atol=1e-15)
+        np.testing.assert_allclose(
+            a.predict(name, cases[-1]), b.predict(name, cases[-1]), atol=1e-15
+        )
     sa, sb = AmplitudeShape(train, a), AmplitudeShape(duplicate, b)
     np.testing.assert_allclose(sa.predict(cases[-1]), sb.predict(cases[-1]), atol=1e-13)
