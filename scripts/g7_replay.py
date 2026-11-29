@@ -56,7 +56,7 @@ def main():
         call("g7_calibration", "native")
         call("g7_population_coverage", "all")
         call("g7_selective_solve")
-        call("g7_hybrid_pressure", "--tag", "expanded")
+        call("g7_hybrid_pressure", "--tag", "expanded", "--recipe", "all")
         refined = "reports/g7_reference_refined_all_expanded_adaptive.json"
         if not (ROOT / refined).is_file():
             refined = "reports/g7_reference_refined_all_expanded.json"
@@ -68,6 +68,7 @@ def main():
             "--refined",
             refined,
         )
+        call("g7_mesh_model_report")
         call("g7_report_results", "native")
         call("g7_case_maps")
         call("g7_performance_figure")

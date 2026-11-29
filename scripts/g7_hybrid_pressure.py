@@ -1,4 +1,4 @@
-"""Use the geometric ridge amplitude with each unchanged fill/core-plus-drop FNO residual."""
+"""Score fixed FNO residuals with the same geometry-predicted tap amplitude."""
 
 import argparse
 import numpy as np
@@ -23,7 +23,7 @@ def replace_linear_amplitude(field, case, fit):
     return adjusted, baseline
 
 
-def main(tag):
+def main(tag, recipe):
     folder = ROOT / "reports/g7_models/native"
     seal = document(folder / "selection.json")
     rec = document(folder / "evaluation.json")
@@ -38,7 +38,7 @@ def main(tag):
         cases, _ = native_cases({role}, split)
         by_id = {c.meta["sample_id"]: c for c in cases}
         for seed in (42, 43, 44):
-            name = f"artifacts/g7_models/native/exports/fill_drop-{seed}-{role}.npz"
+            name = f"artifacts/g7_models/native/exports/{recipe}-{seed}-{role}.npz"
             if digest(ROOT / name) != rec["export_sha256"][name]:
                 raise ValueError("Changed primary pressure export")
             with np.load(ROOT / name, allow_pickle=False) as file:
@@ -49,14 +49,17 @@ def main(tag):
                     c = by_id[key]
                     hybrid, profile = replace_linear_amplitude(field, c, fit)
                     for model, p in (
-                        ("fill_drop_neural", field),
+                        (f"{recipe}_neural", field),
                         ("geometry_amplitude_neural_residual", hybrid),
                         ("geometry_amplitude_linear_profile", profile),
                     ):
                         rows.append(score(c, p, model, seed, fit))
     out = ROOT / "reports/g7_results/native"
     df = pd.DataFrame(rows)
-    df.to_parquet(out / "geometry_amplitude_neural_shape.parquet", index=False)
+    stem = "geometry_amplitude_neural_shape"
+    if recipe != "fill_drop":
+        stem += "_" + recipe
+    df.to_parquet(out / (stem + ".parquet"), index=False)
     records = []
     for pop, sub in df.groupby("split"):
         for metric in ("core_rel", "core_rmse", "full_rmse", "drop_abs", "drop_rel"):
@@ -64,7 +67,7 @@ def main(tag):
                 index=["sample_id", "group_id", "seed"], columns="model", values=metric
             )
             new = panel.geometry_amplitude_neural_residual
-            for baseline in ("fill_drop_neural", "geometry_amplitude_linear_profile"):
+            for baseline in (f"{recipe}_neural", "geometry_amplitude_linear_profile"):
                 differences = (
                     (new - panel[baseline])
                     .groupby(level=["sample_id", "group_id"])
@@ -86,14 +89,16 @@ def main(tag):
                         delta_high95=hi,
                     )
                 )
-    pd.DataFrame(records).to_csv(
-        out / "geometry_amplitude_neural_shape.csv", index=False
-    )
+    pd.DataFrame(records).to_csv(out / (stem + ".csv"), index=False)
     print(len(df), "paired residual/amplitude scores")
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--tag", choices=("initial", "expanded"), default="expanded")
+    recipes = ("fill_drop", "sdf_drop", "fill_mixed")
+    cli.add_argument("--recipe", choices=(*recipes, "all"), default="fill_drop")
+    args = cli.parse_args()
     with threadpool_limits(2):
-        main(cli.parse_args().tag)
+        for recipe in recipes if args.recipe == "all" else (args.recipe,):
+            main(args.tag, recipe)
