@@ -6,7 +6,6 @@ import json
 import numpy as np
 import pandas as pd
 import torch
-
 from g6_models import ROOT, json_save, sha
 from g7_models import Fixture, Predictor
 from g7_training_data import locations, read, train_scales
@@ -82,12 +81,7 @@ def contrast_summary(rows):
     }
 
 
-def save_curve(domain, members, tr, dev, name="learning_curve"):
-    _, dest, _ = locations(domain)
-    dest.mkdir(parents=True, exist_ok=True)
-    rows, common = evaluate_curve(domain, members, tr, dev)
-    rows.to_csv(dest / (name + ".csv"), index=False)
-    result = contrast_summary(rows)
+def paired_intervals(rows):
     # Bootstrap documented geometry groups. Preserve existing amplitude bins and require all
     # observed strata in each draw so the target score stays identical to the point estimate.
     sizes = sorted(rows.n_train.unique())[-2:]
@@ -116,13 +110,20 @@ def save_curve(domain, members, tr, dev, name="learning_curve"):
         axis=0,
     )
     absolute = (counts @ absdiff) / counts.sum(1)
-    result.update(
-        train_full_scales=common,
-        seed=42,
-        accepted_draws=len(counts),
-        delta_balanced_ci95=np.quantile(balanced, [0.025, 0.975]).tolist(),
-        delta_absolute_ci95=np.quantile(absolute, [0.025, 0.975]).tolist(),
-    )
+    return {
+        "accepted_draws": len(counts),
+        "delta_balanced_ci95": np.quantile(balanced, [0.025, 0.975]).tolist(),
+        "delta_absolute_ci95": np.quantile(absolute, [0.025, 0.975]).tolist(),
+    }
+
+
+def save_curve(domain, members, tr, dev, name="learning_curve"):
+    _, dest, _ = locations(domain)
+    dest.mkdir(parents=True, exist_ok=True)
+    rows, common = evaluate_curve(domain, members, tr, dev)
+    rows.to_csv(dest / (name + ".csv"), index=False)
+    result = contrast_summary(rows)
+    result.update(train_full_scales=common, seed=42, **paired_intervals(rows))
     json_save(dest / (name + ".json"), result)
     return result
 

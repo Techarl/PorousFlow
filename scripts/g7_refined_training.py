@@ -2,12 +2,12 @@
 
 import argparse
 import json
-from pathlib import Path
 
 import numpy as np
 import torch
 from g6_models import ROOT, json_save, sha, text_sha
 from g6_models_train import Rows
+from g7_export_models import verify_confirmation
 from g7_gpu import gpu_job
 from g7_models import Fixture, Predictor
 from g7_native_data import read_case
@@ -147,6 +147,7 @@ def train():
 
 def export():
     base, source, receipt, trigger = decision()
+    confirmation = verify_confirmation(base)
     reg = REPORT / "selection.json"
     sel = document(reg)
     if (
@@ -188,6 +189,7 @@ def export():
         REPORT / "evaluation.json",
         {
             "selection_sha256": text_sha(reg),
+            "confirmation_sha256": confirmation,
             "export_sha256": files,
             "scope": "Geometry-only exports for every assigned role. Evaluation joins qualified matched references independently.",
         },

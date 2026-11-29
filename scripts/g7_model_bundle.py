@@ -17,7 +17,7 @@ DOMAINS = ("g6_diagnostic", "native")
 
 
 def inspect(domain):
-    run, rep, _ = locations(domain)
+    _run, rep, _ = locations(domain)
     seal = json.loads((rep / "selection.json").read_bytes())
     evalrec = json.loads((rep / "evaluation.json").read_bytes())
     if evalrec["selection_sha256"] != text_sha(rep / "selection.json"):
@@ -54,6 +54,16 @@ def inspect(domain):
         *seal.get("expansion", []),
     ]:
         add_member(m)
+    if domain == "native":
+        if evalrec["confirmation_sha256"] != text_sha(
+            ROOT / "reports/g7_confirmation_lock.json"
+        ):
+            raise ValueError("Native exports have a different confirmation lock")
+        repeat = json.loads((rep / "curve_replication/fit.json").read_bytes())
+        if repeat["selection_sha256"] != text_sha(rep / "selection.json"):
+            raise ValueError("Training-size replication used a different final panel")
+        for m in repeat["members"]:
+            add_member(m)
     for p, digest in evalrec["export_sha256"].items():
         add(ROOT / p, digest)
     dev_only = rep / "development_exports.json"
@@ -68,9 +78,11 @@ def inspect(domain):
         registry = ROOT / "reports/g7_models/reference_sensitivity"
         reference_seal = json.loads((registry / "selection.json").read_bytes())
         exports = json.loads((registry / "evaluation.json").read_bytes())
-        if reference_seal["decision_sha256"] != text_sha(decision) or exports[
-            "selection_sha256"
-        ] != text_sha(registry / "selection.json"):
+        if (
+            reference_seal["decision_sha256"] != text_sha(decision)
+            or exports["selection_sha256"] != text_sha(registry / "selection.json")
+            or exports["confirmation_sha256"] != evalrec["confirmation_sha256"]
+        ):
             raise ValueError("Refined comparison changed after selection")
         for m in reference_seal["members"]:
             add_member(m)

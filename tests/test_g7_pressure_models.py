@@ -44,3 +44,78 @@ def test_supervision_and_amplitude_are_distinct():
     assert float(loss_for("fill_mixed", f, pred, true, active, scale)) == pytest.approx(
         expected
     )
+
+
+@pytest.mark.parametrize("trigger", [False, True])
+def test_confirmation_binds_primary_and_conditional_fits(
+    tmp_path, monkeypatch, trigger
+):
+    import g7_export_models as exporter
+    from g6_models import json_save, sha, text_sha
+
+    report = tmp_path / "reports/g7_models/native"
+    split = tmp_path / "data/metadata/expanded.json"
+    json_save(split, {"rows": []})
+    monkeypatch.setattr(exporter, "ROOT", tmp_path)
+    monkeypatch.setattr(
+        exporter, "locations", lambda _: (None, report, split.with_name("base.json"))
+    )
+    primary = report / "selection.json"
+    seal = {
+        "train_ids": ["train"],
+        "split_path": "data/metadata/expanded.json",
+        "split_sha256": text_sha(split),
+    }
+    json_save(primary, seal)
+    weights = tmp_path / "weights"
+    weights.write_bytes(b"test")
+    baseline = tmp_path / "reports/g7_native_baselines/expanded/fit.json"
+    json_save(
+        baseline,
+        {
+            "fit": {"training": {"train": "digest"}},
+            "weights": "weights",
+            "weights_sha256": sha(weights),
+        },
+    )
+    decision = report / "reference_sensitivity_decision.json"
+    json_save(
+        decision,
+        {
+            "selection_sha256": text_sha(primary),
+            "test_opened": False,
+            "trigger": trigger,
+        },
+    )
+    paired = report.parent / "reference_sensitivity/selection.json"
+    if trigger:
+        json_save(
+            paired,
+            {
+                "decision_sha256": text_sha(decision),
+                "split_sha256": text_sha(split),
+                "heldout_fields_read": 0,
+            },
+        )
+    lock = tmp_path / "reports/g7_confirmation_lock.json"
+    with pytest.raises(FileNotFoundError):
+        exporter.verify_confirmation(seal)
+    json_save(
+        lock,
+        {
+            "schema": "g7-confirmation-v1",
+            "no_new_confirmation_labels_opened": True,
+            "primary_selection_sha256": text_sha(primary),
+            "split_sha256": text_sha(split),
+            "baseline_fit_sha256": text_sha(baseline),
+            "sensitivity_decision_sha256": text_sha(decision),
+            "refined_training_selection_sha256": text_sha(paired) if trigger else None,
+        },
+    )
+    assert exporter.verify_confirmation(seal) == text_sha(lock)
+    if trigger:
+        json_save(paired, {"heldout_fields_read": 1})
+    else:
+        weights.write_bytes(b"changed")
+    with pytest.raises(ValueError):
+        exporter.verify_confirmation(seal)

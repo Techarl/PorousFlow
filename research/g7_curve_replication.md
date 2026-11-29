@@ -1,0 +1,9 @@
+# Across-seed replication of the native training-size curve
+
+The seed-42 development curve activated 24 independent groups. Its 90-to-111 qualified-geometry increment did not reach the 3% balanced-score criterion. Enrollment closed at 111 qualified training geometries from 121 assigned groups and 22 qualified development geometries. The field references, test populations, R definition, final six-recipe panel and expansion decision are fixed.
+
+Before opening the confirmatory populations, repeat the fill/mixed optimization at seeds 43 and 44 on the same first three frozen prefixes. These contain 26, 58 and 90 qualified training groups. Reuse each seed's final 111-geometry member. All sizes use the same 3,200 AdamW updates, batch of eight, matched initial weights within seed, subset-fitted normalization and the original checkpoint selector. Reuse all four seed-42 checkpoints. Rescore each fit on the identical 22 development geometries using the initial 90-geometry training floors and amplitude strata.
+
+For each consecutive pair of sizes, report relative and absolute scores by seed, the range of the three paired seed effects, and a percentile interval across the observed development groups after averaging matched per-geometry errors over the three seeds. Use the original 5,000 group resamples and omit draws missing an originally occupied stratum. The seed range describes optimization variability. The interval conditions on these three seeds and describes variation among the sampled development groups. These repetitions provide a descriptive sensitivity check. Enrollment and all primary choices stay fixed regardless of the observed directions.
+
+The six additional fits use the existing serial GPU lane, with a forecast of 0.25 GPU hours from measured native timings. Run `python scripts/g7_curve_replication.py` after the full-data native selection receipt exists.

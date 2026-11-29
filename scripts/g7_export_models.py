@@ -7,16 +7,58 @@ from pathlib import Path
 
 import numpy as np
 import torch
-
 from g6_models import ROOT, json_save, sha, text_sha
 from g6_models_train import contract_hash
 from g7_gpu import gpu_job
-from g7_models import Predictor, RECIPES
+from g7_models import RECIPES, Predictor
 from g7_training_data import locations, read
 
 
+def verify_confirmation(seal):
+    """Verify the pre-confirmation choices without opening any confirmation field."""
+    _, report, initial = locations("native")
+    path = ROOT / "reports/g7_confirmation_lock.json"
+    lock = json.loads(path.read_bytes())
+    decision_path = report / "reference_sensitivity_decision.json"
+    decision = json.loads(decision_path.read_bytes())
+    split = ROOT / seal["split_path"]
+    tag = "initial" if split == initial else "expanded"
+    baseline_path = ROOT / "reports/g7_native_baselines" / tag / "fit.json"
+    baseline = json.loads(baseline_path.read_bytes())
+    primary_sha = text_sha(report / "selection.json")
+    if (
+        lock["schema"] != "g7-confirmation-v1"
+        or lock["no_new_confirmation_labels_opened"] is not True
+        or lock["primary_selection_sha256"] != primary_sha
+        or lock["split_sha256"] != text_sha(split)
+        or lock["split_sha256"] != seal["split_sha256"]
+        or lock["baseline_fit_sha256"] != text_sha(baseline_path)
+        or set(baseline["fit"]["training"]) != set(seal["train_ids"])
+        or sha(ROOT / baseline["weights"]) != baseline["weights_sha256"]
+        or lock["sensitivity_decision_sha256"] != text_sha(decision_path)
+        or decision["selection_sha256"] != primary_sha
+        or decision["test_opened"] is not False
+    ):
+        raise ValueError(
+            "The native confirmation lock does not match the fitted artifacts"
+        )
+    if decision["trigger"]:
+        paired_path = report.parent / "reference_sensitivity/selection.json"
+        paired = json.loads(paired_path.read_bytes())
+        if (
+            lock["refined_training_selection_sha256"] != text_sha(paired_path)
+            or paired["decision_sha256"] != text_sha(decision_path)
+            or paired["split_sha256"] != seal["split_sha256"]
+            or paired["heldout_fields_read"] != 0
+        ):
+            raise ValueError("The paired mesh-sensitive fits are not sealed")
+    elif lock["refined_training_selection_sha256"] is not None:
+        raise ValueError("Unexpected refined fit registration")
+    return text_sha(path)
+
+
 def verify(domain):
-    base, report, split = locations(domain)
+    _base, report, split = locations(domain)
     seal = json.loads((report / "selection.json").read_bytes())
     if seal.get("split_path"):
         split = ROOT / seal["split_path"]
@@ -57,6 +99,9 @@ def verify(domain):
 def main(domain):
     root, report, split = locations(domain)
     seal, data = verify(domain)
+    confirmation = (
+        {"confirmation_sha256": verify_confirmation(seal)} if domain == "native" else {}
+    )
     if seal.get("split_path"):
         split = ROOT / seal["split_path"]
     roles = sorted({r["split"] for r in json.loads(split.read_bytes())["rows"]})
@@ -114,6 +159,7 @@ def main(domain):
         report / "evaluation.json",
         {
             "domain": domain,
+            **confirmation,
             "selection_sha256": text_sha(report / "selection.json"),
             "export_sha256": hashes,
             "inference_costs": costs,

@@ -7,11 +7,10 @@ from math import ceil
 import matplotlib
 
 matplotlib.use("Agg")
-from matplotlib import pyplot as plt
-import numpy as np
 import pandas as pd
 from g6_models import ROOT, sha
 from g7_training_data import locations
+from matplotlib import pyplot as plt
 
 
 def read(path):
@@ -46,17 +45,17 @@ def optimizer_observations(m, examples_per_epoch):
         "final_abs_over_min": trace[-1]["absolute"] / min_abs,
     }
     trajectory = [
-        dict(
-            recipe=m["recipe"],
-            seed=m["seed"],
-            step=v["step"],
-            epoch_started=v["epoch"],
-            train_batch_loss=v["training_loss"],
-            dev_balanced=v["balanced"],
-            dev_absolute=v["absolute"],
-            eligible_absolute=v["absolute"] <= 1.10 * min_abs,
-            selected=v["step"] == best["step"],
-        )
+        {
+            "recipe": m["recipe"],
+            "seed": m["seed"],
+            "step": v["step"],
+            "epoch_started": v["epoch"],
+            "train_batch_loss": v["training_loss"],
+            "dev_balanced": v["balanced"],
+            "dev_absolute": v["absolute"],
+            "eligible_absolute": v["absolute"] <= 1.10 * min_abs,
+            "selected": v["step"] == best["step"],
+        }
         for v in trace
     ]
     return exposure, trajectory
