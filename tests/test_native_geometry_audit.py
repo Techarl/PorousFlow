@@ -1,4 +1,5 @@
 """Regression cases where face and diagonal links or periodic seams disagree."""
+
 import sys
 import unittest
 from pathlib import Path
@@ -28,5 +29,7 @@ class TestNativeGeometry(unittest.TestCase):
     def test_periodic_channel_clearance(self):
         pore = np.ones((6, 7), dtype=bool)
         pore[:, 2:4] = False
-        np.testing.assert_array_equal(periodic_clearance(pore)[0], [2, 1, 0, 0, 1, 2, 3])
+        np.testing.assert_array_equal(
+            periodic_clearance(pore)[0], [2, 1, 0, 0, 1, 2, 3]
+        )
         self.assertEqual(widest_path(periodic_clearance(pore)), 3)

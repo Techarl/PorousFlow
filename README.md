@@ -2,6 +2,10 @@
 
 PorousFlow predicts an encoded lattice-density field from two-dimensional porous geometry. Frozen FNO, compact FNO, U-Net and POD predictors can be compared on field accuracy, lattice pressure drop and inference cost.
 
+## Native external references and solver checks
+
+The frozen 16-slice Adam pilot now has a separate, checksum-verified native FVM reference. The review records its source and convergence limits, the matched pressure-driven slit experiment, the original LBM obstacle retest and commands for restoring the data. [Sprint 5B research review](reports/s5b_research_review.md)
+
 ## Sprint 4 registered inference
 
 Use the existing `porousflow` environment from the project root. The registered workspace opens Smooth validation or the Adam development pilot, reads one of six frozen epoch-50 checkpoints, and shows encoded density, lattice density and lattice gauge pressure. Open **Registered geometries** in the sidebar. Select a parent or sort by error to inspect a geometry and export its batch. The three-member disagreement shown alongside a member is an uncalibrated diagnostic.
