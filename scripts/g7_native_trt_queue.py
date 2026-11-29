@@ -173,46 +173,61 @@ def main():
         }
         order = check + sorted(other, key=lambda i: (coarse[i]["process_wall_s"], i))
         decisions = []
-        for i in order:
-            r = controls[i]
-            if coarse[i]["status"] != "passed":
-                decisions.append({"id": i, "decision": "no_eligible_H128"})
-                continue
+        pending = list(order)
+        while pending:
             ratios = []
-            for k in controls:
-                path = job_folder(controls[k], 256) / "result.json"
+            for key, ctrl in controls.items():
+                path = job_folder(ctrl, 256) / "result.json"
                 if path.exists() and read(path).get("kinetic_status") == "passed":
                     ratios.append(
-                        read(path)["process_wall_s"] / coarse[k]["process_wall_s"]
+                        read(path)["process_wall_s"] / coarse[key]["process_wall_s"]
                     )
             multiplier = max(ratios) if ratios else 16.0
-            cap = max(900, math.ceil(1.25 * multiplier * coarse[i]["process_wall_s"]))
             left = min(remaining())
-            if not (job_folder(r, 256) / "result.json").exists() and (
-                cap > 4500 or cap + 5 > left
-            ):
-                decisions.append(
-                    {
-                        "id": i,
-                        "decision": "resource_reservation_exceeded",
-                        "reserve_s": cap,
-                        "available_s": left,
-                        "scaling": multiplier,
-                    }
+            batch = []
+            caps = {}
+            reservation = 0
+            while pending and len(batch) < (2 if ratios else 1):
+                key = pending[0]
+                ctrl = controls[key]
+                solved = job_folder(ctrl, 256) / "result.json"
+                if coarse[key]["status"] != "passed":
+                    decisions.append({"id": key, "decision": "no_eligible_H128"})
+                    pending.pop(0)
+                    continue
+                cap = max(
+                    900, math.ceil(1.25 * multiplier * coarse[key]["process_wall_s"])
                 )
-                continue
-            result = wave([r], 256, {i: cap})[0]
-            decisions.append(
-                {
-                    "id": i,
-                    "decision": result["status"],
-                    "reserve_s": result["worker_cap_s"],
-                    "available_before_s": left,
-                    "scaling": multiplier,
-                }
-            )
+                extra = 0 if solved.is_file() else cap
+                if extra + reservation + 5 > left and batch:
+                    break
+                pending.pop(0)
+                if not solved.is_file() and (cap > 4500 or cap + 5 > left):
+                    decisions.append(
+                        {
+                            "id": key,
+                            "decision": "resource_reservation_exceeded",
+                            "reserve_s": cap,
+                            "available_s": left,
+                            "scaling": multiplier,
+                        }
+                    )
+                    continue
+                batch.append(ctrl)
+                caps[key] = cap
+                reservation += extra
+            if batch:
+                for result in wave(batch, 256, caps):
+                    decisions.append(
+                        {
+                            "id": result["id"],
+                            "decision": result["status"],
+                            "reserve_s": result["worker_cap_s"],
+                            "available_before_wave_s": left,
+                            "scaling": multiplier,
+                        }
+                    )
             save(BASE / "h256_decisions.json", {"rows": decisions})
-        save(BASE / "h256_decisions.json", {"rows": decisions})
         print(decisions, flush=True)
 
 
