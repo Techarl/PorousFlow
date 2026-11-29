@@ -207,6 +207,19 @@ def main():
             }
             o["folder"] = folder.relative_to(ROOT).as_posix()
             o["backend"] = r.get("backend", "cpu")
+            if o["backend"] == "gpu":
+                attempts = []
+                for evidence in sorted(folder.parent.glob("attempt-*/result.json")):
+                    event = read(evidence)
+                    attempts.append(
+                        {
+                            "folder": evidence.parent.relative_to(ROOT).as_posix(),
+                            "status": event["status"],
+                            "process_wall_s": event["process_wall_s"],
+                            "result_sha256": mac.sha(evidence),
+                        }
+                    )
+                o["all_backend_attempts"] = attempts
             o["area_sites_per_update"] = h * h * 5 // 4
             if len(timing) > 1:
                 first, end = timing[0], timing[-1]

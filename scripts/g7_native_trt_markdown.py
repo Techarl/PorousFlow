@@ -43,7 +43,11 @@ def main():
             out.append(
                 f"| {nick[row['family']]} | {key} | {v['backend']} | {v['status']} | {v.get('step') or 0:,} | {v['process_wall_s']:.1f} | {values} |"
             )
-            total += v["process_wall_s"]
+            total += (
+                sum(a["process_wall_s"] for a in v["all_backend_attempts"])
+                if v.get("all_backend_attempts")
+                else v["process_wall_s"]
+            )
     out.extend(
         [
             "",

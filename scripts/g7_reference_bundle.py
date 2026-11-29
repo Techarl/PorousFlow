@@ -60,7 +60,18 @@ def items(kind):
                 ):
                     if raw.get(key) and digest((src / name).read_bytes()) != raw[key]:
                         raise ValueError("Kinetic archive mismatch " + str(src / name))
-                paths.extend(p for p in src.iterdir() if p.is_file())
+                attempts = case.get("all_backend_attempts")
+                if attempts:
+                    for attempt in attempts:
+                        folder = ROOT / attempt["folder"]
+                        if (
+                            digest((folder / "result.json").read_bytes())
+                            != attempt["result_sha256"]
+                        ):
+                            raise ValueError("Changed preceding GPU attempt receipt")
+                        paths.extend(p for p in folder.iterdir() if p.is_file())
+                else:
+                    paths.extend(p for p in src.iterdir() if p.is_file())
         return sorted(paths)
     if (
         kind in ("reference_refined", "reference_adaptive")
