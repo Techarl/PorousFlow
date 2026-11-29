@@ -1,6 +1,6 @@
 # Neural pressure fits and sample-coverage measurements
 
-Domain `g6_diagnostic` used 126 qualified training geometries and 17 development geometries. The final budget was 3200 AdamW updates per member. Two fixed tap slabs and the predicted outlet gauge were applied to all physical field exports. Each subsequent row averages the three independently evaluated checkpoints on the same development geometries.
+Domain `g6_diagnostic` used 126 qualified training geometries in 97 groups and 17 development geometries. Each member received 3200 AdamW updates and 50,400 training-example presentations. Each row averages three seeds. Training and development metrics for a seed use the same selected weights. The relative-error denominators use 1% of median training drop as a floor.
 
 | Recipe | Train core relative L2 | Dev core relative L2 | Train relative drop MAE | Dev relative drop MAE | Dev core RMSE | Dev drop MAE | Dev negative-drop fraction |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -21,7 +21,7 @@ The same seed, mixed objective and number of optimizer updates were used across 
 | 86 | 6.83764e-05 | 1.4808 | 0.90666 | 0.51812 |
 | 126 | 6.7923e-05 | 0.98551 | 0.64113 | 0.33778 |
 
-Between the last two sizes the ratio of macro relative scores was 0.6655; the paired group-bootstrap interval for the additive change was [-1.0799, -0.0277]. 4841/5,000 group-resamples contained all observed amplitude strata. The matching absolute score ratio was 0.9934.
+Between the last two sizes the ratio of macro relative scores was 0.6655. The paired group-bootstrap interval for the additive change was [-1.0799, -0.0277]. 4841/5,000 group-resamples contained all observed amplitude strata. The matching absolute score ratio was 0.9934.
 
 ![Development learning curve](learning_curve.png)
 
@@ -29,7 +29,13 @@ Between the last two sizes the ratio of macro relative scores was 0.6655; the pa
 
 ## Optimization budget
 
-The seed-42 fill/full-grid G6 control kept the registered initial state, AdamW, batches and original absolute checkpoint-selection rule; the cosine schedule was stretched to each horizon. The 200-epoch branch cleared the 3% improvement criterion and the 400-epoch branch exhausted the bounded extension. The subsequent mechanism panel uses its own stratified selector.
+Each run evaluated twenty checkpoints on development. Dots show the checkpoint selected after applying the absolute-error guard to the full trajectory. 9 of 18 selected the final update. All members used the same update count. Intermediate selection points and non-monotone development errors limit what can be inferred about convergence from a single horizon.
+
+![Validation error across updates](validation_trajectories.png)
+
+[Absolute and relative scores at each checkpoint](validation_trajectories.csv)
+
+The seed-42 fill/full-grid G6 control kept the registered initial state, AdamW, batches and original absolute checkpoint-selection rule. Each horizon had its own stretched cosine schedule. The 200-epoch branch cleared the 3% improvement criterion and the 400-epoch branch exhausted the bounded extension. The subsequent mechanism panel uses its own stratified selector.
 
 | Updates | Selected epoch | Train/dev relative core L2 | Train/dev relative drop MAE | Dev absolute score |
 |---:|---:|---:|---:|---:|
