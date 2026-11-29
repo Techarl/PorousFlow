@@ -32,7 +32,14 @@ def sha(path, text=False):
 
 
 def tap(field):
-    return float(field[UP].mean(dtype="f8") - field[DOWN].mean(dtype="f8"))
+    height = field.shape[1]
+    if height not in (32, 128) or field.shape[0] != 5 * height // 4:
+        raise ValueError("Unexpected physical fixture dimensions")
+    step = height // 32
+    return float(
+        field[step : 3 * step].mean(dtype="f8")
+        - field[37 * step : 39 * step].mean(dtype="f8")
+    )
 
 
 def metrics(field, p, active, q, limits):
@@ -40,9 +47,11 @@ def metrics(field, p, active, q, limits):
     truth = tap(p)
     observed = tap(x)
     err = observed - truth
-    m = active[CORE]
-    ref = p[CORE][m]
-    e = x[CORE][m] - ref
+    height = field.shape[1]
+    core = slice(height // 8, 9 * height // 8)
+    m = active[core]
+    ref = p[core][m]
+    e = x[core][m] - ref
     amp = ref * (err / truth)
     shape = e - amp
     rmse = np.sqrt(np.mean(e**2))

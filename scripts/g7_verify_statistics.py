@@ -46,7 +46,7 @@ def verify_skills(results, members, ensembles):
                 raise ValueError("Unpaired baseline skill observations")
             by_group = den.groupby("group_id", sort=True).sum()
             actual = contrast.set_index("metric").loc[METRICS]
-            close(actual.skill, 1 - groups.sum(0) / by_group.sum(0))
+            close(actual.skill, 1 - groups.sum(axis=0) / by_group.sum(axis=0))
             close(actual.groups, len(groups))
             if role.startswith("real_dev") or len(groups) < 2:
                 if not actual[["low95", "high95"]].isna().all().all():
