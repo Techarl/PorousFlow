@@ -1,6 +1,6 @@
 # How the pressure models score against the fixed-density outlet
 
-Five original numerical controls supplied one geometry each from QSGS, RSPM, Voronoi, aluminum foam and carbon electrode. The controls were excluded from the native model fit and validation sets. Their frozen predictions come from the same 128 × 128 masks. The neural values below average the three prespecified seeds within each geometry, then give each geometry equal weight. All pressure, flow per unit depth and resistance values use common numerical fixture units. [Frozen analysis](../../research/g7_trt_frozen_models.md) · [Archived fields and weights](predictions.json)
+Five original numerical controls supplied one geometry each from QSGS, RSPM, Voronoi, aluminum foam and carbon electrode. The controls were excluded from the native model fit and validation sets. Their frozen predictions come from the same 128 × 128 masks. The neural values below average the three prespecified seeds within each geometry, then give each geometry equal weight. All pressure, flow per unit depth and resistance values use common numerical fixture units. [Frozen analysis](../../research/g7_trt_frozen_models.md) · [Formal solver and higher-grid readouts](../../research/g7_trt_frozen_model_followup.md) · [Archived fields and weights](predictions.json)
 
 ## Reference availability
 
@@ -10,7 +10,7 @@ Five original numerical controls supplied one geometry each from QSGS, RSPM, Vor
 | MAC | H256 | 5 | 5 | — |
 | MAC | H512 | 5 | 5 | — |
 | TRT | H128 | 5 | 5 | — |
-| TRT | H256 | 5 | 1 | not_completed × 3, in_progress × 1 |
+| TRT | H256 | 5 | 2 | not_completed × 2, in_progress × 1 |
 | TRT | Third level pending | 5 | 0 | not_completed × 5 |
 
 [All assigned levels, exclusions, gauges, actual flows and source hashes](references.csv)
@@ -27,6 +27,7 @@ The MAC and TRT pressures have the same downstream-tap reference. The common-cor
 | H128 | Aluminum foam | 8.914e-06 | 8.157e-06 | 0.2786 | 0.2556 | -9.00% | 9.48% | 0 / 0 | -0.26% |
 | H128 | Carbon electrode | 3.677e-05 | 3.19e-05 | 1.149 | 0.9996 | -14.96% | 17.01% | 0 / 0 | -0.26% |
 | H256 | QSGS | 0.000905 | 0.0008029 | 28.28 | 25.12 | -12.57% | 12.86% | 463 / 0 | -0.13% |
+| H256 | RSPM | 4.29e-06 | 4.156e-06 | 0.1341 | 0.13 | -3.08% | 3.46% | 0 / 0 | -0.13% |
 
 [All geometry and mesh pairs, including the production MAC H256 and finer H512 fields](reference_pairs.csv)
 
@@ -41,11 +42,11 @@ Each numerical cell with two entries gives MAC / TRT results on the same geometr
 | 128 | 128 | 5/5 | Log ridge + linear profile | 26.96% / 32.13% | 8.94% / 18.99% | 8.94% / 18.78% | 4 / 3 | 2 / 2 of 5 |
 | 128 | 128 | 5/5 | Log ridge + rank-8 POD | 26.30% / 30.17% | 8.94% / 18.99% | 8.94% / 18.78% | 4 / 3 | 2 / 2 of 5 |
 | 128 | 128 | 5/5 | FNO, signed distance | 917.31% / 1013.73% | 274.66% / 314.45% | 274.66% / 313.55% | 5 / 5 | 0 / 0 of 15 |
-| 256 | 256 | 1/5 | FNO, ordinary | 107.57% / 108.98% | 75.07% / 71.90% | 75.07% / 71.94% | 1 / 1 | 0 / 0 of 3 |
-| 256 | 256 | 1/5 | FNO, amplitude-balanced | 93.71% / 93.20% | 75.31% / 72.17% | 75.31% / 72.21% | 1 / 1 | 0 / 0 of 3 |
-| 256 | 256 | 1/5 | Log ridge + linear profile | 43.85% / 51.34% | 1.66% / 14.59% | 1.66% / 14.44% | 1 / 1 | 0 / 0 of 1 |
-| 256 | 256 | 1/5 | Log ridge + rank-8 POD | 35.38% / 41.63% | 1.66% / 14.59% | 1.66% / 14.44% | 1 / 1 | 0 / 0 of 1 |
-| 256 | 256 | 1/5 | FNO, signed distance | 99.51% / 99.87% | 70.13% / 66.33% | 70.13% / 66.38% | 1 / 1 | 0 / 0 of 3 |
+| 256 | 256 | 2/5 | FNO, ordinary | 1233.40% / 1274.81% | 165.35% / 169.49% | 165.35% / 169.26% | 2 / 2 | 0 / 0 of 6 |
+| 256 | 256 | 2/5 | FNO, amplitude-balanced | 229.17% / 235.87% | 66.05% / 67.00% | 66.05% / 66.91% | 2 / 2 | 0 / 0 of 6 |
+| 256 | 256 | 2/5 | Log ridge + linear profile | 36.30% / 39.50% | 8.30% / 13.39% | 8.30% / 13.37% | 2 / 2 | 0 / 0 of 2 |
+| 256 | 256 | 2/5 | Log ridge + rank-8 POD | 29.67% / 32.29% | 8.30% / 13.39% | 8.30% / 13.37% | 2 / 2 | 0 / 0 of 2 |
+| 256 | 256 | 2/5 | FNO, signed distance | 1153.13% / 1191.03% | 147.67% / 148.85% | 147.67% / 148.75% | 2 / 2 | 0 / 0 of 6 |
 
 At H128, amplitude balancing gives mean common-core relative error 269.71% against TRT versus 233.25% against MAC. The ridge gives 32.13% versus 26.96%. Ridge and POD share one predicted Δp by construction. Their signed drop error changes direction in 2 of 5 geometries.
 

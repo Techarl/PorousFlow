@@ -2,24 +2,26 @@
   "protocol_sha256_lf": "8fa64debefc667b26512483b5296b9b941f55fde69829403fc28e57537113950",
   "frozen_predictions_sha256": "e3f320209e473b850dbae4161b8a752d9e7a190f314c23e12e83075e66be8077",
   "scoring_source_sha256_lf": {
-    "g7_trt_model_compare.py": "f331b58a75e88dc94e6e256f798cefd13c8d265b40a2c40b823ea249571ea833",
-    "g7_trt_model_report.py": "60011f3a2590950bec6128262404e41e9894a5c19b231826aab943e568279825"
+    "g7_trt_model_compare.py": "a3056faed3c4a4827674659dca8efc3335ac2e7a10b919f3925782f4cd996f31",
+    "g7_trt_model_report.py": "8fd5394cdd51f96b6b77e9e80f12c490b3e5139272fe5e30b3020605a6f5970f"
   },
   "published_csv_sha256_lf": {
-    "common_support_pairs.csv": "46fb504f0fc1f492301bf40487aee4191014af4d1e1643de1847aed71470efc8",
+    "common_support_pairs.csv": "b0792d3d5c2548e0b542f7b5e009c4192277e224d3b358553ba169c26e1e12a0",
     "model_hydraulics.csv": "167a15f7eb42de681ab6865463f5de2f535fe65e3c62d9224d5bc0b7c6eb17fd",
-    "own_support.csv": "197e4af1d0e0c7779832339bf1cbd5145cae24cddf7bc8e41ad0bc6e530e634d",
-    "paired_summary.csv": "601d0c292552d9548e2e90576d9160e380285a85d39c25f3525a8be8735f6c32",
-    "reference_pairs.csv": "c1c1cea6c0144fb1c540109d835213c5ded4c9429801e54ab6187c29e9775337",
-    "references.csv": "1e8d7b59f70a12852b18d1a027da00b51cf70dfd4059e81e8b19a92ae606ee98"
+    "own_support.csv": "563e5f93a098cfbd36b5e4c918520c498d8aedd2c90fef8e75e532725a5ad99e",
+    "paired_summary.csv": "20203b12fffd62e52636c499dc2888424c16a839eb72f2231fe66dad1a654bb9",
+    "reference_pairs.csv": "e4baaf5419de3492f94810c1f643e2a776488d04e4762b94b1749475e23d6c71",
+    "references.csv": "109ff5d1d6c55f76e8991a2dcab3f4a811baa2a160d4fe301804e0267c71a52f"
   },
   "assigned_controls": 5,
   "registered_reference_slots": 30,
-  "scored_reference_slots": 21,
-  "passing_geometry_reference_pairs": 17,
-  "member_own_support_rows": 231,
-  "member_paired_rows": 187,
+  "scored_reference_slots": 22,
+  "passing_geometry_reference_pairs": 19,
+  "member_own_support_rows": 242,
+  "member_paired_rows": 209,
   "signed_model_hydraulics": 55,
+  "terminal_kinetic_source_receipts_sha256_lf": {},
+  "extended_grid_protocol_sha256_lf": "56fc9885021d8a53db669c520d55da2c264611b3275fe8e70ac1ae3b739012c0",
   "original_kinetic_configuration_sha256_lf": "35613948b5b6a321855c836bece6b557aaec87a68561c7b4c5049554c566b005",
   "scope": "Five original numerical development controls, reused frozen models; no fits, no solver runs and no external confirmation."
 }
