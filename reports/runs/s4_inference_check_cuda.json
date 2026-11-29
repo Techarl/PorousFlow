@@ -1,0 +1,42 @@
+{
+  "device": "cuda",
+  "torch": "2.11.0+cu128",
+  "device_name": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "revision": "7c576de2749a4e8aa3dd5ead62194fd6fd8521ed",
+  "sha256": "d118c4d7d802898d947517f0c9f65e525838f2224e96040f68d7111edeb897c6",
+  "model_manifest_sha256": "33fbd0673e0f634dbfc1e38cb5593c2ccd4a4c3d6da5dbf9f372523dddd4dc14",
+  "dataset": "mendeley-29m6gyhy2r-v2-smooth-validation",
+  "rows": [
+    0,
+    7,
+    59,
+    87
+  ],
+  "cpu_threads": 4,
+  "load_and_verify_to_device_s": 0.4754994999966584,
+  "first_batch4_including_transfers_s": 0.7656141000043135,
+  "same_device_legacy_max_abs": 0.0,
+  "same_device_tolerance": {
+    "atol": 1e-05,
+    "rtol": 0.0001
+  },
+  "warm_forward": {
+    "1": {
+      "repeats": 20,
+      "warmups": 4,
+      "ms_per_batch": 9.145959999295883,
+      "ms_per_item": 9.145959999295883
+    },
+    "4": {
+      "repeats": 20,
+      "warmups": 4,
+      "ms_per_batch": 28.696884999226313,
+      "ms_per_item": 7.174221249806578
+    }
+  },
+  "cpu_cuda_max_abs": 4.172325134277344e-07,
+  "cpu_cuda_tolerance": {
+    "atol": 3e-05,
+    "rtol": 0.0003
+  }
+}

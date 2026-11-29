@@ -26,3 +26,15 @@ Set-Location $repo
 python scripts/s4_inference_check.py --device cpu --output artifacts/cpu_repeat.json
 python scripts/s4_inference_check.py --device cuda --output artifacts/gpu_repeat.json
 ```
+
+
+### Measurements on this machine
+
+The four fixed rows had identical legacy and registered predictions within each device. The maximum absolute CPU–CUDA difference was 4.18 × 10⁻⁷ encoded units. The tolerances were fixed at absolute 10⁻⁵ plus relative 10⁻⁴ for same-device comparison and absolute 3 × 10⁻⁵ plus relative 3 × 10⁻⁴ across devices. The CUDA checks ran after the compact training process exited. [CPU measurements](../reports/runs/s4_inference_check_cpu.json) · [CUDA measurements](../reports/runs/s4_inference_check_cuda.json)
+
+| Device | Load and verify weights (s) | First batch of four, including transfers (s) | Warm batch one (ms) | Warm batch four (ms/batch) | Four-row complete export, internal timer (s) |
+|---|---:|---:|---:|---:|---:|
+| CPU, four threads for timing check | 0.207 | 0.745 | 166.18 | 452.13 | 1.263 |
+| RTX 3070 Ti Laptop | 0.475 | 0.766 | 9.15 | 28.70 | 2.122 |
+
+The end-to-end column uses separate CLI processes on official rows 0–3, so its initialization and I/O costs need not equal the fixed-row timing components. A Windows Stopwatch around both CUDA commands measured 30.590 s including interpreter startup and shutdown. This is a separate timing session from the Sprint 3 latency measurements. [CUDA export record](../reports/runs/s4_cuda_export_qa.json) · [Job wall clock](../reports/runs/s4_inference_cuda_cost.json)
