@@ -57,6 +57,72 @@ def reference(level, mask, key, registered):
     return p, a, q
 
 
+def verify_fit_reference(refined):
+    document = read(refined)
+    paths = (ROOT / "data/metadata").glob("g7_split*.json")
+    matches = [path for path in paths if sha(path, True) == document["split_sha256_lf"]]
+    if not matches:
+        raise ValueError("Unknown refined development split")
+    catalog = {
+        r["id"]: r for r in read(matches[0])["rows"] if r["split"] in ("train", "dev")
+    }
+    if {r["id"] for r in document["rows"]} != set(catalog) or len(catalog) != len(
+        document["rows"]
+    ):
+        raise ValueError("Expected the complete training and development subset only")
+    counts = {}
+    comparisons = []
+    for row in document["rows"]:
+        key = row["id"]
+        meta = catalog[key]
+        if row["split"] != meta["split"] or row["mask_sha256"] != meta["mask_sha256"]:
+            raise ValueError("Different geometry in refined reference")
+        path = ROOT / meta["mask_path"]
+        if sha(path) != meta["mask_sha256"]:
+            raise ValueError("Modified pressure domain")
+        mask = np.pad(np.load(path), ((16, 16), (0, 0)))
+        coarse = reference(row["levels"]["2"], mask, key, meta)
+        fine = reference(row["levels"]["4"], mask, key, meta)
+        pair = "/".join(
+            [meta["split"], row["levels"]["2"]["status"], row["levels"]["4"]["status"]]
+        )
+        counts[pair] = counts.get(pair, 0) + 1
+        if coarse is None or fine is None:
+            continue
+        p, a2, q2 = coarse
+        f, a4, q4 = fine
+        core = (a2 & a4)[CORE]
+        left = p[CORE][core]
+        right = f[CORE][core]
+        changes = [
+            (tap(p) / q2) / (tap(f) / q4) - 1,
+            np.linalg.norm(left - right) / np.linalg.norm(right),
+        ]
+        expected = row["changes"]["2_to_4"]
+        np.testing.assert_allclose(
+            changes,
+            [expected["R_relative_change"], expected["common_core_relative_L2"]],
+            rtol=1e-8,
+            atol=2e-15,
+        )
+        if expected["below_five_percent"] != bool(max(abs(x) for x in changes) <= 0.05):
+            raise ValueError("Incorrect mesh sensitivity flag")
+        comparisons.append(changes)
+    changes = np.abs(comparisons)
+    return {
+        "scope": "Training and development only",
+        "source_receipt_sha256_lf": sha(refined, True),
+        "split_sha256_lf": document["split_sha256_lf"],
+        "attempted": len(catalog),
+        "gate_status_pairs": counts,
+        "double_passes": len(changes),
+        "double_passes_above_five_percent": int((changes.max(1) > 0.05).sum()),
+        "p95_abs_resistance_change_and_pressure_relative_L2": np.quantile(
+            changes, 0.95, axis=0
+        ).tolist(),
+    }
+
+
 def verify(refined):
     out = ROOT / "reports/g7_mesh_models/all"
     model = ROOT / "reports/g7_models/native"
@@ -170,9 +236,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refined", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument(
+        "--fit-only",
+        action="store_true",
+        help="Verify paired train and development references before opening locked predictions",
+    )
     args = parser.parse_args()
     with threadpool_limits(1):
-        result = verify(args.refined)
+        result = (
+            verify_fit_reference(args.refined)
+            if args.fit_only
+            else verify(args.refined)
+        )
     args.output.write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf8"
     )

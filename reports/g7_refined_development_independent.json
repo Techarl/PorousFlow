@@ -1,0 +1,20 @@
+{
+  "scope": "Training and development only",
+  "source_receipt_sha256_lf": "18e37285c4870871cd3ad7a2fa299cf626c78644a3fb1a1d43ae5d02b0fdf571",
+  "split_sha256_lf": "5d33ab0d6f41ee71c3f6458c275c7b5694db8c9ea56a9923f9b9f496a5e535ae",
+  "attempted": 148,
+  "gate_status_pairs": {
+    "train/passed/passed": 108,
+    "train/gates_failed/gates_failed": 10,
+    "train/passed/gates_failed": 3,
+    "dev/gates_failed/gates_failed": 5,
+    "dev/passed/passed": 21,
+    "dev/passed/gates_failed": 1
+  },
+  "double_passes": 129,
+  "double_passes_above_five_percent": 30,
+  "p95_abs_resistance_change_and_pressure_relative_L2": [
+    0.08823668369204792,
+    0.09406806746831362
+  ]
+}
