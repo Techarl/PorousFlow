@@ -2,10 +2,10 @@
 
 import argparse
 from collections import defaultdict
-from pathlib import Path
+
 import numpy as np
-from g7_reference_queue import ROOT, OUT, read, save, mac, production_rows
-from g7_refinement_receipt import one, folder_for
+from g7_reference_queue import OUT, ROOT, mac, production_rows, read, save
+from g7_refinement_receipt import folder_for, one
 
 
 def main():
@@ -54,23 +54,23 @@ def main():
         peak_factors.append(r8["rss_peak_B"] / r4["rss_peak_B"])
         wall_factors.append(r8["process_wall_s"] / r4["process_wall_s"])
     x4 = [read(folder_for(r["id"], 4) / "result.json") for r in order]
-    doc = dict(
-        scope=args.scope,
-        rule="Both previous levels passed physical gates and one or both numerical responses changed >5 percent. Exclude the three previously measured x8 training extremes. Sort by id within registered split, cycle splits alphabetically. Outcomes of predictors are never consulted.",
-        production_split_sha256_lf=mac.digest_text(split),
-        rows=order,
-        measured_extreme_x8_x4_wall_ratios=wall_factors,
-        measured_extreme_peak_ratios=peak_factors,
-        estimated_total_s_from_median_ratio=float(
+    doc = {
+        "scope": args.scope,
+        "rule": "Both previous levels passed physical gates and one or both numerical responses changed >5 percent. Exclude the three previously measured x8 training extremes. Sort by id within registered split, cycle splits alphabetically. Outcomes of predictors are never consulted.",
+        "production_split_sha256_lf": mac.digest_text(split),
+        "rows": order,
+        "measured_extreme_x8_x4_wall_ratios": wall_factors,
+        "measured_extreme_peak_ratios": peak_factors,
+        "estimated_total_s_from_median_ratio": float(
             sum(r["process_wall_s"] for r in x4) * np.median(wall_factors)
         ),
-        estimated_total_s_from_max_ratio=float(
+        "estimated_total_s_from_max_ratio": float(
             sum(r["process_wall_s"] for r in x4) * max(wall_factors)
         ),
-        max_single_worker_RSS_reservation_B=max(
+        "max_single_worker_RSS_reservation_B": max(
             [8 * r["rss_peak_B"] for r in x4], default=0
         ),
-    )
+    }
     path = (
         ROOT
         / "data/metadata"

@@ -1,9 +1,10 @@
 """Disclose common-grid pressure and resistance sensitivity and paired gate eligibility."""
 
 import argparse
+
 import numpy as np
 from g7_reference_check import compare
-from g7_reference_queue import OUT, ROOT, read, save, mac, production_rows, identity
+from g7_reference_queue import OUT, ROOT, identity, mac, production_rows, read, save
 
 
 def folder_for(id_, factor):
@@ -58,16 +59,16 @@ def one(row, expect):
     id_ = row["id"]
     mask = np.load(ROOT / row["mask_path"])
     assert mac.sha(ROOT / row["mask_path"]) == row["mask_sha256"]
-    record = dict(
-        id=id_,
-        sample_id=id_,
-        split=row["split"],
-        group_id=row["group_id"],
-        family=row["family"],
-        mask_sha256=row["mask_sha256"],
-        levels={},
-        changes={},
-    )
+    record = {
+        "id": id_,
+        "sample_id": id_,
+        "split": row["split"],
+        "group_id": row["group_id"],
+        "family": row["family"],
+        "mask_sha256": row["mask_sha256"],
+        "levels": {},
+        "changes": {},
+    }
     values = {}
     passing = []
     pair_ok = []
@@ -149,12 +150,12 @@ def main():
         dest = ROOT / "reports" / f"g7_reference_refined_{args.scope}{suffix}.json"
     save(
         dest,
-        dict(
-            split_sha256_lf=mac.digest_text(src),
-            code=identity(),
-            purpose="Sensitivity against finite finer levels, independent physics gates retained; finest qualifying pair requires both solved positive flux and all per-case gates.",
-            rows=results,
-        ),
+        {
+            "split_sha256_lf": mac.digest_text(src),
+            "code": identity(),
+            "purpose": "Sensitivity against finite finer levels, independent physics gates retained; finest qualifying pair requires both solved positive flux and all per-case gates.",
+            "rows": results,
+        },
     )
     print(dest.relative_to(ROOT), "rows", len(results))
 

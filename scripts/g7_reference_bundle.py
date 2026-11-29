@@ -137,18 +137,18 @@ def pack(kind):
             if temp.stat().st_size >= 45 * 1024**2:
                 raise ValueError("Part exceeds release budget")
             archives.append(
-                dict(
-                    name=arc.name,
-                    bytes=temp.stat().st_size,
-                    sha256=digest(temp.read_bytes()),
-                    members=members,
-                )
+                {
+                    "name": arc.name,
+                    "bytes": temp.stat().st_size,
+                    "sha256": digest(temp.read_bytes()),
+                    "members": members,
+                }
             )
             publish(arc, temp)
         finally:
             temp.unlink(missing_ok=True)
     idx = RELEASE / (kind + ".json")
-    manifest = dict(schema="g7-native-reference-v1", stage=kind, archives=archives)
+    manifest = {"schema": "g7-native-reference-v1", "stage": kind, "archives": archives}
     # Compare parsed JSON for Git LF/CRLF checkout portability.
     if idx.exists():
         if read(idx) != manifest:

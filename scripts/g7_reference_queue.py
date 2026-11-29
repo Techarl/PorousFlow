@@ -1,19 +1,18 @@
 """Meter resumable, bounded, independent single-threaded MAC reference jobs."""
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from uuid import uuid4
 
+import g7_mac as mac
 import numpy as np
 from filelock import FileLock
-
-import g7_mac as mac
 from s5b_run import peak_rss
 
 ROOT = mac.ROOT
@@ -70,14 +69,14 @@ def task(row, factor, mode, drive=1.0, restart=False):
         if mode == "labels"
         else OUT / mode / name / f"x{factor}-{tag}"
     )
-    j = dict(
-        id=name,
-        mask_path=row.get("mask_path"),
-        mask_sha256=row.get("mask_sha256"),
-        factor=factor,
-        U=1e-6 * drive,
-        restart=restart,
-    )
+    j = {
+        "id": name,
+        "mask_path": row.get("mask_path"),
+        "mask_sha256": row.get("mask_sha256"),
+        "factor": factor,
+        "U": 1e-6 * drive,
+        "restart": restart,
+    }
     return dest, j
 
 
@@ -149,14 +148,19 @@ def execute(item):
                 stdout=log,
                 stderr=subprocess.STDOUT,
                 timeout=CAP,
+                check=False,
             )
         result = (
             read(scratch / "solution.json")
             if p.returncode == 0
-            else dict(status="worker_error", returncode=p.returncode, code=identity())
+            else {
+                "status": "worker_error",
+                "returncode": p.returncode,
+                "code": identity(),
+            }
         )
     except subprocess.TimeoutExpired:
-        result = dict(status="timeout", code=identity())
+        result = {"status": "timeout", "code": identity()}
     seconds = time.perf_counter() - started
     save(scratch / "result.json", dict(**result, process_wall_s=seconds))
     scratch.rename(dest)
@@ -282,7 +286,7 @@ def main():
         if any(r != frozen[r["id"]] for r in rows):
             raise ValueError("Invalid enrollment row")
     elif args.mode == "analytic":
-        rows = [dict(id="analytic-parabola")]
+        rows = [{"id": "analytic-parabola"}]
     elif args.mode == "bridge":
         rows = read(ROOT / "data/metadata/g6_reference_geometries.json")["rows"]
     elif args.mode == "projection":
