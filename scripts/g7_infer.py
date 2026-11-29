@@ -1,7 +1,11 @@
 """Predict the native fixture pressure, tap drop and resistance from a binary XY geometry."""
 
 import argparse
+import hashlib
+import io
 import json
+import os
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 
 import numpy as np
@@ -79,29 +83,42 @@ def main():
         if len(rows) != 1:
             raise ValueError("Unknown native geometry ID")
         path = ROOT / rows[0]["mask_path"]
-        if digest(path) != rows[0]["mask_sha256"]:
-            raise ValueError("Changed native geometry")
+    mask_bytes = path.read_bytes()
+    mask_hash = hashlib.sha256(mask_bytes).hexdigest()
+    if args.id and mask_hash != rows[0]["mask_sha256"]:
+        raise ValueError("Changed native geometry")
     if args.output.suffix.lower() != ".npz":
         raise ValueError("Output filename must end in .npz")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     seeds = [args.seed] if args.seed else [42, 43, 44]
     fields = pressure_from_geometry(
-        np.load(path, allow_pickle=False), seal, args.recipe, seeds, args.device
+        np.load(io.BytesIO(mask_bytes), allow_pickle=False),
+        seal,
+        args.recipe,
+        seeds,
+        args.device,
     )
-    hashes = [
-        m["weights_sha256"]
+    hashes = {
+        m["seed"]: m["weights_sha256"]
         for m in seal["members"]
-        if m["recipe"] == args.recipe and m["seed"] in seeds
-    ]
-    with args.output.open("xb") as f:
-        np.savez_compressed(
-            f,
-            **fields,
-            selection_sha256=digest(selection_path, text=True),
-            weights_sha256=np.array(hashes),
-            geometry_sha256=digest(path),
-            recipe=args.recipe,
-        )
+        if m["recipe"] == args.recipe
+    }
+    with NamedTemporaryFile(dir=args.output.parent, delete=False) as f:
+        tmp = Path(f.name)
+        try:
+            np.savez_compressed(
+                f,
+                **fields,
+                selection_sha256=digest(selection_path, text=True),
+                weights_sha256=np.array([hashes[seed] for seed in seeds]),
+                geometry_sha256=mask_hash,
+                recipe=args.recipe,
+            )
+            f.close()
+            os.link(tmp, args.output)
+        finally:
+            f.close()
+            tmp.unlink(missing_ok=True)
     print(
         json.dumps(
             dict(

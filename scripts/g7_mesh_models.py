@@ -89,12 +89,22 @@ def run(args):
     fit, shape = membership(args.tag, seal)
     paths = {}
     incidence = []
+    supported = {}
     for row in raw["rows"]:
         key = row["sample_id"]
         r = registered[key]
         levels = row["levels"]
         ok = all(levels[k]["status"] == "passed" for k in ("2", "4"))
         change = row["changes"].get("2_to_4", {})
+        highest = max(map(int, levels))
+        last_pair = row["changes"].get(f"{highest // 2}_to_{highest}", {})
+        grid_supported = bool(
+            ok
+            and last_pair.get("both_pass_physics")
+            and last_pair.get("below_five_percent")
+        )
+        if grid_supported:
+            supported[key] = (highest, ROOT / levels[str(highest)]["folder"])
         incidence.append(
             dict(
                 sample_id=key,
@@ -103,6 +113,8 @@ def run(args):
                 status_2=levels["2"]["status"],
                 status_4=levels["4"]["status"],
                 eligible_both=ok,
+                finest_attempt=highest,
+                finest_pair_supported=grid_supported,
                 R_change=change.get("R_relative_change"),
                 core_pressure_change=change.get("common_core_relative_L2"),
                 mesh_core_rmse=change.get("core_rmse"),
@@ -125,6 +137,7 @@ def run(args):
     ]
     controlled_fits = [fit_from(cases) for cases in train_pair]
     rows = []
+    supported_rows = []
     for role, ids in paths.items():
         if args.stage == "dev" and role != "dev":
             continue
@@ -132,8 +145,23 @@ def run(args):
             [read_case(registered[k], v[i]) for k, v in ids.items()] for i in (0, 1)
         ]
 
+        high_cases = {}
+        if args.stage == "all":
+            for c in refined:
+                key = c.meta["sample_id"]
+                if key in supported:
+                    grid, path = supported[key]
+                    high_cases[key] = (
+                        grid,
+                        c if grid == 4 else read_case(registered[key], path),
+                    )
+
         def record(name, seed, fields):
             for left, right, pred in zip(baseline, refined, fields, strict=True):
+                key = left.meta["sample_id"]
+                if key in high_cases:
+                    grid, truth = high_cases[key]
+                    supported_rows.append(one_row(truth, pred, name, seed, fit, grid))
                 rows.extend(
                     [
                         one_row(left, pred, name, seed, fit, 2),
@@ -159,6 +187,15 @@ def run(args):
         df.groupby(["split", "model", "target_factor"])[list(KEYS)].mean().reset_index()
     )
     group.to_csv(out / "paired_means.csv", index=False)
+    if supported_rows:
+        qualified = pd.DataFrame(supported_rows)
+        qualified.to_parquet(out / "finest_supported_fields.parquet", index=False)
+        qualified.groupby(["split", "model"])[list(KEYS)].mean().to_csv(
+            out / "finest_supported_means.csv"
+        )
+        effects(qualified[qualified.seed != 0]).to_csv(
+            out / "finest_supported_effects.csv", index=False
+        )
     paired_effects = []
     if args.stage == "all":
         for grid in (2, 4):

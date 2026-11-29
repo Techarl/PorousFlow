@@ -1,0 +1,303 @@
+{
+  "base_split_sha": "1fc0f0083ba9afbebc1d07c25421dfaa3c3a6898a4fb4e96fc3f9037aa4a8388",
+  "members": [
+    {
+      "name": "curve-26-fill_mixed-42-3200",
+      "recipe": "fill_mixed",
+      "seed": 42,
+      "steps": 3200,
+      "epochs_started": 800,
+      "selected_step": 1280,
+      "train_n": 26,
+      "dev_n": 22,
+      "initial_sha256": "a0efb92ea4e5af528d779d1f04d1edbf627e8a1505b9658a8bfb7b281c4f2a8a",
+      "weights_sha256": "740d2d1e804310b15c55b2f707dc4644ca076e9b64045788fc1ff3ddf4a69dbb",
+      "checkpoint": "artifacts/g7_models/native/runs/curve-26-fill_mixed-42-3200/best.pt",
+      "contract_hash": "c0fe868a4896655595d976b2739bfe2fa64f83053d7ee4c00f87e9be1d48afdd",
+      "scale_info": {
+        "scale": 0.0005683698691427708,
+        "drop_median": 0.17351244608029887,
+        "mix_floor": 0.019396038700571046,
+        "eval_floor": 0.0017351244608029886,
+        "tertiles": [
+          0.08639105532069163,
+          0.4373991672572398
+        ]
+      },
+      "metrics": {
+        "train": {
+          "absolute": 4.039829005569873e-05,
+          "balanced": 0.4205078048010667,
+          "core_rmse": 3.270445297178133e-05,
+          "drop_mae": 7.693838142588776e-06,
+          "core_relative": 0.37527772784233093,
+          "drop_relative": 0.04772225022315979,
+          "negative_drop_rate": 0.0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 9,
+              "core_rel": 0.6889026165008545,
+              "drop_rel": 0.07263444364070892,
+              "core_rmse": 4.165104607146497e-06,
+              "drop_mae": 1.1050213360715242e-06
+            },
+            {
+              "bin": 1,
+              "n": 8,
+              "core_rel": 0.30169877409935,
+              "drop_rel": 0.05401253327727318,
+              "core_rmse": 1.984925837153484e-05,
+              "drop_mae": 5.723329398151563e-06
+            },
+            {
+              "bin": 2,
+              "n": 9,
+              "core_rel": 0.12705636024475098,
+              "drop_rel": 0.017218686640262604,
+              "core_rmse": 7.267063359978759e-05,
+              "drop_mae": 1.6034217483491126e-05
+            }
+          ]
+        },
+        "dev": {
+          "absolute": 0.0008060629705841649,
+          "balanced": 13.308904508749643,
+          "core_rmse": 0.0003450194442890242,
+          "drop_mae": 0.0004610434924176565,
+          "core_relative": 5.951893329620361,
+          "drop_relative": 2.1387321949005127,
+          "negative_drop_rate": 0.09090909361839294,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 4,
+              "core_rel": 26.049251556396484,
+              "drop_rel": 7.852445602416992,
+              "core_rmse": 7.495979448948753e-05,
+              "drop_mae": 5.213370888152227e-05
+            },
+            {
+              "bin": 1,
+              "n": 5,
+              "core_rel": 3.0244925022125244,
+              "drop_rel": 1.467788577079773,
+              "core_rmse": 0.00017540368928939398,
+              "drop_mae": 0.00015621136615177889
+            },
+            {
+              "bin": 2,
+              "n": 13,
+              "core_rel": 0.8940137028694153,
+              "drop_rel": 0.6387215852737427,
+              "core_rmse": 0.0004933515343606698,
+              "drop_mae": 0.0007041050910175373
+            }
+          ]
+        }
+      },
+      "parameters": 252001,
+      "peak_allocated_bytes": 304509952,
+      "wall_seconds": 134.85502079999424
+    },
+    {
+      "name": "curve-58-fill_mixed-42-3200",
+      "recipe": "fill_mixed",
+      "seed": 42,
+      "steps": 3200,
+      "epochs_started": 400,
+      "selected_step": 320,
+      "train_n": 58,
+      "dev_n": 22,
+      "initial_sha256": "a0efb92ea4e5af528d779d1f04d1edbf627e8a1505b9658a8bfb7b281c4f2a8a",
+      "weights_sha256": "49e9483df7a7bef15f3a77dcdb8b1db4103a16f086e19bf5efa9c4b232287b8e",
+      "checkpoint": "artifacts/g7_models/native/runs/curve-58-fill_mixed-42-3200/best.pt",
+      "contract_hash": "e5d97c71fd802875390163da1c4a9d84503956c91ad9e9742c033cdd58f4cd98",
+      "scale_info": {
+        "scale": 0.0005067561287432909,
+        "drop_median": 0.2501167585036717,
+        "mix_floor": 0.018373236123886458,
+        "eval_floor": 0.0025011675850367173,
+        "tertiles": [
+          0.10271690088816868,
+          0.5432619833393139
+        ]
+      },
+      "metrics": {
+        "train": {
+          "absolute": 0.00018810793300731016,
+          "balanced": 1.4138341198364894,
+          "core_rmse": 0.00012971185987643852,
+          "drop_mae": 5.83960429258526e-05,
+          "core_relative": 1.1116472482681274,
+          "drop_relative": 0.29540857672691345,
+          "negative_drop_rate": 0.017241379246115685,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 19,
+              "core_rel": 2.1091413497924805,
+              "drop_rel": 0.44930920004844666,
+              "core_rmse": 1.453532628053469e-05,
+              "drop_mae": 7.089448808388294e-06
+            },
+            {
+              "bin": 1,
+              "n": 20,
+              "core_rel": 0.7489609718322754,
+              "drop_rel": 0.2717304825782776,
+              "core_rmse": 5.4307113985657685e-05,
+              "drop_mae": 3.5787465353216696e-05
+            },
+            {
+              "bin": 2,
+              "n": 19,
+              "core_rel": 0.4959281086921692,
+              "drop_rel": 0.1664322465658188,
+              "core_rmse": 0.00032426184383237133,
+              "drop_mae": 0.0001335011550277418
+            }
+          ]
+        },
+        "dev": {
+          "absolute": 0.0007563179097791195,
+          "balanced": 6.3808566729227705,
+          "core_rmse": 0.00030954206210789814,
+          "drop_mae": 0.0004467758778762404,
+          "core_relative": 3.267249345779419,
+          "drop_relative": 1.157012939453125,
+          "negative_drop_rate": 0.04545454680919647,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 4,
+              "core_rel": 12.498997688293457,
+              "drop_rel": 2.1135141849517822,
+              "core_rmse": 3.63528277971259e-05,
+              "drop_mae": 1.1592625898088071e-05
+            },
+            {
+              "bin": 1,
+              "n": 8,
+              "core_rel": 1.827812671661377,
+              "drop_rel": 1.3806145191192627,
+              "core_rmse": 0.00013704645403522786,
+              "drop_mae": 0.00019463733687100082
+            },
+            {
+              "bin": 2,
+              "n": 10,
+              "core_rel": 0.7260996699333191,
+              "drop_rel": 0.5955312848091125,
+              "core_rmse": 0.0005568142422903433,
+              "drop_mae": 0.0008225599329386435
+            }
+          ]
+        }
+      },
+      "parameters": 252001,
+      "peak_allocated_bytes": 312726528,
+      "wall_seconds": 146.97263949998887
+    },
+    {
+      "name": "curve-90-fill_mixed-42-3200",
+      "recipe": "fill_mixed",
+      "seed": 42,
+      "steps": 3200,
+      "epochs_started": 267,
+      "selected_step": 2240,
+      "train_n": 90,
+      "dev_n": 22,
+      "initial_sha256": "a0efb92ea4e5af528d779d1f04d1edbf627e8a1505b9658a8bfb7b281c4f2a8a",
+      "weights_sha256": "e9e49bc7f5fd4ddefffca55f8e00e82237215731633b1801d2d2ab7ca39c1007",
+      "checkpoint": "artifacts/g7_models/native/runs/curve-90-fill_mixed-42-3200/best.pt",
+      "contract_hash": "210c67b811a842ed8843976c88c2d793fbb5045639451ced2518ac66a14fee07",
+      "scale_info": {
+        "scale": 0.00047827750677242875,
+        "drop_median": 0.2624842623204201,
+        "mix_floor": 0.01766086224685079,
+        "eval_floor": 0.002624842623204201,
+        "tertiles": [
+          0.10806746365704017,
+          0.5251041825767583
+        ]
+      },
+      "metrics": {
+        "train": {
+          "absolute": 4.38858220823575e-05,
+          "balanced": 0.41954920006295043,
+          "core_rmse": 3.684620419278561e-05,
+          "drop_mae": 7.039617444141251e-06,
+          "core_relative": 0.38297373056411743,
+          "drop_relative": 0.036575429141521454,
+          "negative_drop_rate": 0.0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 30,
+              "core_rel": 0.6212553977966309,
+              "drop_rel": 0.04481646418571472,
+              "core_rmse": 4.796725848434037e-06,
+              "drop_mae": 8.321850896538644e-07
+            },
+            {
+              "bin": 1,
+              "n": 30,
+              "core_rel": 0.3497971296310425,
+              "drop_rel": 0.04376491531729698,
+              "core_rmse": 2.58897204868339e-05,
+              "drop_mae": 5.91015857180757e-06
+            },
+            {
+              "bin": 2,
+              "n": 30,
+              "core_rel": 0.1778687834739685,
+              "drop_rel": 0.021144909784197807,
+              "core_rmse": 7.985217247911784e-05,
+              "drop_mae": 1.4376509951575405e-05
+            }
+          ]
+        },
+        "dev": {
+          "absolute": 0.0007900877914078855,
+          "balanced": 4.19506577650706,
+          "core_rmse": 0.0002966072309175914,
+          "drop_mae": 0.000493480588997855,
+          "core_relative": 2.038186550140381,
+          "drop_relative": 0.9235280156135559,
+          "negative_drop_rate": 0.0,
+          "bins": [
+            {
+              "bin": 0,
+              "n": 4,
+              "core_rel": 7.193548202514648,
+              "drop_rel": 1.9678215980529785,
+              "core_rmse": 1.8980159435233717e-05,
+              "drop_mae": 9.577720868421576e-06
+            },
+            {
+              "bin": 1,
+              "n": 5,
+              "core_rel": 1.2727420330047607,
+              "drop_rel": 0.7269476056098938,
+              "core_rmse": 6.837722354488714e-05,
+              "drop_mae": 8.527842990393997e-05
+            },
+            {
+              "bin": 2,
+              "n": 13,
+              "core_rel": 0.7463231086730957,
+              "drop_rel": 0.677814781665802,
+              "core_rmse": 0.00046981170193605495,
+              "drop_mae": 0.0007993746425056028
+            }
+          ]
+        }
+      },
+      "parameters": 252001,
+      "peak_allocated_bytes": 321283072,
+      "wall_seconds": 149.66511299999547
+    }
+  ],
+  "trigger": true
+}
