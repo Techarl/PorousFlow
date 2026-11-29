@@ -4,7 +4,8 @@ import json
 
 import numpy as np
 import pandas as pd
-from g6_models import LABELS, REPORT, ROOT, SPLIT, sha
+from g6_models import LABELS, PROTOCOL, REPORT, ROOT, SPLIT, sha, text_sha
+from g6_models_train import contract_hash
 
 
 def population(record):
@@ -17,6 +18,19 @@ def population(record):
 
 def verified_inputs():
     record = json.loads((REPORT / "evaluation.json").read_bytes())
+    selection = REPORT / "selection.json"
+    if text_sha(selection) != record["seal"]:
+        raise ValueError("Model selection changed after evaluation")
+    seal = json.loads(selection.read_bytes())
+    contract = json.loads((REPORT / "train_contract.json").read_bytes())
+    digest = contract_hash({k: v for k, v in contract.items() if k != "hash"})
+    if (
+        seal["contract"] != digest
+        or digest != contract["hash"]
+        or contract["split"] != text_sha(SPLIT)
+        or seal["protocol"] != text_sha(PROTOCOL)
+    ):
+        raise ValueError("Data split or model protocol differs from the sealed study")
     if sha(REPORT / "rows.parquet") != record["table_sha256"]:
         raise ValueError("Evaluation rows changed")
     meta = {r["sample_id"]: r for r in json.loads(SPLIT.read_bytes())["rows"]}
