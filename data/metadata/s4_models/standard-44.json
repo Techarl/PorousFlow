@@ -913,5 +913,5 @@
     "reports/sprint4_summary.md"
   ],
   "restore": "Restore artifacts/decoder-7ed829e334/C-44/latest.pt and artifacts/decoder-7ed829e334/config.json; git -C ../upstream checkout 96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
-  "inference_command": "python scripts/s4_infer.py --model data/metadata/s4_models/standard-44.json --data data/metadata/s4_smooth.json --device cpu"
+  "inference_command": "python scripts/s4_infer.py --model data/metadata/s4_models/standard-44.json --data data/metadata/s4_smooth.json --device cpu --output artifacts/s4_exports/standard-44-smooth"
 }

@@ -1,0 +1,17 @@
+{
+  "protocol_id":"smooth-stored-bands-v1",
+  "flow_axis":"+x",
+  "axis_order":["x","y"],
+  "shape":[320,256],
+  "core":[32,288],
+  "unit":"lattice_pressure",
+  "gauge_reference_density":1.0,
+  "lattice_cs_squared":0.3333333333333333,
+  "bands_half_open":{"domain":[[0,12],[308,320]],"material":[[32,33],[287,288]]},
+  "geometric_band_center_distance_stored_pixels":{"domain":308,"material":255},
+  "weights":"fluid_fraction=1-fill, full width",
+  "pressure_difference_sign":"upstream minus downstream",
+  "relative_drop_floor_lattice":3.814697265625e-6,
+  "si_pressure_status":"unavailable: physical pressure calibration missing",
+  "permeability_status":"unavailable: matched flow, viscosity, length, cross-section/thickness, regime and unit calibration missing"
+}

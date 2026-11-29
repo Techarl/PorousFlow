@@ -1,0 +1,37 @@
+{
+  "device": "cpu",
+  "torch": "2.11.0+cu128",
+  "device_name": "CPU",
+  "revision": "cdbbcab1deb55b8bb212ddf56529d6a27a0e4eef",
+  "sha256": "d118c4d7d802898d947517f0c9f65e525838f2224e96040f68d7111edeb897c6",
+  "model_manifest_sha256": "33fbd0673e0f634dbfc1e38cb5593c2ccd4a4c3d6da5dbf9f372523dddd4dc14",
+  "dataset": "mendeley-29m6gyhy2r-v2-smooth-validation",
+  "rows": [
+    0,
+    7,
+    59,
+    87
+  ],
+  "cpu_threads": 4,
+  "load_and_verify_to_device_s": 0.20698760001687333,
+  "first_batch4_including_transfers_s": 0.7447341000079177,
+  "same_device_legacy_max_abs": 0.0,
+  "same_device_tolerance": {
+    "atol": 1e-05,
+    "rtol": 0.0001
+  },
+  "warm_forward": {
+    "1": {
+      "repeats": 20,
+      "warmups": 4,
+      "ms_per_batch": 166.18469999957597,
+      "ms_per_item": 166.18469999957597
+    },
+    "4": {
+      "repeats": 20,
+      "warmups": 4,
+      "ms_per_batch": 452.1297700004652,
+      "ms_per_item": 113.0324425001163
+    }
+  }
+}

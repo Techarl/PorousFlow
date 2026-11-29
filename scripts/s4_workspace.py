@@ -101,6 +101,21 @@ def show():
     out = ROOT / loc
     df = pd.read_parquet(out / "index.parquet")
     st.caption(f"{len(df)} rows · {out}")
+    if dataset.get("row_manifest"):
+        metadata = json.loads(
+            (ROOT / dataset["row_manifest"]).read_text(encoding="utf-8-sig")
+        )
+        provenance = pd.DataFrame(metadata["samples"])[
+            ["h5_row", "parent_id", "folder"]
+        ]
+        df = df.drop(columns=["parent_id", "folder"], errors="ignore").merge(
+            provenance, left_on="row", right_on="h5_row", validate="one_to_one"
+        )
+        parent = st.selectbox(
+            "Parent material", ["All", *sorted(df.parent_id.unique())]
+        )
+        if parent != "All":
+            df = df[df.parent_id == parent]
     statuses = ["All", *sorted(df.physics_status.dropna().unique())]
     state = st.selectbox("Physical comparability", statuses)
     if state != "All":
@@ -175,3 +190,9 @@ def show():
         path = out / filename
         col.download_button(filename, path.read_bytes(), file_name=filename)
     st.code(str(out / "predictions.h5"))
+    if st.checkbox("Prepare HDF5 download"):
+        st.download_button(
+            "Download prediction fields",
+            (out / "predictions.h5").read_bytes(),
+            file_name="predictions.h5",
+        )

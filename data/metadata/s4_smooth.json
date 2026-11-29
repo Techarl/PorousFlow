@@ -1,0 +1,13 @@
+{
+  "dataset_id": "mendeley-29m6gyhy2r-v2-smooth-validation",
+  "source": "https://doi.org/10.17632/29m6gyhy2r.2",
+  "role": "official_validation_development",
+  "h5_path": "data/raw/smooth_validation_2D.h5",
+  "sha256": "1f6690d7183ed09f55072f6b9e5933d7a76d27a7c39560818d8027878b9695c0",
+  "axes": ["row","channel","x","y"],
+  "fill_semantics": "solid_fraction",
+  "flow_axis": "+x",
+  "geometry_origin": "source_domain",
+  "bc": "D2Q9-TRT-u8e-5-rho1-noslip",
+  "label": {"path":"output/p","quantity":"encoded_density","unit":"dimensionless","transform_id":"smooth-v2-sqrt-density","bounds":[0,1,0.5,0.9999266266822815,1.106823444366455]}
+}

@@ -1,0 +1,152 @@
+{
+  "signature": {
+    "model_manifest_sha256": "33fbd0673e0f634dbfc1e38cb5593c2ccd4a4c3d6da5dbf9f372523dddd4dc14",
+    "dataset_manifest_sha256": "f78395edf756b94fe4c7527f8cd68fe638d8a8c8814f21a1c43c958233cc4bbc",
+    "protocol": {
+      "protocol_id": "smooth-stored-bands-v1",
+      "flow_axis": "+x",
+      "axis_order": [
+        "x",
+        "y"
+      ],
+      "shape": [
+        320,
+        256
+      ],
+      "core": [
+        32,
+        288
+      ],
+      "unit": "lattice_pressure",
+      "gauge_reference_density": 1.0,
+      "lattice_cs_squared": 0.3333333333333333,
+      "bands_half_open": {
+        "domain": [
+          [
+            0,
+            12
+          ],
+          [
+            308,
+            320
+          ]
+        ],
+        "material": [
+          [
+            32,
+            33
+          ],
+          [
+            287,
+            288
+          ]
+        ]
+      },
+      "geometric_band_center_distance_stored_pixels": {
+        "domain": 308,
+        "material": 255
+      },
+      "weights": "fluid_fraction=1-fill, full width",
+      "pressure_difference_sign": "upstream minus downstream",
+      "relative_drop_floor_lattice": 3.814697265625e-06,
+      "si_pressure_status": "unavailable: physical pressure calibration missing",
+      "permeability_status": "unavailable: matched flow, viscosity, length, cross-section/thickness, regime and unit calibration missing"
+    },
+    "implementation": {
+      "s4_infer.py": "9948de9e4f948ed71f85eda65fd2e867351fb960788c2828267200af339b44b8",
+      "s4_protocol.py": "690c2e29b993a89155808841b4d287a76002d4972ad0a1998c300f1ae0f87ce8",
+      "inference.py": "b31bf9dd9ca5e263b494a9ab31810863d80ea74e95c0ba47fa9d32c323e6253f",
+      "decoder_trial.py": "edb2d7f80268f2f509df2d4688f5b2e07fbb8f372ee628312f3ef5411a71b609",
+      "evaluate_models.py": "dc7d52c341944ae45b8d70f81847a01bd4b1b5533e6b2e122345e1a8672f8bec"
+    },
+    "device": "cpu",
+    "batch": 4,
+    "limit": 4,
+    "torch": "2.11.0+cu128"
+  },
+  "code": "cdbbcab1deb55b8bb212ddf56529d6a27a0e4eef",
+  "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "model": "compact-42",
+  "weights_sha256": "d118c4d7d802898d947517f0c9f65e525838f2224e96040f68d7111edeb897c6",
+  "checkpoint_epoch": 50,
+  "parameters": 531106,
+  "checkpoint_bytes": 6405933,
+  "inference_state_bytes": 2132650,
+  "dataset": "mendeley-29m6gyhy2r-v2-smooth-validation",
+  "dataset_sha256": "1f6690d7183ed09f55072f6b9e5933d7a76d27a7c39560818d8027878b9695c0",
+  "rows": 4,
+  "computed_this_invocation": 4,
+  "metrics": {
+    "raw_encoded_rmse": {
+      "valid_rows": 4,
+      "mean": 0.05667975300294978
+    },
+    "raw_encoded_mae": {
+      "valid_rows": 4,
+      "mean": 0.049539147853040505
+    },
+    "gauge_pressure_lattice_rel_l2": {
+      "valid_rows": 4,
+      "mean": 0.2546465555854932
+    },
+    "pressure_drop_lattice_ae": {
+      "valid_rows": 4,
+      "mean": 0.003465073451919561
+    },
+    "pressure_drop_lattice_rel_error": {
+      "valid_rows": 4,
+      "mean": 0.2779606706754188
+    },
+    "material_pressure_drop_lattice_ae": {
+      "valid_rows": 4,
+      "mean": 0.003185815894292546
+    },
+    "pixel_pooled_encoded_rmse": 0.06569203044610068
+  },
+  "physics_status": "source_protocol",
+  "evaluation_status": "labeled_comparable",
+  "sha256": {
+    "predictions.h5": "72e945bf578252a01b97f6c1a19d2e8e76fa938a53295737b6e17327cef55dda",
+    "index.parquet": "63fcacf85a8cad308c363e9b473bd4ccaf935c1a0dd65a868ca327eb37ac1c1b",
+    "index.csv": "1a0f87838658a63a5497b28221ebb89426a4bea49f770608c3b46f1fd810698e"
+  },
+  "load_seconds": 0.2173571000166703,
+  "forward_including_transfers_seconds": 0.38340019999304786,
+  "elapsed_including_io_seconds": 1.2625244999944698,
+  "working_directory_at_launch": "Windows user temp directory outside the checkout",
+  "resume_completed_verified": true,
+  "row_metrics": [
+    {
+      "row": 0,
+      "name": "2D_porous_964_00095000.vti",
+      "raw_encoded_rmse": 0.007284719893755234,
+      "pressure_drop_lattice": 0.002073751417043246,
+      "pressure_drop_lattice_ref": 0.001946495939734172,
+      "material_pressure_drop_lattice": 0.0018931812312457108
+    },
+    {
+      "row": 1,
+      "name": "2D_porous_400_00490000.vti",
+      "raw_encoded_rmse": 0.04956114859057955,
+      "pressure_drop_lattice": 0.007184445508756113,
+      "pressure_drop_lattice_ref": 0.01021730422279458,
+      "material_pressure_drop_lattice": 0.007547965352866873
+    },
+    {
+      "row": 2,
+      "name": "2D_porous_405_00740000.vti",
+      "raw_encoded_rmse": 0.09766359845943863,
+      "pressure_drop_lattice": 0.008839288095312387,
+      "pressure_drop_lattice_ref": 0.015602928527849242,
+      "material_pressure_drop_lattice": 0.009778177916829259
+    },
+    {
+      "row": 3,
+      "name": "2D_porous_409_00605000.vti",
+      "raw_encoded_rmse": 0.07220954506802571,
+      "pressure_drop_lattice": 0.008515143546367138,
+      "pressure_drop_lattice_ref": 0.012451682730160988,
+      "material_pressure_drop_lattice": 0.008182330734650023
+    }
+  ]
+}

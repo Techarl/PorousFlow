@@ -14,7 +14,7 @@ from inference import predict_fields
 from s4_register import REGISTRY, digest, read
 from s4_protocol import decode_density, field_observables
 from smoke import ROOT, revision
-from inference import model_for
+from s4_infer import load_artifact
 
 
 def rank(score, error):
@@ -61,10 +61,10 @@ def evaluate(family, device, out):
         for c in configs
     ):
         raise ValueError("Unpaired protocol")
-    for m in manifests:
-        if digest(ROOT / m["weights_path"]) != m["weights_sha256"]:
-            raise ValueError("Checkpoint digest differs")
-    networks = [model_for(m["member"], "latest", device) for m in manifests]
+    networks = [
+        load_artifact(REGISTRY / f"{family}-{seed}.json", device)[0]
+        for seed in (42, 43, 44)
+    ]
     data = ROOT / "data/raw/smooth_validation_2D.h5"
     records = []
     with h5py.File(data, "r") as f, h5py.File(out / f"{family}.h5", "x") as sink:

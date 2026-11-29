@@ -100,7 +100,7 @@ def register(run, key, seed):
             "reports/sprint4_summary.md",
         ],
         restore=f"Restore {weights.relative_to(ROOT).as_posix()} and artifacts/{run}/config.json; git -C ../upstream checkout {REV}",
-        inference_command=f"python scripts/s4_infer.py --model {filename} --data data/metadata/s4_smooth.json --device cpu",
+        inference_command=f"python scripts/s4_infer.py --model {filename} --data data/metadata/s4_smooth.json --device cpu --output artifacts/s4_exports/{file_id}-smooth",
     )
     REGISTRY.mkdir(parents=True, exist_ok=True)
     target = REGISTRY / (file_id + ".json")
