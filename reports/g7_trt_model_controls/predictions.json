@@ -1,0 +1,113 @@
+{
+  "geometry_only": true,
+  "cpu_threads": 1,
+  "batch_size": 1,
+  "source_control_manifest_sha256_lf": "00d7f544103218f075d16b16800c048cf5fff96df7de3359799f2468b140909d",
+  "source_controls": [
+    {
+      "id": "adam-qsgs3-00161",
+      "mask_sha256": "2218ddb2107d63e6960ede3ebb328895c6a8c80ecbbbc3b11e4b3298c04ad9cd"
+    },
+    {
+      "id": "adam-rspm1-00077",
+      "mask_sha256": "a3f096a01e74384a6d55ea65204f98743b8db548b553161539d7b709ff123a3a"
+    },
+    {
+      "id": "adam-voronoi5-00121",
+      "mask_sha256": "023944022c8c0f22dab28e20e1456b4cf1dad4c4a7db33e8d874acea99fbfd83"
+    },
+    {
+      "id": "adam-real-half1-00175",
+      "mask_sha256": "d38248f245b08f4565a3d9e2b4762aa9d63d7ec28fdf2f096fe274f2e2278ca8"
+    },
+    {
+      "id": "adam-real-rec_729_permeability-00131",
+      "mask_sha256": "47fceb8770d3b47164b0c99bedef44fe8c9ae233e948e9e9240836a0bdfe7f51"
+    }
+  ],
+  "selection_sha256_lf": "2f98a004c1933ab09c22f96a5f5b0420b75ade20f1c4e3a51e8f4f93ab6a7849",
+  "source_sha256_lf": {
+    "scripts/g7_trt_control_predictions.py": "7477efce1d81e4b4340e9dffeb7683c81957511bb623f86a2c35c52f922ab2b1",
+    "scripts/g7_geometry_predict.py": "62c3be1b73818789321f38b0270e1295787e699c77c2f2964e0ae9c7e693741d",
+    "scripts/g7_geometry.py": "bcbb6b5e1c97e1cdcc941d62802dbfded6d7c917528863733a8117baa01cdc8f",
+    "scripts/g7_predict_baselines.py": "341b882c50d7a246ad30910321dc28b6996b5ba742223e0f7528c6bb45a3f6f7",
+    "scripts/g7_scoring.py": "0687950785d831957924720d468ddf1f6a03b89c671e04acc1d3cb48f8a8582d",
+    "scripts/g7_models.py": "53b2f167f0d28e41c3eb21e8ba3a032f35b3b0ef88059b11ba4854492f42b50e",
+    "scripts/g6_models.py": "38aecc45b3c94c76072befbf53bd434f297f9554474bfa58de7b9b50cca1bb68",
+    "research/g7_trt_frozen_models.md": "8fa64debefc667b26512483b5296b9b941f55fde69829403fc28e57537113950"
+  },
+  "upstream_commit": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "weights": {
+    "fill_drop_42": {
+      "path": "artifacts/g7_models/native/runs/panel-111-fill_drop-42-3200/best.pt",
+      "sha256": "378f5f3b667b3f22d86409d3506310116ec61249cb82dc2eef1d6f9b43a76ff1",
+      "fit_contract_sha256": "390a6fe684093a58a080ea7c38817d8c74ddfb77ca9200fb182b8a72f5442ac6"
+    },
+    "sdf_drop_42": {
+      "path": "artifacts/g7_models/native/runs/panel-111-sdf_drop-42-3200/best.pt",
+      "sha256": "3a6b8706fb24dbefc1226ed701b990d9427efd3e5ac657314c6a3be82bcac712",
+      "fit_contract_sha256": "390a6fe684093a58a080ea7c38817d8c74ddfb77ca9200fb182b8a72f5442ac6"
+    },
+    "fill_mixed_42": {
+      "path": "artifacts/g7_models/native/runs/expanded-111-fill_mixed-42-3200/best.pt",
+      "sha256": "c28b11012339ed5178caad1e84daf2cad01f16bf84929e355cfe32fdf45b9dd3",
+      "fit_contract_sha256": "390a6fe684093a58a080ea7c38817d8c74ddfb77ca9200fb182b8a72f5442ac6"
+    },
+    "fill_drop_43": {
+      "path": "artifacts/g7_models/native/runs/panel-111-fill_drop-43-3200/best.pt",
+      "sha256": "11540eabeb4a278ebbb4971536b8bc97532cb86b821d75ac9dc67141df535d5f",
+      "fit_contract_sha256": "390a6fe684093a58a080ea7c38817d8c74ddfb77ca9200fb182b8a72f5442ac6"
+    },
+    "sdf_drop_43": {
+      "path": "artifacts/g7_models/native/runs/panel-111-sdf_drop-43-3200/best.pt",
+      "sha256": "ab7e0a391bf3366640b404234fc528e03fa838618ebe06f3593670c2229436da",
+      "fit_contract_sha256": "390a6fe684093a58a080ea7c38817d8c74ddfb77ca9200fb182b8a72f5442ac6"
+    },
+    "fill_mixed_43": {
+      "path": "artifacts/g7_models/native/runs/panel-111-fill_mixed-43-3200/best.pt",
+      "sha256": "70be6bd5052a8c655508c42190fbb9a57f426b167fe2bfc556c338e8e921ed43",
+      "fit_contract_sha256": "390a6fe684093a58a080ea7c38817d8c74ddfb77ca9200fb182b8a72f5442ac6"
+    },
+    "fill_drop_44": {
+      "path": "artifacts/g7_models/native/runs/panel-111-fill_drop-44-3200/best.pt",
+      "sha256": "c9f3c4e4debc2df919c4caf1dc010003e2022f968b97f6fe4e61ca09f309d212",
+      "fit_contract_sha256": "390a6fe684093a58a080ea7c38817d8c74ddfb77ca9200fb182b8a72f5442ac6"
+    },
+    "sdf_drop_44": {
+      "path": "artifacts/g7_models/native/runs/panel-111-sdf_drop-44-3200/best.pt",
+      "sha256": "62567c25be51c0ae8a7893758cadfdf1e0f63141b304cc7b954ab3d705dac1e7",
+      "fit_contract_sha256": "390a6fe684093a58a080ea7c38817d8c74ddfb77ca9200fb182b8a72f5442ac6"
+    },
+    "fill_mixed_44": {
+      "path": "artifacts/g7_models/native/runs/panel-111-fill_mixed-44-3200/best.pt",
+      "sha256": "b4849409bbc2790eb628a1dacf2fec693bb52951b5b9e0d1156ab83ddc4bb0ec",
+      "fit_contract_sha256": "390a6fe684093a58a080ea7c38817d8c74ddfb77ca9200fb182b8a72f5442ac6"
+    }
+  },
+  "geometry_baseline_hashes": {
+    "fit_sha256": "092206d424e1d5f3a3781b1175ed5873d0fdba41d72b2b8df162aae090ce233b",
+    "weights_sha256": "e4c604d489d5df511f2f46ecfd6885e21a53c896a359855c0686496f92dca306"
+  },
+  "archive": "data/releases/g7/trt_model_controls.npz",
+  "archive_sha256": "e3f320209e473b850dbae4161b8a752d9e7a190f314c23e12e83075e66be8077",
+  "field_sha256": {
+    "linear_pressure": "f5d6ed728fadbdcde49dd66c7469a0ef3a37518ed530f458fb06d8dac344c936",
+    "pod_pressure": "dbf0c269a2df46e3f70d4db91c0e5bdb29ae2cd69bd4248f2013ad1547409293",
+    "fill_drop_42": "8974818a38e347f09ec9ffa72ea887e060a21eb62d939cd4c40ca3e6553fcb03",
+    "sdf_drop_42": "24225528b7e86681a848265bf3ca787634b2e3d99b5696ecce3cbf92a802da32",
+    "fill_mixed_42": "0a0705187db7363af1a32d34bf73ed071e0b8e9b38c452d0b71d3eb12c19f445",
+    "fill_drop_43": "543cb523526dd300d76ea015707a6c36f939857736d0fcb0da2c17300b2f414f",
+    "sdf_drop_43": "49af77ce7f8d5c621e4d4819386c557591efcb99cc56cc8eafeb87cc5f4e2033",
+    "fill_mixed_43": "d715b9820821737ebfdaaedecaef178f8aeacd2052be7a807c4543eda9940921",
+    "fill_drop_44": "b95748f115645b4241cc05be5d716646472f4630c0291d69134bcaf1327df83d",
+    "sdf_drop_44": "3711617d8bf138df480ba2b7cf18e13ca443b1c80e10dd1bc45b19261c271f30",
+    "fill_mixed_44": "741c6fe60dcfd156cd3a6012d070d2672e997e4b1ebbc519884ab9dba0958c97"
+  },
+  "pressure_field_shape": [
+    160,
+    128
+  ],
+  "fields": 55,
+  "torch_version": "2.11.0+cu128",
+  "numpy_version": "1.26.4"
+}
