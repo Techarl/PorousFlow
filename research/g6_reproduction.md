@@ -12,6 +12,7 @@ python scripts/g6_artifacts.py restore all
 python scripts/g6_check_split.py
 python scripts/g6_verify_study_inputs.py --stage all
 python scripts/g6_study_analysis.py
+python scripts/g6_study_tables.py
 python scripts/g6_export.py --model fno_fill_engineering --seed 42 --split test_family --out artifacts/g6-demo-export
 python scripts/g6_verify_export.py
 python -m streamlit run scripts/workbench.py --server.address 127.0.0.1
@@ -43,6 +44,8 @@ python -m pytest -q tests
 ```
 
 The training contract uses only successful training and development rows. Whole completed work items can be reused after their content hashes are checked. A terminated per-geometry numerical attempt remains in the denominator. A selected model receives physical input scale and SDF from the geometry, and pressure scale from training only. Prediction of an additional prepared 40 × 32 mask is exposed by `g6_models.predict_masks(checkpoint, [solid_mask], device)`.
+
+To reproduce the single-threaded CPU latency measurement on development cases, run `python scripts/g6_cpu_cost.py`. This measures seven warm per-geometry requests and three fresh processes on the first registered development case. It reads the existing same-case solver times. Restoring the study does not require repeating hardware timing.
 
 ## Historical Smooth development branch
 
