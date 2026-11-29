@@ -1,0 +1,72 @@
+{
+  "precision_receipt_sha256": "c606a79f19d3f954729758b901625802b4eacc5a0f3f86bdd499b14286d5b5a0",
+  "deployment_source_sha256": "eb7d30c4e5a3ad39fae1a6b5ab9503e38b39d77df0564de54f5fb26ce06f6141",
+  "checks": [
+    {
+      "mode": "strict",
+      "role": "dev",
+      "recipe": "cnn_drop",
+      "seed": 42,
+      "id": "adam-qsgs4-00263",
+      "args": [
+        "scripts/g7_infer.py",
+        "--id",
+        "adam-qsgs4-00263",
+        "--recipe",
+        "cnn_drop",
+        "--seed",
+        "42",
+        "--device",
+        "cuda"
+      ],
+      "wall_s": 7.440035400009947,
+      "max_over_same_mode_single_case_peak": 0.0,
+      "max_over_original_batch8_peak": 0.0002448567971432272,
+      "drop": 0.0005744688866383858,
+      "R": 17.952152707449557,
+      "flags": {
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "cudnn_tf32": false,
+        "float32_matmul_precision": "highest",
+        "matmul_tf32": false
+      }
+    },
+    {
+      "mode": "original",
+      "role": "test_id",
+      "recipe": "fill_mixed",
+      "seed": 44,
+      "id": "adam-rspm2-00226",
+      "args": [
+        "scripts/g7_infer.py",
+        "--id",
+        "adam-rspm2-00226",
+        "--recipe",
+        "fill_mixed",
+        "--seed",
+        "44",
+        "--device",
+        "cuda",
+        "--cuda-mode",
+        "original"
+      ],
+      "wall_s": 7.467474900011439,
+      "max_over_same_mode_single_case_peak": 0.0,
+      "max_over_original_batch8_peak": 0.0004222679651759889,
+      "drop": 0.0001290417096975749,
+      "R": 4.032553428049216,
+      "flags": {
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": false,
+        "cudnn_tf32": true,
+        "float32_matmul_precision": "highest",
+        "matmul_tf32": false
+      }
+    }
+  ],
+  "cli_export_sha256": {
+    "artifacts/g7_models/native/precision/cli-strict-cnn_drop-42-dev.npz": "721fbd0fe94f9979a55b26fcfafd64b1f826ca809e6721248179eea1c2aa434f",
+    "artifacts/g7_models/native/precision/cli-original-fill_mixed-44-test_id.npz": "b96018bf4c7ac973194667db1625fdca7bd534449be529207b85a4d5961652ca"
+  }
+}
