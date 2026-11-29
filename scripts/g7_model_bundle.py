@@ -31,12 +31,7 @@ def inspect(domain):
             raise ValueError(f"Corrupted artifact {key}")
         entries[key] = {"bytes": p.stat().st_size, "sha256": actual}
 
-    for m in [
-        *seal["members"],
-        *seal["learning_curve"],
-        *seal["adequacy"],
-        *seal.get("expansion", []),
-    ]:
+    def add_member(m):
         p = ROOT / m["checkpoint"]
         add(p, m["weights_sha256"])
         contract = p.with_name("contract.json")
@@ -51,6 +46,14 @@ def inspect(domain):
         ):
             raise ValueError(f"Corrupt fit log {done}")
         add(done)
+
+    for m in [
+        *seal["members"],
+        *seal["learning_curve"],
+        *seal["adequacy"],
+        *seal.get("expansion", []),
+    ]:
+        add_member(m)
     for p, digest in evalrec["export_sha256"].items():
         add(ROOT / p, digest)
     dev_only = rep / "development_exports.json"
@@ -59,6 +62,19 @@ def inspect(domain):
         if dev["selection_sha256"] != evalrec["selection_sha256"]:
             raise ValueError("Development and final exports used different selections")
         for p, digest in dev["export_sha256"].items():
+            add(ROOT / p, digest)
+    decision = rep / "reference_sensitivity_decision.json"
+    if decision.is_file() and json.loads(decision.read_bytes())["trigger"]:
+        registry = ROOT / "reports/g7_models/reference_sensitivity"
+        reference_seal = json.loads((registry / "selection.json").read_bytes())
+        exports = json.loads((registry / "evaluation.json").read_bytes())
+        if reference_seal["decision_sha256"] != text_sha(decision) or exports[
+            "selection_sha256"
+        ] != text_sha(registry / "selection.json"):
+            raise ValueError("Refined comparison changed after selection")
+        for m in reference_seal["members"]:
+            add_member(m)
+        for p, digest in exports["export_sha256"].items():
             add(ROOT / p, digest)
     ledger = ROOT / "artifacts/g7_models/gpu_jobs"
     for p in ledger.glob("*.json"):
