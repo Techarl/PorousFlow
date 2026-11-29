@@ -4,13 +4,13 @@ The x2 and x4 comparisons score each fixed archived prediction twice on common p
 
 | Population | Assigned | Paired x2/x4 | Finest supported | Scored x4 | Scored x8 | Scored x16 |
 |---|---|---|---|---|---|---|
-| dev | 27 | 21 | 13 | 13 | 0 | 0 |
+| dev | 27 | 21 | 21 | 13 | 8 | 0 |
 | real_dev | 14 | 14 | 14 | 14 | 0 | 0 |
 | New Voronoi | 21 | 21 | 21 | 21 | 0 | 0 |
-| New QSGS/RSPM | 21 | 16 | 11 | 11 | 0 | 0 |
+| New QSGS/RSPM | 21 | 16 | 14 | 11 | 3 | 0 |
 | High porosity | 18 | 18 | 18 | 18 | 0 | 0 |
 | Coarse-severed | 8 | 8 | 8 | 8 | 0 | 0 |
-| train | 121 | 108 | 86 | 86 | 0 | 0 |
+| train | 121 | 108 | 105 | 86 | 19 | 0 |
 
 ## Two primary contrasts
 
@@ -22,10 +22,10 @@ Entries give percentage change in mean absolute error relative to the ordinary c
 | New Voronoi | Balance amplitude | Drop MAE | 33.9 | 34 | 21 | 34 | 4.68e-05 | 0.000304 | No |
 | New Voronoi | Add SDF | Core RMSE | -1.19 | -1.19 | 21 | -1.19 | -1.47e-05 | 6.72e-06 | No |
 | New Voronoi | Add SDF | Drop MAE | -2.98 | -2.99 | 21 | -2.99 | -2.49e-05 | -3.93e-06 | No |
-| New QSGS/RSPM | Balance amplitude | Core RMSE | -6.84 | -6.22 | 11 | -21.6 | -7.41e-05 | 1.36e-05 | No |
-| New QSGS/RSPM | Balance amplitude | Drop MAE | 4.53 | 4.02 | 11 | -8.85 | -0.000106 | 9.98e-05 | No |
-| New QSGS/RSPM | Add SDF | Core RMSE | -1.57 | -1.46 | 11 | -2.5 | -9.33e-06 | 1.39e-06 | No |
-| New QSGS/RSPM | Add SDF | Drop MAE | 0.561 | 0.494 | 11 | -3 | -2.39e-05 | 1.24e-05 | No |
+| New QSGS/RSPM | Balance amplitude | Core RMSE | -6.84 | -6.22 | 14 | -14.2 | -6.24e-05 | 8.46e-06 | No |
+| New QSGS/RSPM | Balance amplitude | Drop MAE | 4.53 | 4.02 | 14 | 3.66 | -7.48e-05 | 0.000101 | No |
+| New QSGS/RSPM | Add SDF | Core RMSE | -1.57 | -1.46 | 14 | -1.94 | -8.74e-06 | 8.45e-07 | No |
+| New QSGS/RSPM | Add SDF | Drop MAE | 0.561 | 0.494 | 14 | 0.865 | -1.51e-05 | 1.87e-05 | No |
 | High porosity | Balance amplitude | Core RMSE | -84 | -84 | 18 | -84 | -6.03e-05 | -4.15e-05 | Yes |
 | High porosity | Balance amplitude | Drop MAE | -84.4 | -84.4 | 18 | -84.4 | -4.16e-05 | -1.85e-05 | Yes |
 | High porosity | Add SDF | Core RMSE | -4.43 | -4.43 | 18 | -4.43 | -9.17e-06 | 2.16e-06 | No |
@@ -43,8 +43,8 @@ Errors are per-geometry averages across fitted seeds. Relative core error is ord
 
 | New population | Metric | Lowest at x2¹ | Lowest at x4¹ | Finest mixed FNO error | Finest ridge error | Fraction above mesh difference | Median ratio |
 |---|---|---|---|---|---|---|---|
-| New QSGS/RSPM | Core RMSE | Geometry POD | Geometry POD | 0.000127 | 7.25e-05 | 1 | 47.2 |
-| New QSGS/RSPM | Drop MAE | Geometry POD / Geometry ridge | Geometry POD / Geometry ridge | 0.00015 | 7.23e-05 | 1 | 35.6 |
+| New QSGS/RSPM | Core RMSE | Geometry POD | Geometry POD | 0.000173 | 0.000115 | 1 | 47.2 |
+| New QSGS/RSPM | Drop MAE | Geometry POD / Geometry ridge | Geometry POD / Geometry ridge | 0.000291 | 0.000186 | 1 | 35.6 |
 | New Voronoi | Core RMSE | Geometry POD | Geometry POD | 0.000369 | 2.85e-05 | 1 | 408 |
 | New Voronoi | Drop MAE | Geometry POD / Geometry ridge | Geometry POD / Geometry ridge | 0.000634 | 4.95e-05 | 1 | 374 |
 | High porosity | Core RMSE | Geometry POD | Geometry POD | 9.52e-06 | 1.88e-06 | 1 | 546 |

@@ -1,9 +1,9 @@
 {
-  "source": "reports/g7_reference_refined_all_expanded.json",
-  "source_sha256_lf": "eb5c215369db89cf599a197bc13d27c5a9194c9cad17300a095cccf823c5c109",
+  "source": "reports/g7_reference_refined_all_expanded_adaptive.json",
+  "source_sha256_lf": "651d4d0b5d08746729dfaf20b8ca3d1121ea1dad4610a7e2984c58ec693d9145",
   "primary_selection_sha256_lf": "2f98a004c1933ab09c22f96a5f5b0420b75ade20f1c4e3a51e8f4f93ab6a7849",
   "baseline_fit_sha256_lf": "092206d424e1d5f3a3781b1175ed5873d0fdba41d72b2b8df162aae090ce233b",
   "stage": "all",
   "paired_score_rows": 11124,
-  "numerically_supported_score_rows": 4617
+  "numerically_supported_score_rows": 5427
 }
