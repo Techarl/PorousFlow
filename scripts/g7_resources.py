@@ -71,7 +71,7 @@ def main():
     feas = prior["reference_feasibility_s"] + sum(
         sec
         for phase, sec in solver.items()
-        if phase != "labels" and phase != "expansion_labels"
+        if phase not in ("labels", "expansion_labels", "refine4")
     )
     all_gpu = prior["gpu_job_s"] + gpu_spent
     record = dict(

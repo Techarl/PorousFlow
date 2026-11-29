@@ -13,6 +13,7 @@ from g6_study_analysis import cluster_interval
 from g7_native_data import FIX, ROOT, digest, document, selected_split
 from g7_predict_baselines import NAMES, fit_from, native_cases, predictions, restore_fit
 from g7_scoring import score, summarized
+from g7_risk_diagnostics import analyze as risk_alternatives
 from g7_paired_skill import field_drop_association, matched_geometry, skill_intervals
 
 CONTRASTS = (
@@ -245,6 +246,18 @@ def run(domain, tag):
     ens = pd.DataFrame(ensembles)
     df.to_parquet(out / "members.parquet", index=False)
     ens.to_parquet(out / "ensembles.parquet", index=False)
+    detail = pd.concat([df, ens], ignore_index=True)
+    detail.groupby(["split", "model", "seed"]).agg(
+        n=("sample_id", "size"), groups=("group_id", "nunique"),
+        full_rmse=("full_rmse", "mean"), full_rel=("full_rel", "mean"),
+        full_rel_p90=("full_rel", lambda x: x.quantile(0.9)),
+        core_absolute_p90=("core_rmse", lambda x: x.quantile(0.9)),
+        core_rel_floored=("core_rel_floored", "mean"), core_floor_used=("core_clamped", "sum"),
+        drop_floor_used=("drop_clamped", "sum"), median_Q=("q_actual", "median"),
+        min_Q=("q_actual", "min"), max_Q=("q_actual", "max"),
+        mean_R=("R_true", "mean"), mean_predicted_R=("R_pred", "mean"),
+        R_relative_p90=("R_rel", lambda x: x.quantile(0.9)),
+    ).to_csv(out / "field_and_flow_summary.csv")
     sums = summarized(df)
     sums.to_csv(out / "skill_by_member_and_bin.csv", index=False)
     agg = (
@@ -268,6 +281,9 @@ def run(domain, tag):
     coverage, misses = risk(ens)
     coverage.to_csv(out / "risk_coverage.csv", index=False)
     misses.to_csv(out / "missed_errors.csv", index=False)
+    events, alternatives = risk_alternatives(ens, fit.drop_floor)
+    events.to_csv(out / "alternative_risk_events.csv", index=False)
+    alternatives.to_csv(out / "alternative_risk_coverage.csv", index=False)
     keep = df[df.core_rmse.notna()]
     np.testing.assert_allclose(
         keep.core_rmse**2,
