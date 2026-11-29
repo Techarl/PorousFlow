@@ -1,0 +1,77 @@
+{
+  "job_id": "g7plus-residual-s42",
+  "status": "complete",
+  "dispatched": true,
+  "request_sha256": "e6e4836137df772a52e98ea4f181151b6230037f72d25d31e5ea34e5423d1cb3",
+  "review_sha256": "7ac9fe9348b4d901d1a0bc51c4adee0b818cc3a4e0bbebb9c7fdf9b40b9f3fdd",
+  "head": "c7f4a5c05d51f8b2c7048df9ec1b7343140b20f6",
+  "tree_sha256": "4d4696b81b6243598dc13ace59c9f2d1bb512d0af276049de6907bec7ecf6615",
+  "kind": "gpu",
+  "argv": [
+    "C:\\Users\\10664\\.conda\\envs\\porousflow\\python.exe",
+    "-B",
+    "scripts/g7_plus_residual.py",
+    "train",
+    "--source",
+    "C:/PorousFLow/repo",
+    "--run-id",
+    "residual-s42",
+    "--seed",
+    "42"
+  ],
+  "hard_s": 600.0,
+  "estimate_s": 300.0,
+  "main_reserved_s": 0.0,
+  "meter_path": "artifacts/g7_models/gpu_jobs/side-g7plus-g7plus-residual-s42-8251813010.json",
+  "worker_status": "complete",
+  "exit_code": 0,
+  "allocation_started_unix": 1795943749.920992,
+  "started_unix": 1795943749.959872,
+  "worker_finished_unix": 1795943911.6485586,
+  "finished_unix": 1795943911.684082,
+  "gpu_wall_seconds": 161.72250056266785,
+  "gpu_charge_upper_seconds": null,
+  "product_bytes": 3285458,
+  "download_bytes": 0,
+  "log_sha256": "82207e652f4fc26ffd1090ae8945dc23278b3ef5b52dcc3892a7fcb68dcc2e02",
+  "error": null,
+  "reviewed_code_commit": "c7f4a5c05d51f8b2c7048df9ec1b7343140b20f6",
+  "input_manifest_sha256": "e35b2472e00b1cdd46b25ce075632fe1cae4d2e1ee970c23f5a5d322b042f2b9",
+  "inputs_bound_by_review": 283,
+  "role_counts": {
+    "train": 111,
+    "dev": 22
+  },
+  "products": {
+    "fit.json": {
+      "bytes": 4826,
+      "sha256": "dcb7f82f0a676a8fef7fdbf6e33c21fba3dabc9e330f2ecb2cd8dd3303529b83"
+    },
+    "best.pt": {
+      "bytes": 1015071,
+      "sha256": "a26fef645b2188b894ecb3583f71e71d5d5dc00b48443501db8d7a0d31790e6a"
+    },
+    "dev_predictions.npz": {
+      "bytes": 2260410,
+      "sha256": "372d6de398b986a7319a70ebe587c1fbd34ed10471335bbb60f00cb93d64dd54"
+    },
+    "trace.json": {
+      "bytes": 5151,
+      "sha256": "6734aa88d372b045d706ab62914bc6f0baa1370216bccea70fd902946eca3d96"
+    }
+  },
+  "exploratory_development": {
+    "seed": 42,
+    "selected_step": 960,
+    "total_updates": 3200,
+    "metrics": {
+      "core_relative": 0.6018047343108263,
+      "core_rmse": 0.00023976608819774024,
+      "drop_relative": 0.5186792570514631,
+      "drop_mae": 0.00041365469482219035
+    },
+    "cuda_peak_allocated_bytes": 340831232,
+    "cuda_peak_reserved_bytes": 497025024,
+    "train_with_selection_seconds": 149.39416140000685
+  }
+}

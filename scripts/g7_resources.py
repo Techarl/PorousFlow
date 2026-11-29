@@ -78,6 +78,29 @@ def main():
             [*(ROOT / "reports").glob("g7*"), *(ROOT / "data/metadata").glob("g7*")]
         ),
     }
+    # Charge checkout copies conservatively, even when the extra worktree was
+    # prepared before registration. Its shared Git object store is counted once.
+    roots = {
+        Path(v["worktree"]).resolve()
+        for v in branch_receipts.values()
+        if v.get("dispatched") and v.get("worktree")
+    }
+    side_roots = [
+        p
+        for p in roots
+        if p.is_dir()
+        and not p.is_relative_to(ROOT)
+        and not any(base in p.parents for base in roots)
+    ]
+    copied_outputs = {
+        Path(f).resolve()
+        for v in branch_receipts.values()
+        for f in v.get("products", {})
+        if any(Path(f).resolve().is_relative_to(p) for p in side_roots)
+    }
+    sizes["independent_modeling_checkout_excluding_metered_outputs"] = max(
+        0, disk_bytes(side_roots) - disk_bytes(copied_outputs)
+    )
     qa_meta = ROOT / "reports/g7_qa_storage.json"
     qa = read(qa_meta)["directories"] if qa_meta.is_file() else []
     qa_sizes = {}
@@ -142,7 +165,8 @@ def main():
             final_receipts=sorted(
                 k
                 for k, v in branch_receipts.items()
-                if v["status"] not in ("running", "deferred", "rejected")
+                if v.get("dispatched")
+                and v["status"] in ("complete", "failed", "timeout", "interrupted")
             ),
             receipt_status={k: v["status"] for k, v in branch_receipts.items()},
             external_output_bytes=branch_products,

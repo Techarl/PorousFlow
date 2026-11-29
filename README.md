@@ -4,6 +4,8 @@ PorousFlow studies how two-dimensional pore geometry affects pressure fields and
 
 ## Native-geometry pressure and hydraulic resistance
 
+Across 230 prespecified geometries, 201 have consecutive fixed-shape reference grids that pass both physical checks and the 5% field and resistance criteria. These native fields use an incompressible fixed-pressure outlet. The original fixed-density lattice outlet has a separate bridge and eligibility record. [Mesh evidence and failures](reports/g7_native_mesh_convergence.md) · [Accuracy on the supported geometries](reports/g7_mesh_models/all/results.md) · [Boundary definitions](reports/g7_reference.md)
+
 The study preserves the 128 × 128 pore geometry and measures the pressure field and tap-drop resistance under a prescribed velocity inlet. Eighteen FNO/CNN fits and five simple predictors were sealed before scoring new geometries. On 18 new high-porosity cases, balancing the FNO's loss reduced core RMSE and drop MAE by 84.0% and 84.4%. Its mean relative field error was still 990%, compared with 71% for a geometry regression with a linear profile. On new Voronoi instances its drop MAE increased 33.9%. The report distinguishes model error, physical eligibility, sensitivity to numerical refinement and checks on fresh CPU predictions. [Main study](reports/g7_research.md) · [Paired results and error maps](reports/g7_results/native/results.md) · [Numerical reference](reports/g7_reference.md) · [Reproduction and inference](research/g7_reproduction.md)
 
 ## Historical coarse-grid geometry study
