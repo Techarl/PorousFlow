@@ -18,18 +18,21 @@ from g7_reference_queue import (
     task,
 )
 from g7_refinement_receipt import folder_for, one
+from g7_resources import solver_charges
 
 
 def remaining():
-    costs = Counter()
-    for p in OUT.rglob("result.json"):
-        costs[p.relative_to(OUT).parts[0]] += read(p)["process_wall_s"]
+    spec = read(ROOT / "data/metadata/g7_goal_budget.json")
+    limits, prior = spec["limits"], spec["prior"]
     feasibility = (
-        6 * 3600
-        - 177.501
-        - sum(v for k, v in costs.items() if k not in ("labels", "refine4"))
+        limits["reference_feasibility_process_h"] * 3600
+        - prior["reference_feasibility_s"]
     )
-    total = 24 * 3600 - 3969.592 - sum(costs.values())
+    total = limits["cpu_solver_process_h"] * 3600 - prior["cpu_solver_process_s"]
+    for _, job, qualification in solver_charges(OUT):
+        total -= job["process_wall_s"]
+        if qualification:
+            feasibility -= job["process_wall_s"]
     return feasibility, total
 
 

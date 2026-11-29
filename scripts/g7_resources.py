@@ -8,6 +8,8 @@ from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
 
+from g7_secondary_accounting import verified_production
+
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "artifacts"
 REPORT = ROOT / "reports/g7_resources.json"
@@ -15,6 +17,19 @@ REPORT = ROOT / "reports/g7_resources.json"
 
 def read(p):
     return json.loads(p.read_bytes())
+
+
+def solver_charges(root):
+    """Yield each terminal job once, with the same classification used at admission."""
+    for path in root.rglob("result.json"):
+        job = read(path)
+        if "process_wall_s" not in job:
+            continue
+        scope = path.relative_to(root).parts[0]
+        production = scope in ("labels", "expansion_labels", "refine4") or (
+            scope == "trt_secondary_labels" and verified_production(path, job)
+        )
+        yield scope, job, not production
 
 
 def disk_bytes(paths):
@@ -43,12 +58,16 @@ def main():
     solver = defaultdict(float)
     job_counts = defaultdict(int)
     ref = ART / "g7_reference"
-    for p in ref.rglob("result.json"):
-        job = read(p)
-        if "process_wall_s" in job:
-            scope = p.relative_to(ref).parts[0]
-            solver[scope] += job["process_wall_s"]
-            job_counts[f"{scope}/{job['status']}"] += 1
+    qualification_seconds = 0
+    validated_secondary_label_seconds = 0
+    for scope, job, qualification in solver_charges(ref):
+        seconds = job["process_wall_s"]
+        solver[scope] += seconds
+        job_counts[f"{scope}/{job['status']}"] += 1
+        if qualification:
+            qualification_seconds += seconds
+        elif scope == "trt_secondary_labels":
+            validated_secondary_label_seconds += seconds
     g7_jobs = [read(p) for p in sorted((ART / "g7_models/gpu_jobs").glob("*.json"))]
     gpu_spent = sum(
         j.get("wall_seconds", max(0, now.timestamp() - j["start"])) for j in g7_jobs
@@ -127,11 +146,7 @@ def main():
         for r in [json.loads(line)]
     )
     all_cpu = prior["cpu_solver_process_s"] + sum(solver.values())
-    feas = prior["reference_feasibility_s"] + sum(
-        sec
-        for phase, sec in solver.items()
-        if phase not in ("labels", "expansion_labels", "refine4")
-    )
+    feas = prior["reference_feasibility_s"] + qualification_seconds
     all_gpu = prior["gpu_job_s"] + gpu_spent
     work_and_qa = prev_disk + sum(sizes.values()) + sum(qa_sizes.values())
     git_dir = subprocess.check_output(
@@ -153,6 +168,7 @@ def main():
         total_feasibility_s=feas,
         reference_cost_breakdown=dict(
             registered_qualification_seconds=feas,
+            independently_verified_secondary_production_seconds=validated_secondary_label_seconds,
             uniform_x4_production_seconds=solver.get("refine4", 0.0),
             qualification_plus_uniform_x4_seconds=feas + solver.get("refine4", 0.0),
             protocol="data/metadata/g7_refinement_protocol.json",
