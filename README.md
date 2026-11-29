@@ -1,6 +1,12 @@
 # PorousFlow
 
-PorousFlow predicts an encoded lattice-density field from two-dimensional porous geometry. Frozen FNO, compact FNO, U-Net and POD predictors can be compared on field accuracy, lattice pressure drop and inference cost.
+PorousFlow studies how two-dimensional pore geometry affects pressure fields and pressure drop. The historical Smooth dataset targets encoded lattice density. A separate velocity-driven, fixed-grid benchmark provides independent pressure labels across three synthetic geometry families and two material development parents.
+
+## Geometry generalization study
+
+On 35 porosity-matched Voronoi geometries, switching the fill-only FNO to fluid-core and tap-drop supervision lowered pressure RMSE by 11.2% and drop MAE by 30.5%. On 22 higher-porosity geometries from familiar families, adding signed distance with full-grid supervision lowered the same errors by 10.2% and 13.7%. The full study reports the reverse effects, high relative errors on weak flows and missed high-error cases. All results refer to the 40 × 32 discrete reference. [Research findings and failure maps](reports/g6_generalization_study.md) · [Locked comparison tables](reports/g6_study/results.md)
+
+Restore the three registered bundles with `python scripts/g6_artifacts.py restore all` from the project root in the porousflow environment. Open **Geometry generalization** in the local Streamlit workbench to inspect the sealed pressure fields, taps and residuals or export a population. [Reproduction and retraining commands](research/g6_reproduction.md) · [Independent clean-checkout replay](reports/g6_clean_replay.json)
 
 ## Native external references and solver checks
 

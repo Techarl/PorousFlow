@@ -1,0 +1,183 @@
+{
+  "schema": "porousflow-g6-clean-replay-v1",
+  "revision": "da1960655967a32419bf85787cdd2c89ea0a6c39",
+  "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "environment": "existing porousflow Python on Windows",
+  "separate_clean_git_checkout": true,
+  "clone_options": [
+    "--shared",
+    "--config",
+    "core.autocrlf=true"
+  ],
+  "initial_artifact_count": 0,
+  "CUDA_VISIBLE_DEVICES": "",
+  "new_solver_jobs": 0,
+  "new_GPU_jobs": 0,
+  "before_restore_sizes": {
+    "study_checkout": {
+      "working_tree_bytes_including_ignored_data": 55300557,
+      "working_tree_files": 382,
+      "local_dotgit_bytes": 67747,
+      "local_dotgit_files": 29
+    },
+    "pinned_upstream": {
+      "working_tree_bytes_including_ignored_data": 3856174,
+      "working_tree_files": 25,
+      "local_dotgit_bytes": 3055064,
+      "local_dotgit_files": 29
+    }
+  },
+  "disk_note": "Logical regular file bytes. Immutable checkout includes historical tracked files. Local .git metadata counted separately; shared alternate object store remains in the existing source checkout and is not included.",
+  "bundles": {
+    "geometry": {
+      "schema": "g6-bundle-v1",
+      "archive": "geometry.zip",
+      "bytes": 7555343,
+      "sha256": "109b7bd95289c138cc0a590f5317f6092b9d24d185e7488e05b7df4854f19238",
+      "members": 1010,
+      "uncompressed_bytes": 16676921,
+      "observed_restored_file_bytes": 16676921
+    },
+    "reference": {
+      "schema": "g6-bundle-v1",
+      "archive": "reference.zip",
+      "bytes": 14320749,
+      "sha256": "0c52e7cc849659dd277c107b960ef0ee9f313f24ed641053c227457a4e74b55b",
+      "members": 1832,
+      "uncompressed_bytes": 21628631,
+      "observed_restored_file_bytes": 21628631
+    },
+    "models": {
+      "schema": "g6-bundle-v1",
+      "archive": "models.zip",
+      "bytes": 23078207,
+      "sha256": "d201ba055439ae31217802e0fec9f44347515758058fce0c5f06d9e5030d03c4",
+      "members": 57,
+      "uncompressed_bytes": 24259582,
+      "observed_restored_file_bytes": 24259582
+    }
+  },
+  "archive_size_hash_verification_seconds": 0.569,
+  "input_audit_counts": {
+    "passed": 251
+  },
+  "independent_export_to_member_table": {
+    "member_case_rows": 2125,
+    "unique_cases": 125,
+    "raw_metric_values_compared": 28875,
+    "max_abs_difference": 0.0
+  },
+  "raw_metric_recalculation_seconds": 7.363,
+  "published_tables": {
+    "reports/g6_study/ensembles.parquet": {
+      "rows": 625,
+      "columns": 25,
+      "all_values_equal": true
+    },
+    "reports/g6_study/failure_cases.csv": {
+      "rows": 9,
+      "columns": 7,
+      "all_values_equal": true
+    },
+    "reports/g6_study/field_drop_associations.csv": {
+      "rows": 60,
+      "columns": 6,
+      "all_values_equal": true
+    },
+    "reports/g6_study/full_field.parquet": {
+      "rows": 2000,
+      "columns": 7,
+      "all_values_equal": true
+    },
+    "reports/g6_study/geometry_associations.csv": {
+      "rows": 360,
+      "columns": 6,
+      "all_values_equal": true
+    },
+    "reports/g6_study/matched_family_shift.csv": {
+      "rows": 20,
+      "columns": 9,
+      "all_values_equal": true
+    },
+    "reports/g6_study/matched_pairs.csv": {
+      "rows": 175,
+      "columns": 18,
+      "all_values_equal": true
+    },
+    "reports/g6_study/model_summary.csv": {
+      "rows": 42,
+      "columns": 14,
+      "all_values_equal": true
+    },
+    "reports/g6_study/paired_effects.csv": {
+      "rows": 48,
+      "columns": 15,
+      "all_values_equal": true
+    },
+    "reports/g6_study/per_seed.csv": {
+      "rows": 102,
+      "columns": 15,
+      "all_values_equal": true
+    },
+    "reports/g6_study/risk_coverage.csv": {
+      "rows": 960,
+      "columns": 10,
+      "all_values_equal": true
+    },
+    "reports/g6_study/risk_flags.csv": {
+      "rows": 180,
+      "columns": 14,
+      "all_values_equal": true
+    }
+  },
+  "table_comparison_seconds": 0.849,
+  "software_replay": {
+    "cpu_cases": 17,
+    "heldout_hdf5_cases": 35,
+    "ui_downloads": [
+      "Download population metrics",
+      "Download population HDF5"
+    ],
+    "saw_live_cpu_result": true,
+    "max_cpu_prediction_difference_over_case_scale": 7.12480650213008e-07
+  },
+  "steps": [
+    {
+      "command": "python scripts/g6_artifacts.py restore all",
+      "seconds": 12.226,
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/g6_verify_study_inputs.py --stage all",
+      "seconds": 38.648,
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/g6_study_analysis.py",
+      "seconds": 27.005,
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/g6_verify_export.py",
+      "seconds": 17.97,
+      "exit_code": 0
+    }
+  ],
+  "after_replay_sizes": {
+    "study_checkout": {
+      "working_tree_bytes_including_ignored_data": 118047309,
+      "working_tree_files": 3295,
+      "local_dotgit_bytes": 67747,
+      "local_dotgit_files": 29
+    },
+    "pinned_upstream": {
+      "working_tree_bytes_including_ignored_data": 3925323,
+      "working_tree_files": 30,
+      "local_dotgit_bytes": 3055064,
+      "local_dotgit_files": 29
+    }
+  },
+  "archive_uncompressed_member_bytes": 62565134,
+  "archive_compressed_bytes": 44954299,
+  "elapsed_seconds_checkout_sync_through_replay": 106.543
+}

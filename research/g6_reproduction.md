@@ -11,6 +11,7 @@ conda activate porousflow
 python scripts/g6_artifacts.py restore all
 python scripts/g6_check_split.py
 python scripts/g6_verify_study_inputs.py --stage all
+python scripts/g6_verify_metrics.py
 python scripts/g6_study_analysis.py
 python scripts/g6_study_tables.py
 python scripts/g6_export.py --model fno_fill_engineering --seed 42 --split test_family --out artifacts/g6-demo-export
