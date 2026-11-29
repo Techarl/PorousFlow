@@ -1,0 +1,689 @@
+{
+  "native_stage": "g7_clean_native_replay.json",
+  "native_stage_sha256_lf": "61443790ac61b812f63ac186f7b2eefc0bb688707b3709f36a9a6472635aa940",
+  "clean_commit": "99fb504d0bed0a1209e400639f974e393c978497",
+  "checkout": "C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\repo",
+  "upstream_commit": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "initial_ignored_artifacts_present": false,
+  "prior_QA_outputs_quarantined": "C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\preserved_artifacts_before_combined",
+  "combined_and_table_comparison_commands": [
+    {
+      "command": "g7_replay.py --restore --recompute",
+      "elapsed_seconds": 374.56595669998205,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_compare_tables.py reports/g7_results/native --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\native_final_comparison.json",
+      "elapsed_seconds": 3.8007450999866705,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_compare_tables.py reports/g7_mesh_models/all --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\mesh_final_comparison.json",
+      "elapsed_seconds": 2.3864042999921367,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_verify_mesh_models.py --refined reports/g7_reference_refined_all_expanded_adaptive.json --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\adaptive_clean.json",
+      "elapsed_seconds": 24.144274999998743,
+      "exit_code": 0
+    }
+  ],
+  "historical_regression": "g7_coarse_replay.json",
+  "earlier_restore_vs_from_zero_product_identity": {
+    "same_files": 6591,
+    "same_bytes": 915826450,
+    "original_extra_files": 2008,
+    "new_or_changed_files": {
+      "new": [],
+      "changed": [
+        {
+          "path": "g7/geometry/acquisition.jsonl",
+          "bytes": 208
+        }
+      ]
+    },
+    "only_difference": "Geometry acquisition timing log, two replay probes vs four previous geometry-only passes. Every event reported zero downloaded bytes."
+  },
+  "public_geometry_only_commands": {
+    "checked_against_registered_id_after_inference": "adam-rspm2-00226",
+    "applied_reference_open_guard": true,
+    "cuda_disabled": true,
+    "mask_sha256": "073ea16e9de71a9f7a3e2426e063fc46e36e8233f2475134c843577f01d6bd6b",
+    "commands": [
+      {
+        "command": "scripts/g7_geometry_predict.py --mask C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\unlabelled_public_cli\\unknown_at_inference.npy --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\unlabelled_public_cli\\g7_geometry_predict.npz",
+        "exit_code": 0,
+        "seconds": 2.949768300022697,
+        "existing_output_rejected_exit": 1
+      },
+      {
+        "command": "scripts/g7_infer.py --mask C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\unlabelled_public_cli\\unknown_at_inference.npy --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\unlabelled_public_cli\\g7_infer.npz --device cpu --recipe fill_drop",
+        "exit_code": 0,
+        "seconds": 8.650237499998184
+      }
+    ],
+    "ridge_and_pod_drops": [
+      0.00017575693509327584,
+      0.00017575693509327584
+    ],
+    "model_seeds": [
+      42,
+      43,
+      44
+    ],
+    "max_relative_to_strict_cuda_peak_per_seed": [
+      5.31323259515176e-07,
+      8.927267287258241e-07,
+      8.096493717709711e-07
+    ],
+    "ridge_R": 5.49240422166487,
+    "neural_ensemble_R": 5.393318323264037,
+    "strict_gate": 0.0001
+  },
+  "independent_eight_case_interpolation": {
+    "enrollment_confirmed": [
+      "adam-qsgs1-00178",
+      "adam-qsgs3-00099",
+      "adam-qsgs4-00132",
+      "adam-qsgs5-00141",
+      "adam-rspm1-00140",
+      "adam-rspm1-00286",
+      "adam-rspm2-00179",
+      "adam-rspm3-00160"
+    ],
+    "qualified_training_pool_by_family": {
+      "QSGS": 56,
+      "RSPM": 55
+    },
+    "official_replay": {
+      "original_release_sha256_lf": "d89e7dd5c366f70a5a0041bee32dde86bfc7dfb30acc670662513c64eed9349a",
+      "same_npz_bytes": true,
+      "max_abs_field_difference": {
+        "eight_terminal_fill_drop": 0.0,
+        "formal_selected_fill_drop": 0.0,
+        "eight_terminal_fill_mixed": 0.0,
+        "formal_selected_fill_mixed": 0.0
+      },
+      "table_bytes_equal_lf": {
+        "per_case.csv": true,
+        "means.csv": true
+      }
+    },
+    "official_replay_seconds": 8.671194399998058,
+    "official_replay_exit": 0,
+    "separate_numpy_fields": 32,
+    "independent_values": 192,
+    "max_abs_error_ordered_true_drop_predicted_drop_rmse_relative_l2_abs_drop_rel_drop": [
+      6.860289246402029e-17,
+      8.727827488508311e-17,
+      9.394611824586896e-17,
+      1.7763568394002505e-15,
+      1.0587911840678754e-22,
+      9.584347204771859e-17
+    ]
+  },
+  "independent_wall_distance_bands": {
+    "source_commit": "5085a17",
+    "source": "original native mask with integer 2D disk offsets at radii 1, 2, 4; sidewalls solid, streamwise margins open; core only",
+    "geometries": 210,
+    "member_band_rows": 4998,
+    "verified_metrics": 19992,
+    "max_abs_differences_fraction_area_RMSE_fraction_squared_error": [
+      0.0,
+      3.0357660829594124e-18,
+      1.7763568394002505e-15
+    ]
+  },
+  "table_comparisons": {
+    "native_primary": {
+      "source_commit": "99fb504d0bed0a1209e400639f974e393c978497",
+      "tables": [
+        {
+          "file": "reports/g7_results/native/absolute_and_relative.csv",
+          "rows": 88,
+          "columns": 36,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/alternative_risk_coverage.csv",
+          "rows": 2016,
+          "columns": 10,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/alternative_risk_events.csv",
+          "rows": 504,
+          "columns": 13,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/amplitude_and_shape_mse.csv",
+          "rows": 184,
+          "columns": 6,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/amplitude_calibration.csv",
+          "rows": 667,
+          "columns": 22,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/ensemble_by_bin.csv",
+          "rows": 342,
+          "columns": 39,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/ensembles.parquet",
+          "rows": 1260,
+          "columns": 37,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/failure_cases.csv",
+          "rows": 9,
+          "columns": 13,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/field_and_flow_summary.csv",
+          "rows": 232,
+          "columns": 18,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/field_drop_association.csv",
+          "rows": 96,
+          "columns": 6,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/geometry_amplitude_neural_shape.csv",
+          "rows": 80,
+          "columns": 9,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/geometry_amplitude_neural_shape.parquet",
+          "rows": 1890,
+          "columns": 34,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/geometry_amplitude_neural_shape_fill_mixed.csv",
+          "rows": 80,
+          "columns": 9,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/geometry_amplitude_neural_shape_fill_mixed.parquet",
+          "rows": 1890,
+          "columns": 34,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/geometry_amplitude_neural_shape_sdf_drop.csv",
+          "rows": 80,
+          "columns": 9,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/geometry_amplitude_neural_shape_sdf_drop.parquet",
+          "rows": 1890,
+          "columns": 34,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/matched_geometry_cases.csv",
+          "rows": 174,
+          "columns": 17,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/matched_geometry_effects.csv",
+          "rows": 60,
+          "columns": 8,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/members.parquet",
+          "rows": 4830,
+          "columns": 34,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/missed_errors.csv",
+          "rows": 168,
+          "columns": 13,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/paired_baseline_skill.csv",
+          "rows": 1440,
+          "columns": 10,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/paired_effects.csv",
+          "rows": 224,
+          "columns": 17,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/risk_coverage.csv",
+          "rows": 2016,
+          "columns": 9,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/sdf_wall_distance.csv",
+          "rows": 32,
+          "columns": 13,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/sdf_wall_distance_cases.parquet",
+          "rows": 4998,
+          "columns": 10,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/selective_solve_cpu_estimate.csv",
+          "rows": 24,
+          "columns": 16,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/skill_by_member_and_bin.csv",
+          "rows": 1311,
+          "columns": 39,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_results/native/unit_drop_shape_diagnostic.csv",
+          "rows": 667,
+          "columns": 11,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        }
+      ],
+      "rows": 27252,
+      "exact_tables": 28,
+      "cells": 620865,
+      "differing_numeric_cells": 0
+    },
+    "paired_and_adaptive_secondary": {
+      "source_commit": "99fb504d0bed0a1209e400639f974e393c978497",
+      "tables": [
+        {
+          "file": "reports/g7_mesh_models/all/eligibility.csv",
+          "rows": 230,
+          "columns": 13,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_mesh_models/all/finest_supported_effects.csv",
+          "rows": 224,
+          "columns": 17,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_mesh_models/all/finest_supported_fields.parquet",
+          "rows": 5427,
+          "columns": 13,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_mesh_models/all/finest_supported_means.csv",
+          "rows": 120,
+          "columns": 9,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_mesh_models/all/mesh_error_shift.csv",
+          "rows": 840,
+          "columns": 10,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_mesh_models/all/model_vs_numerical_difference.csv",
+          "rows": 240,
+          "columns": 8,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_mesh_models/all/paired_effect_mesh_interaction.csv",
+          "rows": 64,
+          "columns": 10,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_mesh_models/all/paired_effects.csv",
+          "rows": 448,
+          "columns": 18,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_mesh_models/all/paired_fields.parquet",
+          "rows": 11124,
+          "columns": 13,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        },
+        {
+          "file": "reports/g7_mesh_models/all/paired_means.csv",
+          "rows": 240,
+          "columns": 10,
+          "exact_all_cells": true,
+          "byte_identical_after_csv_newline_normalization": true,
+          "differing_numeric_cells": 0,
+          "max_numeric_abs_difference": 0.0
+        }
+      ],
+      "rows": 18957,
+      "exact_tables": 10,
+      "cells": 244465,
+      "differing_numeric_cells": 0
+    }
+  },
+  "figures": [
+    {
+      "path": "reports/g7_results/native/figures/adam-qsgs2-00259.png",
+      "shape": [
+        478,
+        2088,
+        4
+      ],
+      "max_channel_difference": 0,
+      "differing_pixels": 0,
+      "byte_identical": true
+    },
+    {
+      "path": "reports/g7_results/native/figures/adam-real-half2-00025.png",
+      "shape": [
+        478,
+        2088,
+        4
+      ],
+      "max_channel_difference": 0,
+      "differing_pixels": 0,
+      "byte_identical": true
+    },
+    {
+      "path": "reports/g7_results/native/figures/adam-real-rec_729_permeability-00206.png",
+      "shape": [
+        478,
+        2088,
+        4
+      ],
+      "max_channel_difference": 0,
+      "differing_pixels": 0,
+      "byte_identical": true
+    },
+    {
+      "path": "reports/g7_results/native/figures/adam-rspm1-00153.png",
+      "shape": [
+        478,
+        2088,
+        4
+      ],
+      "max_channel_difference": 0,
+      "differing_pixels": 0,
+      "byte_identical": true
+    },
+    {
+      "path": "reports/g7_results/native/figures/adam-rspm1-00243.png",
+      "shape": [
+        478,
+        2088,
+        4
+      ],
+      "max_channel_difference": 0,
+      "differing_pixels": 0,
+      "byte_identical": true
+    },
+    {
+      "path": "reports/g7_results/native/figures/adam-rspm2-00024.png",
+      "shape": [
+        478,
+        2088,
+        4
+      ],
+      "max_channel_difference": 0,
+      "differing_pixels": 0,
+      "byte_identical": true
+    },
+    {
+      "path": "reports/g7_results/native/figures/adam-voronoi1-00053.png",
+      "shape": [
+        478,
+        2088,
+        4
+      ],
+      "max_channel_difference": 0,
+      "differing_pixels": 0,
+      "byte_identical": true
+    },
+    {
+      "path": "reports/g7_results/native/figures/adam-voronoi1-00091.png",
+      "shape": [
+        478,
+        2088,
+        4
+      ],
+      "max_channel_difference": 0,
+      "differing_pixels": 0,
+      "byte_identical": true
+    },
+    {
+      "path": "reports/g7_results/native/figures/adam-voronoi3-00170.png",
+      "shape": [
+        478,
+        2088,
+        4
+      ],
+      "max_channel_difference": 0,
+      "differing_pixels": 0,
+      "byte_identical": true
+    },
+    {
+      "path": "reports/g7_results/native/figures/native_primary.png",
+      "shape": [
+        1258,
+        1870,
+        4
+      ],
+      "max_channel_difference": 0,
+      "differing_pixels": 0,
+      "byte_identical": true
+    }
+  ],
+  "final_reference": {
+    "finest_supported_levels": {
+      "4": 171,
+      "8": 30
+    },
+    "finest_supported_cases": 201,
+    "verified_finest_member_values": 25326,
+    "verified_finest_paired_intervals": 112,
+    "prediction_selection_sha256": "2f98a004c1933ab09c22f96a5f5b0420b75ade20f1c4e3a51e8f4f93ab6a7849",
+    "refinement_receipt_sha256_lf": "651d4d0b5d08746729dfaf20b8ca3d1121ea1dad4610a7e2984c58ec693d9145",
+    "registered_cases": 230,
+    "paired_passing_cases": 206,
+    "sealed_prediction_files_hashed": 126,
+    "identical_prediction_arrays_scored_twice": 3708,
+    "paired_member_mesh_rows": 7416,
+    "per_geometry_metric_values": 51912,
+    "max_abs_difference": {
+      "core_rmse": 0.0,
+      "core_rel": 0.0,
+      "full_rmse": 0.0,
+      "drop_abs": 0.0,
+      "drop_rel": 0.0,
+      "R_abs": 0.0,
+      "R_rel": 0.0
+    },
+    "verified_primary_paired_intervals": 224
+  },
+  "final_reference_artifact_replay": [
+    {
+      "command": "g7_reference_bundle.py restore --adaptive",
+      "elapsed_seconds": 2.2322175999870524,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_refinement_receipt.py all --expanded --adaptive",
+      "elapsed_seconds": 5.635923300025752,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_mesh_summary.py all --expanded --adaptive",
+      "elapsed_seconds": 1.3004072000039741,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_mesh_figure.py",
+      "elapsed_seconds": 2.668576700001722,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_mesh_report.py",
+      "elapsed_seconds": 1.601090500014834,
+      "exit_code": 0
+    }
+  ],
+  "qa_directories": [
+    {
+      "path": "C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7",
+      "measured_bytes": 2924409913,
+      "files_at_measurement": 16309
+    },
+    {
+      "path": "C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-geom-4k_h3vy9",
+      "measured_bytes": 76371140,
+      "files_at_measurement": 3547
+    }
+  ],
+  "prep_cli_correction": {
+    "failed": {
+      "command": "g7_verify_reference.py controls",
+      "elapsed_seconds": 1.6845785999903455,
+      "exit_code": 2
+    },
+    "correct_usage": {
+      "command": "g7_verify_reference.py --stage controls",
+      "elapsed_seconds": 2.6150412000133656,
+      "exit_code": 0
+    }
+  }
+}

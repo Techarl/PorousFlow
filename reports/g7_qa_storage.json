@@ -1,13 +1,15 @@
 {
-  "scope": "Observed logical size of independent QA locations. Updated after full clean replay; count once per distinct checkout.",
+  "scope": "Observed logical high-water measurement of the independent QA directories, including the from-zero replay, scripts, local Git object files, quarantined earlier restored products and outputs. Count each directory once.",
   "directories": [
     {
       "path": "C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7",
-      "measured_bytes": 1972099567
+      "measured_bytes": 2924409913,
+      "files_at_measurement": 16309
     },
     {
       "path": "C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-geom-4k_h3vy9",
-      "measured_bytes": 76371140
+      "measured_bytes": 76371140,
+      "files_at_measurement": 3547
     }
   ]
 }
