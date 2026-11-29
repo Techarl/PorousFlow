@@ -1,0 +1,14 @@
+{
+  "id": "g7-trt-h256-zero-initial-v2",
+  "scope": "QSGS3/00161 is retrospective following a failed v1 check. The different RSPM1/00077 H256 control is enrolled prospectively before its first CUDA run. Keep every v1 receipt and both endpoint statuses.",
+  "stages": {"h256-rspm-v2": {"hard_seconds":240}},
+  "known_id": "adam-qsgs3-00161",
+  "prospective_id": "adam-rspm1-00077",
+  "H": 256,
+  "only_exception": "Only the drop_change component of the first available five-window monitor, at 5*500*S^2=160000 using t0 as its baseline, can use the dimensional comparison. Both CPU/GPU initial upstream and downstream density fields must be exactly 1 and the two measured or source-certified initial tap drops exactly zero. Require the CPU/GPU first single-window and first five-window stored ratios to equal abs(their own recorded end drop)/1e-30 within four binary64 ulps. Nonzero initial conditions of any magnitude and every other monitor retain v1.",
+  "legacy_evidence": "Legacy histories begin at one window. For unrecorded t0, the matching hashed unaltered constructor sets density to exactly 1 and the original host getter observes those initialized macroscopic fields before any time stepping. Verify the archived code fingerprints and both recorded endpoint identities. Mark this value source-reconstructed. Capture actual upstream/downstream raw t0 density extrema and tap means for the prospective GPU run.",
+  "absolute_lattice_pressure_tolerance": 1e-12,
+  "relative_tolerance": 0.0001,
+  "gate": "The signed endpoint drop difference, and the five-window ratio difference multiplied by 1e-30, must each satisfy both the tiny-control 1e-12 absolute lattice-pressure tolerance and the H256 1e-4 relative tolerance against abs(CPU endpoint drop). Require both engines' original five-window drop stability (<0.01) and full confirmation predicates to agree, and v1's per-window gate and streak to agree. Recompute every other v1 field, window and native-grid array criterion unchanged.",
+  "third_gate": "Require physical and v2 passes at both H256 geometries and original H128 parity. Each H256 GPU run must have measured inclusive CPU/GPU speedup >=1.25. Use the slower of the observed H256 per-step rates and largest measured startup/termination overhead to price third-grid work. Preserve the original failed QSGS v1 verification and original budget ledgers."
+}
