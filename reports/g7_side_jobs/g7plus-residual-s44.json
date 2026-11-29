@@ -1,0 +1,82 @@
+{
+  "job_id": "g7plus-residual-s44",
+  "status": "complete",
+  "dispatched": true,
+  "request_sha256": "74fb7023639a57a850e9533af74ac6ac1f60a66af040e3299b36b7ab4d8d778d",
+  "review_sha256": "9786ca4a9b3089b20f07071c013761d20b58e529c26e274918a95bf5c024c6da",
+  "head": "c7f4a5c05d51f8b2c7048df9ec1b7343140b20f6",
+  "tree_sha256": "be9969115699403bec7ee6ffa2d1d46c30944e30acc87dc86cc1281ee6b16f4e",
+  "kind": "gpu",
+  "argv": [
+    "C:\\Users\\10664\\.conda\\envs\\porousflow\\python.exe",
+    "-B",
+    "scripts/g7_plus_residual.py",
+    "train",
+    "--source",
+    "C:/PorousFLow/repo",
+    "--run-id",
+    "residual-s44",
+    "--seed",
+    "44"
+  ],
+  "hard_s": 600.0,
+  "estimate_s": 300.0,
+  "main_reserved_s": 420.0,
+  "meter_path": "artifacts/g7_models/gpu_jobs/side-g7plus-g7plus-residual-s44-5b24da6b71.json",
+  "worker_status": "complete",
+  "exit_code": 0,
+  "allocation_started_unix": 1795944270.15446,
+  "started_unix": 1795944270.1872962,
+  "worker_finished_unix": 1795944423.6677153,
+  "finished_unix": 1795944423.70017,
+  "gpu_wall_seconds": 153.51383113861084,
+  "gpu_charge_upper_seconds": null,
+  "product_bytes": 3280550,
+  "download_bytes": 0,
+  "log_sha256": "27e5c2cb72885c71f8e3c29f6e5583e6fe8560578e6a7428b2a501f62bcb56bd",
+  "error": null,
+  "reviewed_code_commit": "c7f4a5c05d51f8b2c7048df9ec1b7343140b20f6",
+  "input_manifest_sha256": "e35b2472e00b1cdd46b25ce075632fe1cae4d2e1ee970c23f5a5d322b042f2b9",
+  "inputs_bound_by_review": 283,
+  "role_counts": {
+    "train": 111,
+    "dev": 22
+  },
+  "products": {
+    "fit.json": {
+      "bytes": 4826,
+      "sha256": "fb88960647e2c53434066f12e2676ccbbd83b6cd360794126b9a09f9a1c2f420"
+    },
+    "best.pt": {
+      "bytes": 1015071,
+      "sha256": "dffb3dd3e38b655061f4154581840963e80e70fa8e6c64695ae1700dfead306d"
+    },
+    "dev_predictions.npz": {
+      "bytes": 2255509,
+      "sha256": "1a81b2d6e507cf4f155042ab0beeeabf8ef04519f2c3c461006edccbd80f626f"
+    },
+    "trace.json": {
+      "bytes": 5144,
+      "sha256": "01538e62df99f5053d0549b095e6c372c433443a9665782376ae1af4fcdb488e"
+    }
+  },
+  "prior_preflight": {
+    "status": "rejected",
+    "error": "Worktree version or contents changed after review",
+    "gpu_seconds": 0
+  },
+  "exploratory_development": {
+    "seed": 44,
+    "selected_step": 960,
+    "total_updates": 3200,
+    "metrics": {
+      "core_relative": 0.6132740391837647,
+      "core_rmse": 0.00024252109234261317,
+      "drop_relative": 0.5186792570514631,
+      "drop_mae": 0.00041365469482219035
+    },
+    "cuda_peak_allocated_bytes": 340831232,
+    "cuda_peak_reserved_bytes": 497025024,
+    "train_with_selection_seconds": 142.38858379999874
+  }
+}
