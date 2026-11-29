@@ -342,6 +342,26 @@ def run(args):
             json.dumps(decision, indent=2, allow_nan=False) + "\n", encoding="utf8"
         )
         print(decision)
+    (out / "reference_receipt.json").write_text(
+        json.dumps(
+            dict(
+                source=args.refined.resolve().relative_to(ROOT).as_posix(),
+                source_sha256_lf=digest(args.refined, text=True),
+                primary_selection_sha256_lf=digest(selection_path, text=True),
+                baseline_fit_sha256_lf=digest(
+                    ROOT / "reports/g7_native_baselines" / args.tag / "fit.json",
+                    text=True,
+                ),
+                stage=args.stage,
+                paired_score_rows=len(df),
+                numerically_supported_score_rows=len(supported_rows),
+            ),
+            indent=2,
+            allow_nan=False,
+        )
+        + "\n",
+        encoding="utf8",
+    )
     print(args.stage, len(df), "paired model-case-target rows")
 
 
