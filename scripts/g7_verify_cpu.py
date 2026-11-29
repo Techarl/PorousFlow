@@ -175,11 +175,95 @@ def check(role):
     }
 
 
+def compare_development_exports():
+    folder = ROOT / "reports/g7_models/native"
+    cpu = read(folder / "development_exports.json")
+    gpu = read(folder / "evaluation.json")
+    if (
+        cpu["selection_sha256"] != gpu["selection_sha256"]
+        or cpu["inference_device"] != "cpu"
+        or set(cpu["roles"]) != {"train", "dev"}
+    ):
+        raise ValueError("Device exports do not identify the same fitted panel")
+    stats = []
+    for name, digest in sorted(cpu["export_sha256"].items()):
+        rel = Path(name)
+        if rel.parent.as_posix() != "artifacts/g7_models/native/development_exports":
+            raise ValueError("Unexpected development export path")
+        other = (rel.parent.parent / "exports" / rel.name).as_posix()
+        if (
+            sha(ROOT / rel) != digest
+            or sha(ROOT / other) != gpu["export_sha256"][other]
+        ):
+            raise ValueError("Changed pre-confirmation or final neural export")
+        role = rel.stem.rsplit("-", 1)[1]
+        if role not in cpu["roles"]:
+            raise ValueError("Foreign population in development device check")
+        with np.load(ROOT / rel) as left, np.load(ROOT / other) as right:
+            ls = left["sample_id"].tolist()
+            rs = right["sample_id"].tolist()
+            if (
+                len(ls) != len(set(ls))
+                or len(rs) != len(set(rs))
+                or set(ls) != set(rs)
+                or set(ls) != set(gpu["labels"][role])
+            ):
+                raise ValueError("Different populations across devices")
+            rg = {sample: i for i, sample in enumerate(rs)}
+            x = left["pressure"].astype("f8")
+            y = right["pressure"][[rg[sample] for sample in ls]].astype("f8")
+        if (
+            x.shape != (len(ls), 160, 128)
+            or y.shape != x.shape
+            or not np.isfinite(x).all()
+            or not np.isfinite(y).all()
+        ):
+            raise ValueError("Nonfinite native device export")
+        absdiff = np.max(np.abs(x - y), axis=(1, 2))
+        peak = np.max(np.abs(y), axis=(1, 2))
+        if not np.all(peak > 0):
+            raise ValueError("Zero-peak pressure predictions in device panel")
+        scaled = absdiff / peak
+        worst = int(np.argmax(scaled))
+        stats.append(
+            {
+                "member_role": rel.stem,
+                "cases": len(ls),
+                "field_values": x.size,
+                "max_absolute_difference": float(absdiff.max()),
+                "max_relative_to_own_case_peak": float(scaled[worst]),
+                "argmax_case": ls[worst],
+                "max_abs_tap_drop_difference": float(np.max(np.abs(drop(x) - drop(y)))),
+                "cases_exceeding_registered_tolerance": int(
+                    (scaled > MAX_REL_TO_CASE_PEAK).sum()
+                ),
+            }
+        )
+    if len(stats) != 36:
+        raise ValueError(
+            "Need eighteen members on both training and development populations"
+        )
+    return {
+        "field_values_compared": sum(k["field_values"] for k in stats),
+        "cases_across_members": sum(k["cases"] for k in stats),
+        "max_relative_field_tolerance": MAX_REL_TO_CASE_PEAK,
+        "cases_exceeding_tolerance": sum(
+            k["cases_exceeding_registered_tolerance"] for k in stats
+        ),
+        "files": stats,
+    }
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--output", required=True, type=Path)
     args = cli.parse_args()
     result = {role: check(role) for role in ("dev", "test_id")}
+    result["all_sealed_train_dev"] = compare_development_exports()
     args.output.write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf8"
     )
+    if result["all_sealed_train_dev"]["cases_exceeding_tolerance"]:
+        raise ValueError(
+            "Published CPU vs GPU fields exceeded the prespecified per-case peak tolerance"
+        )

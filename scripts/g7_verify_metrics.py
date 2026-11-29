@@ -249,12 +249,25 @@ def verify(root):
         raise ValueError("Nonunique result index")
     seen = set()
     largest = {}
+    hybrid_path = tabledir / "geometry_amplitude_neural_shape.parquet"
+    hybrid = (
+        pd.read_parquet(hybrid_path)
+        .set_index(["sample_id", "model", "seed"])
+        .sort_index()
+        if hybrid_path.is_file()
+        else None
+    )
+    hybrid_seen = set()
+    hybrid_errors = {}
+    ridge_amplitudes = {}
     for key, (p, active, solid, q) in data.items():
         sample = population[key]
         for name, pred in simple_fields(solid, active, sample, weights, fd).items():
             obs = metrics(pred, p, active, q, fd)
             if name == "zero" and not np.isclose(obs["core_rel"], 1):
                 raise ValueError("Zero baseline must give unit relative error")
+            if name == "geometry_log_ridge_profile":
+                ridge_amplitudes[key] = tap(pred)
             compare(df, (key, name, 0), obs, seen, largest)
     for name, digest in evalrec["export_sha256"].items():
         path = root / name
@@ -277,6 +290,26 @@ def verify(root):
                     seen,
                     largest,
                 )
+                if hybrid is not None and model == "fill_drop":
+                    # Both active tap slabs contain only open fluid. Their unit profile differs by one.
+                    unit = active * ((151.5 - np.arange(len(active))) / 144.0)[:, None]
+                    amplitude = ridge_amplitudes[key]
+                    ridge = amplitude * unit
+                    corrected = pred.astype("f8") + (amplitude - tap(pred)) * unit
+                    for label, field in (
+                        ("fill_drop_neural", pred),
+                        ("geometry_amplitude_neural_residual", corrected),
+                        ("geometry_amplitude_linear_profile", ridge),
+                    ):
+                        compare(
+                            hybrid,
+                            (key, label, seed),
+                            metrics(field, p, active, q, fd),
+                            hybrid_seen,
+                            hybrid_errors,
+                        )
+    if hybrid is not None and hybrid_seen != set(hybrid.index):
+        raise ValueError("Incomplete same-amplitude residual diagnostic")
     if set(df.index) != seen:
         raise ValueError("Missing native verification row(s)")
     ensemble_table = (
@@ -327,6 +360,9 @@ def verify(root):
         cases=len(data),
         rows=len(seen),
         per_geometry_outputs=len(largest),
+        diagnostic_hybrid_rows=len(hybrid_seen),
+        diagnostic_hybrid_values_verified=len(hybrid_seen) * len(hybrid_errors),
+        diagnostic_hybrid_max_abs_difference_per_metric=hybrid_errors,
         ensemble_rows=len(ensemble_seen),
         ensemble_values_verified=len(ensemble_seen) * len(ensemble_largest),
         ensemble_max_abs_difference_per_metric=ensemble_largest,
