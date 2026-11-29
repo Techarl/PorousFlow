@@ -1,0 +1,934 @@
+{
+  "hardware": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "torch": "2.11.0+cu128",
+  "num_threads": 1,
+  "scope": "Single CPU inference thread on the same local workstation as one-thread reference workers. Each solver value includes worker setup. Batched totals load all three models once, then include serial per-case input preparation and readouts. OS process creation, output export and network are excluded. Timings use accepted development cases and can vary with load.",
+  "totals": [
+    {
+      "recipe": "fill_drop",
+      "cases": 22,
+      "load_weights_s": 0.22681359999114648,
+      "measured_loop_s": 3.9714695000147913,
+      "cold_three_member_batch_s": 4.198283100005938,
+      "three_member_batch_time_ratio": 17.265388844272554,
+      "solver_sum_s": 72.48499019994051,
+      "median_single_s": 0.0642805999959819,
+      "median_ensemble_s": 0.17853080001077615
+    },
+    {
+      "recipe": "sdf_drop",
+      "cases": 22,
+      "load_weights_s": 0.2701023999834433,
+      "measured_loop_s": 5.5070780999958515,
+      "cold_three_member_batch_s": 5.777180499979295,
+      "three_member_batch_time_ratio": 12.546776096090523,
+      "solver_sum_s": 72.48499019994051,
+      "median_single_s": 0.08824789999925997,
+      "median_ensemble_s": 0.2509775999933481
+    },
+    {
+      "recipe": "fill_mixed",
+      "cases": 22,
+      "load_weights_s": 0.3302327999845147,
+      "measured_loop_s": 5.716208800004097,
+      "cold_three_member_batch_s": 6.046441599988611,
+      "three_member_batch_time_ratio": 11.988041065356033,
+      "solver_sum_s": 72.48499019994051,
+      "median_single_s": 0.09082779999880586,
+      "median_ensemble_s": 0.25540735000686254
+    },
+    {
+      "recipe": "cnn_drop",
+      "cases": 22,
+      "load_weights_s": 0.07209199998760596,
+      "measured_loop_s": 4.984797700017225,
+      "cold_three_member_batch_s": 5.056889700004831,
+      "three_member_batch_time_ratio": 14.333907698218386,
+      "solver_sum_s": 72.48499019994051,
+      "median_single_s": 0.07749674998922274,
+      "median_ensemble_s": 0.22459820000221953
+    }
+  ],
+  "rows": [
+    {
+      "sample_id": "adam-qsgs4-00263",
+      "recipe": "fill_drop",
+      "prepare_s": 0.007433399994624779,
+      "single_s": 0.06533630000194535,
+      "ensemble_s": 0.16733470000326633,
+      "solver_s": 2.5182443999801762,
+      "single_drop": 0.0003758312959542959,
+      "ensemble_drop": 0.00042485516140144486
+    },
+    {
+      "sample_id": "adam-qsgs4-00279",
+      "recipe": "fill_drop",
+      "prepare_s": 0.0056674999941606075,
+      "single_s": 0.05254259999492206,
+      "ensemble_s": 0.16905949998181313,
+      "solver_s": 3.148298899992369,
+      "single_drop": 0.000495429582544199,
+      "ensemble_drop": 0.0004434105498713461
+    },
+    {
+      "sample_id": "adam-rspm1-00158",
+      "recipe": "fill_drop",
+      "prepare_s": 0.006337600003462285,
+      "single_s": 0.0716000999964308,
+      "ensemble_s": 0.1851197000069078,
+      "solver_s": 2.722345199988922,
+      "single_drop": 0.00018832531759943247,
+      "ensemble_drop": 0.0002006929374590924
+    },
+    {
+      "sample_id": "adam-rspm3-00144",
+      "recipe": "fill_drop",
+      "prepare_s": 0.007455299986759201,
+      "single_s": 0.07296369998948649,
+      "ensemble_s": 0.20743559999391437,
+      "solver_s": 2.4577732000034302,
+      "single_drop": 0.0007964027215730737,
+      "ensemble_drop": 0.0006989979920128576
+    },
+    {
+      "sample_id": "adam-rspm5-00258",
+      "recipe": "fill_drop",
+      "prepare_s": 0.00628199998755008,
+      "single_s": 0.07227790000615641,
+      "ensemble_s": 0.20270729999174364,
+      "solver_s": 4.667936499987263,
+      "single_drop": -2.3321467389432146e-05,
+      "ensemble_drop": 1.874954360891137e-05
+    },
+    {
+      "sample_id": "adam-qsgs4-00274",
+      "recipe": "fill_drop",
+      "prepare_s": 0.007428900018567219,
+      "single_s": 0.07942739999270998,
+      "ensemble_s": 0.21392939999350347,
+      "solver_s": 2.538879600004293,
+      "single_drop": 0.0002725039236249338,
+      "ensemble_drop": 0.00023970076224729398
+    },
+    {
+      "sample_id": "adam-qsgs2-00107",
+      "recipe": "fill_drop",
+      "prepare_s": 0.007923099998151883,
+      "single_s": 0.05753950000507757,
+      "ensemble_s": 0.18454509999719448,
+      "solver_s": 2.6805888999952003,
+      "single_drop": 9.518870703468206e-05,
+      "ensemble_drop": 0.00011846352389384475
+    },
+    {
+      "sample_id": "adam-qsgs2-00196",
+      "recipe": "fill_drop",
+      "prepare_s": 0.011055499984649941,
+      "single_s": 0.09833929999149404,
+      "ensemble_s": 0.22028179999324493,
+      "solver_s": 2.6667889000091236,
+      "single_drop": 0.00013947945496050468,
+      "ensemble_drop": 0.00012305692437629528
+    },
+    {
+      "sample_id": "adam-rspm1-00067",
+      "recipe": "fill_drop",
+      "prepare_s": 0.004252800019457936,
+      "single_s": 0.056368300021858886,
+      "ensemble_s": 0.1746745000127703,
+      "solver_s": 3.1707096000027377,
+      "single_drop": 0.0003511520974019758,
+      "ensemble_drop": 0.00027854739313512333
+    },
+    {
+      "sample_id": "adam-rspm1-00163",
+      "recipe": "fill_drop",
+      "prepare_s": 0.003890600026352331,
+      "single_s": 0.07535880000796169,
+      "ensemble_s": 0.1717064000258688,
+      "solver_s": 4.8822738000017125,
+      "single_drop": 4.667478100340997e-05,
+      "ensemble_drop": 3.5641351071161616e-05
+    },
+    {
+      "sample_id": "adam-qsgs5-00191",
+      "recipe": "fill_drop",
+      "prepare_s": 0.00452479999512434,
+      "single_s": 0.05186100001446903,
+      "ensemble_s": 0.14975879999110475,
+      "solver_s": 2.9564437000080943,
+      "single_drop": 0.0008935976411029445,
+      "ensemble_drop": 0.0006938214251758657
+    },
+    {
+      "sample_id": "adam-qsgs2-00042",
+      "recipe": "fill_drop",
+      "prepare_s": 0.005167199997231364,
+      "single_s": 0.05355130002135411,
+      "ensemble_s": 0.1364070000126958,
+      "solver_s": 2.6271874000085518,
+      "single_drop": 5.5161589750588394e-05,
+      "ensemble_drop": 9.741900052175126e-05
+    },
+    {
+      "sample_id": "adam-qsgs2-00246",
+      "recipe": "fill_drop",
+      "prepare_s": 0.00480929997866042,
+      "single_s": 0.04582609998760745,
+      "ensemble_s": 0.1391575999732595,
+      "solver_s": 3.2912545000144746,
+      "single_drop": 0.00022422238039794193,
+      "ensemble_drop": 0.00028821936789895597
+    },
+    {
+      "sample_id": "adam-rspm2-00269",
+      "recipe": "fill_drop",
+      "prepare_s": 0.0061886000039521605,
+      "single_s": 0.06958799998392351,
+      "ensemble_s": 0.19062239999766462,
+      "solver_s": 2.231991400010884,
+      "single_drop": 0.001800630719796345,
+      "ensemble_drop": 0.0018563492196034873
+    },
+    {
+      "sample_id": "adam-rspm4-00222",
+      "recipe": "fill_drop",
+      "prepare_s": 0.0055219999921973795,
+      "single_s": 0.06358829999226145,
+      "ensemble_s": 0.16440330000477843,
+      "solver_s": 2.5849447999789845,
+      "single_drop": 0.000701487931545175,
+      "ensemble_drop": 0.0006500622490589607
+    },
+    {
+      "sample_id": "adam-rspm4-00262",
+      "recipe": "fill_drop",
+      "prepare_s": 0.004966600012267008,
+      "single_s": 0.0488482000073418,
+      "ensemble_s": 0.1612373999960255,
+      "solver_s": 4.1328114999923855,
+      "single_drop": 3.89696619641413e-05,
+      "ensemble_drop": 4.1411052126641715e-05
+    },
+    {
+      "sample_id": "adam-qsgs4-00092",
+      "recipe": "fill_drop",
+      "prepare_s": 0.006179199990583584,
+      "single_s": 0.06497289999970235,
+      "ensemble_s": 0.182387100008782,
+      "solver_s": 2.5957093999895733,
+      "single_drop": 0.0004812336286547387,
+      "ensemble_drop": 0.00042605789973114953
+    },
+    {
+      "sample_id": "adam-qsgs5-00213",
+      "recipe": "fill_drop",
+      "prepare_s": 0.0067303999967407435,
+      "single_s": 0.07276640000054613,
+      "ensemble_s": 0.20377349999034777,
+      "solver_s": 3.0246295999968424,
+      "single_drop": 0.00021797850706911648,
+      "ensemble_drop": 0.00022150234036985052
+    },
+    {
+      "sample_id": "adam-rspm2-00150",
+      "recipe": "fill_drop",
+      "prepare_s": 0.0050503000093158334,
+      "single_s": 0.058304700010921806,
+      "ensemble_s": 0.15525939999497496,
+      "solver_s": 7.70606840000255,
+      "single_drop": 2.4953542267801276e-05,
+      "ensemble_drop": 7.548763639361107e-05
+    },
+    {
+      "sample_id": "adam-qsgs1-00245",
+      "recipe": "fill_drop",
+      "prepare_s": 0.00505959999281913,
+      "single_s": 0.054774099990027025,
+      "ensemble_s": 0.16546419999212958,
+      "solver_s": 2.999039599992102,
+      "single_drop": 0.0003941057869233655,
+      "ensemble_drop": 0.00029222360882657367
+    },
+    {
+      "sample_id": "adam-qsgs4-00205",
+      "recipe": "fill_drop",
+      "prepare_s": 0.007783400011248887,
+      "single_s": 0.062096200010273606,
+      "ensemble_s": 0.1865142000024207,
+      "solver_s": 3.6778937999915797,
+      "single_drop": 0.00022427571657118728,
+      "ensemble_drop": 0.00032065809533968204
+    },
+    {
+      "sample_id": "adam-qsgs5-00239",
+      "recipe": "fill_drop",
+      "prepare_s": 0.007787900016410276,
+      "single_s": 0.07795510001596995,
+      "ensemble_s": 0.20801610001944937,
+      "solver_s": 3.2031770999892615,
+      "single_drop": 3.759547885120659e-05,
+      "ensemble_drop": 6.306137142865371e-05
+    },
+    {
+      "sample_id": "adam-qsgs4-00263",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.008098999998765066,
+      "single_s": 0.07642159998067655,
+      "ensemble_s": 0.2236663999792654,
+      "solver_s": 2.5182443999801762,
+      "single_drop": 0.0004173172801633096,
+      "ensemble_drop": 0.00038762590694659443
+    },
+    {
+      "sample_id": "adam-qsgs4-00279",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.008665300003485754,
+      "single_s": 0.08650350000243634,
+      "ensemble_s": 0.23582669999450445,
+      "solver_s": 3.148298899992369,
+      "single_drop": 0.0004774464862336691,
+      "ensemble_drop": 0.0004420157078366861
+    },
+    {
+      "sample_id": "adam-rspm1-00158",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.00751910000690259,
+      "single_s": 0.07118410000111908,
+      "ensemble_s": 0.20200390001991764,
+      "solver_s": 2.722345199988922,
+      "single_drop": 0.00019014570978029277,
+      "ensemble_drop": 0.0001723131197253995
+    },
+    {
+      "sample_id": "adam-rspm3-00144",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.007289599976502359,
+      "single_s": 0.07791819999692962,
+      "ensemble_s": 0.19733419999829493,
+      "solver_s": 2.4577732000034302,
+      "single_drop": 0.0007734743600687488,
+      "ensemble_drop": 0.0006532331075523109
+    },
+    {
+      "sample_id": "adam-rspm5-00258",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.006054700003005564,
+      "single_s": 0.08688459999393672,
+      "ensemble_s": 0.23858229999314062,
+      "solver_s": 4.667936499987263,
+      "single_drop": -2.431247590891153e-06,
+      "ensemble_drop": 1.7920157294914335e-05
+    },
+    {
+      "sample_id": "adam-qsgs4-00274",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.007610400003613904,
+      "single_s": 0.066325699997833,
+      "ensemble_s": 0.21161250001750886,
+      "solver_s": 2.538879600004293,
+      "single_drop": 0.0002647400564480557,
+      "ensemble_drop": 0.00021493640638610016
+    },
+    {
+      "sample_id": "adam-qsgs2-00107",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.008015999977942556,
+      "single_s": 0.08961120000458322,
+      "ensemble_s": 0.2538228000048548,
+      "solver_s": 2.6805888999952003,
+      "single_drop": 8.105927146629267e-05,
+      "ensemble_drop": 0.00010959765418461827
+    },
+    {
+      "sample_id": "adam-qsgs2-00196",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.007551599992439151,
+      "single_s": 0.08233000000473112,
+      "ensemble_s": 0.2135069000069052,
+      "solver_s": 2.6667889000091236,
+      "single_drop": 0.00012584749334632397,
+      "ensemble_drop": 0.00011083930684141832
+    },
+    {
+      "sample_id": "adam-rspm1-00067",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.007283799990545958,
+      "single_s": 0.06783250000444241,
+      "ensemble_s": 0.20623360000899993,
+      "solver_s": 3.1707096000027377,
+      "single_drop": 0.00033193248101529016,
+      "ensemble_drop": 0.0002745255102210171
+    },
+    {
+      "sample_id": "adam-rspm1-00163",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.009268399997381493,
+      "single_s": 0.09691750002093613,
+      "ensemble_s": 0.2561983000196051,
+      "solver_s": 4.8822738000017125,
+      "single_drop": 4.6126359384090695e-05,
+      "ensemble_drop": 3.678696820987587e-05
+    },
+    {
+      "sample_id": "adam-qsgs5-00191",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.009195999999064952,
+      "single_s": 0.08579109999118373,
+      "ensemble_s": 0.22910199998295866,
+      "solver_s": 2.9564437000080943,
+      "single_drop": 0.0008620119625590457,
+      "ensemble_drop": 0.0006861652011872556
+    },
+    {
+      "sample_id": "adam-qsgs2-00042",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.010619299981044605,
+      "single_s": 0.1253996999876108,
+      "ensemble_s": 0.299196399981156,
+      "solver_s": 2.6271874000085518,
+      "single_drop": 0.00012655600506142686,
+      "ensemble_drop": 0.00012890793188124913
+    },
+    {
+      "sample_id": "adam-qsgs2-00246",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.010108400019817054,
+      "single_s": 0.10220320001826622,
+      "ensemble_s": 0.2731727000209503,
+      "solver_s": 3.2912545000144746,
+      "single_drop": 0.000256147505775791,
+      "ensemble_drop": 0.000269632002484087
+    },
+    {
+      "sample_id": "adam-rspm2-00269",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.010006299999076873,
+      "single_s": 0.11393819999648258,
+      "ensemble_s": 0.2763017000106629,
+      "solver_s": 2.231991400010884,
+      "single_drop": 0.0016439124386915527,
+      "ensemble_drop": 0.001762132516223678
+    },
+    {
+      "sample_id": "adam-rspm4-00222",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.008027200005017221,
+      "single_s": 0.09866519999923185,
+      "ensemble_s": 0.28978309998637997,
+      "solver_s": 2.5849447999789845,
+      "single_drop": 0.0007470028718559174,
+      "ensemble_drop": 0.0006250246539669145
+    },
+    {
+      "sample_id": "adam-rspm4-00262",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.00818880001315847,
+      "single_s": 0.08048249999410473,
+      "ensemble_s": 0.2655736999877263,
+      "solver_s": 4.1328114999923855,
+      "single_drop": 3.785096124500967e-05,
+      "ensemble_drop": 3.54103750773409e-05
+    },
+    {
+      "sample_id": "adam-qsgs4-00092",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.010874700004933402,
+      "single_s": 0.10181699998793192,
+      "ensemble_s": 0.2870790000015404,
+      "solver_s": 2.5957093999895733,
+      "single_drop": 0.00038822062394455736,
+      "ensemble_drop": 0.0004036234851609681
+    },
+    {
+      "sample_id": "adam-qsgs5-00213",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.009148300014203414,
+      "single_s": 0.11756600000080653,
+      "ensemble_s": 0.2849234000022989,
+      "solver_s": 3.0246295999968424,
+      "single_drop": 0.0002918738363414941,
+      "ensemble_drop": 0.00018748159540926332
+    },
+    {
+      "sample_id": "adam-rspm2-00150",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.009442499984288588,
+      "single_s": 0.11489319999236614,
+      "ensemble_s": 0.25078810000559315,
+      "solver_s": 7.70606840000255,
+      "single_drop": 3.6029491098339434e-05,
+      "ensemble_drop": 7.126331103375989e-05
+    },
+    {
+      "sample_id": "adam-qsgs1-00245",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.007891599991125986,
+      "single_s": 0.07568690000334755,
+      "ensemble_s": 0.22783930000150576,
+      "solver_s": 2.999039599992102,
+      "single_drop": 0.00036978710650632796,
+      "ensemble_drop": 0.000262891621173431
+    },
+    {
+      "sample_id": "adam-qsgs4-00205",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.009152199985692278,
+      "single_s": 0.09989610000047833,
+      "ensemble_s": 0.29220779999741353,
+      "solver_s": 3.6778937999915797,
+      "single_drop": 0.0001958516193959134,
+      "ensemble_drop": 0.00031179603834589203
+    },
+    {
+      "sample_id": "adam-qsgs5-00239",
+      "recipe": "sdf_drop",
+      "prepare_s": 0.007468299998436123,
+      "single_s": 0.10251769999740645,
+      "ensemble_s": 0.2511670999811031,
+      "solver_s": 3.2031770999892615,
+      "single_drop": 4.22023420778711e-05,
+      "ensemble_drop": 4.981293763827929e-05
+    },
+    {
+      "sample_id": "adam-qsgs4-00263",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.008078700018813834,
+      "single_s": 0.07814250001683831,
+      "ensemble_s": 0.23403870000038296,
+      "solver_s": 2.5182443999801762,
+      "single_drop": 0.000510830420614056,
+      "ensemble_drop": 0.0003529771603951581
+    },
+    {
+      "sample_id": "adam-qsgs4-00279",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.006993699993472546,
+      "single_s": 0.09900249997735955,
+      "ensemble_s": 0.291228099988075,
+      "solver_s": 3.148298899992369,
+      "single_drop": 0.000587263555002715,
+      "ensemble_drop": 0.0005390633731166272
+    },
+    {
+      "sample_id": "adam-rspm1-00158",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.011358599993400276,
+      "single_s": 0.11774359998526052,
+      "ensemble_s": 0.25890939999953844,
+      "solver_s": 2.722345199988922,
+      "single_drop": 3.642921581211643e-05,
+      "ensemble_drop": 5.640046220602181e-05
+    },
+    {
+      "sample_id": "adam-rspm3-00144",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.00964070000918582,
+      "single_s": 0.08774330001324415,
+      "ensemble_s": 0.24262740000267513,
+      "solver_s": 2.4577732000034302,
+      "single_drop": 0.0005835682520527186,
+      "ensemble_drop": 0.0006386600025254235
+    },
+    {
+      "sample_id": "adam-rspm5-00258",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.01114909999887459,
+      "single_s": 0.09807399997953326,
+      "ensemble_s": 0.29208630000357516,
+      "solver_s": 4.667936499987263,
+      "single_drop": 1.3212545890446204e-05,
+      "ensemble_drop": 1.4853286719994753e-05
+    },
+    {
+      "sample_id": "adam-qsgs4-00274",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.007986799988429993,
+      "single_s": 0.07753159999265336,
+      "ensemble_s": 0.23365039998316206,
+      "solver_s": 2.538879600004293,
+      "single_drop": 0.00010430575221054283,
+      "ensemble_drop": 9.804786566053989e-05
+    },
+    {
+      "sample_id": "adam-qsgs2-00107",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.007067400001687929,
+      "single_s": 0.08681979999528266,
+      "ensemble_s": 0.27463739999802783,
+      "solver_s": 2.6805888999952003,
+      "single_drop": 5.75913549119649e-05,
+      "ensemble_drop": 6.033318525672347e-05
+    },
+    {
+      "sample_id": "adam-qsgs2-00196",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.009232900018105283,
+      "single_s": 0.10852430001250468,
+      "ensemble_s": 0.2539079000125639,
+      "solver_s": 2.6667889000091236,
+      "single_drop": 6.855581033026956e-05,
+      "ensemble_drop": 7.246186578241922e-05
+    },
+    {
+      "sample_id": "adam-rspm1-00067",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.010089999996125698,
+      "single_s": 0.09495529998093843,
+      "ensemble_s": 0.2569068000011612,
+      "solver_s": 3.1707096000027377,
+      "single_drop": 0.00022579336588658683,
+      "ensemble_drop": 0.00020869464109786606
+    },
+    {
+      "sample_id": "adam-rspm1-00163",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.007719599991105497,
+      "single_s": 0.09191409999039024,
+      "ensemble_s": 0.2747355999890715,
+      "solver_s": 4.8822738000017125,
+      "single_drop": -9.135682646694773e-06,
+      "ensemble_drop": 5.044903253387722e-06
+    },
+    {
+      "sample_id": "adam-qsgs5-00191",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.011958800023421645,
+      "single_s": 0.11226340002031066,
+      "ensemble_s": 0.31955960000050254,
+      "solver_s": 2.9564437000080943,
+      "single_drop": 0.0006335181077198188,
+      "ensemble_drop": 0.0003845153794902751
+    },
+    {
+      "sample_id": "adam-qsgs2-00042",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.011957300011999905,
+      "single_s": 0.11232580000068992,
+      "ensemble_s": 0.26655219998792745,
+      "solver_s": 2.6271874000085518,
+      "single_drop": 4.2701873341467744e-05,
+      "ensemble_drop": 7.960112512659286e-05
+    },
+    {
+      "sample_id": "adam-qsgs2-00246",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.006987700005993247,
+      "single_s": 0.0815881000016816,
+      "ensemble_s": 0.23560170002747327,
+      "solver_s": 3.2912545000144746,
+      "single_drop": 0.00014665367871757873,
+      "ensemble_drop": 0.00020632850254466607
+    },
+    {
+      "sample_id": "adam-rspm2-00269",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.008195300004445016,
+      "single_s": 0.08974150000722148,
+      "ensemble_s": 0.2337478999979794,
+      "solver_s": 2.231991400010884,
+      "single_drop": 0.00162412163575687,
+      "ensemble_drop": 0.0017863211921889156
+    },
+    {
+      "sample_id": "adam-rspm4-00222",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.006715499999700114,
+      "single_s": 0.08776739999302663,
+      "ensemble_s": 0.23223110000253655,
+      "solver_s": 2.5849447999789845,
+      "single_drop": 0.0003030765060743207,
+      "ensemble_drop": 0.0002929797296770167
+    },
+    {
+      "sample_id": "adam-rspm4-00262",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.007467999996151775,
+      "single_s": 0.08384999999543652,
+      "ensemble_s": 0.2233379999815952,
+      "solver_s": 4.1328114999923855,
+      "single_drop": 8.330516890510398e-07,
+      "ensemble_drop": 4.5028617357104e-06
+    },
+    {
+      "sample_id": "adam-qsgs4-00092",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.00846589999855496,
+      "single_s": 0.07444939998094924,
+      "ensemble_s": 0.22048209997592494,
+      "solver_s": 2.5957093999895733,
+      "single_drop": 0.0003249823055200135,
+      "ensemble_drop": 0.0003125755934328788
+    },
+    {
+      "sample_id": "adam-qsgs5-00213",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.011304199986625463,
+      "single_s": 0.12135479997959919,
+      "ensemble_s": 0.29180959999212064,
+      "solver_s": 3.0246295999968424,
+      "single_drop": 1.266729310586497e-05,
+      "ensemble_drop": 0.00011109007176780636
+    },
+    {
+      "sample_id": "adam-rspm2-00150",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.00924220000160858,
+      "single_s": 0.08956989998114295,
+      "ensemble_s": 0.2424929999979213,
+      "solver_s": 7.70606840000255,
+      "single_drop": 2.642836809710336e-05,
+      "ensemble_drop": 1.3742409113849931e-05
+    },
+    {
+      "sample_id": "adam-qsgs1-00245",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.007551299990154803,
+      "single_s": 0.09960619997582398,
+      "ensemble_s": 0.2796964999870397,
+      "solver_s": 2.999039599992102,
+      "single_drop": 0.00012626871017656785,
+      "ensemble_drop": 0.0001232271889237536
+    },
+    {
+      "sample_id": "adam-qsgs4-00205",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.01207060000160709,
+      "single_s": 0.11623700000927784,
+      "ensemble_s": 0.26056100000278093,
+      "solver_s": 3.6778937999915797,
+      "single_drop": 0.00010409590097544552,
+      "ensemble_drop": 0.00015869520930690984
+    },
+    {
+      "sample_id": "adam-qsgs5-00239",
+      "recipe": "fill_mixed",
+      "prepare_s": 0.007593400019686669,
+      "single_s": 0.07605140001396649,
+      "ensemble_s": 0.25226259999908507,
+      "solver_s": 3.2031770999892615,
+      "single_drop": 0.00013099042518341375,
+      "ensemble_drop": 0.0001130082230298204
+    },
+    {
+      "sample_id": "adam-qsgs4-00263",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.009579000005032867,
+      "single_s": 0.10161730000982061,
+      "ensemble_s": 0.2561455999966711,
+      "solver_s": 2.5182443999801762,
+      "single_drop": 0.0005744691047830444,
+      "ensemble_drop": 0.0008378500334827715
+    },
+    {
+      "sample_id": "adam-qsgs4-00279",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.008860399975674227,
+      "single_s": 0.06893959999433719,
+      "ensemble_s": 0.2246780999994371,
+      "solver_s": 3.148298899992369,
+      "single_drop": 0.0006632016665345936,
+      "ensemble_drop": 0.00042303091084495287
+    },
+    {
+      "sample_id": "adam-rspm1-00158",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.008122500003082678,
+      "single_s": 0.10235159998410381,
+      "ensemble_s": 0.22957269998732954,
+      "solver_s": 2.722345199988922,
+      "single_drop": 9.809781509003898e-05,
+      "ensemble_drop": 6.354498915892363e-05
+    },
+    {
+      "sample_id": "adam-rspm3-00144",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.00877409998793155,
+      "single_s": 0.07240810000803322,
+      "ensemble_s": 0.20726689998991787,
+      "solver_s": 2.4577732000034302,
+      "single_drop": 0.00023107844442420145,
+      "ensemble_drop": 0.00021299988536293996
+    },
+    {
+      "sample_id": "adam-rspm5-00258",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.007586499996250495,
+      "single_s": 0.08114349999232218,
+      "ensemble_s": 0.23648619998130016,
+      "solver_s": 4.667936499987263,
+      "single_drop": 1.9959519415647595e-05,
+      "ensemble_drop": 7.618482353538222e-06
+    },
+    {
+      "sample_id": "adam-qsgs4-00274",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.0110112999973353,
+      "single_s": 0.07870270000421442,
+      "ensemble_s": 0.19419720000587404,
+      "solver_s": 2.538879600004293,
+      "single_drop": 0.0002384963315263111,
+      "ensemble_drop": 0.000327414229587652
+    },
+    {
+      "sample_id": "adam-qsgs2-00107",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.008032100013224408,
+      "single_s": 0.07547180002438836,
+      "ensemble_s": 0.23910460001206957,
+      "solver_s": 2.6805888999952003,
+      "single_drop": 0.0011517813003699973,
+      "ensemble_drop": 0.0007009809489780586
+    },
+    {
+      "sample_id": "adam-qsgs2-00196",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.008463099977234378,
+      "single_s": 0.08951669998350553,
+      "ensemble_s": 0.24212049998459406,
+      "solver_s": 2.6667889000091236,
+      "single_drop": 0.0008214342830801524,
+      "ensemble_drop": 0.00045520311916595374
+    },
+    {
+      "sample_id": "adam-rspm1-00067",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.00624060002155602,
+      "single_s": 0.06803759999456815,
+      "ensemble_s": 0.2141577000147663,
+      "solver_s": 3.1707096000027377,
+      "single_drop": 0.0006727191513602364,
+      "ensemble_drop": 0.00030276228766852977
+    },
+    {
+      "sample_id": "adam-rspm1-00163",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.00953410001238808,
+      "single_s": 0.10063090000767261,
+      "ensemble_s": 0.23972500002128072,
+      "solver_s": 4.8822738000017125,
+      "single_drop": 2.8880453351996793e-05,
+      "ensemble_drop": 1.9964163710875504e-05
+    },
+    {
+      "sample_id": "adam-qsgs5-00191",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.010732499998994172,
+      "single_s": 0.10080750001361594,
+      "ensemble_s": 0.23921319999499246,
+      "solver_s": 2.9564437000080943,
+      "single_drop": 0.0002105259241930845,
+      "ensemble_drop": 0.0002423278120398797
+    },
+    {
+      "sample_id": "adam-qsgs2-00042",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.008858099987264723,
+      "single_s": 0.06943319999845698,
+      "ensemble_s": 0.20753029998741113,
+      "solver_s": 2.6271874000085518,
+      "single_drop": 0.0005066950041381635,
+      "ensemble_drop": 0.0003823436976902499
+    },
+    {
+      "sample_id": "adam-qsgs2-00246",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.008477099996525794,
+      "single_s": 0.06775220000417903,
+      "ensemble_s": 0.21563150000292808,
+      "solver_s": 3.2912545000144746,
+      "single_drop": 0.00108401804442591,
+      "ensemble_drop": 0.0006187079406401787
+    },
+    {
+      "sample_id": "adam-rspm2-00269",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.01186619998770766,
+      "single_s": 0.10567469999659806,
+      "ensemble_s": 0.26048150000860915,
+      "solver_s": 2.231991400010884,
+      "single_drop": 0.0009018742512899164,
+      "ensemble_drop": 0.0004929206040836815
+    },
+    {
+      "sample_id": "adam-rspm4-00222",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.00987929999246262,
+      "single_s": 0.07955359999323264,
+      "ensemble_s": 0.21534610001253895,
+      "solver_s": 2.5849447999789845,
+      "single_drop": 0.00014469685435525748,
+      "ensemble_drop": 0.0001583697691143254
+    },
+    {
+      "sample_id": "adam-rspm4-00262",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.007070399995427579,
+      "single_s": 0.0637785000144504,
+      "ensemble_s": 0.22289880001335405,
+      "solver_s": 4.1328114999923855,
+      "single_drop": -1.0099487419965025e-05,
+      "ensemble_drop": -3.2374453521310147e-06
+    },
+    {
+      "sample_id": "adam-qsgs4-00092",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.00880370000959374,
+      "single_s": 0.07370589999482036,
+      "ensemble_s": 0.22451830000500195,
+      "solver_s": 2.5957093999895733,
+      "single_drop": 0.00027962030151816586,
+      "ensemble_drop": 0.0005014011197099471
+    },
+    {
+      "sample_id": "adam-qsgs5-00213",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.006858799984911457,
+      "single_s": 0.06384149999939837,
+      "ensemble_s": 0.1802800000004936,
+      "solver_s": 3.0246295999968424,
+      "single_drop": 0.0009170946518520354,
+      "ensemble_drop": 0.0005027056428582054
+    },
+    {
+      "sample_id": "adam-rspm2-00150",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.005614099995000288,
+      "single_s": 0.07629079997423105,
+      "ensemble_s": 0.19725069997366518,
+      "solver_s": 7.70606840000255,
+      "single_drop": 0.00012618721353844717,
+      "ensemble_drop": 7.950713783025423e-05
+    },
+    {
+      "sample_id": "adam-qsgs1-00245",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.008414800016907975,
+      "single_s": 0.08725110001978464,
+      "ensemble_s": 0.2695741000061389,
+      "solver_s": 2.999039599992102,
+      "single_drop": 0.0005676328256691478,
+      "ensemble_drop": 0.0005172020992740013
+    },
+    {
+      "sample_id": "adam-qsgs4-00205",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.008119600010104477,
+      "single_s": 0.10187310000765137,
+      "ensemble_s": 0.23454210002091713,
+      "solver_s": 3.6778937999915797,
+      "single_drop": 4.84803381872248e-05,
+      "ensemble_drop": 7.49006627052129e-05
+    },
+    {
+      "sample_id": "adam-qsgs5-00239",
+      "recipe": "cnn_drop",
+      "prepare_s": 0.008122300001559779,
+      "single_s": 0.07487860001856461,
+      "ensemble_s": 0.19067750000976957,
+      "solver_s": 3.2031770999892615,
+      "single_drop": 0.0007361938954682633,
+      "ensemble_drop": 0.0006169917841492706
+    }
+  ]
+}

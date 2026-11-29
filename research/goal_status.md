@@ -1,5 +1,7 @@
 # Unified 2D geometry-generalization study
 
+G6 has status `pilot_completed` on its fixed coarse grid. The subsequent G7 study uses new native-geometry references and new confirmation groups. [Current G7 status](g7_status.md) · [G7 findings](../reports/g7_research.md)
+
 The study ran from the reviewed clean baseline `c31e20c` on 29 November 2026, starting 12:58:57 +08:00. The selection seal `19b4c71` was published before scoring. The checkable release of geometries, references, weights and results is `da19606`. [Main findings](../reports/g6_generalization_study.md) · [Reproduction](g6_reproduction.md) · [Live resource snapshot with timestamp](../reports/g6_resources.json)
 
 | Deliverable | Verified result |

@@ -2,6 +2,19 @@
 
 Use the repository root, the existing Windows `porousflow` Conda environment and the pinned upstream FNO at `../upstream` commit `96d63f67c333e46840f0c3b4f1bdfff2ab9b9085`. NumPy arrays use x then y, a boolean true denotes solid and each inference takes an unbuffered 128 × 128 mask. The native buffer extends it to 160 × 128. Pressures are expressed in the fixed numerical fixture's units, with the mean downstream tap removed. [Environment](../reports/g6_environment.json) · [Data source and release](../reports/g7_geometry.md) · [Numerical protocol](../reports/g7_reference.md)
 
+## Replay the published study
+
+Keep the pinned upstream checkout beside the repo. Use the environment that produced the study. The combined command verifies archive members, reconstructs native geometries, restores fine-mesh fields and model weights, checks the original selection seal, regenerates statistical tables and figures, and independently verifies member metrics. The fitting and numerical solving stages take no part in this replay. The reported GPU predictions come from the signed release; fresh cross-device inference has its own precision audit.
+
+```powershell
+conda activate porousflow
+python scripts/g7_replay.py --restore --recompute
+python scripts/g7_infer.py --id adam-rspm1-00243 --recipe fill_mixed --device cpu --output artifacts/g7_demo/weak_response.npz
+python -m pytest -q tests
+```
+
+The inference command requires a new output filename. For an external geometry supply `--mask my_native_solid.npy` in place of `--id ...`. Its Boolean array stores solid=True in x,y order. The NPZ includes the gauged pressure, member fields, hydraulics, masks and input/checkpoint identifiers. The geometry predictor uses only this mask. The archived comparison additionally joins reference pressure, outlet flow and the enrolled role. [Pressure and resistance results](../reports/g7_research.md) · [Training and model restoration](g7_model_replay.md)
+
 ## Restore archived observations
 
 The geometry steps reconstruct 1,496 native candidates from the verified release JPEGs. The frozen allocation reuses enrolled prefixes and records all failures. Content-verified restore stops on a conflicting local artifact. To reproduce a clean checkout put the pinned upstream checkout beside it. The G6 release is needed for the historical regression and historical geometry sources. Run the following in the project root.

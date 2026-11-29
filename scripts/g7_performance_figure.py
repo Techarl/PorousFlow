@@ -42,8 +42,10 @@ def main():
                 label=label,
                 s=37,
             )
-        ax.axhline(
-            1,
+        zeros = members[members.model == "zero"].set_index("split").reindex(pops)
+        ax.plot(
+            x,
+            zeros[metric],
             color="#787878",
             linestyle="--",
             linewidth=0.95,

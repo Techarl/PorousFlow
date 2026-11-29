@@ -4,7 +4,7 @@ PorousFlow studies how two-dimensional pore geometry affects pressure fields and
 
 ## Native-geometry pressure and hydraulic resistance
 
-The native study uses the original 128 × 128 binary pore geometries. It registers two primary comparisons on new geometry groups under fixed inlet speed, outlet reference pressure and no-slip walls. Five representative controls passed a 5% two-grid pressure and resistance criterion; supplemental training extremes measured larger discrepancies. The study retains the mesh-specific fields, actual face flow, failures, and paired numerical sensitivity. [Reference and geometries](reports/g7_reference.md) · [Training-extreme sensitivity design](research/g7_reference_sensitivity.md) · [Evaluation protocol](research/g7_evaluation.md) · [Reproduction](research/g7_reproduction.md)
+The study preserves the 128 × 128 pore geometry and measures the pressure field and tap-drop resistance under a prescribed velocity inlet. Eighteen FNO/CNN fits and five simple predictors were sealed before scoring new geometries. On 18 new high-porosity cases, balancing the FNO's loss reduced core RMSE and drop MAE by 84.0% and 84.4%. Its mean relative field error was still 990%, compared with 71% for a geometry regression with a linear profile. On new Voronoi instances its drop MAE increased 33.9%. The report distinguishes model error, physical eligibility, sensitivity to numerical refinement and checks on fresh CPU predictions. [Main study](reports/g7_research.md) · [Paired results and error maps](reports/g7_results/native/results.md) · [Numerical reference](reports/g7_reference.md) · [Reproduction and inference](research/g7_reproduction.md)
 
 ## Historical coarse-grid geometry study
 

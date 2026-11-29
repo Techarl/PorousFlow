@@ -1,0 +1,9 @@
+population,n,failed,flagged,caught,missed,false_positive,true_negative,failure_recall,flagged_failure_rate
+dev,27,5,15,5,0,10,12,1.0,0.3333333333333333
+real_dev/aluminum_foam_CT,7,0,0,0,0,0,7,,
+real_dev/carbon_electrode_reconstruction,7,0,0,0,0,0,7,,
+test_family,21,0,0,0,0,0,21,,
+test_id,21,5,10,5,0,5,11,1.0,0.5
+test_porosity,18,0,0,0,0,0,18,,
+test_topology,8,0,0,0,0,0,8,,
+train,121,10,38,10,0,28,83,1.0,0.2631578947368421

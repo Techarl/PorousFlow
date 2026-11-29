@@ -54,6 +54,8 @@ def main():
     if args.recompute:
         call("g7_study_analysis", "native", "--tag", "expanded")
         call("g7_calibration", "native")
+        call("g7_population_coverage", "all")
+        call("g7_selective_solve")
         call("g7_hybrid_pressure", "--tag", "expanded")
         refined = "reports/g7_reference_refined_all_expanded_adaptive.json"
         if not (ROOT / refined).is_file():
