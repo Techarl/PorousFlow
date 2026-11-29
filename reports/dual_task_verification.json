@@ -1,0 +1,15 @@
+{
+  "pressure_training_rows": 1311,
+  "pressure_training_groups": 1307,
+  "published_scalar_training_rows": 3147,
+  "verified_permeability_training_rows": 0,
+  "fitted_tabular_predictions_replayed": 17160,
+  "final_synthetic_manifest_sha256": "ec1be9089fa76b77c43e0c5b978f3328381e3a4dd1fc70f2fda93946b75666bd",
+  "gpu_seconds": {
+    "dual-a-native-s42": 620.4834086894989,
+    "dual-b-small-cnn-s42": 25.429428815841675,
+    "dual-b-resnet18-s42": 92.34845995903015,
+    "dual-b-vgg19-control-s42": 408.5689208507538
+  },
+  "total_gpu_seconds": 1146.8302183151245
+}

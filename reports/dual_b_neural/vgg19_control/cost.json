@@ -1,0 +1,20 @@
+{
+  "network": "vgg19_control",
+  "selected_epoch": 9,
+  "epochs": 10,
+  "train_rows": 3147,
+  "dev_rows": 675,
+  "internal_rows": 675,
+  "final_external_rows": 700,
+  "train_seconds": 389.88130169999204,
+  "gpu_charged_seconds": 408.5689208507538,
+  "gpu_infer_export_seconds": 6.4751042000134476,
+  "parameter_count": 20097217,
+  "best_bytes": 80399853,
+  "control_rows": 9,
+  "max_cpu_gpu_k_error": 2.838531742451302e-08,
+  "final_audit_sha256": "ec1be9089fa76b77c43e0c5b978f3328381e3a4dd1fc70f2fda93946b75666bd",
+  "correction_table_sha256": "d6d252dbbe7db3dc4a616b1e77c84b68e8009d070626a5bc03f042adc9538eb5",
+  "image_check_decode_s": 0.4120701999927405,
+  "batch_inference_s": 144.8094126000069
+}

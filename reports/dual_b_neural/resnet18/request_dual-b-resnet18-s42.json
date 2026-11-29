@@ -1,0 +1,52 @@
+{
+  "job_id": "dual-b-resnet18-s42",
+  "worktree": "C:\\PorousFLow\\dual-task",
+  "branch": "research/dual-task-expansion",
+  "base_revision": "b88569639bcc311f31ca534a5575792de11c5ec4",
+  "created_at": "2026-11-29T18:41:01.560396+08:00",
+  "question": "Predict the released scalar from native geometry in the audited Tier 2 secondary experiment. No synthetic Tier 1 labels are available.",
+  "command": [
+    "C:\\Users\\10664\\.conda\\envs\\qa_agent_mineru\\python.exe",
+    "-B",
+    "scripts/dual_b_neural.py",
+    "resnet18",
+    "--cohort",
+    "published_sensitivity"
+  ],
+  "executable_sha256": "0562f573871cb16a2fb8de16e3d486e3dfd74bb83c7e87db265561917d05ad1a",
+  "inputs_sha256": {
+    "scripts/dual_b_neural.py": "6301f77ffde0484f2ad05d6f66a01b4afbdf4c874b8fbf52319b7d43c08439c6",
+    "data/metadata/dual_b_rows.tsv": "bc66272d4b40efbe9a509f25eae7f16e65cebfa7dd82518747dada97eb5d19e3",
+    "reports/dual_b_models/split_features.csv": "630bfe8e6694b6b3a675f08f609e8627e8f86b2d4b44ca32837d03e71719d5ed"
+  },
+  "inputs": [
+    "scripts/dual_b_neural.py",
+    "data/metadata/dual_b_rows.tsv",
+    "reports/dual_b_models/split_features.csv",
+    "artifacts/dual_b/raw/ (each input JPEG is SHA-256 verified against the bound manifest inside the worker)"
+  ],
+  "outputs": [
+    "artifacts/dual_b_neural/published_sensitivity/resnet18/best.pt",
+    "artifacts/dual_b_neural/published_sensitivity/resnet18/predictions.csv",
+    "artifacts/dual_b_neural/published_sensitivity/resnet18/run.json"
+  ],
+  "estimated_gpu_seconds": 400,
+  "max_gpu_seconds": 950,
+  "reference_solver_processes": 0,
+  "network": "none",
+  "resources": {
+    "expected_host_GiB": 2,
+    "expected_gpu_GiB": 5,
+    "expected_disk_MiB": 180,
+    "additional_download_bytes": 0,
+    "shared_dual_task_gpu_cap_seconds": 10800
+  },
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "schedule": "Sequential primary G7 dispatch only. Defer to committed primary jobs. Charge once to shared main GPU meter; do not independently dispatch.",
+  "split": "3147 synthetic train, 675 dev, 675 internal. External rows used only after epoch selection. No Tier 3 enters fitting."
+}

@@ -1,0 +1,30 @@
+{
+  "train_seconds": 389.88130169999204,
+  "inference_and_export_s": 6.4751042000134476,
+  "parameter_count": 20097217,
+  "counts": {
+    "train": 3147,
+    "dev": 675,
+    "internal": 675,
+    "external": 376,
+    "external_dev": 8,
+    "external_failed_continuity": 259,
+    "external_dev_failed_continuity": 8
+  },
+  "dev_mae_by_epoch": [
+    0.00013543046929835533,
+    0.00012976572033907016,
+    6.281394360482841e-05,
+    0.00013843324364250651,
+    6.905774289336287e-05,
+    7.048344592700354e-05,
+    7.070295725311983e-05,
+    4.507601835452407e-05,
+    3.72874618712091e-05,
+    6.632491977224248e-05
+  ],
+  "seed": 42,
+  "batch_size": 16,
+  "target": "train-standardized raw published K",
+  "additional_download_bytes": 0
+}

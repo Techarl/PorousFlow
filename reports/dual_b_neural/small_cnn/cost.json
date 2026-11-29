@@ -1,0 +1,20 @@
+{
+  "network": "small_cnn",
+  "selected_epoch": 9,
+  "epochs": 10,
+  "train_rows": 3147,
+  "dev_rows": 675,
+  "internal_rows": 675,
+  "final_external_rows": 700,
+  "train_seconds": 14.132972299994435,
+  "gpu_charged_seconds": 25.429428815841675,
+  "gpu_infer_export_seconds": 0.3963911999890115,
+  "parameter_count": 23553,
+  "best_bytes": 97571,
+  "control_rows": 9,
+  "max_cpu_gpu_k_error": 4.39974300119831e-08,
+  "final_audit_sha256": "ec1be9089fa76b77c43e0c5b978f3328381e3a4dd1fc70f2fda93946b75666bd",
+  "correction_table_sha256": "d6d252dbbe7db3dc4a616b1e77c84b68e8009d070626a5bc03f042adc9538eb5",
+  "image_check_decode_s": 0.42953430002671666,
+  "batch_inference_s": 4.039362699986668
+}

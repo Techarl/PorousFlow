@@ -1,0 +1,68 @@
+{
+  "schema": "g7-side-receipt-v1",
+  "job_id": "dual-b-small-cnn-s42",
+  "request_sha256": "57e1f7ce24bd7bd374c87d36d0981a4e6e0b989cafaac7c6f8cffed9902bce5b",
+  "review_sha256": "da357b7aa05b24686429be51b22e583eac8e966d44ec92bf18b611a6a8ed308d",
+  "request_path": "C:\\PorousFLow\\parallel_jobs\\g7_plus\\request_dual-b-small-cnn-s42.json",
+  "review_path": "C:\\PorousFLow\\repo\\artifacts\\g7_plus\\reviews\\dual-b-small-cnn-s42.json",
+  "kind": "gpu",
+  "status": "complete",
+  "dispatched": true,
+  "product_bytes": 258561,
+  "download_bytes": 0,
+  "download_accounting": "no_network",
+  "meter_path": "artifacts/g7_models/gpu_jobs/side-g7plus-dual-b-small-cnn-s42-0986daa255.json",
+  "gpu_wall_seconds": 25.429428815841675,
+  "exit_code": 0,
+  "expected_outputs": [
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_b_neural\\published_sensitivity\\small_cnn\\best.pt",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_b_neural\\published_sensitivity\\small_cnn\\predictions.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_b_neural\\published_sensitivity\\small_cnn\\run.json"
+  ],
+  "download_files": [],
+  "preexisting_files": {},
+  "argv": [
+    "C:\\Users\\10664\\.conda\\envs\\qa_agent_mineru\\python.exe",
+    "-B",
+    "scripts/dual_b_neural.py",
+    "small_cnn",
+    "--cohort",
+    "published_sensitivity"
+  ],
+  "executable_sha256": "0562f573871cb16a2fb8de16e3d486e3dfd74bb83c7e87db265561917d05ad1a",
+  "worktree": "C:\\PorousFLow\\dual-task",
+  "head": "a3837d31fb3ad48f2348adcd731110754b3bbd2f",
+  "tree_sha256": "64f8700eee185b9300aee9fc8c50bab3d4e8259f5524e9f68810fddc331b058c",
+  "estimate_s": 125.0,
+  "hard_s": 450.0,
+  "main_reserved_s": 8636.0,
+  "budget": {
+    "side_remaining_s": 6110.144038200378,
+    "global_after_main_reserve_s": 9340.239178419113,
+    "study_after_main_reserve_s": 143163.66695904732
+  },
+  "log_path": "C:\\PorousFLow\\parallel_jobs\\g7_plus\\log_dual-b-small-cnn-s42.txt",
+  "allocation_started_unix": 1795949337.2982807,
+  "started_unix": 1795949337.333041,
+  "pid": 11488,
+  "worker_status": "complete",
+  "worker_finished_unix": 1795949362.7276597,
+  "finished_unix": 1795949362.7536047,
+  "wall_seconds": 25.42056369781494,
+  "products": {
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_b_neural\\published_sensitivity\\small_cnn\\best.pt": {
+      "bytes": 97571,
+      "sha256": "6bd6381518879286d4bd7389f53dfe5d657af939ca7359a5f2e90a14d50d5d4a"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_b_neural\\published_sensitivity\\small_cnn\\predictions.csv": {
+      "bytes": 160232,
+      "sha256": "346f56d07ae1235817fa20ccf23259a8d3b002285952d0bda80e139a3ee91eef"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\dual_b_neural\\published_sensitivity\\small_cnn\\run.json": {
+      "bytes": 758,
+      "sha256": "73d4c03e180216603b9ea38b9f77437a1314328dbe99eb836e1b93f6654d6552"
+    }
+  },
+  "downloads": {},
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
