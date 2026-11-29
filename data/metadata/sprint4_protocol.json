@@ -1,0 +1,54 @@
+{
+  "protocol_id": "porousflow-external-pilot-v1",
+  "baseline_commit": "a51f4bd6e5da947ec7272ca0b75caae03bdbfc0d",
+  "training_commit": "aa76ad7",
+  "official_validation": "data/metadata/s4_smooth.json",
+  "readouts": "data/metadata/s4_readouts.json",
+  "solver_gates": "research/s4_solver_gate_protocol.md",
+  "model_directory": "data/metadata/s4_models",
+  "compact_reference": "decoder-b3f03600e6/C-42",
+  "compact_repeat_args": [
+    "--models",
+    "C",
+    "--epochs",
+    "50",
+    "--rows",
+    "798",
+    "--batch",
+    "4",
+    "--seeds",
+    "43",
+    "44",
+    "--modes",
+    "8",
+    "8",
+    "--lr",
+    "0.0025",
+    "--schedule",
+    "thesis"
+  ],
+  "ensemble": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "checkpoint": "epoch_50_final",
+    "spread_ddof": 0,
+    "scope": "full stored grid",
+    "rank_event": "top-decile absolute error, stable row-order ties"
+  },
+  "pilot": {
+    "role": "development",
+    "selection": "data/metadata/adam_v2_selection.json",
+    "target": 16,
+    "max_attempts": 32
+  },
+  "budget": {
+    "download_bytes": 2147483648,
+    "new_output_bytes": 10737418240,
+    "gpu_job_hours": 6,
+    "solver_job_warn_minutes": 20,
+    "cloud": false
+  }
+}

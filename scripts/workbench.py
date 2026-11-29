@@ -12,6 +12,7 @@ import torch
 from inference import checkpoint_path, export_batch, model_for, predict_fields
 from model_catalog import MODELS, benchmark_rows
 from smoke import ROOT
+from s4_workspace import show as registered_geometries
 
 DATA = ROOT / "data/raw/smooth_validation_2D.h5"
 st.set_page_config(page_title="PorousFlow", layout="wide")
@@ -227,6 +228,7 @@ def tracking():
 st.sidebar.title("PorousFlow")
 pages = {
     "Research lab": lab,
+    "Registered geometries": registered_geometries,
     "Flow field explorer": explorer,
     "Batch inference": batch_page,
     "Experiment management": tracking,
