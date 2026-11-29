@@ -1,0 +1,16 @@
+{
+  "id": "independent-lbm-v1.1-B",
+  "base_protocol": "data/metadata/independent_lbm_v1.json",
+  "base_config_sha256_lf": "35613948b5b6a321855c836bece6b557aaec87a68561c7b4c5049554c566b005",
+  "base_runner_sha256_lf": "5c1f18e914a743b99567248535b93d87a97f7ec94d7a4e4cf5e37e7fbd1505fb",
+  "case": "B",
+  "max_workers": 1,
+  "device": "CPU",
+  "max_steps": 320000,
+  "wall_seconds": 1200,
+  "extension": "Start from the identical initialization. Change only the B step cap from 160000 to 320000. Reuse A16/A32 and all previous convergence, continuation, mask and resource gates.",
+  "prior_ledger": "reports/s5b_v1/run.json",
+  "prior_ledger_sha256_lf": "e21b88a936dfce7e7c806b3e48169dbb667839dd39759c1b6bee54ba15c7b951",
+  "evidence": "Compare all shared non-timing history values through step 160000, retain final fields and exact flag checks. The last single step in each observation window measures inlet and outlet population exchange, wall exchange, and fluid population mass change. The read-only accounting is diagnostic and has no role in termination.",
+  "external_cases": 0
+}

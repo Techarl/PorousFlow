@@ -1,0 +1,914 @@
+{
+  "dataset_id": "adam_fvm_reference_v1",
+  "source": "10.17632/576dvrrsdx.2",
+  "version": 2,
+  "license": "CC BY 4.0",
+  "role": "development_pilot",
+  "group_fields": [
+    "source",
+    "parent_id"
+  ],
+  "join_key": [
+    "folder",
+    "stem"
+  ],
+  "selection_path": "data/metadata/adam_v2_selection.json",
+  "selection_normalized_sha256": "a1b1eba3bb2f6d92121083b444399447bc1836ca761248e4c453c5061d683d98",
+  "inventory_path": "data/metadata/adam_v2_file_inventory.tsv",
+  "inventory_normalized_sha256": "2279e00af54940c78d995e99320a2432e16cd57385ff15aa6ac906bbda1ed868",
+  "inventory_file_counts": {
+    "Half1": 601,
+    "Half2": 601,
+    "rec_729_Permeability": 908
+  },
+  "carbon_folder_support": {
+    "input.txt": {
+      "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/input.txt",
+      "file_id": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+      "bytes": 292,
+      "sha256": "5d7de35ed2fb4390b4e013b1bbdc0d0c69f5b86b786f544c9dcbc6febf049f16",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/2bd65791-3ad3-478c-8c82-abdbeee50316/file_downloaded"
+    },
+    "Perm2D.cu": {
+      "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/Perm2D.cu",
+      "file_id": "b5b1a3e2-2595-48b1-a2c7-1faa31e1fe3a",
+      "bytes": 7656,
+      "sha256": "14582dd9f8c222b03a4197178d05d50a20717799abd583739a11c9c25b62c998",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/b5b1a3e2-2595-48b1-a2c7-1faa31e1fe3a/file_downloaded"
+    },
+    "Perm2D.cuh": {
+      "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/Perm2D.cuh",
+      "file_id": "bb7e79e1-9b62-43b9-8e02-66480759dfae",
+      "bytes": 46002,
+      "sha256": "0e511ba19b637579d98bca46ac260588f6ff1cce6e6d7cca41b7444cfb36146f",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bb7e79e1-9b62-43b9-8e02-66480759dfae/file_downloaded"
+    },
+    "stb_image.h": {
+      "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/stb_image.h",
+      "file_id": "8808ca3e-4d84-4e48-b121-03c3a28f4c6f",
+      "bytes": 280910,
+      "sha256": "11c13d15ac6f261c60505c968696232b0ec36779b2cc77f3dd37714b82381a84",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/8808ca3e-4d84-4e48-b121-03c3a28f4c6f/file_downloaded"
+    },
+    "cudaJob.sb": {
+      "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/cudaJob.sb",
+      "file_id": "f7d7930d-ca88-4b24-a7ae-a684af8a0c97",
+      "bytes": 486,
+      "sha256": "4fd70b608b287beb3b7079e4e0e7a12ecdece8f1067d0138df7c048c389de86f",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/f7d7930d-ca88-4b24-a7ae-a684af8a0c97/file_downloaded"
+    },
+    "TestCUDA.42501559.exp-10-59.out": {
+      "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/TestCUDA.42501559.exp-10-59.out",
+      "file_id": "08533bbd-2b39-4253-9c70-4b52058bc5a1",
+      "bytes": 9189,
+      "sha256": "8ad75a9d77518a46d90275aa709a64818a73380422dab8806bfebf70facc8eb2",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/08533bbd-2b39-4253-9c70-4b52058bc5a1/file_downloaded"
+    },
+    "a.out": {
+      "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/a.out",
+      "file_id": "ddf61486-e471-4b87-ac11-cbde40db1485",
+      "bytes": 868624,
+      "sha256": "d1d1f1a642843483dc6778a9980b855926c3b6e85f17651bcb280a1f3a9b5453",
+      "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/ddf61486-e471-4b87-ac11-cbde40db1485/file_downloaded"
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "Half1/00025.jpg",
+      "folder": "Half1",
+      "stem": "00025",
+      "parent_id": "aluminum_foam_CT",
+      "h5_row": 0,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/Half1/00025.jpg",
+        "file_id": "bfbe6b4d-4cb8-4998-9d72-b59832c498ff",
+        "bytes": 8974,
+        "sha256": "9c47680f45b2bc2d22e7ecc750485b2a2ad1699ae4e69171a0299d225675a933",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bfbe6b4d-4cb8-4998-9d72-b59832c498ff/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half1/PUV_00025.csv",
+        "file_id": "55169694-8740-4fe2-807a-569656d9345e",
+        "bytes": 567761,
+        "sha256": "6ed5d5b8d12f56c6b63f81f67d26213d2784c3d294887d5666003ef4dbcd7802",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/55169694-8740-4fe2-807a-569656d9345e/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half1/ConvData_00025.csv",
+        "file_id": "18def8a7-cd87-467f-a4cd-309d3e80d548",
+        "bytes": 153410,
+        "sha256": "2f06e26a500696d1a5ab7ac52e9c6617f4b935f59843eba1ca5c5a9002778018",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/18def8a7-cd87-467f-a4cd-309d3e80d548/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half1/Half1_GPU_Batch.csv",
+        "file_id": "475975b6-9d79-4120-9c7a-02e492e6942a",
+        "bytes": 9640,
+        "sha256": "f136f1bb61b5a03067ef33f4a38d55dd7fe2990154bbc9cc7019b963f7fece26",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/475975b6-9d79-4120-9c7a-02e492e6942a/file_downloaded"
+      },
+      "input": null,
+      "solver_source": null,
+      "summary_csv_line_1based": 92,
+      "summary_record_verbatim": {
+        "imgNum": "25",
+        "RMS": "1.007e-07",
+        "K": "4.233e-04",
+        "iter": "1401",
+        "porosity": "0.855164",
+        "time": "478.402168"
+      }
+    },
+    {
+      "sample_id": "Half1/00075.jpg",
+      "folder": "Half1",
+      "stem": "00075",
+      "parent_id": "aluminum_foam_CT",
+      "h5_row": 1,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/Half1/00075.jpg",
+        "file_id": "60d7366e-2b49-4946-a94f-dd1117fca759",
+        "bytes": 8745,
+        "sha256": "8507866583dd83b7c353ea760aaac7418e510ec59c9a4cdd8fab021c71eb310b",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/60d7366e-2b49-4946-a94f-dd1117fca759/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half1/PUV_00075.csv",
+        "file_id": "bbb832a8-0d9f-4605-ba96-b128f25a74de",
+        "bytes": 568087,
+        "sha256": "55ecc8a8bdd1f3ee5e3f84a6aa1bbb47f09b9ccc576a104a40c576c5eec3633c",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bbb832a8-0d9f-4605-ba96-b128f25a74de/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half1/ConvData_00075.csv",
+        "file_id": "72830d80-7b88-44ea-ad00-11002d2b7d48",
+        "bytes": 155810,
+        "sha256": "85a2d996533b98f90882306c2917b60eec3c3dc6eb915c460926f3f6f45906e3",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/72830d80-7b88-44ea-ad00-11002d2b7d48/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half1/Half1_GPU_Batch.csv",
+        "file_id": "475975b6-9d79-4120-9c7a-02e492e6942a",
+        "bytes": 9640,
+        "sha256": "f136f1bb61b5a03067ef33f4a38d55dd7fe2990154bbc9cc7019b963f7fece26",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/475975b6-9d79-4120-9c7a-02e492e6942a/file_downloaded"
+      },
+      "input": null,
+      "solver_source": null,
+      "summary_csv_line_1based": 153,
+      "summary_record_verbatim": {
+        "imgNum": "75",
+        "RMS": "6.166e-08",
+        "K": "7.070e-04",
+        "iter": "2201",
+        "porosity": "0.889771",
+        "time": "753.992525"
+      }
+    },
+    {
+      "sample_id": "Half1/00125.jpg",
+      "folder": "Half1",
+      "stem": "00125",
+      "parent_id": "aluminum_foam_CT",
+      "h5_row": 2,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/Half1/00125.jpg",
+        "file_id": "cd97173d-f556-493d-9fb8-1fbb33552400",
+        "bytes": 10687,
+        "sha256": "9db9966a50c6da9f2ad45c0a769bc437a43e2c90555068fa0aec843cc52b77df",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/cd97173d-f556-493d-9fb8-1fbb33552400/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half1/PUV_00125.csv",
+        "file_id": "d20410d6-c99d-4c79-8c96-c06fb00298a4",
+        "bytes": 566547,
+        "sha256": "47d338462597fdbf46681bbe51ab692573ea2aca54740315fe3e96de7733486d",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/d20410d6-c99d-4c79-8c96-c06fb00298a4/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half1/ConvData_00125.csv",
+        "file_id": "4d534a98-ff4a-4e1e-b94c-e33a221a401d",
+        "bytes": 154310,
+        "sha256": "201cd90c4b4ce32e556a9fc3002266b4cb3417fc94229b5edd9e22449cb87411",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/4d534a98-ff4a-4e1e-b94c-e33a221a401d/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half1/Half1_GPU_Batch.csv",
+        "file_id": "475975b6-9d79-4120-9c7a-02e492e6942a",
+        "bytes": 9640,
+        "sha256": "f136f1bb61b5a03067ef33f4a38d55dd7fe2990154bbc9cc7019b963f7fece26",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/475975b6-9d79-4120-9c7a-02e492e6942a/file_downloaded"
+      },
+      "input": null,
+      "solver_source": null,
+      "summary_csv_line_1based": 109,
+      "summary_record_verbatim": {
+        "imgNum": "125",
+        "RMS": "4.029e-08",
+        "K": "3.125e-04",
+        "iter": "1701",
+        "porosity": "0.835876",
+        "time": "580.547245"
+      }
+    },
+    {
+      "sample_id": "Half1/00175.jpg",
+      "folder": "Half1",
+      "stem": "00175",
+      "parent_id": "aluminum_foam_CT",
+      "h5_row": 3,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/Half1/00175.jpg",
+        "file_id": "4723e016-f42e-464d-beb0-6c16d57fc76c",
+        "bytes": 9049,
+        "sha256": "6da2e8226564f116c8ac7931220517917abb2d16a27b722bb947c149702d3f5f",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/4723e016-f42e-464d-beb0-6c16d57fc76c/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half1/PUV_00175.csv",
+        "file_id": "33560691-5639-45e2-8d9d-fcb1da5bf0a7",
+        "bytes": 568275,
+        "sha256": "cb1f7a483d0a8df8a6f8778f1e579bcdd357e5b27db2b0368479ee88ef26c167",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/33560691-5639-45e2-8d9d-fcb1da5bf0a7/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half1/ConvData_00175.csv",
+        "file_id": "903e5cb5-d3bc-455b-91cb-4aa892663d2a",
+        "bytes": 151009,
+        "sha256": "b20d9d1b129e60731fb1b0ee19db23e29358f402760c94620df487a31d35f727",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/903e5cb5-d3bc-455b-91cb-4aa892663d2a/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half1/Half1_GPU_Batch.csv",
+        "file_id": "475975b6-9d79-4120-9c7a-02e492e6942a",
+        "bytes": 9640,
+        "sha256": "f136f1bb61b5a03067ef33f4a38d55dd7fe2990154bbc9cc7019b963f7fece26",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/475975b6-9d79-4120-9c7a-02e492e6942a/file_downloaded"
+      },
+      "input": null,
+      "solver_source": null,
+      "summary_csv_line_1based": 87,
+      "summary_record_verbatim": {
+        "imgNum": "175",
+        "RMS": "1.045e-07",
+        "K": "5.160e-04",
+        "iter": "401",
+        "porosity": "0.858276",
+        "time": "138.684222"
+      }
+    },
+    {
+      "sample_id": "Half2/00025.jpg",
+      "folder": "Half2",
+      "stem": "00025",
+      "parent_id": "aluminum_foam_CT",
+      "h5_row": 4,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/Half2/00025.jpg",
+        "file_id": "1b48d458-9fe7-4d4f-9dc1-12f6236e01f2",
+        "bytes": 8430,
+        "sha256": "6c1ed9c3d8ce1368e45f7657054bb3ced578a9494c547c122b8ef81a904b9ada",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/1b48d458-9fe7-4d4f-9dc1-12f6236e01f2/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half2/PUV_00025.csv",
+        "file_id": "081de546-e5ba-4c5a-8f59-9567fad4467b",
+        "bytes": 567765,
+        "sha256": "5a7aa33336c88ec08070a65956556c6314a463e66459e9133c2baf8fca35b751",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/081de546-e5ba-4c5a-8f59-9567fad4467b/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half2/ConvData_00025.csv",
+        "file_id": "304cbd77-27a3-49d5-bdb0-ab6fa73063d4",
+        "bytes": 150609,
+        "sha256": "ce2d280bafc42a3450dc0479a8445133ae23760b0cc3c353aad80b7cfc4d1620",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/304cbd77-27a3-49d5-bdb0-ab6fa73063d4/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half2/Half2_GPU_Batch.csv",
+        "file_id": "fc0144db-5cf4-41d5-adc3-c55c65d4bfb6",
+        "bytes": 9635,
+        "sha256": "e4d85b0733f12e647850db9cade97c84e6ae3dbcf92a7115c9a9f02a18cdd378",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/fc0144db-5cf4-41d5-adc3-c55c65d4bfb6/file_downloaded"
+      },
+      "input": null,
+      "solver_source": null,
+      "summary_csv_line_1based": 120,
+      "summary_record_verbatim": {
+        "imgNum": "25",
+        "RMS": "5.917e-08",
+        "K": "6.908e-04",
+        "iter": "201",
+        "porosity": "0.893005",
+        "time": "70.422544"
+      }
+    },
+    {
+      "sample_id": "Half2/00075.jpg",
+      "folder": "Half2",
+      "stem": "00075",
+      "parent_id": "aluminum_foam_CT",
+      "h5_row": 5,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/Half2/00075.jpg",
+        "file_id": "fd4af0b2-a33a-4b5d-8a21-4f8d3ae1213a",
+        "bytes": 9115,
+        "sha256": "7ab926d33f6e99917c170f5954918757b040687b588dba9d563a9ec0b3a90f46",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/fd4af0b2-a33a-4b5d-8a21-4f8d3ae1213a/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half2/PUV_00075.csv",
+        "file_id": "44642a4f-2694-4e27-acea-4e5ecde0dd92",
+        "bytes": 565717,
+        "sha256": "5f266ef3c102d6c743e435fc741bf6d84bb02c25a46d5c4fbc892b9a5d05c7a2",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/44642a4f-2694-4e27-acea-4e5ecde0dd92/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half2/ConvData_00075.csv",
+        "file_id": "4cfb624c-808b-4ccd-9b31-0bf0f8f4d36b",
+        "bytes": 156710,
+        "sha256": "97fdd10eec2b95d3a4a97fd1d95641d1a4974901ccdf48eda1818541f924e43c",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/4cfb624c-808b-4ccd-9b31-0bf0f8f4d36b/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half2/Half2_GPU_Batch.csv",
+        "file_id": "fc0144db-5cf4-41d5-adc3-c55c65d4bfb6",
+        "bytes": 9635,
+        "sha256": "e4d85b0733f12e647850db9cade97c84e6ae3dbcf92a7115c9a9f02a18cdd378",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/fc0144db-5cf4-41d5-adc3-c55c65d4bfb6/file_downloaded"
+      },
+      "input": null,
+      "solver_source": null,
+      "summary_csv_line_1based": 151,
+      "summary_record_verbatim": {
+        "imgNum": "75",
+        "RMS": "2.596e-08",
+        "K": "5.785e-04",
+        "iter": "2501",
+        "porosity": "0.861694",
+        "time": "872.607818"
+      }
+    },
+    {
+      "sample_id": "Half2/00125.jpg",
+      "folder": "Half2",
+      "stem": "00125",
+      "parent_id": "aluminum_foam_CT",
+      "h5_row": 6,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/Half2/00125.jpg",
+        "file_id": "f6602f02-6398-4f3f-bdc8-712219202a38",
+        "bytes": 9140,
+        "sha256": "00c9dcffbd4ffd968761d518ac15b0812df72cca466d8160701291d0611b2d4a",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/f6602f02-6398-4f3f-bdc8-712219202a38/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half2/PUV_00125.csv",
+        "file_id": "efb28d13-fe4a-4675-ba7e-4e7efa3a1d1e",
+        "bytes": 566803,
+        "sha256": "a4452bebfc53cbd1559e0139285bedeefd8e77485249335fdd5520d147329dd4",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/efb28d13-fe4a-4675-ba7e-4e7efa3a1d1e/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half2/ConvData_00125.csv",
+        "file_id": "fe7ace1d-6446-41d3-a0be-edbf21c7e040",
+        "bytes": 154910,
+        "sha256": "0262bf57dc692ece00c0d70de309ad0716d4877602e79212cb406b7aec9e8331",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/fe7ace1d-6446-41d3-a0be-edbf21c7e040/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half2/Half2_GPU_Batch.csv",
+        "file_id": "fc0144db-5cf4-41d5-adc3-c55c65d4bfb6",
+        "bytes": 9635,
+        "sha256": "e4d85b0733f12e647850db9cade97c84e6ae3dbcf92a7115c9a9f02a18cdd378",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/fc0144db-5cf4-41d5-adc3-c55c65d4bfb6/file_downloaded"
+      },
+      "input": null,
+      "solver_source": null,
+      "summary_csv_line_1based": 68,
+      "summary_record_verbatim": {
+        "imgNum": "125",
+        "RMS": "6.194e-08",
+        "K": "4.384e-04",
+        "iter": "1901",
+        "porosity": "0.843384",
+        "time": "658.327137"
+      }
+    },
+    {
+      "sample_id": "Half2/00175.jpg",
+      "folder": "Half2",
+      "stem": "00175",
+      "parent_id": "aluminum_foam_CT",
+      "h5_row": 7,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/Half2/00175.jpg",
+        "file_id": "effec43e-a7f9-4c61-89a4-14d701a614cc",
+        "bytes": 9315,
+        "sha256": "a4409adf3c5fe387e387e395f8b8dd334983af18e73748e6ab1b9a52f3c09b53",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/effec43e-a7f9-4c61-89a4-14d701a614cc/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half2/PUV_00175.csv",
+        "file_id": "59cfae44-b18a-4dee-a559-aa14314f7cd6",
+        "bytes": 567424,
+        "sha256": "3b74bb394209581a12d525e8052a57acbc9a8d1d0e04a2630077d184c571fede",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/59cfae44-b18a-4dee-a559-aa14314f7cd6/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half2/ConvData_00175.csv",
+        "file_id": "b6685090-2427-4335-9b88-0c5b66030113",
+        "bytes": 150809,
+        "sha256": "660c6583048851f5afd675284e3518f9328adcb39162109afc086c1c0e9cedb9",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/b6685090-2427-4335-9b88-0c5b66030113/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/Half2/Half2_GPU_Batch.csv",
+        "file_id": "fc0144db-5cf4-41d5-adc3-c55c65d4bfb6",
+        "bytes": 9635,
+        "sha256": "e4d85b0733f12e647850db9cade97c84e6ae3dbcf92a7115c9a9f02a18cdd378",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/fc0144db-5cf4-41d5-adc3-c55c65d4bfb6/file_downloaded"
+      },
+      "input": null,
+      "solver_source": null,
+      "summary_csv_line_1based": 96,
+      "summary_record_verbatim": {
+        "imgNum": "175",
+        "RMS": "4.067e-08",
+        "K": "4.253e-04",
+        "iter": "301",
+        "porosity": "0.834961",
+        "time": "104.486160"
+      }
+    },
+    {
+      "sample_id": "rec_729_Permeability/00018.jpg",
+      "folder": "rec_729_Permeability",
+      "stem": "00018",
+      "parent_id": "carbon_electrode_reconstruction",
+      "h5_row": 8,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/rec_729_Permeability/00018.jpg",
+        "file_id": "e079b49c-8d1f-47c1-8dd1-ac6bd836eabc",
+        "bytes": 11765,
+        "sha256": "8a14fbc2b2107b85296a5aaca77dc6bf111beafd9f66371e10507e68ef6d84b0",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/e079b49c-8d1f-47c1-8dd1-ac6bd836eabc/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/PUV_00018.csv",
+        "file_id": "974b7dc3-3b70-4ee2-9c10-8f54fe950c57",
+        "bytes": 562764,
+        "sha256": "111305a3036505bfea3a2685e5cfae7e95f29585fb86eead2cb227c7a77c782b",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/974b7dc3-3b70-4ee2-9c10-8f54fe950c57/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/ConvData_00018.csv",
+        "file_id": "6970eb98-aa93-4963-8728-1d69b8de4615",
+        "bytes": 153710,
+        "sha256": "2b12ba2d50d0b4fb5c57564f7d7377b572e093ea51ee6fca5362804a52fee6b9",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/6970eb98-aa93-4963-8728-1d69b8de4615/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/rec729_GPU_Batch.csv",
+        "file_id": "5da4027b-f91f-4aa6-81d6-77fe2213b6df",
+        "bytes": 15674,
+        "sha256": "87fbd94850d45964428938c914687a6c33fc7993372a9bed1f43554d102d382c",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/5da4027b-f91f-4aa6-81d6-77fe2213b6df/file_downloaded"
+      },
+      "input": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/input.txt",
+        "file_id": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+        "bytes": 292,
+        "sha256": "5d7de35ed2fb4390b4e013b1bbdc0d0c69f5b86b786f544c9dcbc6febf049f16",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/2bd65791-3ad3-478c-8c82-abdbeee50316/file_downloaded"
+      },
+      "solver_source": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/Perm2D.cuh",
+        "file_id": "bb7e79e1-9b62-43b9-8e02-66480759dfae",
+        "bytes": 46002,
+        "sha256": "0e511ba19b637579d98bca46ac260588f6ff1cce6e6d7cca41b7444cfb36146f",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bb7e79e1-9b62-43b9-8e02-66480759dfae/file_downloaded"
+      },
+      "summary_csv_line_1based": 20,
+      "summary_record_verbatim": {
+        "imgNum": "18",
+        "RMS": "0.00000004",
+        "K": "0.0002256",
+        "iter": "1501",
+        "porosity": "0.755432",
+        "time": "503.602919"
+      }
+    },
+    {
+      "sample_id": "rec_729_Permeability/00056.jpg",
+      "folder": "rec_729_Permeability",
+      "stem": "00056",
+      "parent_id": "carbon_electrode_reconstruction",
+      "h5_row": 9,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/rec_729_Permeability/00056.jpg",
+        "file_id": "67ff9917-b4e0-4e14-8cb3-5b7f581ec3bf",
+        "bytes": 12791,
+        "sha256": "07eca74709f1e75b9cb8f1e776e106f994e509a21dc5add8d4d054bdfb0b4087",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/67ff9917-b4e0-4e14-8cb3-5b7f581ec3bf/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/PUV_00056.csv",
+        "file_id": "6fb604ca-5f93-48f0-b9f3-c592554767ba",
+        "bytes": 563766,
+        "sha256": "36b3da707a2feab7ecbee69ad28e59d46452812048c8c69a2addb3ce373494a5",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/6fb604ca-5f93-48f0-b9f3-c592554767ba/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/ConvData_00056.csv",
+        "file_id": "95cca12e-258b-4338-b531-c15d639c2877",
+        "bytes": 154610,
+        "sha256": "d35b04c33c1fe316847037cc5addc785fbf999381ff384602bfbb581e77409de",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/95cca12e-258b-4338-b531-c15d639c2877/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/rec729_GPU_Batch.csv",
+        "file_id": "5da4027b-f91f-4aa6-81d6-77fe2213b6df",
+        "bytes": 15674,
+        "sha256": "87fbd94850d45964428938c914687a6c33fc7993372a9bed1f43554d102d382c",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/5da4027b-f91f-4aa6-81d6-77fe2213b6df/file_downloaded"
+      },
+      "input": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/input.txt",
+        "file_id": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+        "bytes": 292,
+        "sha256": "5d7de35ed2fb4390b4e013b1bbdc0d0c69f5b86b786f544c9dcbc6febf049f16",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/2bd65791-3ad3-478c-8c82-abdbeee50316/file_downloaded"
+      },
+      "solver_source": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/Perm2D.cuh",
+        "file_id": "bb7e79e1-9b62-43b9-8e02-66480759dfae",
+        "bytes": 46002,
+        "sha256": "0e511ba19b637579d98bca46ac260588f6ff1cce6e6d7cca41b7444cfb36146f",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bb7e79e1-9b62-43b9-8e02-66480759dfae/file_downloaded"
+      },
+      "summary_csv_line_1based": 58,
+      "summary_record_verbatim": {
+        "imgNum": "56",
+        "RMS": "0.00000001865",
+        "K": "0.0001551",
+        "iter": "1801",
+        "porosity": "0.731384",
+        "time": "858.39722"
+      }
+    },
+    {
+      "sample_id": "rec_729_Permeability/00093.jpg",
+      "folder": "rec_729_Permeability",
+      "stem": "00093",
+      "parent_id": "carbon_electrode_reconstruction",
+      "h5_row": 10,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/rec_729_Permeability/00093.jpg",
+        "file_id": "f01e6515-90c8-461a-a46b-4771b5050f58",
+        "bytes": 11874,
+        "sha256": "4c4a76198109a3deab9d5f49710a58f7be5681f7b083091e698ffe32d3ad6247",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/f01e6515-90c8-461a-a46b-4771b5050f58/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/PUV_00093.csv",
+        "file_id": "575c1a7d-277d-42dc-b4d8-af6cc15a13a2",
+        "bytes": 565250,
+        "sha256": "8c8cf39f51e893d9c904943acd514917b2230a82c21998006011af59e640268c",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/575c1a7d-277d-42dc-b4d8-af6cc15a13a2/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/ConvData_00093.csv",
+        "file_id": "ca8dff41-bca0-4c11-b372-4b7297d13d60",
+        "bytes": 153710,
+        "sha256": "5b8e4f84f82092c8fda0ed1f7bcb3a28f0a6b9f5a05353d767243424d393b956",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/ca8dff41-bca0-4c11-b372-4b7297d13d60/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/rec729_GPU_Batch.csv",
+        "file_id": "5da4027b-f91f-4aa6-81d6-77fe2213b6df",
+        "bytes": 15674,
+        "sha256": "87fbd94850d45964428938c914687a6c33fc7993372a9bed1f43554d102d382c",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/5da4027b-f91f-4aa6-81d6-77fe2213b6df/file_downloaded"
+      },
+      "input": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/input.txt",
+        "file_id": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+        "bytes": 292,
+        "sha256": "5d7de35ed2fb4390b4e013b1bbdc0d0c69f5b86b786f544c9dcbc6febf049f16",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/2bd65791-3ad3-478c-8c82-abdbeee50316/file_downloaded"
+      },
+      "solver_source": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/Perm2D.cuh",
+        "file_id": "bb7e79e1-9b62-43b9-8e02-66480759dfae",
+        "bytes": 46002,
+        "sha256": "0e511ba19b637579d98bca46ac260588f6ff1cce6e6d7cca41b7444cfb36146f",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bb7e79e1-9b62-43b9-8e02-66480759dfae/file_downloaded"
+      },
+      "summary_csv_line_1based": 95,
+      "summary_record_verbatim": {
+        "imgNum": "93",
+        "RMS": "0.0000000321",
+        "K": "0.0002392",
+        "iter": "1501",
+        "porosity": "0.759583",
+        "time": "502.610627"
+      }
+    },
+    {
+      "sample_id": "rec_729_Permeability/00131.jpg",
+      "folder": "rec_729_Permeability",
+      "stem": "00131",
+      "parent_id": "carbon_electrode_reconstruction",
+      "h5_row": 11,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/rec_729_Permeability/00131.jpg",
+        "file_id": "1e13812c-80bf-4257-a188-d97821db9cc8",
+        "bytes": 12453,
+        "sha256": "87f3628c0737c0c500cb22db91f5b4c757a229b15ff7a7d51d1cbaa6ccb5829e",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/1e13812c-80bf-4257-a188-d97821db9cc8/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/PUV_00131.csv",
+        "file_id": "6656ab85-d3f0-48f7-bd46-28905761e38e",
+        "bytes": 564638,
+        "sha256": "eeaaf1824412d2fbe386b525408af4d6acbbaed5c95a1bfd46e23708d3a41b56",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/6656ab85-d3f0-48f7-bd46-28905761e38e/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/ConvData_00131.csv",
+        "file_id": "b3b62fcd-74db-4458-98d5-248ec2682d61",
+        "bytes": 154910,
+        "sha256": "3d91bbc9a4be10cce1d70f354e3e9a0e8a48a698d645b92708115e224cef28d2",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/b3b62fcd-74db-4458-98d5-248ec2682d61/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/rec729_GPU_Batch.csv",
+        "file_id": "5da4027b-f91f-4aa6-81d6-77fe2213b6df",
+        "bytes": 15674,
+        "sha256": "87fbd94850d45964428938c914687a6c33fc7993372a9bed1f43554d102d382c",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/5da4027b-f91f-4aa6-81d6-77fe2213b6df/file_downloaded"
+      },
+      "input": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/input.txt",
+        "file_id": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+        "bytes": 292,
+        "sha256": "5d7de35ed2fb4390b4e013b1bbdc0d0c69f5b86b786f544c9dcbc6febf049f16",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/2bd65791-3ad3-478c-8c82-abdbeee50316/file_downloaded"
+      },
+      "solver_source": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/Perm2D.cuh",
+        "file_id": "bb7e79e1-9b62-43b9-8e02-66480759dfae",
+        "bytes": 46002,
+        "sha256": "0e511ba19b637579d98bca46ac260588f6ff1cce6e6d7cca41b7444cfb36146f",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bb7e79e1-9b62-43b9-8e02-66480759dfae/file_downloaded"
+      },
+      "summary_csv_line_1based": 133,
+      "summary_record_verbatim": {
+        "imgNum": "131",
+        "RMS": "0.00000003655",
+        "K": "0.0001906",
+        "iter": "1901",
+        "porosity": "0.750488",
+        "time": "890.108163"
+      }
+    },
+    {
+      "sample_id": "rec_729_Permeability/00168.jpg",
+      "folder": "rec_729_Permeability",
+      "stem": "00168",
+      "parent_id": "carbon_electrode_reconstruction",
+      "h5_row": 12,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/rec_729_Permeability/00168.jpg",
+        "file_id": "49720f20-079d-4009-9044-f6c9cd975506",
+        "bytes": 12078,
+        "sha256": "53ea891f0b82d161a3c0573ebed5b82dcfac3223d63415e42c2a9861ee695f55",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/49720f20-079d-4009-9044-f6c9cd975506/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/PUV_00168.csv",
+        "file_id": "d64aa321-0b58-4e09-9e02-265b9a771d55",
+        "bytes": 564514,
+        "sha256": "7c465168d24b597bf70b882be0630d58b66de23d30fccbac47b9e7854961e19e",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/d64aa321-0b58-4e09-9e02-265b9a771d55/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/ConvData_00168.csv",
+        "file_id": "8312b89a-926e-4c97-9ec3-843d5fa8c0ce",
+        "bytes": 155210,
+        "sha256": "f251dbed5a399cbd831a15a9c53d427b48726c5c45667e4b1bf0678b8209e4e7",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/8312b89a-926e-4c97-9ec3-843d5fa8c0ce/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/rec729_GPU_Batch.csv",
+        "file_id": "5da4027b-f91f-4aa6-81d6-77fe2213b6df",
+        "bytes": 15674,
+        "sha256": "87fbd94850d45964428938c914687a6c33fc7993372a9bed1f43554d102d382c",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/5da4027b-f91f-4aa6-81d6-77fe2213b6df/file_downloaded"
+      },
+      "input": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/input.txt",
+        "file_id": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+        "bytes": 292,
+        "sha256": "5d7de35ed2fb4390b4e013b1bbdc0d0c69f5b86b786f544c9dcbc6febf049f16",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/2bd65791-3ad3-478c-8c82-abdbeee50316/file_downloaded"
+      },
+      "solver_source": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/Perm2D.cuh",
+        "file_id": "bb7e79e1-9b62-43b9-8e02-66480759dfae",
+        "bytes": 46002,
+        "sha256": "0e511ba19b637579d98bca46ac260588f6ff1cce6e6d7cca41b7444cfb36146f",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bb7e79e1-9b62-43b9-8e02-66480759dfae/file_downloaded"
+      },
+      "summary_csv_line_1based": 170,
+      "summary_record_verbatim": {
+        "imgNum": "168",
+        "RMS": "0.00000002788",
+        "K": "0.0002164",
+        "iter": "2001",
+        "porosity": "0.764221",
+        "time": "671.578165"
+      }
+    },
+    {
+      "sample_id": "rec_729_Permeability/00206.jpg",
+      "folder": "rec_729_Permeability",
+      "stem": "00206",
+      "parent_id": "carbon_electrode_reconstruction",
+      "h5_row": 13,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/rec_729_Permeability/00206.jpg",
+        "file_id": "78d5bb9f-2965-46a1-8776-ce1ff0155fa1",
+        "bytes": 13671,
+        "sha256": "5da58fcae08aa95f1bb216fba3e6677298c614d4aaaa9a4e7da3744e01dd818a",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/78d5bb9f-2965-46a1-8776-ce1ff0155fa1/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/PUV_00206.csv",
+        "file_id": "5401a543-9eee-4d95-b0ae-11e21a3604f2",
+        "bytes": 562882,
+        "sha256": "0b9e8d68860db9fda08cbe3d304f2c7293857ecd76d83b5f83975833c00f7892",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/5401a543-9eee-4d95-b0ae-11e21a3604f2/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/ConvData_00206.csv",
+        "file_id": "71a2e924-0aba-49c7-a197-a01504e21368",
+        "bytes": 154310,
+        "sha256": "33737b6feeb37696c4cf409e4dcc36c7d0594c2faa648525cbaa858f0f6f7a6e",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/71a2e924-0aba-49c7-a197-a01504e21368/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/rec729_GPU_Batch.csv",
+        "file_id": "5da4027b-f91f-4aa6-81d6-77fe2213b6df",
+        "bytes": 15674,
+        "sha256": "87fbd94850d45964428938c914687a6c33fc7993372a9bed1f43554d102d382c",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/5da4027b-f91f-4aa6-81d6-77fe2213b6df/file_downloaded"
+      },
+      "input": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/input.txt",
+        "file_id": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+        "bytes": 292,
+        "sha256": "5d7de35ed2fb4390b4e013b1bbdc0d0c69f5b86b786f544c9dcbc6febf049f16",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/2bd65791-3ad3-478c-8c82-abdbeee50316/file_downloaded"
+      },
+      "solver_source": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/Perm2D.cuh",
+        "file_id": "bb7e79e1-9b62-43b9-8e02-66480759dfae",
+        "bytes": 46002,
+        "sha256": "0e511ba19b637579d98bca46ac260588f6ff1cce6e6d7cca41b7444cfb36146f",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bb7e79e1-9b62-43b9-8e02-66480759dfae/file_downloaded"
+      },
+      "summary_csv_line_1based": 208,
+      "summary_record_verbatim": {
+        "imgNum": "206",
+        "RMS": "0.00000007708",
+        "K": "0.0001563",
+        "iter": "1701",
+        "porosity": "0.702942",
+        "time": "573.158605"
+      }
+    },
+    {
+      "sample_id": "rec_729_Permeability/00243.jpg",
+      "folder": "rec_729_Permeability",
+      "stem": "00243",
+      "parent_id": "carbon_electrode_reconstruction",
+      "h5_row": 14,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/rec_729_Permeability/00243.jpg",
+        "file_id": "da8f1733-21db-4435-8a04-f9ec28f115ca",
+        "bytes": 12426,
+        "sha256": "7aaeb9eb0e4838c57300ca23c0e204d13e058e1d03c507aafdb65b00dfe9212d",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/da8f1733-21db-4435-8a04-f9ec28f115ca/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/PUV_00243.csv",
+        "file_id": "0d25545f-0973-4bab-9b3b-3b7f2886a497",
+        "bytes": 563515,
+        "sha256": "2522d787fb78d8418f8eb86b61612fc2ce5e9a6a9d14d3223b8fabcd50907562",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/0d25545f-0973-4bab-9b3b-3b7f2886a497/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/ConvData_00243.csv",
+        "file_id": "e733342b-1f50-45d7-b2ab-4b56b11abfb1",
+        "bytes": 154310,
+        "sha256": "3884a9b2a88f640063f4200c39be880bdae8b21a665909f946290e7110df3668",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/e733342b-1f50-45d7-b2ab-4b56b11abfb1/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/rec729_GPU_Batch.csv",
+        "file_id": "5da4027b-f91f-4aa6-81d6-77fe2213b6df",
+        "bytes": 15674,
+        "sha256": "87fbd94850d45964428938c914687a6c33fc7993372a9bed1f43554d102d382c",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/5da4027b-f91f-4aa6-81d6-77fe2213b6df/file_downloaded"
+      },
+      "input": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/input.txt",
+        "file_id": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+        "bytes": 292,
+        "sha256": "5d7de35ed2fb4390b4e013b1bbdc0d0c69f5b86b786f544c9dcbc6febf049f16",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/2bd65791-3ad3-478c-8c82-abdbeee50316/file_downloaded"
+      },
+      "solver_source": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/Perm2D.cuh",
+        "file_id": "bb7e79e1-9b62-43b9-8e02-66480759dfae",
+        "bytes": 46002,
+        "sha256": "0e511ba19b637579d98bca46ac260588f6ff1cce6e6d7cca41b7444cfb36146f",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bb7e79e1-9b62-43b9-8e02-66480759dfae/file_downloaded"
+      },
+      "summary_csv_line_1based": 245,
+      "summary_record_verbatim": {
+        "imgNum": "243",
+        "RMS": "0.00000002",
+        "K": "0.0001755",
+        "iter": "1701",
+        "porosity": "0.738647",
+        "time": "571.612915"
+      }
+    },
+    {
+      "sample_id": "rec_729_Permeability/00281.jpg",
+      "folder": "rec_729_Permeability",
+      "stem": "00281",
+      "parent_id": "carbon_electrode_reconstruction",
+      "h5_row": 15,
+      "geometry": {
+        "path": "artifacts/adam-v2/original/rec_729_Permeability/00281.jpg",
+        "file_id": "eac65971-8058-4dfb-b2b0-5ce64f11e606",
+        "bytes": 13540,
+        "sha256": "6b7ed4b8003ef370780361b845fcce31bc4897252045fa613fe07929be324f4c",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/eac65971-8058-4dfb-b2b0-5ce64f11e606/file_downloaded"
+      },
+      "puv": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/PUV_00281.csv",
+        "file_id": "29d60584-bc50-4d94-804d-3e4354fa15ea",
+        "bytes": 563821,
+        "sha256": "dd9472134918b8487c42c235564b1f7cf60da63b8cfa5c604df4ca290e8f923b",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/29d60584-bc50-4d94-804d-3e4354fa15ea/file_downloaded"
+      },
+      "convergence": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/ConvData_00281.csv",
+        "file_id": "5e883d13-7db6-4180-999d-808531719c39",
+        "bytes": 154010,
+        "sha256": "e214e6c17269ad25291f4019d14c978b3643f0924db776d78de2d61745b41338",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/5e883d13-7db6-4180-999d-808531719c39/file_downloaded"
+      },
+      "summary": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/rec729_GPU_Batch.csv",
+        "file_id": "5da4027b-f91f-4aa6-81d6-77fe2213b6df",
+        "bytes": 15674,
+        "sha256": "87fbd94850d45964428938c914687a6c33fc7993372a9bed1f43554d102d382c",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/5da4027b-f91f-4aa6-81d6-77fe2213b6df/file_downloaded"
+      },
+      "input": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/input.txt",
+        "file_id": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+        "bytes": 292,
+        "sha256": "5d7de35ed2fb4390b4e013b1bbdc0d0c69f5b86b786f544c9dcbc6febf049f16",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/2bd65791-3ad3-478c-8c82-abdbeee50316/file_downloaded"
+      },
+      "solver_source": {
+        "path": "artifacts/adam_fvm_reference_v1/raw/rec_729_Permeability/Perm2D.cuh",
+        "file_id": "bb7e79e1-9b62-43b9-8e02-66480759dfae",
+        "bytes": 46002,
+        "sha256": "0e511ba19b637579d98bca46ac260588f6ff1cce6e6d7cca41b7444cfb36146f",
+        "url": "https://data.mendeley.com/public-files/datasets/576dvrrsdx/files/bb7e79e1-9b62-43b9-8e02-66480759dfae/file_downloaded"
+      },
+      "summary_csv_line_1based": 283,
+      "summary_record_verbatim": {
+        "imgNum": "281",
+        "RMS": "0.00000005124",
+        "K": "0.0001112",
+        "iter": "1601",
+        "porosity": "0.696167",
+        "time": "537.95173"
+      }
+    }
+  ],
+  "summary_rows_per_folder": {
+    "Half1": 200,
+    "Half2": 200,
+    "rec_729_Permeability": 300
+  }
+}
