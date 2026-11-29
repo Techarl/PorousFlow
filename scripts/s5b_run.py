@@ -99,7 +99,13 @@ def setup(solid, speed):
             target=Target.CPU, data_type="float64", cpu_openmp=False
         ),
     )
-    sc.data_handling.fill(sc.velocity_data_name, speed, value_idx=0, ghost_layers=True, inner_ghost_layers=True)
+    sc.data_handling.fill(
+        sc.velocity_data_name,
+        speed,
+        value_idx=0,
+        ghost_layers=True,
+        inner_ghost_layers=True,
+    )
     sc.set_pdf_fields_from_macroscopic_values()
     b = sc.boundary_handling
     wall = NoSlip()
@@ -185,6 +191,7 @@ def solve(case, out):
     np.save(out / "solid.npy", solid)
     sc = setup(solid, speed)
     previous = anchor = None
+    anchor_step = 0
     streak = 0
     status = "step_limit"
     window = CFG["window"]
@@ -249,17 +256,17 @@ def solve(case, out):
         status = "analytic_failed"
     save(
         out / "result.json",
-        dict(
-            case=case,
-            status=status,
-            step=step,
-            seconds=time.perf_counter() - start,
-            peak_working_set_bytes=peak_rss(),
-            inlet_speed=speed,
-            last=m,
-            fields_sha256=sha(out / "snapshot.npz"),
-            history_sha256=sha(out / "history.jsonl"),
-        ),
+        {
+            "case": case,
+            "status": status,
+            "step": step,
+            "seconds": time.perf_counter() - start,
+            "peak_working_set_bytes": peak_rss(),
+            "inlet_speed": speed,
+            "last": m,
+            "fields_sha256": sha(out / "snapshot.npz"),
+            "history_sha256": sha(out / "history.jsonl"),
+        },
     )
 
 
@@ -268,16 +275,16 @@ def launch(out):
     versions = {p: version(p) for p in CFG["packages"]}
     if versions != CFG["packages"] or platform.python_version() != CFG["python"]:
         raise ValueError("Activate the pinned solver environment")
-    ledger = dict(
-        protocol=CFG["id"],
-        config_sha256=sha(CONFIG),
-        script_sha256=sha(Path(__file__)),
-        commit=subprocess.check_output(
+    ledger = {
+        "protocol": CFG["id"],
+        "config_sha256": sha(CONFIG),
+        "script_sha256": sha(Path(__file__)),
+        "commit": subprocess.check_output(
             ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
         ).strip(),
-        packages=versions,
-        cases={},
-    )
+        "packages": versions,
+        "cases": {},
+    }
     save(out / "run.json", ledger)
     for case in ("A16", "A32", "B"):
         folder = out / case
@@ -289,6 +296,7 @@ def launch(out):
                     [sys.executable, __file__, str(folder), "--worker", case],
                     stdout=log,
                     stderr=subprocess.STDOUT,
+                    check=False,
                     timeout=CFG["wall_seconds"],
                     env=dict(
                         os.environ,
@@ -309,7 +317,7 @@ def launch(out):
         save(out / "run.json", ledger)
         print(case, result["status"], flush=True)
         if result["status"] != "passed":
-            return
+            return False
         if case == "A32":
             difference = abs(
                 result["last"]["drop_ratio"]
@@ -319,7 +327,8 @@ def launch(out):
             ledger["mesh_pass"] = difference < CFG["gates"]["mesh"]
             save(out / "run.json", ledger)
             if not ledger["mesh_pass"]:
-                return
+                return False
+    return True
 
 
 if __name__ == "__main__":
@@ -330,5 +339,4 @@ if __name__ == "__main__":
     if args.worker:
         solve(args.worker, args.output)
     else:
-        launch(args.output.resolve())
-
+        sys.exit(0 if launch(args.output.resolve()) else 1)

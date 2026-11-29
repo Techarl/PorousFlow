@@ -67,3 +67,7 @@ Six frozen models completed both the 100-row official Smooth evaluation and pred
 ## Sprint 5A
 
 The bounded public-source recovery found no authenticated Smooth ID 26 native pair. All six frozen models were checked, and spatial diagnostics on the sixteen development geometries are available in the registered workspace. The independent benchmark requires a scientific decision. [Feasibility and commands](sprint5a_feasibility.md)
+
+## Sprint 5B Phase 1
+
+Independent TRT benchmark v1 passed both analytical grids. The source-like obstructed control reached its fixed 160,000-step limit with fluid mass drift above tolerance. Phase 2 is on hold. [Gate results and resources](s5b_resource_estimates.md) · [Convergence history and next decision](s5b_obstructed_trial.md)

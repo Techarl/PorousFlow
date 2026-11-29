@@ -1,0 +1,23 @@
+{
+  "protocol": "independent-lbm-v1",
+  "config_sha256": "ab470a7554687d71776f6e6cea1be35f2fc86b6657ce233ea9ad9b27907ad318",
+  "script_sha256": "54178ec818505ef0c3fcac6b3f01b5d9001c94673aade28e11c6b05043846120",
+  "commit": "1691095aaa5f4d62584fe7af48f9fa2e1552da05",
+  "packages": {
+    "lbmpy": "1.3.7",
+    "pystencils": "1.3.7",
+    "numpy": "1.26.4",
+    "sympy": "1.12.1",
+    "scipy": "1.17.1",
+    "h5py": "3.16.0",
+    "joblib": "1.6.0",
+    "appdirs": "1.4.4"
+  },
+  "cases": {
+    "A16": {
+      "status": "execution_error",
+      "code": 1,
+      "wall_seconds": 16.375336099998094
+    }
+  }
+}

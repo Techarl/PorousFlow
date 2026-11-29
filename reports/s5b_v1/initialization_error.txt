@@ -1,0 +1,18 @@
+C:\PorousFLow\repo\scripts\s5b_run.py:153: RuntimeWarning: invalid value encountered in scalar divide
+  drop_ratio=float(drop / expected[0]),
+Traceback (most recent call last):
+  File "C:\PorousFLow\repo\scripts\s5b_run.py", line 328, in <module>
+    solve(args.worker, args.output)
+  File "C:\PorousFLow\repo\scripts\s5b_run.py", line 210, in solve
+    log.write(json.dumps(row, allow_nan=False) + "\n")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10664\.conda\envs\porousflow\Lib\json\__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "C:\Users\10664\.conda\envs\porousflow\Lib\json\encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10664\.conda\envs\porousflow\Lib\json\encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+ValueError: Out of range float values are not JSON compliant

@@ -1,0 +1,80 @@
+{
+  "protocol": "independent-lbm-v1",
+  "config_sha256": "ab470a7554687d71776f6e6cea1be35f2fc86b6657ce233ea9ad9b27907ad318",
+  "script_sha256": "d11449686eb41b8cbfd9bab6411a39cebfc9f97d187beb49fbbd78e13bfcccf1",
+  "commit": "28c576238c8e7438e03526c0c68598da7a7e833f",
+  "packages": {
+    "lbmpy": "1.3.7",
+    "pystencils": "1.3.7",
+    "numpy": "1.26.4",
+    "sympy": "1.12.1",
+    "scipy": "1.17.1",
+    "h5py": "3.16.0",
+    "joblib": "1.6.0",
+    "appdirs": "1.4.4"
+  },
+  "cases": {
+    "A16": {
+      "case": "A16",
+      "status": "passed",
+      "step": 22000,
+      "seconds": 12.802745299995877,
+      "peak_working_set_bytes": 243519488,
+      "inlet_speed": 7.999999999999999e-05,
+      "last": {
+        "drop": 3.909985092267106e-05,
+        "flux_in": 0.0012536572693926488,
+        "flux_out": 0.001253638862916101,
+        "flux_imbalance": 1.4682223760180545e-05,
+        "mass": 2048.237695747369,
+        "profile_error": 0.001951024283990952,
+        "line_error": 0.00184516164794169,
+        "drop_ratio": 0.9981549210181223
+      },
+      "fields_sha256": "a9bde2cd5b47e46b295c857483b211f6d2f260f2fb69d88033d4381aace72559",
+      "history_sha256": "8396d33345eb6f4996d8c1d7def2dc39a5adf8988e51042e40f1210043c7cb39",
+      "wall_seconds": 13.782050499983598
+    },
+    "A32": {
+      "case": "A32",
+      "status": "passed",
+      "step": 22000,
+      "seconds": 16.04926600001636,
+      "peak_working_set_bytes": 245874688,
+      "inlet_speed": 3.9999999999999996e-05,
+      "last": {
+        "drop": 9.891630116040662e-06,
+        "flux_in": 0.0012667749903711007,
+        "flux_out": 0.0012667468680181138,
+        "flux_imbalance": 2.2199959109288116e-05,
+        "mass": 8192.24059080376,
+        "profile_error": 0.000490667916552082,
+        "line_error": 0.00047467787451113816,
+        "drop_ratio": 0.9995254489739598
+      },
+      "fields_sha256": "4ee383653c0c86555ecb75c03b4b5077b8bb9b5dacffc639be177fa08b3f6b19",
+      "history_sha256": "64d58afea61ff47af5c702a175aff78128da52a1114b0af8a8374efd4de3c85c",
+      "wall_seconds": 17.01372319998336
+    },
+    "B": {
+      "case": "B",
+      "status": "step_limit",
+      "step": 160000,
+      "seconds": 33.06066620000638,
+      "peak_working_set_bytes": 246411264,
+      "inlet_speed": 1.9999999999999998e-05,
+      "last": {
+        "drop": 0.0091654162175023,
+        "flux_in": 0.0012985524483393224,
+        "flux_out": 0.0013054040842149482,
+        "flux_imbalance": 0.005276364373566999,
+        "mass": 2644.713344421287
+      },
+      "fields_sha256": "ab3fe9d28bdedda3977958547fca4666d256f5d59acc3a5a78d0cb69d06c1381",
+      "history_sha256": "13fa370bae77a635132ce14b5dc4f02d1ba2af110aa8932d7b0113ea318af70c",
+      "wall_seconds": 34.09341529998346
+    }
+  },
+  "normalized_drop_grid_difference": 0.001370527955837475,
+  "mesh_pass": true
+}
