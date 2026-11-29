@@ -1,0 +1,21 @@
+{
+  "cases": 210,
+  "scored_fields": 420,
+  "max_absolute_difference": {
+    "drop": 0.0,
+    "core_rmse": 0.0
+  },
+  "development_cases": 22,
+  "model_load_s": 0.045828300004359335,
+  "serial_development_predict_s": 0.44872239997494034,
+  "total_s": 0.4945506999792997,
+  "development_solver_worker_s": 72.48499019994051,
+  "time_ratio": 146.56735942942655,
+  "cpu_threads": 1,
+  "reused_fields": false,
+  "signature": {
+    "fit_sha256": "092206d424e1d5f3a3781b1175ed5873d0fdba41d72b2b8df162aae090ce233b",
+    "weights_sha256": "e4c604d489d5df511f2f46ecfd6885e21a53c896a359855c0686496f92dca306"
+  },
+  "timing_scope": "Both geometry predictors together, same host; verified model loading once, per-case mask bytes, geometry measurements, fields and tap readouts. Excludes process startup, output I/O and validation against reference."
+}

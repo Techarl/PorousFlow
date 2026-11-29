@@ -10,6 +10,17 @@ python scripts/g7_fit_report.py native
 
 For direct inference on a new prepared solid mask, call `g7_models.infer(checkpoint, masks, device="cpu")` with the scripts directory on the module search path. Each occupancy mask has x,y ordering, Boolean solid values and open inlet/outlet buffers. The two supported study grids are 40 × 32 for the historical diagnostic and 160 × 128 for the native comparison. Inference computes distance channels from geometry according to the selected recipe. No pressure observation enters the calculation.
 
+## Device precision
+
+The native deployment command accepts an unbuffered 128 × 128 boolean mask. Its default device is CPU. With CUDA, its default `--cuda-mode strict` disables TF32 for convolution and matrix multiplication, disables cuDNN benchmarking and requests deterministic cuDNN convolution. This matches the native training settings. The `--cuda-mode original` option restores the measured flags from the original export environment. The original role batches contained up to eight geometries. The public single-geometry command records the device, selected mode and effective flags in each output.
+
+```powershell
+python scripts/g7_infer.py --mask geometry.npy --device cuda --recipe fill_mixed --output forecast.npz
+python scripts/g7_infer.py --mask geometry.npy --device cuda --cuda-mode original --recipe fill_mixed --output original-mode.npz
+```
+
+The registered comparison reports use the original export hashes. The precision companion replays those exports and measures device and batch effects on identical frozen weights. For an independent run use a clean checkout with the complete native releases available, then execute `python scripts/g7_device_precision.py` and `python scripts/g7_verify_precision_cli.py`. The companion stores its own pressure fields, receipt, timing and per-case discrepancies under the native model release.
+
 ## Repeating a fit
 
 Use separate fresh workspaces for reproduction. Restore the corresponding geometries and accepted/failed reference job folders before fitting. The original G6 adequacy test reused the reviewed G6 fitting code and extended its cosine schedule, under serial GPU timing. The G6 diagnostic fit source was frozen at d8e3105. After the coarse stage, native-specific split and group-balancing code was added. For reproducing a model from scratch, use the exact fit-code SHA files listed in its contract and the associated source revision.

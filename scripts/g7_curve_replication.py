@@ -1,6 +1,8 @@
 """Repeat the frozen native training prefixes at three seeds on development geometries."""
 
+import argparse
 import json
+from contextlib import nullcontext
 
 import matplotlib
 
@@ -21,8 +23,8 @@ def document(p):
     return json.loads(p.read_bytes())
 
 
-def reproduce():
-    _, report, base = locations("native")
+def reproduce(from_cache=False):
+    run, report, base = locations("native")
     selection = report / "selection.json"
     seal = document(selection)
     final = ROOT / seal["split_path"]
@@ -57,6 +59,11 @@ def reproduce():
         prefix = list(seal["learning_curve"]) if seed == 42 else []
         if seed != 42:
             for subset in subsets:
+                name = f"replication-{len(subset.records)}-fill_mixed-{seed}-{seal['updates']}"
+                if from_cache and not (run / "runs" / name / "finished.json").is_file():
+                    raise ValueError(
+                        "CPU-only report generation requires all enrolled fits"
+                    )
                 decision = report / "reference_sensitivity_decision.json"
                 refits = report.parent / "reference_sensitivity/selection.json"
                 if (
@@ -164,6 +171,42 @@ def reproduce():
     fig.suptitle("Development training-size replication · fill/mixed")
     fig.savefig(dest / "curves.png", dpi=160)
     plt.close(fig)
+    lines = [
+        "# Native development learning curves across seeds",
+        "",
+        "At each size, the three fill/mixed fits used 3,200 updates and evaluated the same 22 development geometries. The pressure floor and amplitude strata for this comparison come from the original 90 qualified training groups. Smaller prefixes therefore have more optimizer passes per group.",
+        "",
+        "| Training groups | Balanced, seed 42 | Balanced, seed 43 | Balanced, seed 44 | Mean absolute score |",
+        "|---:|---:|---:|---:|---:|",
+    ]
+    for n, members_at_size in scores.groupby("n_train"):
+        by_seed = members_at_size.set_index("seed").balanced
+        lines.append(
+            f"| {n} | {by_seed[42]:.4g} | {by_seed[43]:.4g} | {by_seed[44]:.4g} | {members_at_size.absolute.mean():.5g} |"
+        )
+    lines.extend(
+        [
+            "",
+            "| Training groups | Score | Seeds improved | Mean paired change | Range across three seeds | Paired development group 95% interval |",
+            "|---|---|---:|---:|---:|---:|",
+        ]
+    )
+    for row in deltas:
+        lines.append(
+            f"| {row['n_from']} → {row['n_to']} | {row['metric']} | {row['observed_seeds_improved']}/3 | {row['mean_delta']:.5g} | [{row['min_seed_delta']:.5g}, {row['max_seed_delta']:.5g}] | [{row['group_low95']:.5g}, {row['group_high95']:.5g}] |"
+        )
+    lines.extend(
+        [
+            "",
+            "Negative changes mean lower error. For the group interval, matched per-geometry errors are averaged over the three seeds before resampling entire development groups. The seed range describes the three observed optimizations. Enrollment closed under the original seed-42 rule before these descriptive repetitions.",
+            "",
+            "![Three-seed learning curves](curves.png)",
+            "",
+            "[All scored cases](per_case.csv) · [Scores by seed](scores_by_seed.csv) · [Paired changes and accepted draws](paired_changes.csv) · [Checkpoints and provenance](fit.json)",
+            "",
+        ]
+    )
+    (dest / "report.md").write_text("\n".join(lines), encoding="utf8")
     json_save(
         dest / "fit.json",
         {
@@ -186,6 +229,13 @@ def reproduce():
 
 
 if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--from-cache",
+        action="store_true",
+        help="Recompute development tables on CPU from all six completed extra fits",
+    )
+    args = cli.parse_args()
     torch.set_num_threads(2)
-    with gpu_job("native-curve-replications"):
-        reproduce()
+    with nullcontext() if args.from_cache else gpu_job("native-curve-replications"):
+        reproduce(args.from_cache)

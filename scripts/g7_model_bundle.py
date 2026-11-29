@@ -63,6 +63,24 @@ def inspect(domain):
             raise ValueError("Training-size replication used a different final panel")
         for m in repeat["members"]:
             add_member(m)
+        precision = json.loads((rep / "precision/receipt.json").read_bytes())
+        if (
+            precision["primary_export_receipt_sha256"]
+            != text_sha(rep / "evaluation.json")
+            or precision["confirmation_sha256"] != evalrec["confirmation_sha256"]
+        ):
+            raise ValueError("Precision companion refers to a different primary export")
+        for p, digest in precision["extra_export_sha256"].items():
+            add(ROOT / p, digest)
+        deployment = json.loads((rep / "precision/deployment.json").read_bytes())
+        if deployment["precision_receipt_sha256"] != text_sha(
+            rep / "precision/receipt.json"
+        ):
+            raise ValueError(
+                "CLI precision checks used a different precision companion"
+            )
+        for p, digest in deployment["cli_export_sha256"].items():
+            add(ROOT / p, digest)
     for p, digest in evalrec["export_sha256"].items():
         add(ROOT / p, digest)
     dev_only = rep / "development_exports.json"

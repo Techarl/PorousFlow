@@ -10,10 +10,11 @@ Keep the pinned upstream checkout beside the repo. Use the environment that prod
 conda activate porousflow
 python scripts/g7_replay.py --restore --recompute
 python scripts/g7_infer.py --id adam-rspm1-00243 --recipe fill_mixed --device cpu --output artifacts/g7_demo/weak_response.npz
+python scripts/g7_geometry_predict.py --mask artifacts/g7/geometry/native/adam-rspm1-00243.npy --output artifacts/g7_demo/geometry_baselines.npz
 python -m pytest -q tests
 ```
 
-The inference command requires a new output filename. For an external geometry supply `--mask my_native_solid.npy` in place of `--id ...`. Its Boolean array stores solid=True in x,y order. The NPZ includes the gauged pressure, member fields, hydraulics, masks and input/checkpoint identifiers. The geometry predictor uses only this mask. The archived comparison additionally joins reference pressure, outlet flow and the enrolled role. [Pressure and resistance results](../reports/g7_research.md) · [Training and model restoration](g7_model_replay.md)
+The geometry-baseline command gives the five-feature regression’s linear-profile and rank-eight pressure fields at their shared predicted drop. It computes descriptors, including face-connected path clearance, directly from the unlabelled mask. It requires the frozen expanded baseline archive and geometry fit metadata. Both inference commands require a new output filename. For an external geometry supply `--mask my_native_solid.npy` in place of `--id ...`. Its Boolean array stores solid=True in x,y order. The NPZ includes the gauged pressure, member fields, hydraulics, masks and input/checkpoint identifiers. The geometry predictor uses only this mask. The archived comparison additionally joins reference pressure, outlet flow and the enrolled role. [Pressure and resistance results](../reports/g7_research.md) · [Training and model restoration](g7_model_replay.md)
 
 ## Restore archived observations
 
