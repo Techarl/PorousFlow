@@ -1,0 +1,26 @@
+{
+  "id": "independent-lbm-B-fixed-horizon-v1",
+  "base_protocol": "data/metadata/independent_lbm_v1_1.json",
+  "base_protocol_lf_sha256": "5f1df55aac8288504033f0394efc516d307c3747e53c5b15bbbb3bcd00d4beb1",
+  "start": "Reinitialize identical B fields. No archived PDF restart exists.",
+  "cpu_workers": 1,
+  "gpu_workers": 0,
+  "max_steps": 320000,
+  "wall_seconds": 1200,
+  "acceptance_window_ending_steps": [
+    313000,
+    314000,
+    315000
+  ],
+  "confirmation_anchor": 315000,
+  "confirmation_window_ending_steps": [
+    316000,
+    317000,
+    318000,
+    319000,
+    320000
+  ],
+  "comparison": "All eight specified 1000-step intervals must pass the original v1 finite-field, positive drop/flux and change gates. Entire 315000 to 320000 change must pass the same gates. Integrate to the fixed endpoint regardless of earlier gate results unless nonfinite/error/timeout. Never select a different endpoint.",
+  "evidence": "Verify all shared physical history and PDF link observations through v1.1 step 230000 and compare fluid fields at 230000. Inspect actual PDF links at last step of each 1000-step window. Retain final native fields, timings and all failed intervals.",
+  "scope": "One repeat on Smooth ID 644 reduced grid, for late-time stationarity diagnostics only. No external runs or training."
+}
