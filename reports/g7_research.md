@@ -4,6 +4,8 @@ On 18 preassigned high-porosity geometries, the amplitude-balanced FNO reduced c
 
 ![Absolute-error changes under the registered contrasts and achieved relative errors](g7_results/native/figures/native_primary.png)
 
+The lower panels show group-bootstrap intervals for paired differences in absolute error. Their endpoints are scaled by the observed mean ordinary-FNO error in that population. The dashed zero-predictor line in the relative drop panel includes the training-derived denominator floor.
+
 ## Research question and confirmation population
 
 Under one fixed low-drive fixture, does adding signed distance or balancing weak and strong hydraulic responses improve pressure-field and pressure-drop predictions on new geometries? The study compares fill and fill+SDF under identical core-and-drop supervision, then compares conventional and amplitude-balanced core-and-drop losses at identical fill inputs. Secondary comparisons separate the effects of masking the field supervision and adding the tap term. For every comparison the FNO initial weights, geometry order, update budget, coordinates and three seeds are matched. A multiscale CNN and five geometry-only/statistical comparators provide absolute performance references. [Predeclared comparisons and endpoints](../research/g7_evaluation.md) · [Model protocol](../research/g7_model_protocol.md) · [Final seal](g7_confirmation_lock.json)

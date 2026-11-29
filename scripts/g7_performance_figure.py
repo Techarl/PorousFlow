@@ -84,6 +84,10 @@ def main():
         ax.invert_yaxis()
         ax.set_xlabel(f"Change in {label} (% of fill/core + drop)")
         ax.grid(axis="x", alpha=0.22)
+    fig.supxlabel(
+        "Lower panels show 95% intervals for paired absolute-error differences, scaled by each population’s observed mean base error.",
+        fontsize=9,
+    )
     fig.savefig(folder / "native_primary.png", dpi=170)
     plt.close(fig)
     print(folder / "native_primary.png")
