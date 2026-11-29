@@ -2,6 +2,7 @@
 
 import json
 import shutil
+import subprocess
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -90,6 +91,14 @@ def main():
         if phase not in ("labels", "expansion_labels", "refine4")
     )
     all_gpu = prior["gpu_job_s"] + gpu_spent
+    work_and_qa = prev_disk + sum(sizes.values()) + sum(qa_sizes.values())
+    git_dir = subprocess.check_output(
+        ["git", "rev-parse", "--git-common-dir"], cwd=ROOT, text=True
+    ).strip()
+    # Include the complete primary object database as a conservative upper bound.
+    # Separating it avoids assigning pre-G6 Git objects to newly produced research data.
+    object_bytes = disk_bytes([ROOT / git_dir / "objects"])
+    downloaded = prior["download_bytes"] + downloads
     record = dict(
         as_of=now.isoformat(),
         deadline=deadline.isoformat(),
@@ -101,9 +110,17 @@ def main():
         total_solver_process_s=all_cpu,
         total_feasibility_s=feas,
         total_gpu_stage_s=all_gpu,
-        total_download_bytes=prior["download_bytes"] + downloads,
+        total_download_bytes=downloaded,
         g7_independent_QA_bytes=qa_sizes,
-        cumulative_product_bytes_including_previous_QA=prev_disk + sum(sizes.values()) + sum(qa_sizes.values()),
+        cumulative_product_bytes_including_previous_QA=work_and_qa,
+        primary_git_object_database_bytes_including_pre_G6=object_bytes,
+        products_and_QA_plus_all_primary_git_objects_B=work_and_qa + object_bytes,
+        remaining_bytes=dict(
+            downloaded=2 * 1024**3 - downloaded,
+            products_with_full_primary_git_charge=15 * 1024**3
+            - work_and_qa
+            - object_bytes,
+        ),
         wall_s_since_G6=(
             now - datetime.fromisoformat(spec["previous_goal_start"])
         ).total_seconds(),
