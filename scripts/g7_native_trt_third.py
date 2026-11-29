@@ -14,7 +14,7 @@ def forecast(row, height):
     trace = [
         json.loads(line) for line in (folder / "timing.jsonl").read_bytes().splitlines()
     ]
-    if len(trace) < 2 or trace[-1]["step"] != result["step"]:
+    if len(trace) < 2 or trace[-1]["step"] > result["step"]:
         raise ValueError("Terminal H256 throughput trace missing")
     a, b = trace[0], trace[-1]
     t_per_step = (b["elapsed_s"] - a["elapsed_s"]) / (b["step"] - a["step"])

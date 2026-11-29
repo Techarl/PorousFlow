@@ -6,6 +6,8 @@ import json
 import numpy as np
 from g7_native_trt_queue import BASE, OUT, ROOT, SPEC, job_folder, mac, read, save
 from g7_reference_check import compare
+from g7_refinement_receipt import replay_equal
+from threadpoolctl import threadpool_limits
 
 
 def area_average(a, f):
@@ -225,7 +227,11 @@ def main():
             for r in all_rows
             if r["trt_adjacent"].get(key, {}).get("both_below_five_percent")
         ]
-        save(ROOT / "reports/g7_native_trt_bridge.json", doc)
+        dest = ROOT / "reports/g7_native_trt_bridge.json"
+        if dest.is_file() and not replay_equal(read(dest), doc):
+            raise ValueError("Sealed kinetic control receipt changed")
+        if not dest.is_file():
+            save(dest, doc)
     else:
         save(BASE / "progress.json", doc)
     for r in all_rows:
@@ -239,4 +245,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    with threadpool_limits(limits=1):
+        main()
