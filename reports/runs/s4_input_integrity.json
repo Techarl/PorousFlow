@@ -1,0 +1,22 @@
+{
+  "entry_commit": "a51f4bd6e5da947ec7272ca0b75caae03bdbfc0d",
+  "verified_raw": {
+    "rough_train_2D.h5": {
+      "bytes": 336245176,
+      "sha256": "b333946d2fcc647667397fa24a0661bc1b590c7c7835faea02ec6463e3051b5e"
+    },
+    "rough_validation_2D.h5": {
+      "bytes": 37365048,
+      "sha256": "90fb5caa35a51b9f553179ff905cbed3ad55d2a6a9b46ddad515c0546775d252"
+    },
+    "smooth_train_2D.h5": {
+      "bytes": 523060104,
+      "sha256": "1f188bb573a73cb1e412d7a6d9af688c867c1470a88a343696a3217eea5667be"
+    },
+    "smooth_validation_2D.h5": {
+      "bytes": 65550312,
+      "sha256": "1f6690d7183ed09f55072f6b9e5933d7a76d27a7c39560818d8027878b9695c0"
+    }
+  },
+  "epoch_trainer_changed_since_original_compact": false
+}

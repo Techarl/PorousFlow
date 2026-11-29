@@ -32,7 +32,7 @@ python scripts/s4_verify_results.py
 python scripts/s4_ui_check.py
 ```
 
-The report generator needs the committed tables and plotting dependencies. The verifier additionally checks hashes and fields against the original local outputs. The UI check exercises the registered archived pairs. [Sprint 4 summary](reports/sprint4_summary.md) · [Member and pilot tables](reports/sprint4_results.md) · [Artifact index](reports/sprint4_index.json) · [External source and license](research/external_data_review.md) · [Solver bridge and recovery](reports/s4_solver_bridge.md).
+The report generator needs the committed tables and plotting dependencies. The verifier additionally checks hashes and fields against the original local outputs. The UI check exercises the registered archived pairs. [Sprint 4 summary](reports/sprint4_summary.md) · [Inference contracts and recovery](research/s4_inference_contract.md) · [Member and pilot tables](reports/sprint4_results.md) · [Artifact index](reports/sprint4_index.json) · [External source and license](research/external_data_review.md) · [Solver bridge and recovery](reports/s4_solver_bridge.md).
 
 ## Local engineering workbench
 

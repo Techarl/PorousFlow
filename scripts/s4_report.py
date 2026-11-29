@@ -81,6 +81,31 @@ def main():
                 f"{d['mean_density_rmse_between_orders']:.8g}",
             ]
         )
+    examples = []
+    for family in ("standard", "compact"):
+        members = pd.read_parquet(S4 / (family + ".parquet"))
+        cohort = members[members.member == "ensemble"].copy()
+        cohort["field_rank"] = cohort.encoded_mse.rank(
+            ascending=False, method="first"
+        ).astype(int)
+        cohort["drop_rank"] = cohort.drop_ae.rank(
+            ascending=False, method="first"
+        ).astype(int)
+        for reason, case in (
+            ("largest domain drop error", cohort.loc[cohort.drop_ae.idxmax()]),
+            ("largest field RMSE", cohort.loc[cohort.encoded_mse.idxmax()]),
+        ):
+            examples.append(
+                [
+                    family,
+                    reason,
+                    case["name"],
+                    case.field_rank,
+                    case.drop_rank,
+                    f"{np.sqrt(case.encoded_mse):.5f}",
+                    f"{case.drop_ae:.7f}",
+                ]
+            )
     ext = pd.read_parquet(S4 / "pilot_predictions.parquet")
     external = []
     for (name, parent), g in ext.groupby(["model", "parent_id"]):
@@ -142,6 +167,19 @@ def main():
             transformations,
         ),
         "![Per-geometry field and drop errors](figures/s4_field_drop.png)",
+        table(
+            [
+                "Capacity",
+                "Selection",
+                "Released geometry",
+                "Field rank",
+                "Drop rank",
+                "Field RMSE",
+                "Absolute domain drop error",
+            ],
+            examples,
+        ),
+        "Ranks are within the same 100 Smooth development geometries, largest error first. Each pair of rows identifies cases one would prioritize under each loss.",
         "## Disagreement",
         "Each diagnostic uses three final members, population SD and frozen descending top-decile ranks. Field spread is spatial RMS of pointwise SD over all stored pixels. Drop spread is SD of the three member drops. Top-ten overlap has an expected value of one under independent random rankings. Positive correlation alone does not establish a safe deployment threshold.",
         table(["Capacity", "Score and error", "Spearman ρ", "Top overlap"], ranks),
@@ -160,6 +198,7 @@ def main():
             ],
             external,
         ),
+        "For each pilot row the exported member table records the failed source-geometry gate, held solver status and absence of a reference. The three-member [pilot disagreement table](sprint4/pilot_disagreement.parquet) includes RMS encoded and gauge spread, domain drop SD and material drop SD. The [source bridge report](s4_solver_bridge.md) describes the recovery evidence.",
         "[Protocol](../research/sprint4_protocol.md) · [Index and checkpoint manifests](sprint4_index.json) · [Row-level measurements](sprint4)",
     ]
     (REPORT / "sprint4_results.md").write_text(

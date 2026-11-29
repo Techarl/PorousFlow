@@ -1,12 +1,33 @@
 {
   "baseline": "a51f4bd",
-  "stage": "running",
-  "W0": "complete",
-  "W1": "physical audit extension",
-  "W2": "manifest inference",
-  "W3": "compact repeats queued",
-  "W4": "Adam inventory",
-  "W5": "reference and bridge gates",
-  "W6": "registered data workbench",
-  "protocol": "research/sprint4_protocol.md"
+  "stage": "W3 compact seed 44 running",
+  "W0": "Done",
+  "W1": "Done",
+  "W2": "CPU verified; GPU parity queued",
+  "W3": "Seed 43 complete; seed 44 running",
+  "W4": "Done",
+  "W5": "Blocked after failed source geometry bridge; both reference cases passed",
+  "W6": "Live CPU pilot export verified",
+  "protocol": "research/sprint4_protocol.md",
+  "configuration": "data/metadata/sprint4_protocol.json",
+  "integrity": "reports/runs/s4_input_integrity.json",
+  "inference_contract": "research/s4_inference_contract.md",
+  "physics": "research/physical_semantics.md",
+  "selection": "data/metadata/adam_v2_selection.json",
+  "pilot_rows": "reports/adam_pilot_rows.json",
+  "intake": "reports/adam_intake.json",
+  "solver_protocol": "research/s4_solver_gate_protocol.md",
+  "solver_measurements": "reports/s4_solver_gate.json",
+  "solver_report": "reports/s4_solver_bridge.md",
+  "reports": {
+    "summary": "reports/sprint4_summary.md",
+    "numerical_results": "reports/sprint4_results.md"
+  },
+  "source_dataset": "data/metadata/s4_smooth.json",
+  "pilot_dataset": "data/metadata/adam_pilot_dataset.json",
+  "qa": {
+    "cpu": "reports/runs/s4_inference_check_cpu.json",
+    "outside_checkout": "reports/runs/s4_labeled_export_qa.json",
+    "ui_live": "reports/runs/s4_live_ui.json"
+  }
 }
