@@ -39,3 +39,7 @@ python scripts/g6_reference_queue.py data/metadata/g6_split.json labels
 python scripts/g6_reference_receipt.py
 python -m pytest -q tests/test_g6_reference.py
 ```
+
+## Production labeling
+
+All 251 enrolled geometries passed the preregistered numerical gates. The cohort contained 126 training, 17 development, 35 held-out same-family, 35 porosity-matched held-family, 22 extrapolation and 16 real-material development cases. Acceptance is conditional on this frozen, geometry-screened panel. The 16 stress slices retain their two parent groups. No failed frozen label was replaced. Production used 3,792.091 summed CPU process-wall seconds, with a peak single-worker working set of 245,047,296 bytes. Including the feasibility workers and failed compiler attempt, total CPU solver time was 3,969.592 s (1.103 process-hours). The largest observed Mach number was 5.70816×10⁻⁵, maximum density excursion 0.00157584 and maximum native all-plane flux spread 0.09028% of inlet flux. Offline verification checked every array checksum, geometry, active mask, tap, stored density/pressure relation, flux profile and terminal history window. [Per-case receipts and resources](g6_reference_dataset.json)

@@ -377,14 +377,14 @@ def field_drop_and_misses(ensembles):
                     else np.nan
                 )
                 associations.append(
-                    dict(
-                        model=arm,
-                        population=pop,
-                        field=field,
-                        drop=drop,
-                        n=len(values),
-                        spearman=rho,
-                    )
+                    {
+                        "model": arm,
+                        "population": pop,
+                        "field": field,
+                        "drop": drop,
+                        "n": len(values),
+                        "spearman": rho,
+                    }
                 )
             for outcome, spread in (
                 ("core_rmse", "spread_core"),
@@ -399,26 +399,26 @@ def field_drop_and_misses(ensembles):
                         [outcome, "sample_id"], ascending=[False, True]
                     )
                     decisions.append(
-                        dict(
-                            model=arm,
-                            population=pop,
-                            outcome=outcome,
-                            signal=signal,
-                            n=len(group),
-                            dev_outcome_q75=error_limit,
-                            dev_signal_q75=signal_limit,
-                            actual_high=int(high.sum()),
-                            flagged=int(flag.sum()),
-                            caught=int((flag & high).sum()),
-                            missed=len(missed),
-                            false_alarm=int((flag & ~high).sum()),
-                            worst_missed_id=missed.sample_id.iloc[0]
+                        {
+                            "model": arm,
+                            "population": pop,
+                            "outcome": outcome,
+                            "signal": signal,
+                            "n": len(group),
+                            "dev_outcome_q75": error_limit,
+                            "dev_signal_q75": signal_limit,
+                            "actual_high": int(high.sum()),
+                            "flagged": int(flag.sum()),
+                            "caught": int((flag & high).sum()),
+                            "missed": len(missed),
+                            "false_alarm": int((flag & ~high).sum()),
+                            "worst_missed_id": missed.sample_id.iloc[0]
                             if len(missed)
                             else None,
-                            worst_missed_error=missed[outcome].iloc[0]
+                            "worst_missed_error": missed[outcome].iloc[0]
                             if len(missed)
                             else np.nan,
-                        )
+                        }
                     )
     return pd.DataFrame(associations), pd.DataFrame(decisions)
 

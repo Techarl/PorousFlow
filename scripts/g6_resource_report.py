@@ -21,7 +21,7 @@ def file_size(paths):
             files.update(f for f in p.rglob("*") if f.is_file())
         elif p.is_file() and p != OUT:
             files.add(p)
-    return dict(files=len(files), bytes=sum(f.stat().st_size for f in files))
+    return {"files": len(files), "bytes": sum(f.stat().st_size for f in files)}
 
 
 def main():

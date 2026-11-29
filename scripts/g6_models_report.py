@@ -4,7 +4,7 @@ import json
 
 import numpy as np
 import pandas as pd
-from g6_models import REPORT
+from g6_models import REPORT, RUNS, json_save
 from scipy.stats import spearmanr
 
 
@@ -16,6 +16,20 @@ def main():
     seal = load("selection.json")
     modes = load("train_pressure_modes.json")
     contract = load("train_contract.json")
+    logs = sorted((RUNS / "gpu_jobs").glob("*.json"))
+    if logs:
+        attempts = [json.loads(p.read_bytes()) for p in logs]
+        if any(a["status"] == "running" for a in attempts):
+            raise ValueError("A GPU job is still open")
+        json_save(
+            REPORT / "worker_cost.json",
+            {
+                "scope": "Serial model train/evaluate worker wall time, including label verification and I/O within the workers.",
+                "total_seconds": sum(a["wall_seconds"] for a in attempts),
+                "attempts": attempts,
+            },
+        )
+    cost = load("worker_cost.json")
     scores = pd.read_parquet(REPORT / "rows.parquet")
     dev = scores[scores["split"] == "dev"]
     latency = pd.read_csv(REPORT / "inference_cost.csv")
@@ -91,6 +105,12 @@ def main():
             "The full numerical arrays and run contracts are in [pressure modes](train_pressure_modes.json), [selection and epoch traces](selection.json), [training references](train_contract.json), [evaluation receipt](evaluation.json) and [inference timing](inference_cost.csv). [Input, objective and inference definitions](../../research/g6_model_comparison.md).",
             "",
             "Regenerate this report after evaluation with `python scripts/g6_models_modes.py` followed by `python scripts/g6_models_report.py`.",
+        ]
+    )
+    output.extend(
+        [
+            "",
+            f"The [GPU stage meter](worker_cost.json) recorded {cost['total_seconds']:.2f} wall seconds across {len(cost['attempts'])} train/evaluation attempts including setup within these workers.",
         ]
     )
     (REPORT / "fitting.md").write_text("\n".join(output) + "\n", encoding="utf8")

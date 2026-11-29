@@ -1,0 +1,10 @@
+population,sample_id,selection,drop_true,drop_pred,core_rmse,figure
+real_dev/aluminum_foam_CT,adam-real-half2-00075,drop_abs_error,4.691952667515431e-06,1.2952413647749256e-05,3.1659658678241743e-06,reports/g6_study/figures/adam-real-half2-00075.png
+real_dev/aluminum_foam_CT,adam-real-half1-00125,core_rmse,6.6411123585003356e-06,1.4380272864109958e-05,4.1156481845078135e-06,reports/g6_study/figures/adam-real-half1-00125.png
+real_dev/carbon_electrode_reconstruction,adam-real-rec_729_permeability-00056,drop_abs_error+core_rmse,2.0960764359053904e-05,5.0217854362174144e-05,1.580239916441119e-05,reports/g6_study/figures/adam-real-rec_729_permeability-00056.png
+test_family,adam-voronoi2-00220,drop_abs_error,5.7159746409394856e-05,0.0002045029915705617,4.6882500543052444e-05,reports/g6_study/figures/adam-voronoi2-00220.png
+test_family,adam-voronoi1-00026,core_rmse,5.035273632001079e-05,0.00016565239978857022,6.787116993803915e-05,reports/g6_study/figures/adam-voronoi1-00026.png
+test_id,adam-rspm3-00083,drop_abs_error,0.00034368964046322704,0.00014553794945446064,0.00012647239807083457,reports/g6_study/figures/adam-rspm3-00083.png
+test_id,adam-rspm5-00001,core_rmse,0.00039362927763992043,0.0002153552235967619,0.0001726178390615699,reports/g6_study/figures/adam-rspm5-00001.png
+test_porosity,adam-rspm2-00105,drop_abs_error,1.9622407834956014e-06,9.074886730941109e-06,5.3111883462855805e-06,reports/g6_study/figures/adam-rspm2-00105.png
+test_porosity,adam-qsgs1-00117,core_rmse,1.4157524450977035e-05,1.8967535149671047e-05,5.3127798507384126e-06,reports/g6_study/figures/adam-qsgs1-00117.png

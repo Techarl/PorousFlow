@@ -1,0 +1,150 @@
+{
+  "eval_sha256": "08ff8feb9975215fa6edada7f59231702af0722ed0894868d642afb8d87cb504",
+  "members": [
+    {
+      "model": "fno_fill_base",
+      "seed": 42,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "91e9f90f5d38c5ee300c543a966abba7ccfcc00adc38e4af179635ef3757ca23",
+      "cpu_max_abs": 2.9103830456733704e-11,
+      "relative_to_case_scale": 5.760755672886147e-07
+    },
+    {
+      "model": "fno_fill_base",
+      "seed": 43,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "d0c85f9889c7b9ed552c02f7d8e800c94f823e404fefef50f5a739bd9e7d03d3",
+      "cpu_max_abs": 2.9103830456733704e-11,
+      "relative_to_case_scale": 5.350995900602041e-07
+    },
+    {
+      "model": "fno_fill_base",
+      "seed": 44,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "bbcc14019754234a7367006856754be2ae201044fefe0bc7a137d250b943ab06",
+      "cpu_max_abs": 3.2741809263825417e-11,
+      "relative_to_case_scale": 5.919558332544606e-07
+    },
+    {
+      "model": "fno_fill_engineering",
+      "seed": 42,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "2d371f0b4a8983a0826f6104a262918674fd4ce5cda34ec5619c2371c981d1d8",
+      "cpu_max_abs": 3.2741809263825417e-11,
+      "relative_to_case_scale": 4.866224251185413e-07
+    },
+    {
+      "model": "fno_fill_engineering",
+      "seed": 43,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "b61552a57afa25d9301d193b64d0bf09c493e18c34de263309f08359885f3132",
+      "cpu_max_abs": 4.3655745685100555e-11,
+      "relative_to_case_scale": 4.586162645353648e-07
+    },
+    {
+      "model": "fno_fill_engineering",
+      "seed": 44,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "e6bd20d6595bb55de0b3aa2a601980966b3baa026e634a03a0bf3a407f9235d7",
+      "cpu_max_abs": 3.637978807091713e-11,
+      "relative_to_case_scale": 4.144676395272151e-07
+    },
+    {
+      "model": "fno_sdf_base",
+      "seed": 42,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "a5986b55766c2f5e2cc4a9e44f93e3ddcb51bd313410acf57bb8f1e96b264b34",
+      "cpu_max_abs": 2.546585164964199e-11,
+      "relative_to_case_scale": 5.632969545430624e-07
+    },
+    {
+      "model": "fno_sdf_base",
+      "seed": 43,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "9277c63af4645de867d969ed854df1e592e1c0f2ac2a4fe3ebd2a1b94760053c",
+      "cpu_max_abs": 2.1827872842550278e-11,
+      "relative_to_case_scale": 4.6216907346346883e-07
+    },
+    {
+      "model": "fno_sdf_base",
+      "seed": 44,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "7e0b809270ce36457d0c1e460282ce00574e206fcd6a330e2df607e860893a5e",
+      "cpu_max_abs": 2.9103830456733704e-11,
+      "relative_to_case_scale": 5.18307528961081e-07
+    },
+    {
+      "model": "fno_sdf_engineering",
+      "seed": 42,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "2a4dbd2bf805a6848c795cb3f98c75c056bfb62bafef99626c03f529bf8a8bd9",
+      "cpu_max_abs": 2.9103830456733704e-11,
+      "relative_to_case_scale": 4.231592967304068e-07
+    },
+    {
+      "model": "fno_sdf_engineering",
+      "seed": 43,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "4e23ae6ad0c59c49058809925b38c47fb20ef816c4f3461d7d8482c66aa8081c",
+      "cpu_max_abs": 3.2741809263825417e-11,
+      "relative_to_case_scale": 4.003881451654377e-07
+    },
+    {
+      "model": "fno_sdf_engineering",
+      "seed": 44,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "1c77187fd726f5e9b4a1a67e4086fe0a4e5e0f63f6e8dfb7c21e0a952dfd0d22",
+      "cpu_max_abs": 2.9103830456733704e-11,
+      "relative_to_case_scale": 3.491386357076128e-07
+    },
+    {
+      "model": "cnn",
+      "seed": 42,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "1726e8ac926af08afa62b7aff8a3b51017f66cb4c4a10db482cc084ee83768a1",
+      "cpu_max_abs": 1.8189894035458565e-11,
+      "relative_to_case_scale": 4.3583893066744026e-07
+    },
+    {
+      "model": "cnn",
+      "seed": 43,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "4937ddbc50098fd1d70896e4dfd3e270636d7750a6108845bc153745fb1c2a78",
+      "cpu_max_abs": 3.2741809263825417e-11,
+      "relative_to_case_scale": 7.12480650213008e-07
+    },
+    {
+      "model": "cnn",
+      "seed": 44,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "9a318c0e9342b6b8977ac04729ab3e00b375b6ef9fb44b81094b1bb822c62e61",
+      "cpu_max_abs": 3.637978807091713e-11,
+      "relative_to_case_scale": 6.594148181455923e-07
+    },
+    {
+      "model": "low_rank",
+      "seed": 0,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "389acafa0f24723f5964bea8924db73fb41e58ea74afd3588e4efe92efd3937d",
+      "cpu_max_abs": 1.0913936421275139e-11,
+      "relative_to_case_scale": 1.2738043244637773e-07
+    },
+    {
+      "model": "scalar",
+      "seed": 0,
+      "id": "adam-qsgs2-00246",
+      "checkpoint_sha256": "82f63273cbd6b8f1a0c8a702638e56ee724a0db1a0b4a2cab336c7bbb36c9511",
+      "cpu_max_abs": 0.0,
+      "relative_to_case_scale": 0.0
+    }
+  ],
+  "cpu_cases": 17,
+  "heldout_hdf5_cases": 35,
+  "hdf5_bytes": 395687,
+  "ui_downloads": [
+    "Download population metrics",
+    "Download population HDF5"
+  ],
+  "saw_live_cpu_result": true,
+  "seconds": 10.310113300016383
+}

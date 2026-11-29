@@ -70,13 +70,13 @@ def measure(output=None):
             (LABELS / case["sample_id"] / "resource.json").read_bytes()
         )["process_wall_s"]
         rows.append(
-            dict(
-                id=case["sample_id"],
-                predicted_drop=float(drop),
-                model_median_s=float(np.median(times)),
-                individual_s=times,
-                solver_process_s=solver_s,
-            )
+            {
+                "id": case["sample_id"],
+                "predicted_drop": float(drop),
+                "model_median_s": float(np.median(times)),
+                "individual_s": times,
+                "solver_process_s": solver_s,
+            }
         )
     cold = []
     with tempfile.TemporaryDirectory() as folder:
@@ -103,26 +103,28 @@ def measure(output=None):
                 np.testing.assert_allclose(
                     float(output_case["drop"]), rows[0]["predicted_drop"], rtol=1e-6
                 )
-    report = dict(
-        model=member["model"],
-        seed=member["seed"],
-        checkpoint_sha256=member["weights_sha256"],
-        cpu_threads=1,
-        device="CPU",
-        warm_repeats_per_case=7,
-        warm_scope="Preloaded model. Wall time covers load core NPY from disk, buffer construction, both geometry channels, forward, gauge and tap difference. Result retained in memory.",
-        first_request_scope="New Python process including dependencies, registered checkpoint/geometry lookup and digest check, single-case CPU prediction, compressed field/drop write and process exit. OS file cache may be warm.",
-        solver_scope="Same-case recorded per-worker wall time, including solver environment startup, domain setup, integration and native scientific outputs. Archived jobs ran up to two single-threaded workers concurrently.",
-        first_request_id=rows[0]["id"],
-        first_request_seconds=cold,
-        first_request_median_seconds=float(np.median(cold)),
-        same_case_solver_seconds=rows[0]["solver_process_s"],
-        dev_median_warm_seconds=float(np.median([r["model_median_s"] for r in rows])),
-        dev_median_solver_seconds=float(
+    report = {
+        "model": member["model"],
+        "seed": member["seed"],
+        "checkpoint_sha256": member["weights_sha256"],
+        "cpu_threads": 1,
+        "device": "CPU",
+        "warm_repeats_per_case": 7,
+        "warm_scope": "Preloaded model. Wall time covers load core NPY from disk, buffer construction, both geometry channels, forward, gauge and tap difference. Result retained in memory.",
+        "first_request_scope": "New Python process including dependencies, registered checkpoint/geometry lookup and digest check, single-case CPU prediction, compressed field/drop write and process exit. OS file cache may be warm.",
+        "solver_scope": "Same-case recorded per-worker wall time, including solver environment startup, domain setup, integration and native scientific outputs. Archived jobs ran up to two single-threaded workers concurrently.",
+        "first_request_id": rows[0]["id"],
+        "first_request_seconds": cold,
+        "first_request_median_seconds": float(np.median(cold)),
+        "same_case_solver_seconds": rows[0]["solver_process_s"],
+        "dev_median_warm_seconds": float(
+            np.median([r["model_median_s"] for r in rows])
+        ),
+        "dev_median_solver_seconds": float(
             np.median([r["solver_process_s"] for r in rows])
         ),
-        dev_rows=rows,
-    )
+        "dev_rows": rows,
+    }
     out = ROOT / "reports/g6_study/cpu_cost.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
