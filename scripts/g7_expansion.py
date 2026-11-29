@@ -3,7 +3,12 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
+from pathlib import Path
+import tempfile
 import time
+
+from filelock import FileLock
 
 from g6_pool import CACHE, META, ROOT, _accounting, write_once
 from g7_extend_geometry import EXTRA, fetch
@@ -130,7 +135,7 @@ def design(rows):
     return result
 
 
-def activate(n):
+def expanded_document(n):
     base=read(SPLIT);extra=read(EXPAND)
     recorded={r["id"]:r for p in (AUDIT,EXTRA,GEOMETRY) for r in read(p)["rows"]}
     if base["by_role"]["train"]!=len(read(RESERVE)["panels"]["train"]):
@@ -149,18 +154,111 @@ def activate(n):
             r["group_weight"]=1/groups[r["group_id"]]
     sizes=dict(base["by_role"]);sizes["train"]+=n
     old={r["id"] for r in recorded.values() if r["g6_role"]}|{r["id"] for r in read(PANEL)["rows"]}
-    obj=dict(**{k:v for k,v in base.items() if k not in ("rows","by_role","cumulative_distinct_geometries","nested_train_sizes")},
-             by_role=sizes,cumulative_distinct_geometries=len(old|{r["id"] for r in rows}),nested_train_sizes=base["nested_train_sizes"]+[sizes["train"]],
-             training_groups=len(groups),number_extra=n,rows=rows)
-    write_once(EXPANDED,obj)
-    print(sizes,"training_groups",len(groups))
+    obj = dict(
+        **{
+            k: v
+            for k, v in base.items()
+            if k
+            not in (
+                "rows",
+                "by_role",
+                "cumulative_distinct_geometries",
+                "nested_train_sizes",
+            )
+        },
+        by_role=sizes,
+        cumulative_distinct_geometries=len(old | {r["id"] for r in rows}),
+        nested_train_sizes=base["nested_train_sizes"] + [sizes["train"]],
+        training_groups=len(groups),
+        number_extra=n,
+        rows=rows,
+    )
+    return obj
 
 
-if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--workers",type=int,default=8);p.add_argument("--activate",type=int)
-    a=p.parse_args()
+def version_path(destination, n):
+    return destination.with_name(f"{destination.stem}_{n:03d}{destination.suffix}")
+
+
+def publish_split(path, payload, *, replace=False):
+    # A crash cannot expose half a JSON document. Immutable versions never get overwritten.
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+        stage = Path(handle.name)
+        try:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+            handle.close()
+            if replace:
+                os.replace(stage, path)
+            else:
+                try:
+                    os.link(stage, path)
+                except FileExistsError:
+                    if path.read_bytes().replace(b"\r\n", b"\n") != payload.replace(
+                        b"\r\n", b"\n"
+                    ):
+                        raise ValueError(
+                            f"Changed immutable expansion: {path}"
+                        ) from None
+        finally:
+            handle.close()
+            stage.unlink(missing_ok=True)
+
+
+def activate(n, destination=EXPANDED, lock=None):
+    """Publish one pre-reserved training prefix under its own identity and advance the current alias."""
+    destination = Path(destination)
+    proposed = expanded_document(n)
+    future = (json.dumps(proposed, indent=2, allow_nan=False) + "\n").encode("utf8")
+    lock = BASE / "expansion-activation.lock" if lock is None else Path(lock)
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with FileLock(str(lock), timeout=30):
+        versions = destination.parent.glob(
+            destination.stem + "_[0-9][0-9][0-9]" + destination.suffix
+        )
+        if any(int(v.stem.rsplit("_", 1)[-1]) > n for v in versions):
+            raise ValueError("Cannot regress an already published expansion")
+        current = destination.read_bytes() if destination.exists() else None
+        count = 0
+        if current is not None:
+            record = json.loads(current)
+            count = record.get("number_extra")
+            if type(count) is not int or count > n:
+                raise ValueError("Cannot replace an unrecognized or larger expansion")
+            old = expanded_document(count) if count != n else proposed
+            old_bytes = (json.dumps(old, indent=2, allow_nan=False) + "\n").encode(
+                "utf8"
+            )
+            if current.replace(b"\r\n", b"\n") != old_bytes:
+                raise ValueError(
+                    "Current expansion differs from its frozen geometry reservation"
+                )
+            publish_split(version_path(destination, count), current)
+        publish_split(version_path(destination, n), future)
+        if current is None or count != n:
+            publish_split(destination, future, replace=True)
+    print(
+        proposed["by_role"],
+        "training_groups",
+        proposed["training_groups"],
+        "version",
+        version_path(destination, n).name,
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--activate", type=int)
+    a = p.parse_args()
     if a.activate is None:
-        res=design(collect(a.workers))
-        print(len(res["independent_first"]),len(res["train_siblings"]),len(res["test_topology"]),res["cumulative_max_distinct"])
+        res = design(collect(a.workers))
+        print(
+            len(res["independent_first"]),
+            len(res["train_siblings"]),
+            len(res["test_topology"]),
+            res["cumulative_max_distinct"],
+        )
     else:
         activate(a.activate)
