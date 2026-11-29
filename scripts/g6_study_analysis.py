@@ -333,6 +333,32 @@ def risk_table(ensembles):
     return pd.DataFrame(records)
 
 
+def geometry_associations(ensemble_rows, metadata):
+    # Descriptive associations on already-sealed outputs, conditional on population.
+    rows = []
+    for (pop, arm), sub in ensemble_rows.groupby(["population", "model"]):
+        for key in DESCRIPTORS:
+            x = pd.Series([metadata[i][key] for i in sub.sample_id])
+            for metric in ("core_rmse", "drop_abs_error", "drop_error", "drop_true"):
+                y = sub[metric]
+                rho = (
+                    spearmanr(x, y).statistic
+                    if min(x.nunique(), y.nunique()) > 1
+                    else np.nan
+                )
+                rows.append(
+                    {
+                        "population": pop,
+                        "model": arm,
+                        "n_geometry": len(sub),
+                        "geometry_variable": key,
+                        "outcome": metric,
+                        "spearman": rho,
+                    }
+                )
+    return pd.DataFrame(rows)
+
+
 def cases(ens, base_fields, record):
     records = []
     figdir = OUT / "figures"
@@ -420,6 +446,9 @@ def main():
     matched, shifts = matched_family_shift(ens)
     matched.to_csv(OUT / "matched_pairs.csv", index=False)
     shifts.to_csv(OUT / "matched_family_shift.csv", index=False)
+    geometry_associations(ens, meta).to_csv(
+        OUT / "geometry_associations.csv", index=False
+    )
     risk_table(ens).to_csv(OUT / "risk_coverage.csv", index=False)
     cases(ens, base, record).to_csv(OUT / "failure_cases.csv", index=False)
     print(
