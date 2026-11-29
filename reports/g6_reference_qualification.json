@@ -1,0 +1,552 @@
+{
+  "qualified": true,
+  "scope": "fixed voxel geometry, 40x32 discrete velocity-driven TRT",
+  "representatives_sha256_lf": "2b63847a2a10917474ca7c775514fe43df035080d615878240646f2b84d9ab00",
+  "code_and_protocol_sha256_lf": {
+    "g6_lbm_protocol.json": "51122e5b634b973a8dd0938a934bd10e4516dcbf32bd1f77748b79799ae240ab",
+    "g6_reference.py": "d18d8ac3443b9b2a38f47fa9b8f7846203b18f4825dc16c0f5730d9492b772ad",
+    "s5b_run.py": "5c1f18e914a743b99567248535b93d87a97f7ec94d7a4e4cf5e37e7fbd1505fb",
+    "repeat_s5b_obstacle.py": "96054b94ebd10f667b822a5f4bee4259fe8c9307668f9905c8340ddd2423a385"
+  },
+  "archived_analytic": {
+    "A_channels": {
+      "A16": {
+        "velocity_profile_relL2": 4.220309020318271e-06,
+        "pressure_line_relL2": 0.00010435960438749713,
+        "relative_drop": 0.00010444234823592247
+      },
+      "A32": {
+        "velocity_profile_relL2": 6.364227153287924e-06,
+        "pressure_line_relL2": 1.3373133209239423e-05,
+        "relative_drop": 1.349850959142529e-05
+      }
+    },
+    "slit_archive_sha256": "c1fc225338dbe14f2a6dc00a13a21309291572461c0b86699bb911f6080f5206",
+    "slit_continuum_K": 4.5,
+    "slit_sampled_K": 4.515625,
+    "slit_lbm_same_readout": 4.515359428571049,
+    "slit_fraction_difference": -5.881166592691667e-05,
+    "historical_B_density_jump": 0.027547735972028198
+  },
+  "cases": [
+    {
+      "id": "adam-qsgs3-00006",
+      "role": "low_porosity",
+      "porosity": 0.421875,
+      "runs": {
+        "nominal": {
+          "status": "passed",
+          "step": 42000,
+          "process_wall_s": 16.96899999998277,
+          "rss_peak_B": 244301824,
+          "fields_sha256": "c2113005cb9f982ec28c709e62fc172f223d996db2a9aa473b0c7c175a892592",
+          "mask_sha256": "f3f651794582ee614285e68675a31b10fbf1d2fdd19edadc46738f1b514e87cb",
+          "last": {
+            "step": 42000,
+            "mass": 657.196746608885,
+            "drop": 0.00024778951858012675,
+            "link_flux_spread": 0.0006285280026653963,
+            "port_in": 3.169020903416546e-05,
+            "port_out": 3.167029085037717e-05,
+            "macro_ports_relative": 0.007273409632248034,
+            "macro_all_relative": 0.015802418958705655,
+            "mach": 5.615513531100834e-05,
+            "density_excursion": 0.0007553079812709917,
+            "link_ledger": {
+              "step": 42000,
+              "fluid_mass_change": 1.991818377835936e-08,
+              "inward_exchange": {
+                "UBB": 3.169020903416546e-05,
+                "FixedDensity": -3.167029085037717e-05,
+                "NoSlip": 0.0
+              },
+              "link_counts": {
+                "UBB": 94,
+                "FixedDensity": 94,
+                "NoSlip": 940
+              },
+              "open_exchange": 1.9918183788292915e-08,
+              "closure_error": -9.933555727867656e-18
+            },
+            "streak": 21,
+            "changes": {
+              "p_change": 5.102539380438972e-05,
+              "u_change": 5.3364258627579394e-05,
+              "mass_change": 1.5779146130820783e-08,
+              "drop_change": 5.024252438006758e-05
+            },
+            "confirmation": {
+              "p_change": 0.00030754047505352134,
+              "u_change": 0.0003161844042408622,
+              "mass_change": 9.510402451891083e-08,
+              "drop_change": 0.0003028986175579166
+            },
+            "window_pass": true
+          }
+        },
+        "half": {
+          "status": "passed",
+          "step": 38000,
+          "process_wall_s": 16.094000000011874,
+          "rss_peak_B": 245735424,
+          "fields_sha256": "58f6399561e821c1b0fc365fc4baf1a4d96644031116e7e19e43fb6a9e1e433f",
+          "mask_sha256": "f3f651794582ee614285e68675a31b10fbf1d2fdd19edadc46738f1b514e87cb",
+          "last": {
+            "step": 38000,
+            "mass": 657.0982791230786,
+            "drop": 0.00012377953352818034,
+            "link_flux_spread": 0.001280278884501296,
+            "port_in": 1.5839213451059882e-05,
+            "port_out": 1.581893484053138e-05,
+            "macro_ports_relative": 0.008140064498572727,
+            "macro_all_relative": 0.018851105835133226,
+            "mach": 2.805867478697178e-05,
+            "density_excursion": 0.00037730438044336623,
+            "link_ledger": {
+              "step": 38000,
+              "fluid_mass_change": 2.027861052231412e-08,
+              "inward_exchange": {
+                "UBB": 1.5839213451059882e-05,
+                "FixedDensity": -1.581893484053138e-05,
+                "NoSlip": 0.0
+              },
+              "link_counts": {
+                "UBB": 94,
+                "FixedDensity": 94,
+                "NoSlip": 940
+              },
+              "open_exchange": 2.0278610528500868e-08,
+              "closure_error": -6.186748499080111e-18
+            },
+            "streak": 21,
+            "changes": {
+              "p_change": 0.00010419161609811493,
+              "u_change": 0.00010401265727865955,
+              "mass_change": 1.60976650680739e-08,
+              "drop_change": 0.00010259691329408346
+            },
+            "confirmation": {
+              "p_change": 0.000628028833078751,
+              "u_change": 0.0006230186732679782,
+              "mass_change": 9.703051444914875e-08,
+              "drop_change": 0.0006187364881978003
+            },
+            "window_pass": true
+          }
+        },
+        "fine": {
+          "status": "passed",
+          "step": 70000,
+          "process_wall_s": 20.01600000000326,
+          "rss_peak_B": 246996992,
+          "fields_sha256": "17a0ec85681919f2bbc27a29632771220d37ce8b10274223e53f17aeeac9d822",
+          "mask_sha256": "f3f651794582ee614285e68675a31b10fbf1d2fdd19edadc46738f1b514e87cb",
+          "last": {
+            "step": 70000,
+            "mass": 2628.2948735871573,
+            "drop": 9.295426933158465e-05,
+            "link_flux_spread": 0.00038573679653479404,
+            "port_in": 3.184221143851742e-05,
+            "port_out": 3.1829928725882545e-05,
+            "macro_ports_relative": 0.009700466781236318,
+            "macro_all_relative": 0.02023310538331522,
+            "mach": 3.123637006326444e-05,
+            "density_excursion": 0.00028227113718815033,
+            "link_ledger": {
+              "step": 70000,
+              "fluid_mass_change": 1.2282712619036866e-08,
+              "inward_exchange": {
+                "UBB": 3.184221143851742e-05,
+                "FixedDensity": -3.1829928725882545e-05,
+                "NoSlip": 0.0
+              },
+              "link_counts": {
+                "UBB": 190,
+                "FixedDensity": 190,
+                "NoSlip": 2062
+              },
+              "open_exchange": 1.2282712634877286e-08,
+              "closure_error": -1.5840419394884324e-17
+            },
+            "streak": 11,
+            "changes": {
+              "p_change": 8.548020761049848e-05,
+              "u_change": 7.955276286801037e-05,
+              "mass_change": 1.0374863927866347e-08,
+              "drop_change": 6.691211349391137e-05
+            },
+            "confirmation": {
+              "p_change": 0.0006920766226949232,
+              "u_change": 0.000617425370919885,
+              "mass_change": 8.459427256950729e-08,
+              "drop_change": 0.0005607173771883894
+            },
+            "window_pass": true
+          }
+        }
+      },
+      "qualified": true,
+      "change": {
+        "half": {
+          "field_relL2": 0.0009381800660959965,
+          "field_rmse": 1.3902050831705e-07,
+          "drop_relative": -0.0009300293454161784,
+          "drop_absolute": -2.3045152376606525e-07
+        },
+        "fine": {
+          "field_relL2": 0.5041717697098302,
+          "field_rmse": 7.470870277155886e-05,
+          "drop_relative": 0.5005359365356108,
+          "drop_absolute": 0.00012402755874621187
+        }
+      },
+      "within_two_grid_5pct": false
+    },
+    {
+      "id": "adam-qsgs1-00245",
+      "role": "high_porosity",
+      "porosity": 0.7333984375,
+      "runs": {
+        "nominal": {
+          "status": "passed",
+          "step": 8500,
+          "process_wall_s": 12.594000000011874,
+          "rss_peak_B": 244498432,
+          "fields_sha256": "84c664ce92c7b2ad22d2b485450f96a84fe529a749570661aa32abde115a5581",
+          "mask_sha256": "f4025d146b35aac3dbf7485c7eba1206bcc3ae30e21b1cd94da8bde18736ab39",
+          "last": {
+            "step": 8500,
+            "mass": 1007.0318007859679,
+            "drop": 2.4285631174347788e-05,
+            "link_flux_spread": 5.1721595956343074e-05,
+            "port_in": 3.1668976700294497e-05,
+            "port_out": 3.166733873027725e-05,
+            "macro_ports_relative": 0.0005303137024167755,
+            "macro_all_relative": 0.042440601143274026,
+            "mach": 1.2584597602004818e-05,
+            "density_excursion": 7.571608908629734e-05,
+            "link_ledger": {
+              "step": 8500,
+              "fluid_mass_change": 1.6379700154625917e-09,
+              "inward_exchange": {
+                "UBB": 3.1668976700294497e-05,
+                "FixedDensity": -3.166733873027725e-05,
+                "NoSlip": 0.0
+              },
+              "link_counts": {
+                "UBB": 94,
+                "FixedDensity": 94,
+                "NoSlip": 1480
+              },
+              "open_exchange": 1.6379700172434748e-09,
+              "closure_error": -1.78088304928941e-18
+            },
+            "streak": 8,
+            "changes": {
+              "p_change": 3.187944664193821e-05,
+              "u_change": 5.6363931194209614e-05,
+              "mass_change": 1.0348584914047295e-09,
+              "drop_change": 2.9989556649341767e-05
+            },
+            "confirmation": {
+              "p_change": 0.000733619019905498,
+              "u_change": 0.0008092138486939561,
+              "mass_change": 2.3814661593884197e-08,
+              "drop_change": 0.0006905798556124832
+            },
+            "window_pass": true
+          }
+        },
+        "half": {
+          "status": "passed",
+          "step": 8000,
+          "process_wall_s": 15.65600000001723,
+          "rss_peak_B": 245587968,
+          "fields_sha256": "7910779a4143ea699ae8a1ea08a61ef111539c47b9293820da5f84f7d1284789",
+          "mask_sha256": "f4025d146b35aac3dbf7485c7eba1206bcc3ae30e21b1cd94da8bde18736ab39",
+          "last": {
+            "step": 8000,
+            "mass": 1007.0158992925249,
+            "drop": 1.2142008003307794e-05,
+            "link_flux_spread": 9.177596163212294e-05,
+            "port_in": 1.5833910803329054e-05,
+            "port_out": 1.583245763093868e-05,
+            "macro_ports_relative": 0.000613137588993127,
+            "macro_all_relative": 0.04244823779702994,
+            "mach": 6.291936894260389e-06,
+            "density_excursion": 3.785554978774641e-05,
+            "link_ledger": {
+              "step": 8000,
+              "fluid_mass_change": 1.4531723894192261e-09,
+              "inward_exchange": {
+                "UBB": 1.5833910803329054e-05,
+                "FixedDensity": -1.583245763093868e-05,
+                "NoSlip": 0.0
+              },
+              "link_counts": {
+                "UBB": 94,
+                "FixedDensity": 94,
+                "NoSlip": 1480
+              },
+              "open_exchange": 1.4531723903727842e-09,
+              "closure_error": -9.535580937194918e-19
+            },
+            "streak": 8,
+            "changes": {
+              "p_change": 5.790642685474654e-05,
+              "u_change": 7.993063518956786e-05,
+              "mass_change": 9.398239760751021e-10,
+              "drop_change": 5.4474526379961375e-05
+            },
+            "confirmation": {
+              "p_change": 0.0013326428388765823,
+              "u_change": 0.0013956785006737924,
+              "mass_change": 2.162897047159649e-08,
+              "drop_change": 0.0012551618214452157
+            },
+            "window_pass": true
+          }
+        },
+        "fine": {
+          "status": "passed",
+          "step": 26000,
+          "process_wall_s": 17.14000000001397,
+          "rss_peak_B": 247750656,
+          "fields_sha256": "826a3abcf11e25adc7381cc3fccd8608cb7f47401c0688a873b225708f7e42a7",
+          "mask_sha256": "f4025d146b35aac3dbf7485c7eba1206bcc3ae30e21b1cd94da8bde18736ab39",
+          "last": {
+            "step": 26000,
+            "mass": 4028.0464490253817,
+            "drop": 8.876455566143368e-06,
+            "link_flux_spread": 5.79934864274373e-06,
+            "port_in": 3.1834182054375475e-05,
+            "port_out": 3.183408972040436e-05,
+            "macro_ports_relative": 0.0008451940463846569,
+            "macro_all_relative": 0.0016863926845347929,
+            "mach": 8.503268802337954e-06,
+            "density_excursion": 2.7719093648626014e-05,
+            "link_ledger": {
+              "step": 26000,
+              "fluid_mass_change": 9.233396833711875e-11,
+              "inward_exchange": {
+                "UBB": 3.1834182054375475e-05,
+                "FixedDensity": -3.183408972040436e-05,
+                "NoSlip": 0.0
+              },
+              "link_counts": {
+                "UBB": 190,
+                "FixedDensity": 190,
+                "NoSlip": 3418
+              },
+              "open_exchange": 9.233397111675125e-11,
+              "closure_error": -2.7796325014145113e-18
+            },
+            "streak": 8,
+            "changes": {
+              "p_change": 2.9371222464914382e-08,
+              "u_change": 6.337911175506357e-05,
+              "mass_change": 2.4836957185345057e-14,
+              "drop_change": 2.0019661221153266e-09
+            },
+            "confirmation": {
+              "p_change": 2.0396965077561424e-06,
+              "u_change": 0.0005059007131587563,
+              "mass_change": 2.394734253764285e-11,
+              "drop_change": 1.9087761561903043e-06
+            },
+            "window_pass": true
+          }
+        }
+      },
+      "qualified": true,
+      "change": {
+        "half": {
+          "field_relL2": 6.830835646656088e-05,
+          "field_rmse": 9.703911361340811e-10,
+          "drop_relative": -6.650713422287589e-05,
+          "drop_absolute": -1.6151677321996072e-09
+        },
+        "fine": {
+          "field_relL2": 0.4710995100006504,
+          "field_rmse": 6.692457737078328e-06,
+          "drop_relative": 0.4620094495249211,
+          "drop_absolute": 1.1220191090225685e-05
+        }
+      },
+      "within_two_grid_5pct": false
+    },
+    {
+      "id": "adam-qsgs5-00213",
+      "role": "narrow_throat",
+      "porosity": 0.6650390625,
+      "runs": {
+        "nominal": {
+          "status": "passed",
+          "step": 18000,
+          "process_wall_s": 12.860000000015134,
+          "rss_peak_B": 244637696,
+          "fields_sha256": "40a37af0be76143f7f9ef12be731ef02bbf9b3697f753a9e8f465a618a47eba5",
+          "mask_sha256": "81d002a4fe61fc25a162c4e23ec18ea2e61a49f067af5e99af5a8c4aff54edb6",
+          "last": {
+            "step": 18000,
+            "mass": 936.082665349875,
+            "drop": 5.575201655884261e-05,
+            "link_flux_spread": 0.00057261256548868,
+            "port_in": 3.167196511163921e-05,
+            "port_out": 3.1653829346442565e-05,
+            "macro_ports_relative": 0.0007292718855919429,
+            "macro_all_relative": 0.041258725986632556,
+            "mach": 2.3828455675047435e-05,
+            "density_excursion": 0.0001719039567797953,
+            "link_ledger": {
+              "step": 18000,
+              "fluid_mass_change": 1.813576519273727e-08,
+              "inward_exchange": {
+                "UBB": 3.167196511163921e-05,
+                "FixedDensity": -3.1653829346442565e-05,
+                "NoSlip": 0.0
+              },
+              "link_counts": {
+                "UBB": 94,
+                "FixedDensity": 94,
+                "NoSlip": 1416
+              },
+              "open_exchange": 1.8135765196643694e-08,
+              "closure_error": -3.906423308508227e-18
+            },
+            "streak": 11,
+            "changes": {
+              "p_change": 0.00011985282587401569,
+              "u_change": 0.0001124478576503391,
+              "mass_change": 1.0718789924138957e-08,
+              "drop_change": 0.00011167016145204354
+            },
+            "confirmation": {
+              "p_change": 0.0009537079779713087,
+              "u_change": 0.0008787196349114349,
+              "mass_change": 8.52929156964584e-08,
+              "drop_change": 0.0008892866586872329
+            },
+            "window_pass": true
+          }
+        },
+        "half": {
+          "status": "passed",
+          "step": 16000,
+          "process_wall_s": 11.937999999994645,
+          "rss_peak_B": 244539392,
+          "fields_sha256": "e1a7c0ff226987c600a38619d0e8a6b91cae15e65f1ca9476e6a31b1238ff281",
+          "mask_sha256": "81d002a4fe61fc25a162c4e23ec18ea2e61a49f067af5e99af5a8c4aff54edb6",
+          "last": {
+            "step": 16000,
+            "mass": 936.0413009641949,
+            "drop": 2.7856146258566313e-05,
+            "link_flux_spread": 0.0013247689409603902,
+            "port_in": 1.5834657000675057e-05,
+            "port_out": 1.58136797388898e-05,
+            "macro_ports_relative": 0.00043005458609473793,
+            "macro_all_relative": 0.04141560405400561,
+            "mach": 1.1905172381507647e-05,
+            "density_excursion": 8.589148843207717e-05,
+            "link_ledger": {
+              "step": 16000,
+              "fluid_mass_change": 2.0977261782949485e-08,
+              "inward_exchange": {
+                "UBB": 1.5834657000675057e-05,
+                "FixedDensity": -1.58136797388898e-05,
+                "NoSlip": 0.0
+              },
+              "link_counts": {
+                "UBB": 94,
+                "FixedDensity": 94,
+                "NoSlip": 1416
+              },
+              "open_exchange": 2.0977261785255324e-08,
+              "closure_error": -2.3058387493854693e-18
+            },
+            "streak": 10,
+            "changes": {
+              "p_change": 0.00027813499240673077,
+              "u_change": 0.00025421631828780175,
+              "mass_change": 1.2428371564726661e-08,
+              "drop_change": 0.00025917111580487365
+            },
+            "confirmation": {
+              "p_change": 0.0022132980199035908,
+              "u_change": 0.0020104917230892552,
+              "mass_change": 9.890051423231324e-08,
+              "drop_change": 0.0020661158477913097
+            },
+            "window_pass": true
+          }
+        },
+        "fine": {
+          "status": "passed",
+          "step": 36000,
+          "process_wall_s": 13.76500000001397,
+          "rss_peak_B": 246689792,
+          "fields_sha256": "98fcf8b5f65eb92ed78674d91d7860396b5b0281bff655a2edf2efbbd5ba3fe5",
+          "mask_sha256": "81d002a4fe61fc25a162c4e23ec18ea2e61a49f067af5e99af5a8c4aff54edb6",
+          "last": {
+            "step": 36000,
+            "mass": 3744.1298766467826,
+            "drop": 2.1463280161506476e-05,
+            "link_flux_spread": 8.086492681385273e-05,
+            "port_in": 3.183538389778579e-05,
+            "port_out": 3.1832809531796804e-05,
+            "macro_ports_relative": 0.002761009208216041,
+            "macro_all_relative": 0.005675411627563093,
+            "mach": 1.392060132254817e-05,
+            "density_excursion": 6.591405568534547e-05,
+            "link_ledger": {
+              "step": 36000,
+              "fluid_mass_change": 2.5743659821312833e-09,
+              "inward_exchange": {
+                "UBB": 3.183538389778579e-05,
+                "FixedDensity": -3.1832809531796804e-05,
+                "NoSlip": 0.0
+              },
+              "link_counts": {
+                "UBB": 190,
+                "FixedDensity": 190,
+                "NoSlip": 3228
+              },
+              "open_exchange": 2.5743659889853536e-09,
+              "closure_error": -6.854070254402672e-18
+            },
+            "streak": 8,
+            "changes": {
+              "p_change": 4.9096378331235046e-05,
+              "u_change": 8.481958855882906e-05,
+              "mass_change": 1.720784328289791e-09,
+              "drop_change": 4.5580981799758674e-05
+            },
+            "confirmation": {
+              "p_change": 0.0009274229830295292,
+              "u_change": 0.0009361342709819958,
+              "mass_change": 3.250536664714256e-08,
+              "drop_change": 0.0008617208823445115
+            },
+            "window_pass": true
+          }
+        }
+      },
+      "qualified": true,
+      "change": {
+        "half": {
+          "field_relL2": 0.0007583562332661492,
+          "field_rmse": 2.834768025307539e-08,
+          "drop_relative": -0.0007125130921149948,
+          "drop_absolute": -3.972404170998734e-08
+        },
+        "fine": {
+          "field_relL2": 0.5662306976465736,
+          "field_rmse": 2.1165945583686626e-05,
+          "drop_relative": 0.539910588801995,
+          "drop_absolute": 3.0101104087183292e-05
+        }
+      },
+      "within_two_grid_5pct": false
+    }
+  ]
+}
