@@ -65,7 +65,15 @@ def reproduce():
                     and not refits.is_file()
                 ):
                     print(
-                        "Released the GPU for triggered reference fits. Rerun after their seal; completed prefix fits are reused.",
+                        "Released the GPU for triggered reference fits. Rerun after their seal to reuse completed prefixes.",
+                        flush=True,
+                    )
+                    return
+                if (ROOT / "reports/g7_confirmation_lock.json").is_file() and not (
+                    report / "evaluation.json"
+                ).is_file():
+                    print(
+                        "Released the GPU for sealed prediction exports. Rerun after export to resume the same development fits.",
                         flush=True,
                     )
                     return

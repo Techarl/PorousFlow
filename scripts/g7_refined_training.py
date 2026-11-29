@@ -128,6 +128,10 @@ def train():
                         "reused_primary_fit": identical,
                     }
                 )
+    for seed in (42, 43, 44):
+        selected = [m for m in jobs if m["seed"] == seed]
+        if len(selected) != 6 or len({m["initial_sha256"] for m in selected}) != 1:
+            raise ValueError("Unequal initialization in the matched reference comparison")
     json_save(
         REPORT / "selection.json",
         {

@@ -9,6 +9,7 @@ from pathlib import Path, PurePosixPath
 
 from g6_models import ROOT, json_save, sha, text_sha
 from g6_models_train import contract_hash
+from g7_export_models import verify_confirmation
 from g7_training_data import locations
 
 RELEASE = ROOT / "data/releases/g7"
@@ -55,9 +56,7 @@ def inspect(domain):
     ]:
         add_member(m)
     if domain == "native":
-        if evalrec["confirmation_sha256"] != text_sha(
-            ROOT / "reports/g7_confirmation_lock.json"
-        ):
+        if evalrec["confirmation_sha256"] != verify_confirmation(seal):
             raise ValueError("Native exports have a different confirmation lock")
         repeat = json.loads((rep / "curve_replication/fit.json").read_bytes())
         if repeat["selection_sha256"] != text_sha(rep / "selection.json"):

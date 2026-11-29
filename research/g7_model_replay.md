@@ -40,4 +40,12 @@ python scripts/g7_development_exports.py
 
 The mesh-sensitivity decision is recorded at `reports/g7_models/native/reference_sensitivity_decision.json`. A true development trigger calls for `python scripts/g7_refined_training.py train` before the confirmation populations can be used. The command fits the three primary recipes at each reference level on the same common qualified training groups and selects each checkpoint on the corresponding development targets.
 
-After all model and reference-sensitivity choices have been frozen, `python scripts/g7_export_models.py native` verifies the selection and exports each completed population. For a triggered paired refit, also run `python scripts/g7_refined_training.py export` to export geometry-only predictions from both panels. For the released comparison use the retained exports when comparing numbers across platforms. `python scripts/g7_model_bundle.py restore native --root PATH` verifies the model artifacts in an alternative directory and refuses a conflicting existing file.
+After the required selections are sealed, verify the original master lock and run the final export. A clean checkout needs the baseline weights named by the lock. For this enrollment they are in the expanded baseline release.
+
+```powershell
+python scripts/g7_baseline_bundle.py restore --tag expanded
+python scripts/g7_seal_confirmation.py --verify
+python scripts/g7_export_models.py native
+```
+
+For a triggered paired refit, also run `python scripts/g7_refined_training.py export` to export geometry-only predictions from both panels. For the released comparison use the retained exports when comparing numbers across platforms. `python scripts/g7_model_bundle.py restore native --root PATH` verifies the model artifacts in an alternative directory and refuses a conflicting existing file.

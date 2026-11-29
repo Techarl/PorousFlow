@@ -39,3 +39,18 @@ python scripts/g7_reference_queue.py labels data/metadata/g7_split.json --factor
 ```
 
 A kernel comparison or an optimizer repeat requires actual compute and a separate output location. Reproducing the sealed study from releases uses CPU-only analysis; the reference and historical FNO use distinct boundary closures. [Sensitivity policy and registered continuation rule](g7_reference_sensitivity.md)
+
+
+## Final training enrollment
+
+The 32/65/97 assigned prefixes produced 26/58/90 qualified training geometries. The registered development rule activated 24 more independent groups. Of those, 21 passed. The 111-group balanced development score failed the next extension threshold. Use the immutable +24 split and the expanded baseline tag for final comparisons. The 76 optional within-group siblings were never activated.
+
+```powershell
+python scripts/g7_expansion.py --activate 24
+python scripts/g7_reference_bundle.py restore --extension-stage 024
+python scripts/g7_reference_bundle.py restore --mesh
+python scripts/g7_baseline_bundle.py restore --tag expanded
+python scripts/g7_baseline_curve.py --split data/metadata/g7_split_expanded_024.json
+```
+
+The original 40 × 32 G6 training harness is committed at `d8e3105`. The 3200-update diagnostic and the native stage have different fitting code signatures. The archive loader checks the raw checkpoint bytes; the training contract records the source and data digests of each actual run. [Model restoration, code revisions and training](g7_model_replay.md) · [Predeclared repeated learning curves](g7_curve_replication.md)
