@@ -1,0 +1,297 @@
+"""Reconcile published native-pressure results from native fields and archived predictions."""
+
+import argparse
+import hashlib
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from threadpoolctl import threadpool_limits
+
+DEFAULT_ROOT = Path(__file__).resolve().parents[1]
+CORE = slice(16, 144)
+UP = slice(4, 12)
+DOWN = slice(148, 156)
+Q_COMMAND = 32e-6
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def sha(path, text=False):
+    if text:
+        return hashlib.sha256(
+            path.read_bytes().replace(bytes([13, 10]), bytes([10]))
+        ).hexdigest()
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def tap(field):
+    return float(field[UP].mean(dtype="f8") - field[DOWN].mean(dtype="f8"))
+
+
+def metrics(field, p, active, q, limits):
+    x = field.astype("f8")
+    truth = tap(p)
+    observed = tap(x)
+    err = observed - truth
+    m = active[CORE]
+    ref = p[CORE][m]
+    e = x[CORE][m] - ref
+    amp = ref * (err / truth)
+    shape = e - amp
+    rmse = np.sqrt(np.mean(e**2))
+    rms = np.sqrt(np.mean(ref**2))
+    target = truth / q
+    pred = observed / Q_COMMAND
+    return dict(
+        core_rmse=rmse,
+        core_rel=rmse / rms,
+        core_rel_floored=rmse / max(rms, limits["rms_floor"]),
+        core_rms_true=rms,
+        core_clamped=rms < limits["rms_floor"],
+        full_rmse=np.sqrt(np.mean((x - p) ** 2)),
+        full_rel=np.linalg.norm(x - p) / max(np.linalg.norm(p), 1e-30),
+        drop_true=truth,
+        drop_pred=observed,
+        drop_error=err,
+        drop_abs=abs(err),
+        drop_rel=abs(err) / max(abs(truth), limits["drop_floor"]),
+        drop_clamped=abs(truth) < limits["drop_floor"],
+        negative_drop=observed < 0,
+        q_actual=q,
+        q_imposed=Q_COMMAND,
+        R_true=target,
+        R_pred=pred,
+        R_abs=abs(pred - target),
+        R_rel=abs(pred - target) / max(abs(target), limits["resistance_floor"]),
+        amplitude_component_mse=np.mean(amp**2),
+        shape_component_mse=np.mean(shape**2),
+        amplitude_shape_cross_mse=2 * np.mean(shape * amp),
+    )
+
+
+def simple_fields(solid, active, r, weights, fit):
+    pore = ~solid[CORE]
+    open_x = pore.mean(axis=1)
+    desc = np.array(
+        [
+            pore.mean(),
+            open_x.min(),
+            1 / np.mean(1 / np.maximum(open_x, 1 / 128)),
+            (
+                np.count_nonzero(np.diff(pore, axis=0))
+                + np.count_nonzero(np.diff(pore, axis=1))
+            )
+            / pore.size,
+            r["clearance_px"] / 128,
+        ]
+    )
+    template = (~solid) * (151.5 - np.arange(solid.shape[0]))[:, None] / 144
+    amplitude = np.exp(
+        fit["log_intercept"] + ((desc - fit["xmean"]) / fit["xstd"]) @ fit["weights"]
+    )
+    x = np.r_[solid[CORE].reshape(8, 16, 8, 16).mean((1, 3)).ravel(), desc]
+    z = (x - weights["shape_xmean"]) / weights["shape_xstd"]
+    shape = weights["shape_center"] + (
+        (z @ weights["shape_weights"] + weights["shape_bias"]) @ weights["shape_basis"]
+    ).reshape(solid.shape)
+    shape = shape - shape[DOWN].mean()
+    shape = shape - tap(shape) * template
+    return {
+        "zero": np.zeros_like(template),
+        "train_mean_field": np.where(active, weights["mean_field"], 0),
+        "mean_drop_profile": np.where(active, fit["mean_drop"] * template, 0),
+        "geometry_log_ridge_profile": np.where(active, amplitude * template, 0),
+        "geometry_amplitude_pod": np.where(active, amplitude * (template + shape), 0),
+    }
+
+
+def compare(df, index, observed, seen, largest):
+    if index in seen:
+        raise ValueError("Duplicate member-case")
+    seen.add(index)
+    actual = df.loc[index]
+    for key, expected in observed.items():
+        a = float(actual[key])
+        b = float(expected)
+        if not np.isclose(a, b, rtol=2e-9, atol=3e-15):
+            raise ValueError(f"Mismatch {index} {key}: archived={a}, recomputed={b}")
+        largest[key] = max(largest.get(key, 0), abs(a - b))
+
+
+def paired_effects(results, metadata, frame):
+    cases = frame.reset_index()
+    rows = 0
+    for rec in results.itertuples():
+        if rec.order != "primary":
+            continue
+        base = "fill_drop"
+        other = "sdf_drop" if rec.comparison.startswith("SDF") else "fill_mixed"
+        d = cases[
+            (cases.split == rec.population) & cases.model.isin([base, other])
+        ].pivot(index=["sample_id", "seed"], columns="model", values=rec.metric)
+        dif = d[other] - d[base]
+        group = dif.unstack("seed").mean(axis=1)
+        if set(dif.index.get_level_values("seed")) != {42, 43, 44}:
+            raise ValueError("Seed coverage")
+        np.testing.assert_allclose(
+            [rec.delta, rec.baseline, rec.candidate],
+            [group.mean(), d[base].mean(), d[other].mean()],
+            rtol=1e-8,
+            atol=2e-15,
+        )
+        for seed, value in dif.groupby(level="seed").mean().items():
+            np.testing.assert_allclose(
+                getattr(rec, f"seed{seed}_delta"), value, rtol=1e-8, atol=2e-15
+            )
+        if not rec.population.startswith("real_dev"):
+            grouped = (
+                pd.DataFrame(
+                    {
+                        "g": [metadata[k]["group_id"] for k in group.index],
+                        "v": group.to_numpy(),
+                    }
+                )
+                .groupby("g")
+                .v
+            )
+            aug = grouped.agg(["sum", "count"])
+            keys = np.random.default_rng(6101).integers(len(aug), size=(5000, len(aug)))
+            boot = aug["sum"].to_numpy()[keys].sum(1) / aug["count"].to_numpy()[
+                keys
+            ].sum(1)
+            np.testing.assert_allclose(
+                np.quantile(boot, [0.025, 0.975]),
+                [rec.low95, rec.high95],
+                rtol=1e-8,
+                atol=2e-15,
+            )
+        rows += 1
+    return rows
+
+
+def verify(root):
+    modeldir = root / "reports/g7_models/native"
+    evalrec = read(modeldir / "evaluation.json")
+    sel = read(modeldir / "selection.json")
+    if (
+        sha(modeldir / "selection.json", True) != evalrec["selection_sha256"]
+        or sel["heldout_labels_opened"] != 0
+    ):
+        raise ValueError("Wrong model selection seal")
+    split = root / sel["split_path"]
+    if sha(split, True) != sel["split_sha256"]:
+        raise ValueError("Wrong split")
+    population = {r["id"]: r for r in read(split)["rows"]}
+    tag = "expanded" if "expanded" in split.name else "initial"
+    br = read(root / f"reports/g7_native_baselines/{tag}/fit.json")
+    weights_path = root / br["weights"]
+    if sha(weights_path) != br["weights_sha256"]:
+        raise ValueError("Baseline weights changed")
+    weights = dict(np.load(weights_path))
+    fd = br["fit"]["simple"]
+    data = {}
+    for role, records in evalrec["labels"].items():
+        for key, digest in records.items():
+            d = root / "artifacts/g7_reference/labels" / key
+            f = d / "fields.npz"
+            rs = read(d / "result.json")
+            if (
+                rs["fields_sha256"] != digest
+                or sha(f) != digest
+                or population[key]["split"] != role
+            ):
+                raise ValueError("Reference/role conflict")
+            with np.load(f) as fields:
+                data[key] = (
+                    fields["pressure"],
+                    fields["active"],
+                    fields["solid"],
+                    float(fields["Q_faces"][-1]),
+                )
+            p, active, solid, q = data[key]
+            if (
+                p.shape != (160, 128)
+                or not np.isclose(q, Q_COMMAND, rtol=1e-7, atol=1e-15)
+                or abs(p[DOWN].mean()) > 1e-12
+                or np.any(p[~active] != 0)
+            ):
+                raise ValueError("Native pressure or flux support")
+    for m in sel["members"]:
+        path = root / m["checkpoint"]
+        if sha(path) != m["weights_sha256"]:
+            raise ValueError("Bad network weights")
+    tabledir = root / "reports/g7_results/native"
+    df = (
+        pd.read_parquet(tabledir / "members.parquet")
+        .set_index(["sample_id", "model", "seed"])
+        .sort_index()
+    )
+    if not df.index.is_unique:
+        raise ValueError("Nonunique result index")
+    seen = set()
+    largest = {}
+    for key, (p, active, solid, q) in data.items():
+        sample = population[key]
+        for name, pred in simple_fields(solid, active, sample, weights, fd).items():
+            obs = metrics(pred, p, active, q, fd)
+            if name == "zero" and not np.isclose(obs["core_rel"], 1):
+                raise ValueError("Zero baseline must give unit relative error")
+            compare(df, (key, name, 0), obs, seen, largest)
+    for name, digest in evalrec["export_sha256"].items():
+        path = root / name
+        if sha(path) != digest:
+            raise ValueError("Corrupt sealed prediction")
+        m = re.fullmatch(r"(.+)-(42|43|44)-(.+)", path.stem)
+        if not m:
+            raise ValueError("Bad export name")
+        model, seed, role = m.group(1), int(m.group(2)), m.group(3)
+        with np.load(path) as cache:
+            ids = cache["sample_id"].tolist()
+            if set(ids) != set(evalrec["labels"][role]):
+                raise ValueError("Export population differs")
+            for key, pred in zip(ids, cache["pressure"], strict=True):
+                p, active, _, q = data[key]
+                compare(
+                    df,
+                    (key, model, seed),
+                    metrics(pred, p, active, q, fd),
+                    seen,
+                    largest,
+                )
+    if set(df.index) != seen:
+        raise ValueError("Missing native verification row(s)")
+    effects = paired_effects(
+        pd.read_csv(tabledir / "paired_effects.csv"), population, df
+    )
+    return dict(
+        selected=len(sel["members"]),
+        cases=len(data),
+        rows=len(seen),
+        per_geometry_outputs=len(largest),
+        values_verified=len(largest) * len(seen),
+        max_abs_difference_per_metric=largest,
+        primary_paired_rows_verified=effects,
+        zero_relative_core_error=1.0,
+        root_scope="Native reference on the sealed split only",
+    )
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--root", type=Path, default=DEFAULT_ROOT)
+    cli.add_argument("--output", type=Path)
+    args = cli.parse_args()
+    with threadpool_limits(1):
+        result = verify(args.root)
+    if args.output:
+        args.output.write_text(
+            json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf8"
+        )
+    print(json.dumps(result, indent=2, allow_nan=False))

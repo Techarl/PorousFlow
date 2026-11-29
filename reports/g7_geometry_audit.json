@@ -1,0 +1,152 @@
+{
+  "geometry_files_checked": 1496,
+  "original_panel_counts": {
+    "QSGS": {
+      "n": 160,
+      "native_spans": 143,
+      "lost_64": 15,
+      "gained_64": 1,
+      "lost_32": 13,
+      "gained_32": 1
+    },
+    "RSPM": {
+      "n": 160,
+      "native_spans": 154,
+      "lost_64": 21,
+      "gained_64": 0,
+      "lost_32": 38,
+      "gained_32": 0
+    },
+    "Voronoi": {
+      "n": 160,
+      "native_spans": 160,
+      "lost_64": 0,
+      "gained_64": 0,
+      "lost_32": 61,
+      "gained_32": 0
+    },
+    "aluminum_foam_CT": {
+      "n": 8,
+      "native_spans": 8,
+      "lost_64": 0,
+      "gained_64": 0,
+      "lost_32": 0,
+      "gained_32": 0
+    },
+    "carbon_electrode_reconstruction": {
+      "n": 8,
+      "native_spans": 8,
+      "lost_64": 0,
+      "gained_64": 0,
+      "lost_32": 0,
+      "gained_32": 0
+    }
+  },
+  "scanned_parent_proxy_groups": 302,
+  "new_jpegs": 1000,
+  "newly_enrolled_cases": 206,
+  "enrolled_groups": 186,
+  "cohorts": {
+    "train": {
+      "n": 97,
+      "n_groups": 97,
+      "native_phi_range": [
+        0.267578125,
+        0.777099609375
+      ],
+      "native_clearance_range": [
+        1.0,
+        19.79898987322333
+      ],
+      "native_open_coarse_closed": 14
+    },
+    "dev": {
+      "n": 27,
+      "n_groups": 27,
+      "native_phi_range": [
+        0.29296875,
+        0.778076171875
+      ],
+      "native_clearance_range": [
+        1.0,
+        10.04987562112089
+      ],
+      "native_open_coarse_closed": 10
+    },
+    "test_id": {
+      "n": 21,
+      "n_groups": 21,
+      "native_phi_range": [
+        0.37158203125,
+        0.69781494140625
+      ],
+      "native_clearance_range": [
+        1.0,
+        15.0
+      ],
+      "native_open_coarse_closed": 4
+    },
+    "test_family": {
+      "n": 21,
+      "n_groups": 21,
+      "native_phi_range": [
+        0.37249755859375,
+        0.69757080078125
+      ],
+      "native_clearance_range": [
+        2.23606797749979,
+        5.385164807134504
+      ],
+      "native_open_coarse_closed": 0
+    },
+    "test_porosity": {
+      "n": 18,
+      "n_groups": 18,
+      "native_phi_range": [
+        0.806396484375,
+        0.93133544921875
+      ],
+      "native_clearance_range": [
+        3.0,
+        43.0
+      ],
+      "native_open_coarse_closed": 0
+    },
+    "real_dev": {
+      "n": 14,
+      "n_groups": 2,
+      "native_phi_range": [
+        0.6961669921875,
+        0.89300537109375
+      ],
+      "native_clearance_range": [
+        3.0,
+        7.0
+      ],
+      "native_open_coarse_closed": 0
+    },
+    "test_topology": {
+      "n": 8,
+      "n_groups": 8,
+      "native_phi_range": [
+        0.11590576171875,
+        0.31048583984375
+      ],
+      "native_clearance_range": [
+        1.4142135623730951,
+        2.23606797749979
+      ],
+      "native_open_coarse_closed": 8
+    }
+  },
+  "cumulative_unique_with_prior": 351,
+  "cumulative_unique_with_all_extensions": 444,
+  "expanded_train_groups": 121,
+  "extra_sibling_count": 76,
+  "matched_pairs": 21,
+  "mean_abs_porosity_gap": 0.0015287853422619048,
+  "max_abs_porosity_gap": 0.005859375,
+  "historical_or_training_groups_in_fresh_confirmation": 0,
+  "topology_groups_shared_with_confirmatory_voronoi": 8,
+  "notes": "Confirmed novel JPEG and unseen proxy ordinal. Each previously coarse-severed challenge shape shares a proxy ordinal with one Voronoi confirmation case. Material slices stay within development parents."
+}

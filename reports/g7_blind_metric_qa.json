@@ -1,0 +1,10 @@
+{
+  "prelock_population": "train and dev only",
+  "train": 90,
+  "dev": 22,
+  "training_groups": 90,
+  "alternate_formulas_for_static_baselines": 5,
+  "development_per_case_metrics": 2530,
+  "largest_metric_absolute_difference": 3.552713678800501e-15,
+  "largest_pressure_reconstruction_difference": 2.168404344971009e-19
+}

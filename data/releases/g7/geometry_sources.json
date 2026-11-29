@@ -1,0 +1,11 @@
+{
+  "schema": "g7-native-source-bundle-v1",
+  "archive": "geometry_sources.zip",
+  "members": 1000,
+  "bytes": 11526082,
+  "sha256": "3b4f18d2e9f6eb1f588173a72b2511bfb24b55362ffeeac488d0f33bd638df93",
+  "uncompressed_bytes": 11680076,
+  "doi": "10.17632/576dvrrsdx.2",
+  "license": "CC BY 4.0",
+  "attribution": "Andre Adam, Silven Stallard, Huazhen Fang and Xianglin Li"
+}

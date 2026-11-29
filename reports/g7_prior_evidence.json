@@ -1,0 +1,200 @@
+{
+  "checked_at": "2026-11-29T14:39:26.043763+08:00",
+  "commands": [
+    "python scripts/recover_adam_fvm.py",
+    "python scripts/g6_verify_historical.py"
+  ],
+  "stdout": [
+    "{\"files\": {\"cached\": 58}, \"payload_bytes\": {\"cached\": 12934047}, \"http_retries\": 0, \"wall_seconds\": 0.047}",
+    "16 joined samples, 58 native files, 6 checkpoints verified"
+  ],
+  "seconds": [
+    0.9870773000002373,
+    4.248276099999202
+  ],
+  "http_payload_bytes": 0,
+  "normalized_reference_index_sha256": "598a61d8baf61fe9739d4bb89158f1dd95d931e9c314a5e2e1e3c91b9a9bb825",
+  "normalized_verification_sha256": "ebfdadffaf73a2b84de5027ba1aaf0aab6156f9acd4c76bd3858c40c7ce616e0",
+  "native_matches": {
+    "unique_images": 16,
+    "unique_puv": 16,
+    "unique_histories": 16,
+    "unique_folder_summaries": 3,
+    "unique_carbon_support_files": 7,
+    "verified_native_unique_files": 58,
+    "verified_native_bytes": 12934047
+  },
+  "verified_checkpoint_bytes": 1529510670,
+  "historical_weights": {
+    "compact-42": {
+      "sha256": "d118c4d7d802898d947517f0c9f65e525838f2224e96040f68d7111edeb897c6",
+      "bytes": 6405933
+    },
+    "compact-43": {
+      "sha256": "08558d646c264ee8c0b51636700a3af6d62efba9a5f36b9d121b792f4a74d96f",
+      "bytes": 6405933
+    },
+    "compact-44": {
+      "sha256": "d26368644d9bcf85f06d72ae05621ab2d09a34f5d895dac353612b8e0d86c6c3",
+      "bytes": 6405933
+    },
+    "standard-42": {
+      "sha256": "26d25596401d1ca778c797a79cbd050afe7dbb794d21a2b091de13569e56e18b",
+      "bytes": 503430957
+    },
+    "standard-43": {
+      "sha256": "118e0777c2151224e0a444291c2f40ed9ef8be638545dfa916afc38fc31c457f",
+      "bytes": 503430957
+    },
+    "standard-44": {
+      "sha256": "2e1140242ef61cc30315168960e9e41f8855a6b701056790eef321bab6cff046",
+      "bytes": 503430957
+    }
+  },
+  "joined_samples": [
+    {
+      "sample": "Half1/00025.jpg",
+      "summary_line": 92,
+      "input_deck": null,
+      "iterations": 1401,
+      "residual": 1.007e-07,
+      "K_released": 0.0004233,
+      "termination_evidence": "plateau_signature_without_folder_deck"
+    },
+    {
+      "sample": "Half1/00075.jpg",
+      "summary_line": 153,
+      "input_deck": null,
+      "iterations": 2201,
+      "residual": 6.166e-08,
+      "K_released": 0.000707,
+      "termination_evidence": "plateau_signature_without_folder_deck"
+    },
+    {
+      "sample": "Half1/00125.jpg",
+      "summary_line": 109,
+      "input_deck": null,
+      "iterations": 1701,
+      "residual": 4.029e-08,
+      "K_released": 0.0003125,
+      "termination_evidence": "plateau_signature_without_folder_deck"
+    },
+    {
+      "sample": "Half1/00175.jpg",
+      "summary_line": 87,
+      "input_deck": null,
+      "iterations": 401,
+      "residual": 1.045e-07,
+      "K_released": 0.000516,
+      "termination_evidence": "plateau_signature_without_folder_deck"
+    },
+    {
+      "sample": "Half2/00025.jpg",
+      "summary_line": 120,
+      "input_deck": null,
+      "iterations": 201,
+      "residual": 5.917e-08,
+      "K_released": 0.0006908,
+      "termination_evidence": "plateau_signature_without_folder_deck"
+    },
+    {
+      "sample": "Half2/00075.jpg",
+      "summary_line": 151,
+      "input_deck": null,
+      "iterations": 2501,
+      "residual": 2.596e-08,
+      "K_released": 0.0005785,
+      "termination_evidence": "plateau_signature_without_folder_deck"
+    },
+    {
+      "sample": "Half2/00125.jpg",
+      "summary_line": 68,
+      "input_deck": null,
+      "iterations": 1901,
+      "residual": 6.194e-08,
+      "K_released": 0.0004384,
+      "termination_evidence": "plateau_signature_without_folder_deck"
+    },
+    {
+      "sample": "Half2/00175.jpg",
+      "summary_line": 96,
+      "input_deck": null,
+      "iterations": 301,
+      "residual": 4.067e-08,
+      "K_released": 0.0004253,
+      "termination_evidence": "plateau_signature_without_folder_deck"
+    },
+    {
+      "sample": "rec_729_Permeability/00018.jpg",
+      "summary_line": 20,
+      "input_deck": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+      "iterations": 1501,
+      "residual": 4e-08,
+      "K_released": 0.0002256,
+      "termination_evidence": "permeability_plateau_inferred_from_loop"
+    },
+    {
+      "sample": "rec_729_Permeability/00056.jpg",
+      "summary_line": 58,
+      "input_deck": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+      "iterations": 1801,
+      "residual": 1.865e-08,
+      "K_released": 0.0001551,
+      "termination_evidence": "permeability_plateau_inferred_from_loop"
+    },
+    {
+      "sample": "rec_729_Permeability/00093.jpg",
+      "summary_line": 95,
+      "input_deck": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+      "iterations": 1501,
+      "residual": 3.21e-08,
+      "K_released": 0.0002392,
+      "termination_evidence": "permeability_plateau_inferred_from_loop"
+    },
+    {
+      "sample": "rec_729_Permeability/00131.jpg",
+      "summary_line": 133,
+      "input_deck": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+      "iterations": 1901,
+      "residual": 3.655e-08,
+      "K_released": 0.0001906,
+      "termination_evidence": "permeability_plateau_inferred_from_loop"
+    },
+    {
+      "sample": "rec_729_Permeability/00168.jpg",
+      "summary_line": 170,
+      "input_deck": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+      "iterations": 2001,
+      "residual": 2.788e-08,
+      "K_released": 0.0002164,
+      "termination_evidence": "permeability_plateau_inferred_from_loop"
+    },
+    {
+      "sample": "rec_729_Permeability/00206.jpg",
+      "summary_line": 208,
+      "input_deck": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+      "iterations": 1701,
+      "residual": 7.708e-08,
+      "K_released": 0.0001563,
+      "termination_evidence": "permeability_plateau_inferred_from_loop"
+    },
+    {
+      "sample": "rec_729_Permeability/00243.jpg",
+      "summary_line": 245,
+      "input_deck": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+      "iterations": 1701,
+      "residual": 2e-08,
+      "K_released": 0.0001755,
+      "termination_evidence": "permeability_plateau_inferred_from_loop"
+    },
+    {
+      "sample": "rec_729_Permeability/00281.jpg",
+      "summary_line": 283,
+      "input_deck": "2bd65791-3ad3-478c-8c82-abdbeee50316",
+      "iterations": 1601,
+      "residual": 5.124e-08,
+      "K_released": 0.0001112,
+      "termination_evidence": "permeability_plateau_inferred_from_loop"
+    }
+  ]
+}

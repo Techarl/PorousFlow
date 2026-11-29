@@ -1,0 +1,50 @@
+{
+  "directory_at_start": "no artifacts",
+  "socket_connections_allowed": false,
+  "packages": [
+    "g6/geometry.zip",
+    "g7/geometry_sources.zip"
+  ],
+  "steps": [
+    {
+      "command": "g6_artifacts.py restore geometry",
+      "seconds": 3.672342000005301,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_geometry_bundle.py restore",
+      "seconds": 3.638720300019486,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_geometry.py",
+      "seconds": 19.547478699998464,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_extend_geometry.py",
+      "seconds": 7.426443900010781,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_expansion.py",
+      "seconds": 8.084218800009694,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_split.py --activate 97 27 21 18 14 --challenge 8",
+      "seconds": 1.4377252999984194,
+      "exit_code": 0
+    },
+    {
+      "command": "g7_geometry_audit.py",
+      "seconds": 35.105997600010596,
+      "exit_code": 0
+    }
+  ],
+  "elapsed_seconds": 78.91584629999124,
+  "native_files": 1496,
+  "enrolled_cases": 206,
+  "all_registered_manifests_recreated_exact_values": true,
+  "restored_working_tree_bytes": 76371140
+}
