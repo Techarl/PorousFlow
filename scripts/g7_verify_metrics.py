@@ -150,7 +150,10 @@ def paired_effects(results, metadata, frame):
             np.testing.assert_allclose(
                 getattr(rec, f"seed{seed}_delta"), value, rtol=1e-8, atol=2e-15
             )
-        if not rec.population.startswith("real_dev"):
+        if rec.population.startswith("real_dev") or rec.groups < 2:
+            if not (np.isnan(rec.low95) and np.isnan(rec.high95)):
+                raise ValueError("Interval reported for unreplicated groups")
+        else:
             grouped = (
                 pd.DataFrame(
                     {
