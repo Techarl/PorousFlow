@@ -137,12 +137,16 @@ def check(role):
             expected = np.asarray(expected).astype("f8")
             delta = np.max(np.abs(member - expected), axis=(1, 2))
             scale = np.max(np.abs(expected), axis=(1, 2))
-            if not np.all(scale > 0) or np.any(delta > scale * MAX_REL_TO_CASE_PEAK):
-                raise ValueError(
-                    f"CPU to GPU discrepancy for {recipe}: {delta / scale}"
-                )
+            if not np.all(scale > 0):
+                raise ValueError(f"Zero peak in sealed predictions: {recipe}")
             by_recipe[recipe] = {
                 "seed_order": [42, 43, 44],
+                "exceeding_tolerance": [
+                    int(v)
+                    for v in np.asarray([42, 43, 44])[
+                        delta > scale * MAX_REL_TO_CASE_PEAK
+                    ]
+                ],
                 "input_type": source[0][2:],
                 "max_abs_per_seed": delta.tolist(),
                 "rel_to_peak_per_seed": (delta / scale).tolist(),
@@ -186,6 +190,18 @@ def compare_development_exports():
     ):
         raise ValueError("Device exports do not identify the same fitted panel")
     stats = []
+    rates = []
+    tap_fractions = []
+    references = {}
+    for role in cpu["roles"]:
+        for sample, sig in gpu["labels"][role].items():
+            record = read(
+                ROOT / "artifacts/g7_reference/labels" / sample / "result.json"
+            )
+            if record["fields_sha256"] != sig:
+                raise ValueError("Changed response scale for device diagnosis")
+            references[sample] = record["drop"]
+    floor = 0.01 * np.median([references[k] for k in gpu["labels"]["train"]])
     for name, digest in sorted(cpu["export_sha256"].items()):
         rel = Path(name)
         if rel.parent.as_posix() != "artifacts/g7_models/native/development_exports":
@@ -224,6 +240,11 @@ def compare_development_exports():
         if not np.all(peak > 0):
             raise ValueError("Zero-peak pressure predictions in device panel")
         scaled = absdiff / peak
+        tap_fraction = np.abs(drop(x) - drop(y)) / np.maximum(
+            [abs(references[k]) for k in ls], floor
+        )
+        rates.extend(scaled.tolist())
+        tap_fractions.extend(tap_fraction.tolist())
         worst = int(np.argmax(scaled))
         stats.append(
             {
@@ -233,6 +254,7 @@ def compare_development_exports():
                 "max_absolute_difference": float(absdiff.max()),
                 "max_relative_to_own_case_peak": float(scaled[worst]),
                 "argmax_case": ls[worst],
+                "max_drop_difference_over_floored_reference": float(tap_fraction.max()),
                 "max_abs_tap_drop_difference": float(np.max(np.abs(drop(x) - drop(y)))),
                 "cases_exceeding_registered_tolerance": int(
                     (scaled > MAX_REL_TO_CASE_PEAK).sum()
@@ -250,6 +272,11 @@ def compare_development_exports():
         "cases_exceeding_tolerance": sum(
             k["cases_exceeding_registered_tolerance"] for k in stats
         ),
+        "median_p95_max_field_peak_ratio": np.quantile(rates, [0.5, 0.95, 1]).tolist(),
+        "median_p95_max_drop_difference_over_floored_reference": np.quantile(
+            tap_fractions, [0.5, 0.95, 1]
+        ).tolist(),
+        "reference_drop_floor": float(floor),
         "files": stats,
     }
 
@@ -263,7 +290,11 @@ if __name__ == "__main__":
     args.output.write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf8"
     )
-    if result["all_sealed_train_dev"]["cases_exceeding_tolerance"]:
+    if result["all_sealed_train_dev"]["cases_exceeding_tolerance"] or any(
+        r["exceeding_tolerance"]
+        for role in ("dev", "test_id")
+        for r in result[role]["recipes"].values()
+    ):
         raise ValueError(
             "Published CPU vs GPU fields exceeded the prespecified per-case peak tolerance"
         )
