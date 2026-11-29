@@ -1,0 +1,248 @@
+{
+  "stage": "independent clean historical regression replay",
+  "checkout": "C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\repo",
+  "upstream": "C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\upstream",
+  "native_heldout_fields_read": 0,
+  "socket_connections_allowed": false,
+  "cuda_disabled": true,
+  "artifacts": [
+    {
+      "path": "data/releases/g6/reference.zip",
+      "restored": 1832
+    },
+    {
+      "path": "data/releases/g7/models_g6_diagnostic",
+      "parts": 2,
+      "restored": 176
+    }
+  ],
+  "timings": [
+    {
+      "command": "g7_model_bundle.py restore g6_diagnostic",
+      "exit_code": 0,
+      "elapsed_seconds": 16.05590080001275
+    },
+    {
+      "command": "g7_verify_coarse.py --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\verify_coarse.json",
+      "exit_code": 0,
+      "elapsed_seconds": 33.11169489999884
+    },
+    {
+      "command": "g7_verify_statistics.py g6_diagnostic --output C:\\Users\\10664\\AppData\\Local\\Temp\\pf-g7-final-9l4cg5i7\\verify_statistics_g6.json",
+      "exit_code": 0,
+      "elapsed_seconds": 17.288712200010195
+    },
+    {
+      "command": "g7_study_analysis.py g6_diagnostic",
+      "exit_code": 0,
+      "elapsed_seconds": 34.36572649999289
+    }
+  ],
+  "independent_raw_fields": {
+    "role": "historical diagnostic only",
+    "historical_cases": 251,
+    "selected_models": 18,
+    "paired_primary_contrasts": 98,
+    "member_and_zero_rows": 4769,
+    "ensemble_rows": 1506,
+    "numeric_values": 147337,
+    "largest_differences": {
+      "core_rmse": 0,
+      "core_rel": 0,
+      "core_rel_floored": 0,
+      "core_rms_true": 0,
+      "core_clamped": 0,
+      "full_rmse": 0,
+      "full_rel": 0,
+      "drop_true": 0,
+      "drop_pred": 0,
+      "drop_error": 0,
+      "drop_abs": 0,
+      "drop_rel": 0,
+      "drop_clamped": 0,
+      "negative_drop": 0,
+      "q_actual": 0,
+      "q_imposed": 0,
+      "R_true": 0,
+      "R_pred": 0,
+      "R_abs": 0,
+      "R_rel": 0,
+      "amplitude_component_mse": 0,
+      "shape_component_mse": 0,
+      "amplitude_shape_cross_mse": 0
+    },
+    "ensemble_largest_differences": {
+      "core_rmse": 0,
+      "core_rel": 0,
+      "core_rel_floored": 0,
+      "core_rms_true": 0,
+      "core_clamped": 0,
+      "full_rmse": 0,
+      "full_rel": 0,
+      "drop_true": 0,
+      "drop_pred": 0,
+      "drop_error": 0,
+      "drop_abs": 0,
+      "drop_rel": 0,
+      "drop_clamped": 0,
+      "negative_drop": 0,
+      "q_actual": 0,
+      "q_imposed": 0,
+      "R_true": 0,
+      "R_pred": 0,
+      "R_abs": 0,
+      "R_rel": 0,
+      "amplitude_component_mse": 0,
+      "shape_component_mse": 0,
+      "amplitude_shape_cross_mse": 0,
+      "drop_spread": 0,
+      "core_spread": 0
+    }
+  },
+  "independent_group_uncertainty_and_risk": {
+    "alternative_events": 432,
+    "alternative_coverage": 1728,
+    "primary_events": 144,
+    "primary_coverage": 1728,
+    "domain": "g6_diagnostic",
+    "train_only_drop_floor": 3.690906407316912e-07,
+    "paired_baseline_skill_rows": 1260,
+    "group_bootstrap_draws": 5000,
+    "group_bootstrap_seed": 6101
+  },
+  "replayed_tables": {
+    "source_commit": "b109f9ce9eeb91827e4ad5e70ccbcc1cf41ae38c",
+    "tables": [
+      {
+        "file": "reports/g7_results/g6_diagnostic/absolute_and_relative.csv",
+        "rows": 77,
+        "columns": 36,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/alternative_risk_coverage.csv",
+        "rows": 1728,
+        "columns": 10,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/alternative_risk_events.csv",
+        "rows": 432,
+        "columns": 13,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/amplitude_and_shape_mse.csv",
+        "rows": 161,
+        "columns": 6,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/ensemble_by_bin.csv",
+        "rows": 300,
+        "columns": 39,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/ensembles.parquet",
+        "rows": 1506,
+        "columns": 37,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/field_and_flow_summary.csv",
+        "rows": 203,
+        "columns": 18,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/field_drop_association.csv",
+        "rows": 84,
+        "columns": 6,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/members.parquet",
+        "rows": 5773,
+        "columns": 34,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/missed_errors.csv",
+        "rows": 144,
+        "columns": 13,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/paired_baseline_skill.csv",
+        "rows": 1260,
+        "columns": 10,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/paired_effects.csv",
+        "rows": 196,
+        "columns": 17,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/risk_coverage.csv",
+        "rows": 1728,
+        "columns": 9,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/skill_by_member_and_bin.csv",
+        "rows": 1150,
+        "columns": 39,
+        "byte_identical_after_csv_newline_normalization": true,
+        "exact_all_cells": true,
+        "max_numeric_abs_difference": 0.0,
+        "differing_finite_cells": 0
+      }
+    ],
+    "rows": 14742,
+    "exact_tables": 14,
+    "cells": 372702,
+    "differing_numeric_cells": 0
+  }
+}
