@@ -46,8 +46,14 @@ def compare(directory, revision):
         count = 0
         max_abs = 0.0
         for col in ref:
-            if not pd.api.types.is_numeric_dtype(ref[col]):
-                pd.testing.assert_series_equal(ref[col], obs[col], check_dtype=False)
+            if (
+                not pd.api.types.is_numeric_dtype(ref[col])
+                or pd.api.types.is_integer_dtype(ref[col])
+                or pd.api.types.is_bool_dtype(ref[col])
+            ):
+                pd.testing.assert_series_equal(
+                    ref[col], obs[col], check_dtype=False, check_exact=True
+                )
                 continue
             a, b = ref[col].to_numpy(dtype="f8"), obs[col].to_numpy(dtype="f8")
             different = ~((a == b) | (np.isnan(a) & np.isnan(b)))
