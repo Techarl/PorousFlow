@@ -1,0 +1,206 @@
+{
+  "projection_comparison": [
+    {
+      "id": "adam-qsgs3-00161",
+      "projection": 32,
+      "face_spans": true,
+      "R_native": 28.28048638409138,
+      "R_projected": 14.018235304550265,
+      "R_projected_over_native": 0.4956857924634543,
+      "common_pure_pore_block_count": 160,
+      "pressure_relative_L2": 0.5910637365707962,
+      "effective_common_sample_shape": 32
+    },
+    {
+      "id": "adam-qsgs3-00161",
+      "projection": 64,
+      "face_spans": true,
+      "R_native": 28.28048638409138,
+      "R_projected": 34.445270866604886,
+      "R_projected_over_native": 1.2179872155940494,
+      "common_pure_pore_block_count": 1098,
+      "pressure_relative_L2": 0.4043878970917063,
+      "effective_common_sample_shape": 64
+    },
+    {
+      "id": "adam-rspm1-00077",
+      "projection": 32,
+      "face_spans": true,
+      "R_native": 0.1340506695014506,
+      "R_projected": 0.15221535374968068,
+      "R_projected_over_native": 1.1355061061297684,
+      "common_pure_pore_block_count": 765,
+      "pressure_relative_L2": 0.1609945663379298,
+      "effective_common_sample_shape": 32
+    },
+    {
+      "id": "adam-rspm1-00077",
+      "projection": 64,
+      "face_spans": true,
+      "R_native": 0.1340506695014506,
+      "R_projected": 0.14742588633020823,
+      "R_projected_over_native": 1.099777322101423,
+      "common_pure_pore_block_count": 3368,
+      "pressure_relative_L2": 0.103557725963385,
+      "effective_common_sample_shape": 64
+    },
+    {
+      "id": "adam-voronoi5-00121",
+      "projection": 32,
+      "face_spans": false
+    },
+    {
+      "id": "adam-voronoi5-00121",
+      "projection": 64,
+      "face_spans": true,
+      "R_native": 40.181937695939986,
+      "R_projected": 85.16945645745425,
+      "R_projected_over_native": 2.1195955531547157,
+      "common_pure_pore_block_count": 642,
+      "pressure_relative_L2": 1.0836735451887587,
+      "effective_common_sample_shape": 64
+    },
+    {
+      "id": "adam-real-half1-00175",
+      "projection": 32,
+      "face_spans": true,
+      "R_native": 0.28295415166221355,
+      "R_projected": 0.2723773826621638,
+      "R_projected_over_native": 0.9626202021143124,
+      "common_pure_pore_block_count": 741,
+      "pressure_relative_L2": 0.08789032174958963,
+      "effective_common_sample_shape": 32
+    },
+    {
+      "id": "adam-real-half1-00175",
+      "projection": 64,
+      "face_spans": true,
+      "R_native": 0.28295415166221355,
+      "R_projected": 0.3305425753516251,
+      "R_projected_over_native": 1.1681842214007234,
+      "common_pure_pore_block_count": 3334,
+      "pressure_relative_L2": 0.16489889226000137,
+      "effective_common_sample_shape": 64
+    },
+    {
+      "id": "adam-real-rec_729_permeability-00131",
+      "projection": 32,
+      "face_spans": true,
+      "R_native": 1.1986842725821631,
+      "R_projected": 0.8082222546467402,
+      "R_projected_over_native": 0.6742578284652859,
+      "common_pure_pore_block_count": 543,
+      "pressure_relative_L2": 0.3852595255003153,
+      "effective_common_sample_shape": 32
+    },
+    {
+      "id": "adam-real-rec_729_permeability-00131",
+      "projection": 64,
+      "face_spans": true,
+      "R_native": 1.1986842725821631,
+      "R_projected": 1.4131996661929869,
+      "R_projected_over_native": 1.1789590457783534,
+      "common_pure_pore_block_count": 2776,
+      "pressure_relative_L2": 0.16981180275872812,
+      "effective_common_sample_shape": 64
+    }
+  ],
+  "cross_scheme": [
+    {
+      "id": "adam-qsgs3-00006",
+      "shape": "G6 majority 32",
+      "solver_height": 32,
+      "R_MAC": 8.477152278490937,
+      "R_TRT": 7.82399919320146,
+      "MAC_over_TRT_R": 1.0834807199184049,
+      "relative_core_pressure": 0.11658965194487048,
+      "MAC_volume_Q": 3.199999999999468e-05,
+      "TRT_volume_Q_at_downstream_tap": 3.16704427571311e-05,
+      "common_active_core": 328,
+      "differences_in_active_cells": 73
+    },
+    {
+      "id": "adam-qsgs3-00006",
+      "shape": "G6 majority 32",
+      "solver_height": 64,
+      "R_MAC": 12.47759279380317,
+      "R_TRT": 11.681355888695625,
+      "MAC_over_TRT_R": 1.0681630551020267,
+      "relative_core_pressure": 0.08178920641496205,
+      "MAC_volume_Q": 3.1999999999996265e-05,
+      "TRT_volume_Q_at_downstream_tap": 3.1829958856587564e-05,
+      "common_active_core": 328,
+      "differences_in_active_cells": 73
+    },
+    {
+      "id": "adam-qsgs1-00245",
+      "shape": "G6 majority 32",
+      "solver_height": 32,
+      "R_MAC": 0.9737185779636015,
+      "R_TRT": 0.7668938260857228,
+      "MAC_over_TRT_R": 1.2696915072762107,
+      "relative_core_pressure": 0.28733689843421606,
+      "MAC_volume_Q": 3.199999999999979e-05,
+      "TRT_volume_Q_at_downstream_tap": 3.1667527300752006e-05,
+      "common_active_core": 744,
+      "differences_in_active_cells": 7
+    },
+    {
+      "id": "adam-qsgs1-00245",
+      "shape": "G6 majority 32",
+      "solver_height": 64,
+      "R_MAC": 1.2929869080765557,
+      "R_TRT": 1.115338596664342,
+      "MAC_over_TRT_R": 1.1592774713826892,
+      "relative_core_pressure": 0.16857679470563292,
+      "MAC_volume_Q": 3.199999999999991e-05,
+      "TRT_volume_Q_at_downstream_tap": 3.1834119585533215e-05,
+      "common_active_core": 744,
+      "differences_in_active_cells": 7
+    },
+    {
+      "id": "adam-qsgs5-00213",
+      "shape": "G6 majority 32",
+      "solver_height": 32,
+      "R_MAC": 2.157433723326088,
+      "R_TRT": 1.7612942988541447,
+      "MAC_over_TRT_R": 1.2249138174861873,
+      "relative_core_pressure": 0.22231000348458294,
+      "MAC_volume_Q": 3.199999999999931e-05,
+      "TRT_volume_Q_at_downstream_tap": 3.165400387380662e-05,
+      "common_active_core": 678,
+      "differences_in_active_cells": 2
+    },
+    {
+      "id": "adam-qsgs5-00213",
+      "shape": "G6 majority 32",
+      "solver_height": 64,
+      "R_MAC": 3.0386242769382994,
+      "R_TRT": 2.696997278571048,
+      "MAC_over_TRT_R": 1.126669389354466,
+      "relative_core_pressure": 0.12728495718761287,
+      "MAC_volume_Q": 3.200000000000039e-05,
+      "TRT_volume_Q_at_downstream_tap": 3.18328540144147e-05,
+      "common_active_core": 678,
+      "differences_in_active_cells": 2
+    }
+  ],
+  "corner": {
+    "test": "After one TRT stream-collide step, difference from identical unperturbed run",
+    "connectivity_four": 2,
+    "connectivity_eight": 1,
+    "source_xy": [
+      19,
+      15
+    ],
+    "target_xy": [
+      20,
+      16
+    ],
+    "added_post_collision_diagonal_population": 1e-05,
+    "recipient_density_difference": 1.0000000000065512e-05,
+    "receiving_component_mass_difference": 9.999999974752427e-06,
+    "continuum_shared_face_length": 0
+  },
+  "note": "Projection flows all use identical physical mesh height 256 and common ports, units and NS protocol. Pressure is compared only on common pure blocks at projection resolution. MAC/kinetic readouts compare observed responses and selected masks, accounting for measured Q. Neither reference nor kinetic outlet/pressure are assumed equivalent."
+}

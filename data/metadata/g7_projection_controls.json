@@ -1,0 +1,85 @@
+{
+  "common_flow_height_cells": 256,
+  "rows": [
+    {
+      "id": "adam-qsgs3-00161-projected32",
+      "source_id": "adam-qsgs3-00161",
+      "resolution": 32,
+      "face_spans": true,
+      "mask_path": "artifacts/g7_reference/projection_inputs/adam-qsgs3-00161-projected32.npy",
+      "mask_sha256": "8eb05c393c869fe7e03135e80fe2644e03f1308fc6d624f45614fa36569600b5"
+    },
+    {
+      "id": "adam-qsgs3-00161-projected64",
+      "source_id": "adam-qsgs3-00161",
+      "resolution": 64,
+      "face_spans": true,
+      "mask_path": "artifacts/g7_reference/projection_inputs/adam-qsgs3-00161-projected64.npy",
+      "mask_sha256": "2318dea152deb80b0c390e889c4ea09e845d41c2cb151acbe526de13b9ec5de7"
+    },
+    {
+      "id": "adam-rspm1-00077-projected32",
+      "source_id": "adam-rspm1-00077",
+      "resolution": 32,
+      "face_spans": true,
+      "mask_path": "artifacts/g7_reference/projection_inputs/adam-rspm1-00077-projected32.npy",
+      "mask_sha256": "3d8c04ea4d068fcc15ed7dd4abec9946f97fb670124005c620029507416095a9"
+    },
+    {
+      "id": "adam-rspm1-00077-projected64",
+      "source_id": "adam-rspm1-00077",
+      "resolution": 64,
+      "face_spans": true,
+      "mask_path": "artifacts/g7_reference/projection_inputs/adam-rspm1-00077-projected64.npy",
+      "mask_sha256": "e420030dca25d77fbf719640503045b928430c603b0f4e8b0c8e87ed4a493ef5"
+    },
+    {
+      "id": "adam-voronoi5-00121-projected32",
+      "source_id": "adam-voronoi5-00121",
+      "resolution": 32,
+      "face_spans": false,
+      "mask_path": "artifacts/g7_reference/projection_inputs/adam-voronoi5-00121-projected32.npy",
+      "mask_sha256": "2a503b0055cffbee518e68660f8c5b837bc72611c62e1d7950e616b31da8f50b"
+    },
+    {
+      "id": "adam-voronoi5-00121-projected64",
+      "source_id": "adam-voronoi5-00121",
+      "resolution": 64,
+      "face_spans": true,
+      "mask_path": "artifacts/g7_reference/projection_inputs/adam-voronoi5-00121-projected64.npy",
+      "mask_sha256": "57f49264955c60964e44f204dde565f3f3c369dd8cc53228ed1192ba42ea8751"
+    },
+    {
+      "id": "adam-real-half1-00175-projected32",
+      "source_id": "adam-real-half1-00175",
+      "resolution": 32,
+      "face_spans": true,
+      "mask_path": "artifacts/g7_reference/projection_inputs/adam-real-half1-00175-projected32.npy",
+      "mask_sha256": "e34cc97bdc315998bcb1cbdcc2b7c3ca28d3577ae34a3bfffe8507345974c4f1"
+    },
+    {
+      "id": "adam-real-half1-00175-projected64",
+      "source_id": "adam-real-half1-00175",
+      "resolution": 64,
+      "face_spans": true,
+      "mask_path": "artifacts/g7_reference/projection_inputs/adam-real-half1-00175-projected64.npy",
+      "mask_sha256": "ad21894fe138426bad9814921bdf1bd89f551d3142c06d8101c64e8a8c451804"
+    },
+    {
+      "id": "adam-real-rec_729_permeability-00131-projected32",
+      "source_id": "adam-real-rec_729_permeability-00131",
+      "resolution": 32,
+      "face_spans": true,
+      "mask_path": "artifacts/g7_reference/projection_inputs/adam-real-rec_729_permeability-00131-projected32.npy",
+      "mask_sha256": "2e12b368a424542b6180471e18ad7a1af1c46d4f848670e9c551b1ae83b65791"
+    },
+    {
+      "id": "adam-real-rec_729_permeability-00131-projected64",
+      "source_id": "adam-real-rec_729_permeability-00131",
+      "resolution": 64,
+      "face_spans": true,
+      "mask_path": "artifacts/g7_reference/projection_inputs/adam-real-rec_729_permeability-00131-projected64.npy",
+      "mask_sha256": "6d70b4998bed277e6271343ac44ccf7e45e16826cb76cafff90b2b445c8d1bd2"
+    }
+  ]
+}

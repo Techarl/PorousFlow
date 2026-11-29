@@ -1,0 +1,618 @@
+{
+  "qualified": true,
+  "production_factor": 2,
+  "code": {
+    "g7_reference_protocol.json": "6e3a870e1c50ea165ae6b2833f067f0cd18b0190ebd7909d998a85df9a31dbbc",
+    "g7_mac.py": "ecc114ecbbb29e09c6a6a7344855fbe9e77247861a166d97ae67e13ed866aec7"
+  },
+  "panel_sha256_lf": "00d7f544103218f075d16b16800c048cf5fff96df7de3359799f2468b140909d",
+  "control_results": {
+    "adam-qsgs3-00161": {
+      "family": "QSGS",
+      "fixed_shape": {
+        "1_to_2": {
+          "R_relative_change": -0.07621333227149342,
+          "drop_relative_change": -0.07621333227155062,
+          "common_active_core_pixels": 5525,
+          "common_core_relative_L2": 0.0768958177542375,
+          "core_rmse": 3.1382769728197764e-05
+        },
+        "2_to_4": {
+          "R_relative_change": -0.030808882117728923,
+          "drop_relative_change": -0.030808882117187218,
+          "common_active_core_pixels": 5525,
+          "common_core_relative_L2": 0.031050833411287008,
+          "core_rmse": 1.3078269463570525e-05
+        }
+      },
+      "half_drive_R_relative": 1.3420804023667188e-08,
+      "half_drive_p_relative": 9.184656364878636e-08
+    },
+    "adam-rspm1-00077": {
+      "family": "RSPM",
+      "fixed_shape": {
+        "1_to_2": {
+          "R_relative_change": -0.008433531620429476,
+          "drop_relative_change": -0.008433531620424414,
+          "common_active_core_pixels": 14046,
+          "common_core_relative_L2": 0.008502529714845147,
+          "core_rmse": 2.1166820918029243e-08
+        },
+        "2_to_4": {
+          "R_relative_change": -0.003478234670048874,
+          "drop_relative_change": -0.0034782346700389295,
+          "common_active_core_pixels": 14046,
+          "common_core_relative_L2": 0.003495195560459392,
+          "core_rmse": 8.730749085614545e-09
+        }
+      },
+      "half_drive_R_relative": 2.697504069004708e-07,
+      "half_drive_p_relative": 3.472674334447295e-07
+    },
+    "adam-voronoi5-00121": {
+      "family": "Voronoi",
+      "fixed_shape": {
+        "1_to_2": {
+          "R_relative_change": -0.10213035376233658,
+          "drop_relative_change": -0.10213035376254927,
+          "common_active_core_pixels": 4152,
+          "common_core_relative_L2": 0.10071782509488225,
+          "core_rmse": 6.875157844195335e-05
+        },
+        "2_to_4": {
+          "R_relative_change": -0.04226117867554823,
+          "drop_relative_change": -0.04226117867540609,
+          "common_active_core_pixels": 4152,
+          "common_core_relative_L2": 0.042229485610685964,
+          "core_rmse": 3.0097442890812095e-05
+        }
+      },
+      "half_drive_R_relative": 1.0460521338018225e-10,
+      "half_drive_p_relative": 1.644105512018366e-08
+    },
+    "adam-real-half1-00175": {
+      "family": "aluminum_foam_CT",
+      "fixed_shape": {
+        "1_to_2": {
+          "R_relative_change": -0.015495492949263452,
+          "drop_relative_change": -0.015495492949264153,
+          "common_active_core_pixels": 14061,
+          "common_core_relative_L2": 0.016385044862107522,
+          "core_rmse": 8.41590492691618e-08
+        },
+        "2_to_4": {
+          "R_relative_change": -0.006238373656994113,
+          "drop_relative_change": -0.006238373656984499,
+          "common_active_core_pixels": 14061,
+          "common_core_relative_L2": 0.00654136012881102,
+          "core_rmse": 3.381780518435709e-08
+        }
+      },
+      "half_drive_R_relative": 1.8950577551635206e-08,
+      "half_drive_p_relative": 2.2668642228725213e-07
+    },
+    "adam-real-rec_729_permeability-00131": {
+      "family": "carbon_electrode_reconstruction",
+      "fixed_shape": {
+        "1_to_2": {
+          "R_relative_change": -0.041292921420824774,
+          "drop_relative_change": -0.04129292142079012,
+          "common_active_core_pixels": 12296,
+          "common_core_relative_L2": 0.04702338516939685,
+          "core_rmse": 1.284048728280218e-06
+        },
+        "2_to_4": {
+          "R_relative_change": -0.016150101795424854,
+          "drop_relative_change": -0.01615010179540353,
+          "common_active_core_pixels": 12296,
+          "common_core_relative_L2": 0.01840883108564222,
+          "core_rmse": 5.120379947340088e-07
+        }
+      },
+      "half_drive_R_relative": 6.69789979035329e-09,
+      "half_drive_p_relative": 5.925740978957713e-08
+    }
+  },
+  "measured_levels": [
+    {
+      "id": "adam-qsgs3-00161",
+      "level": 1,
+      "drop": 0.0008360043609118,
+      "Q": 3.1999999999990905e-05,
+      "R": 26.125136278501177,
+      "Q_section_range_over_inlet": 2.943439491708693e-13,
+      "mach": 0.00010841927969944891,
+      "equivalent_density_excursion": 0.0025247659811654492,
+      "process_wall_s": 2.877611700008856,
+      "rss_peak_B": 98770944,
+      "fields_sha256": "41721a27e67dc97469c827aafa6c2a3ed4da6a6f07efbb6a71ab6f13d330627b",
+      "trace": [
+        {
+          "relative_update": 1.8655157208910575e-07,
+          "momentum": 1.9239896059154715e-08,
+          "divergence": 8.705702825295702e-12
+        },
+        {
+          "relative_update": 2.7774644127432815e-11,
+          "momentum": 4.584378796669622e-12,
+          "divergence": 5.667910585316349e-12
+        }
+      ],
+      "backward_euler": [
+        {
+          "relative_u_to_steady": 4.776979459206606e-06,
+          "relative_p_to_steady": 7.707244873322961e-06
+        },
+        {
+          "relative_u_to_steady": 4.778009728979769e-10,
+          "relative_p_to_steady": 8.315857739453869e-12
+        },
+        {
+          "relative_u_to_steady": 2.80075745777877e-13,
+          "relative_p_to_steady": 2.8112438274552177e-13
+        },
+        {
+          "relative_u_to_steady": 2.7547768679595417e-13,
+          "relative_p_to_steady": 2.804537730610803e-13
+        },
+        {
+          "relative_u_to_steady": 2.759311686209455e-13,
+          "relative_p_to_steady": 2.806480276967287e-13
+        }
+      ]
+    },
+    {
+      "id": "adam-qsgs3-00161",
+      "level": 2,
+      "drop": 0.0009049755642907229,
+      "Q": 3.1999999999992883e-05,
+      "R": 28.28048638409138,
+      "Q_section_range_over_inlet": 4.809029558036289e-13,
+      "mach": 0.00012138549264204821,
+      "equivalent_density_excursion": 0.002754973391851962,
+      "process_wall_s": 3.927624800009653,
+      "rss_peak_B": 243568640,
+      "fields_sha256": "2ec2be14e4b046f2d53af1d520d21cd321414f403abaa13191002551264a14d3",
+      "trace": [
+        {
+          "relative_update": 2.0162454349090188e-07,
+          "momentum": 6.334734750281719e-09,
+          "divergence": 1.899724821896598e-11
+        },
+        {
+          "relative_update": 2.79040823677183e-11,
+          "momentum": 5.028828620681097e-11,
+          "divergence": 5.40774092172569e-11
+        }
+      ],
+      "backward_euler": null
+    },
+    {
+      "id": "adam-qsgs3-00161",
+      "level": 4,
+      "drop": 0.0009337431468291125,
+      "Q": 3.1999999999975e-05,
+      "R": 29.17947333843256,
+      "Q_section_range_over_inlet": 9.76205471710581e-13,
+      "mach": 0.00012805666204248356,
+      "equivalent_density_excursion": 0.0028795828272370682,
+      "process_wall_s": 11.408069299999624,
+      "rss_peak_B": 1020628992,
+      "fields_sha256": "e5adac51cca13f072a36672059b420f973b7c547c4ba4e4897aa0dd518e4a798",
+      "trace": [
+        {
+          "relative_update": 2.2261937910090374e-07,
+          "momentum": 1.9648662213326423e-09,
+          "divergence": 2.422040346061749e-10
+        },
+        {
+          "relative_update": 2.718627349393737e-11,
+          "momentum": 5.3091304214940036e-11,
+          "divergence": 2.1181367770850557e-10
+        }
+      ],
+      "backward_euler": null
+    },
+    {
+      "id": "adam-rspm1-00077",
+      "level": 1,
+      "drop": 4.2534447661270285e-06,
+      "Q": 3.199999999999983e-05,
+      "R": 0.13292014894147036,
+      "Q_section_range_over_inlet": 6.776263578034402e-15,
+      "mach": 1.0780322614035352e-05,
+      "equivalent_density_excursion": 1.8678509411596035e-05,
+      "process_wall_s": 4.989077200007159,
+      "rss_peak_B": 182607872,
+      "fields_sha256": "7a25f022b52eb4f68ea3ae152e0777fea691f6aa81c3f4c449ad7761c35d0fed",
+      "trace": [
+        {
+          "relative_update": 1.0662340107594692e-06,
+          "momentum": 8.265190530126293e-12,
+          "divergence": 4.994893387788579e-13
+        },
+        {
+          "relative_update": 1.2121642531798888e-11,
+          "momentum": 2.0738863356886656e-13,
+          "divergence": 7.090439346768562e-13
+        }
+      ],
+      "backward_euler": [
+        {
+          "relative_u_to_steady": 7.134334552901367e-05,
+          "relative_p_to_steady": 0.00018580437761356336
+        },
+        {
+          "relative_u_to_steady": 2.7273723515992915e-08,
+          "relative_p_to_steady": 1.4893580951175603e-08
+        },
+        {
+          "relative_u_to_steady": 1.2080627437256708e-11,
+          "relative_p_to_steady": 4.700863192890594e-12
+        },
+        {
+          "relative_u_to_steady": 1.463099686645351e-14,
+          "relative_p_to_steady": 2.4248040627539728e-14
+        },
+        {
+          "relative_u_to_steady": 1.245211430976509e-14,
+          "relative_p_to_steady": 2.2307510534595333e-14
+        }
+      ]
+    },
+    {
+      "id": "adam-rspm1-00077",
+      "level": 2,
+      "drop": 4.2896214240463735e-06,
+      "Q": 3.199999999999966e-05,
+      "R": 0.1340506695014506,
+      "Q_section_range_over_inlet": 1.1434944787933053e-14,
+      "mach": 1.0857333574936771e-05,
+      "equivalent_density_excursion": 2.345749680010686e-05,
+      "process_wall_s": 14.003116400010185,
+      "rss_peak_B": 637988864,
+      "fields_sha256": "499734e4519f82ed366ba12d6a31000618af01f4002c5e43d6b142738d1c19ff",
+      "trace": [
+        {
+          "relative_update": 1.5171438476452182e-06,
+          "momentum": 2.204500924459989e-12,
+          "divergence": 8.179013022413528e-13
+        },
+        {
+          "relative_update": 1.533703269845016e-11,
+          "momentum": 2.198862567603509e-13,
+          "divergence": 4.285460875053104e-13
+        }
+      ],
+      "backward_euler": null
+    },
+    {
+      "id": "adam-rspm1-00077",
+      "level": 4,
+      "drop": 4.304593811481905e-06,
+      "Q": 3.199999999999934e-05,
+      "R": 0.1345185566088123,
+      "Q_section_range_over_inlet": 2.223461486542538e-14,
+      "mach": 1.0888027848615602e-05,
+      "equivalent_density_excursion": 3.2814924859323716e-05,
+      "process_wall_s": 97.50595959997736,
+      "rss_peak_B": 2956685312,
+      "fields_sha256": "cde1841cdff5d4713c75ec80ed469ad49bb1697df75cf52aea71f82ec916c822",
+      "trace": [
+        {
+          "relative_update": 1.9326876846805414e-06,
+          "momentum": 5.985152825163833e-13,
+          "divergence": 2.3858692799194614e-13
+        },
+        {
+          "relative_update": 1.8568925543831325e-11,
+          "momentum": 1.3299940606385104e-13,
+          "divergence": 2.1663226767998367e-13
+        }
+      ],
+      "backward_euler": null
+    },
+    {
+      "id": "adam-voronoi5-00121",
+      "level": 1,
+      "drop": 0.0011545005498934766,
+      "Q": 3.1999999999976654e-05,
+      "R": 36.07814218419747,
+      "Q_section_range_over_inlet": 7.570356966085308e-13,
+      "mach": 3.985025467385018e-05,
+      "equivalent_density_excursion": 0.0034712475777109106,
+      "process_wall_s": 2.7129464999889024,
+      "rss_peak_B": 91889664,
+      "fields_sha256": "975f7aab5d27f8384fbed5d3f7ebf839ad4536e8e5293a3168a38a8983426e66",
+      "trace": [
+        {
+          "relative_update": 3.3248915063928744e-08,
+          "momentum": 5.74969767896125e-10,
+          "divergence": 4.419697940960532e-11
+        },
+        {
+          "relative_update": 5.550720087468444e-13,
+          "momentum": 2.6717452501933598e-11,
+          "divergence": 4.224351424220174e-11
+        }
+      ],
+      "backward_euler": [
+        {
+          "relative_u_to_steady": 2.3630514883499827e-06,
+          "relative_p_to_steady": 2.536677113770214e-06
+        },
+        {
+          "relative_u_to_steady": 2.8996531598095406e-10,
+          "relative_p_to_steady": 2.2679937092997776e-12
+        },
+        {
+          "relative_u_to_steady": 1.780426222325023e-12,
+          "relative_p_to_steady": 1.7245998144420961e-12
+        },
+        {
+          "relative_u_to_steady": 1.7828274934689365e-12,
+          "relative_p_to_steady": 1.7240380208235912e-12
+        },
+        {
+          "relative_u_to_steady": 1.7900043759450954e-12,
+          "relative_p_to_steady": 1.7247729665328163e-12
+        }
+      ]
+    },
+    {
+      "id": "adam-voronoi5-00121",
+      "level": 2,
+      "drop": 0.001285822006269446,
+      "Q": 3.199999999998423e-05,
+      "R": 40.181937695939986,
+      "Q_section_range_over_inlet": 7.089665768518493e-13,
+      "mach": 4.192120310064872e-05,
+      "equivalent_density_excursion": 0.0038720689519327724,
+      "process_wall_s": 3.2123699999938253,
+      "rss_peak_B": 205815808,
+      "fields_sha256": "2df94aaf89031497c8fd9acac8d84dd2932e625cf6691442e31f71b58d81c1ad",
+      "trace": [
+        {
+          "relative_update": 3.49534221920997e-08,
+          "momentum": 1.5677981289374593e-10,
+          "divergence": 4.670652753446802e-11
+        },
+        {
+          "relative_update": 5.786786463048206e-13,
+          "momentum": 2.183655344931517e-11,
+          "divergence": 1.890376744029254e-11
+        }
+      ],
+      "backward_euler": null
+    },
+    {
+      "id": "adam-voronoi5-00121",
+      "level": 4,
+      "drop": 0.0013425601820035852,
+      "Q": 3.199999999997948e-05,
+      "R": 41.95500568763894,
+      "Q_section_range_over_inlet": 8.345392112822993e-13,
+      "mach": 4.392130084119294e-05,
+      "equivalent_density_excursion": 0.004052262103657081,
+      "process_wall_s": 9.356340700003784,
+      "rss_peak_B": 831926272,
+      "fields_sha256": "8397070e2710389f85a945dcdc6810613e5bbc662097110bd3997857c0c79dd0",
+      "trace": [
+        {
+          "relative_update": 3.632144676288702e-08,
+          "momentum": 4.198355512118621e-11,
+          "divergence": 7.740674767831024e-11
+        },
+        {
+          "relative_update": 5.920882306792138e-13,
+          "momentum": 4.050423393171812e-11,
+          "divergence": 1.5365753114338077e-10
+        }
+      ],
+      "backward_euler": null
+    },
+    {
+      "id": "adam-real-half1-00175",
+      "level": 1,
+      "drop": 8.914228403205255e-06,
+      "Q": 3.1999999999999694e-05,
+      "R": 0.2785696376001669,
+      "Q_section_range_over_inlet": 1.0376153603865178e-14,
+      "mach": 1.201363669937445e-05,
+      "equivalent_density_excursion": 3.431528215577578e-05,
+      "process_wall_s": 4.4908265999984,
+      "rss_peak_B": 173920256,
+      "fields_sha256": "08a5f70f33a3df8252134c3267b6de4f056e61c7260f6cc913fe3978dc22184e",
+      "trace": [
+        {
+          "relative_update": 5.353738283369761e-07,
+          "momentum": 2.4014125251051668e-11,
+          "divergence": 1.2654322034677534e-12
+        },
+        {
+          "relative_update": 6.2190692288383e-12,
+          "momentum": 6.227883985007488e-13,
+          "divergence": 5.935252289646087e-13
+        }
+      ],
+      "backward_euler": [
+        {
+          "relative_u_to_steady": 3.327992576253203e-05,
+          "relative_p_to_steady": 9.522420508940238e-05
+        },
+        {
+          "relative_u_to_steady": 6.6654916347256054e-09,
+          "relative_p_to_steady": 3.423126138235711e-09
+        },
+        {
+          "relative_u_to_steady": 1.8419626646763993e-12,
+          "relative_p_to_steady": 5.201541419977661e-13
+        },
+        {
+          "relative_u_to_steady": 2.084248914383279e-14,
+          "relative_p_to_steady": 2.6586219793253784e-14
+        },
+        {
+          "relative_u_to_steady": 2.224673857018956e-14,
+          "relative_p_to_steady": 2.6534801708119236e-14
+        }
+      ]
+    },
+    {
+      "id": "adam-real-half1-00175",
+      "level": 2,
+      "drop": 9.054532853190753e-06,
+      "Q": 3.1999999999999714e-05,
+      "R": 0.28295415166221355,
+      "Q_section_range_over_inlet": 1.1223186551119478e-14,
+      "mach": 1.2182681577813655e-05,
+      "equivalent_density_excursion": 3.942751354188271e-05,
+      "process_wall_s": 10.06269500000053,
+      "rss_peak_B": 591929344,
+      "fields_sha256": "a5c27369143ffcb57201b2c0517018ba715d431afe512fdfaf716c11a7c0f365",
+      "trace": [
+        {
+          "relative_update": 6.954906568076242e-07,
+          "momentum": 6.2518543102481526e-12,
+          "divergence": 6.24389429049188e-13
+        },
+        {
+          "relative_update": 6.6748938818938644e-12,
+          "momentum": 2.2451271996036999e-13,
+          "divergence": 1.480877920290169e-12
+        }
+      ],
+      "backward_euler": null
+    },
+    {
+      "id": "adam-real-half1-00175",
+      "level": 4,
+      "drop": 9.111373002508563e-06,
+      "Q": 3.199999999999941e-05,
+      "R": 0.28473040632839786,
+      "Q_section_range_over_inlet": 2.265813133905253e-14,
+      "mach": 1.224681358241458e-05,
+      "equivalent_density_excursion": 4.891688120924972e-05,
+      "process_wall_s": 69.83813499999815,
+      "rss_peak_B": 2730074112,
+      "fields_sha256": "f0c57ebf64a6a586d62e3b739d134759107d91d1fef4eb00b199c0aa90629cd4",
+      "trace": [
+        {
+          "relative_update": 9.76910712865075e-07,
+          "momentum": 1.5922404561477585e-12,
+          "divergence": 2.2581936320875684e-12
+        },
+        {
+          "relative_update": 7.603320492536966e-12,
+          "momentum": 8.01227957939363e-13,
+          "divergence": 1.758815315611173e-12
+        }
+      ],
+      "backward_euler": null
+    },
+    {
+      "id": "adam-real-rec_729_permeability-00131",
+      "level": 1,
+      "drop": 3.677398710739257e-05,
+      "Q": 3.1999999999999124e-05,
+      "R": 1.1491870971060494,
+      "Q_section_range_over_inlet": 3.0069669627527656e-14,
+      "mach": 1.5565282584809066e-05,
+      "equivalent_density_excursion": 0.00011391234583992528,
+      "process_wall_s": 3.553440399991814,
+      "rss_peak_B": 146440192,
+      "fields_sha256": "e6f072cd552cffc4a16279e0cbddef97f477f0775f54f6b2f6813a96d158925c",
+      "trace": [
+        {
+          "relative_update": 1.2974549724410452e-07,
+          "momentum": 3.261897058408629e-11,
+          "divergence": 2.691735723203692e-13
+        },
+        {
+          "relative_update": 2.00816338427733e-12,
+          "momentum": 3.171957620974941e-13,
+          "divergence": 4.0822900615467006e-13
+        }
+      ],
+      "backward_euler": [
+        {
+          "relative_u_to_steady": 1.102273142058816e-05,
+          "relative_p_to_steady": 2.336076521224372e-05
+        },
+        {
+          "relative_u_to_steady": 1.1241280774088088e-09,
+          "relative_p_to_steady": 2.2079925972253805e-10
+        },
+        {
+          "relative_u_to_steady": 1.7930603214156032e-13,
+          "relative_p_to_steady": 6.073228524823266e-14
+        },
+        {
+          "relative_u_to_steady": 4.25919596109571e-14,
+          "relative_p_to_steady": 4.879627141669368e-14
+        },
+        {
+          "relative_u_to_steady": 4.265524848059944e-14,
+          "relative_p_to_steady": 4.9054534046112474e-14
+        }
+      ]
+    },
+    {
+      "id": "adam-real-rec_729_permeability-00131",
+      "level": 2,
+      "drop": 3.835789672262678e-05,
+      "Q": 3.1999999999997966e-05,
+      "R": 1.1986842725821631,
+      "Q_section_range_over_inlet": 1.2112571145736492e-13,
+      "mach": 1.6391583816071495e-05,
+      "equivalent_density_excursion": 0.0001232519513456222,
+      "process_wall_s": 6.171052300021984,
+      "rss_peak_B": 474083328,
+      "fields_sha256": "af351d8942009f6f22070d74d6d5b427c3b2acf9e2ee144ed0761350054ee7d9",
+      "trace": [
+        {
+          "relative_update": 1.5178710976496052e-07,
+          "momentum": 9.036964512349139e-12,
+          "divergence": 1.2318090991669806e-11
+        },
+        {
+          "relative_update": 2.0574708965789957e-12,
+          "momentum": 3.1501767012999906e-12,
+          "divergence": 7.007422420102216e-12
+        }
+      ],
+      "backward_euler": null
+    },
+    {
+      "id": "adam-real-rec_729_permeability-00131",
+      "level": 4,
+      "drop": 3.898754961770608e-05,
+      "Q": 3.1999999999997274e-05,
+      "R": 1.218360925553419,
+      "Q_section_range_over_inlet": 8.703263533037935e-14,
+      "mach": 1.6910403153312592e-05,
+      "equivalent_density_excursion": 0.00013442340582831778,
+      "process_wall_s": 36.52179130000877,
+      "rss_peak_B": 2150617088,
+      "fields_sha256": "95419a100023b4b42f1a04b82d6bd23f51f2e9874603cc03cebd266edd9d0e11",
+      "trace": [
+        {
+          "relative_update": 2.1083936207281142e-07,
+          "momentum": 1.0180931982572292e-11,
+          "divergence": 1.11681774939143e-11
+        },
+        {
+          "relative_update": 2.1668103416251565e-12,
+          "momentum": 5.41162094512919e-12,
+          "divergence": 1.0093481606077148e-11
+        }
+      ],
+      "backward_euler": null
+    }
+  ],
+  "comparable_quantities": "R and downstream-gauged pressure in H=32, nu=1/6, inlet U=1e-6 common units per unit depth. Finer native area average is denominator. No continuum error estimate.",
+  "analytical_channel": {
+    "R_relative": 0.002427561847932802,
+    "p_core_relative": 0.0015344794381952043
+  }
+}

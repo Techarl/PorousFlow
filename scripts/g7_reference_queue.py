@@ -83,7 +83,7 @@ def execute(item):
 def main():
     global CAP
     p=argparse.ArgumentParser()
-    p.add_argument("mode",choices=["worker","controls","analytic","bridge","labels"])
+    p.add_argument("mode",choices=["worker","controls","analytic","bridge","labels","projection"])
     p.add_argument("path",nargs="?")
     p.add_argument("--factor",type=int,default=1)
     p.add_argument("--cap",type=int,default=180)
@@ -103,6 +103,7 @@ def main():
         rows=read(Path(args.path))["rows"]
     elif args.mode=="analytic": rows=[dict(id="analytic-parabola")]
     elif args.mode=="bridge": rows=read(ROOT/"data/metadata/g6_reference_geometries.json")["rows"]
+    elif args.mode=="projection": rows=[r for r in read(ROOT/"data/metadata/g7_projection_controls.json")["rows"] if r["face_spans"] and 256//r["resolution"]==args.factor]
     else: rows=read(CONTROLS)["rows"]
     if args.ids: rows=[r for r in rows if r["id"] in args.ids]
     jobs=[task(row,args.factor,args.mode,.5 if args.half else 1,args.restart) for row in rows]
