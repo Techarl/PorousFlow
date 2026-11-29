@@ -1,0 +1,98 @@
+{
+  "recipe": "fill_mixed",
+  "checkpoint": "data/releases/g7/interpolation/fill_mixed-terminal.pt",
+  "weight_sha256": "26357a19d1e3bbb8a7d8f96f409fa3c079e39c357c07fb67586d4480852ff349",
+  "protocol_sha256": "f79ad9da7658891dba2c7be60d3a2b25e2f86cc3bb9244e9e3d1d7728eb11567",
+  "initial_sha256": "a0efb92ea4e5af528d779d1f04d1edbf627e8a1505b9658a8bfb7b281c4f2a8a",
+  "order_sha256": "88c58cd36ab32365cc5d2eeadb780e1c3908fcbbb7a349fca4e3e670d0d05530",
+  "updates": 3200,
+  "wall_s": 171.99522609999985,
+  "peak_cuda_allocated_B": 293708800,
+  "losses": [
+    {
+      "update": 1,
+      "batch_loss_before_update": 1.1790156364440918
+    },
+    {
+      "update": 160,
+      "batch_loss_before_update": 0.011379806324839592
+    },
+    {
+      "update": 320,
+      "batch_loss_before_update": 0.003959088586270809
+    },
+    {
+      "update": 480,
+      "batch_loss_before_update": 0.0017083082348108292
+    },
+    {
+      "update": 640,
+      "batch_loss_before_update": 0.000877983751706779
+    },
+    {
+      "update": 800,
+      "batch_loss_before_update": 0.0007754875114187598
+    },
+    {
+      "update": 960,
+      "batch_loss_before_update": 0.00046186699182726443
+    },
+    {
+      "update": 1120,
+      "batch_loss_before_update": 0.0003907954378519207
+    },
+    {
+      "update": 1280,
+      "batch_loss_before_update": 0.0003450337680988014
+    },
+    {
+      "update": 1440,
+      "batch_loss_before_update": 0.00031036799191497266
+    },
+    {
+      "update": 1600,
+      "batch_loss_before_update": 0.0002846880233846605
+    },
+    {
+      "update": 1760,
+      "batch_loss_before_update": 0.0002654472482390702
+    },
+    {
+      "update": 1920,
+      "batch_loss_before_update": 0.00025087251560762525
+    },
+    {
+      "update": 2080,
+      "batch_loss_before_update": 0.00023974580108188093
+    },
+    {
+      "update": 2240,
+      "batch_loss_before_update": 0.00023123365826904774
+    },
+    {
+      "update": 2400,
+      "batch_loss_before_update": 0.0002247497031930834
+    },
+    {
+      "update": 2560,
+      "batch_loss_before_update": 0.00021985865896567702
+    },
+    {
+      "update": 2720,
+      "batch_loss_before_update": 0.0002162107703043148
+    },
+    {
+      "update": 2880,
+      "batch_loss_before_update": 0.00021350159659050405
+    },
+    {
+      "update": 3040,
+      "batch_loss_before_update": 0.0002114231465384364
+    },
+    {
+      "update": 3200,
+      "batch_loss_before_update": 0.00020963777205906808
+    }
+  ],
+  "training_code_sha256": "20ae3131fbc4b20949f2b6954fd32cda17f1bda18ac59d8ed651aa0d120fb5c1"
+}

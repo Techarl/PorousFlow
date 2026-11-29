@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import json
 import time
 from pathlib import Path
@@ -229,7 +230,16 @@ def train():
             raise ValueError("Unmatched seed/order in small fits")
 
 
-def evaluate():
+def publish(path, raw):
+    if path.exists():
+        if path.read_bytes() != raw:
+            raise FileExistsError(f"Conflicting artifact {path}")
+        return
+    with path.open("xb") as dst:
+        dst.write(raw)
+
+
+def evaluate(output_dir=None):
     reg = doc(REG)
     tiny = inputs(reg)
     truth = []
@@ -298,15 +308,70 @@ def evaluate():
                     }
                 )
     output = RELEASE / "reloaded-fields.npz"
-    np.savez_compressed(output, **arrays)
+    buffer = io.BytesIO()
+    np.savez_compressed(buffer, **arrays)
     df = pd.DataFrame(rows)
-    df.to_csv(REPORT / "per_case.csv", index=False)
     metrics = ["core_rmse", "core_relative_l2", "drop_absolute", "drop_relative"]
     summary = df.groupby(["recipe", "fit"])[metrics].mean()
-    summary.to_csv(REPORT / "means.csv")
+    tables = {
+        "per_case.csv": df.to_csv(index=False, lineterminator="\n").encode(),
+        "means.csv": summary.to_csv(lineterminator="\n").encode(),
+    }
+    manifest = REPORT / "release.json"
+    if manifest.exists():
+        release = doc(manifest)
+        if (
+            text_sha(REG) != release["protocol_sha256"]
+            or any(sha(ROOT / key) != h for key, h in release["files"].items())
+            or any(
+                text_sha(REPORT / key) != h
+                for key, h in release["tables_sha256_lf"].items()
+            )
+        ):
+            raise ValueError("Changed published interpolation release")
+        with np.load(output, allow_pickle=False) as saved:
+            if set(saved.files) != set(arrays) or not np.array_equal(
+                saved["sample_id"], arrays["sample_id"]
+            ):
+                raise ValueError(
+                    "Different enrollment in the frozen interpolation output"
+                )
+            differences = {
+                k: float(np.max(np.abs(v.astype("f8") - saved[k].astype("f8"))))
+                for k, v in arrays.items()
+                if k != "sample_id"
+            }
+        comparison = {
+            "original_release_sha256_lf": text_sha(manifest),
+            "same_npz_bytes": hashlib.sha256(buffer.getvalue()).hexdigest()
+            == sha(output),
+            "max_abs_field_difference": differences,
+            "table_bytes_equal_lf": {
+                k: hashlib.sha256(v).hexdigest() == release["tables_sha256_lf"][k]
+                for k, v in tables.items()
+            },
+        }
+        if output_dir is not None:
+            output_dir = output_dir.resolve()
+            if output_dir.exists() and any(output_dir.iterdir()):
+                raise ValueError("Use a new or empty directory for replay outputs")
+            output_dir.mkdir(parents=True, exist_ok=True)
+            publish(output_dir / output.name, buffer.getvalue())
+            for key, raw in tables.items():
+                publish(output_dir / key, raw)
+            json_save(output_dir / "comparison.json", comparison)
+        print(json.dumps(comparison, indent=2))
+        if any(differences.values()) or not all(
+            comparison["table_bytes_equal_lf"].values()
+        ):
+            raise ValueError("Replay differs from the frozen fields or tables")
+        return
+    if output_dir is not None:
+        raise ValueError("A published release is required before independent replay")
+    publish(output, buffer.getvalue())
+    for k, v in tables.items():
+        publish(REPORT / k, v)
     logs = {p.name: doc(p) for p in JOBS.glob(STAGE + "-*.json")}
-    if not logs and (REPORT / "release.json").exists():
-        logs = doc(REPORT / "release.json")["gpu_jobs"]
     json_save(
         REPORT / "release.json",
         {
@@ -316,6 +381,7 @@ def evaluate():
                 for p in [output, *[RELEASE / f"{k}-terminal.pt" for k in RECIPES]]
             },
             "gpu_jobs": logs,
+            "tables_sha256_lf": {k: text_sha(REPORT / k) for k in tables},
             "score_code_sha256": text_sha(Path(__file__)),
         },
     )
@@ -325,6 +391,16 @@ def evaluate():
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("stage", choices=("prepare", "train", "evaluate"))
-    stage = cli.parse_args().stage
+    cli.add_argument(
+        "--output",
+        type=Path,
+        help="New/empty directory for an evaluated release replay",
+    )
+    args = cli.parse_args()
     torch.set_num_threads(2)
-    {"prepare": prepare, "train": train, "evaluate": evaluate}[stage]()
+    if args.stage == "evaluate":
+        evaluate(args.output)
+    elif args.output is not None:
+        cli.error("--output is for evaluate")
+    else:
+        {"prepare": prepare, "train": train}[args.stage]()

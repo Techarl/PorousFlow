@@ -1,0 +1,24 @@
+{
+  "protocol_sha256": "f79ad9da7658891dba2c7be60d3a2b25e2f86cc3bb9244e9e3d1d7728eb11567",
+  "files": {
+    "data/releases/g7/interpolation/reloaded-fields.npz": "dcfbb16ea9609453b3904a95f2624a533d40633c94efd0c38edb0c36d71878a6",
+    "data/releases/g7/interpolation/fill_drop-terminal.pt": "794feb4589304f8232909d8dcdf42e5d898ae8d4cdd6c3bbdd256746a50c66a6",
+    "data/releases/g7/interpolation/fill_mixed-terminal.pt": "26357a19d1e3bbb8a7d8f96f409fa3c079e39c357c07fb67586d4480852ff349"
+  },
+  "gpu_jobs": {
+    "supplement-eight-interpolation-e623c5688b.json": {
+      "stage": "supplement-eight-interpolation",
+      "start": 1795941194.8762395,
+      "started_utc": "2026-11-29T08:33:14.878911+00:00",
+      "allowance": 21220.293243169785,
+      "pid": 36412,
+      "status": "complete",
+      "wall_seconds": 340.39679861068726
+    }
+  },
+  "tables_sha256_lf": {
+    "per_case.csv": "8576d6d522b69e75801fafa91c2767ba851cdc6136831a3fe6127f06d43a88c0",
+    "means.csv": "72de721342b64a1d0b912624fccf06d55654d6306501d56853520abc346f4fe4"
+  },
+  "score_code_sha256": "6ebce5892efab162d4c9e277202d1272a2951b340028107c8492ed0bbb527b23"
+}

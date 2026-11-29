@@ -1,0 +1,14 @@
+{
+  "original_release_sha256_lf": "d89e7dd5c366f70a5a0041bee32dde86bfc7dfb30acc670662513c64eed9349a",
+  "same_npz_bytes": true,
+  "max_abs_field_difference": {
+    "eight_terminal_fill_drop": 0.0,
+    "formal_selected_fill_drop": 0.0,
+    "eight_terminal_fill_mixed": 0.0,
+    "formal_selected_fill_mixed": 0.0
+  },
+  "table_bytes_equal_lf": {
+    "per_case.csv": true,
+    "means.csv": true
+  }
+}
