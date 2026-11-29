@@ -244,5 +244,34 @@
     "exact_tables": 14,
     "cells": 372702,
     "differing_numeric_cells": 0
+  },
+  "calibration_and_shape_replay": {
+    "source_commit": "14fb595f7d18331ad221d7164029bdccd34b1437",
+    "procedure": "Moved every committed CSV and Parquet file in the local historical result directory to an isolated, preserved backup before running g7_study_analysis and g7_calibration. Each table then had to be produced again before comparison.",
+    "tables": 16,
+    "cells": 394713,
+    "rows": 16076,
+    "differing_numeric_cells": 0,
+    "exact_tables": 16,
+    "new_tables": [
+      {
+        "file": "reports/g7_results/g6_diagnostic/amplitude_calibration.csv",
+        "rows": 667,
+        "columns": 22,
+        "exact_all_cells": true,
+        "byte_identical_after_csv_newline_normalization": true,
+        "differing_numeric_cells": 0,
+        "max_numeric_abs_difference": 0.0
+      },
+      {
+        "file": "reports/g7_results/g6_diagnostic/unit_drop_shape_diagnostic.csv",
+        "rows": 667,
+        "columns": 11,
+        "exact_all_cells": true,
+        "byte_identical_after_csv_newline_normalization": true,
+        "differing_numeric_cells": 0,
+        "max_numeric_abs_difference": 0.0
+      }
+    ]
   }
 }
