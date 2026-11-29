@@ -20,6 +20,24 @@ def digest(data):
 
 
 def items(kind):
+    if kind == "reference_native_trt":
+        doc = read(ROOT / "reports/g7_native_trt_bridge.json")
+        root = OUT / "native_trt"
+        paths = [root / "h256_decisions.json", root / "third_grid_pricing.json"]
+        for row in doc["rows"]:
+            for case in row["kinetic_levels"].values():
+                src = ROOT / case["folder"]
+                raw = read(src / "result.json")
+                for name, key in (
+                    ("fields.npz", "fields_sha256"),
+                    ("common_fields.npz", "common_fields_sha256"),
+                    ("history.jsonl", "history_sha256"),
+                    ("timing.jsonl", "timing_sha256"),
+                ):
+                    if raw.get(key) and digest((src / name).read_bytes()) != raw[key]:
+                        raise ValueError("Kinetic archive mismatch " + str(src / name))
+                paths.extend(p for p in src.iterdir() if p.is_file())
+        return sorted(paths)
     if (
         kind in ("reference_refined", "reference_adaptive")
         and not (ROOT / "reports/g7_confirmation_lock.json").is_file()
@@ -289,6 +307,7 @@ if __name__ == "__main__":
     flags.add_argument("--refined", action="store_true")
     flags.add_argument("--refined-extension", choices=("024", "100"))
     flags.add_argument("--adaptive", action="store_true")
+    flags.add_argument("--native-trt", action="store_true")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
     if args.extension or args.extension_stage:
@@ -315,6 +334,8 @@ if __name__ == "__main__":
         if args.mesh
         else "reference"
     )
+    if args.native_trt:
+        stage = "reference_native_trt"
     if args.action == "pack":
         pack(stage)
     else:

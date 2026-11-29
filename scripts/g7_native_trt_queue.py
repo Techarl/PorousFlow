@@ -9,13 +9,25 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from filelock import FileLock
-from g7_final_memory import remaining
+from g7_final_memory import remaining as cumulative_remaining
 from g7_reference_queue import OUT, ROOT, mac, read, save
 
 SPEC = ROOT / "data/metadata/g7_native_trt_protocol.json"
 KIN = ROOT / "scripts/g7_native_trt_worker.py"
 BASE = OUT / "native_trt"
 PY = ROOT / "artifacts/s4_solver/env/Scripts/python.exe"
+
+
+def remaining():
+    feasibility, total = cumulative_remaining()
+    marker = OUT / "kinetic_gpu_slot_reserved.json"
+    if not marker.exists():
+        return feasibility, total
+    charged = sum(
+        read(p)["process_wall_s"] for p in (OUT / "kinetic_gpu").rglob("result.json")
+    )
+    outstanding = max(0.0, read(marker).get("total_authorized_probe_s", 420) - charged)
+    return feasibility - outstanding, total - outstanding
 
 
 def job_folder(row, height):
@@ -92,7 +104,15 @@ def run(task):
             if proc.poll() is not None:
                 break
             if now >= cap:
-                proc.kill()
+                if os.name == "nt":
+                    subprocess.run(
+                        ["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                        check=False,
+                    )
+                if proc.poll() is None:
+                    proc.kill()
                 proc.wait()
                 timed = True
                 break
@@ -187,7 +207,11 @@ def main():
             batch = []
             caps = {}
             reservation = 0
-            while pending and len(batch) < (2 if ratios else 1):
+            while pending and len(batch) < (
+                2
+                if ratios and not (OUT / "kinetic_gpu_slot_reserved.json").exists()
+                else 1
+            ):
                 key = pending[0]
                 ctrl = controls[key]
                 solved = job_folder(ctrl, 256) / "result.json"
