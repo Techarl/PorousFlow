@@ -1,0 +1,202 @@
+"""Publish or restore the G7 numerical reference in immutable, size-bounded parts."""
+
+import argparse
+import hashlib
+import json
+import os
+import tempfile
+import zipfile
+from pathlib import Path, PurePosixPath
+
+from g7_reference_queue import OUT, ROOT, production_rows, read
+
+RELEASE = ROOT / "data/releases/g7"
+LIMIT = 42 * 1024**2
+BASE = PurePosixPath("artifacts/g7_reference")
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def items(extension):
+    baseline = production_rows(ROOT / "data/metadata/g7_split.json")
+    if extension:
+        old = {r["id"] for r in baseline}
+        rows = [
+            r
+            for r in production_rows(ROOT / "data/metadata/g7_split_expanded.json")
+            if r["id"] not in old
+        ]
+        sources = []
+    else:
+        rows = baseline
+        sources = [
+            OUT / name
+            for name in (
+                "analytic",
+                "bridge",
+                "controls",
+                "corner",
+                "projection",
+                "projection_inputs",
+                "failed_train_drive",
+            )
+        ]
+    for row in rows:
+        folder = OUT / "labels" / row["id"]
+        result = read(folder / "result.json")
+        if result["status"] == "passed" and not result.get("fields_sha256"):
+            raise ValueError("Missing fields: " + row["id"])
+        if (
+            result.get("fields_sha256")
+            and digest((folder / "fields.npz").read_bytes()) != result["fields_sha256"]
+        ):
+            raise ValueError("Native fields changed: " + row["id"])
+        sources.append(folder)
+    if any(not d.is_dir() for d in sources):
+        raise ValueError("Registered job directory absent")
+    return sorted(p for d in sources for p in d.rglob("*") if p.is_file())
+
+
+def parts(paths):
+    out = []
+    n = 0
+    for path in paths:
+        # Store raw NPZ, reserve two header copies per file plus ZIP overhead.
+        size = path.stat().st_size + 2 * len(path.as_posix().encode()) + 512
+        if size > LIMIT:
+            raise ValueError("Single native result exceeds part budget")
+        if n + size > LIMIT:
+            yield out
+            n = 0
+            out = []
+        out.append(path)
+        n += size
+    if out:
+        yield out
+
+
+def publish(path, temp):
+    if path.exists():
+        if digest(path.read_bytes()) != digest(temp.read_bytes()):
+            raise ValueError(f"Conflicting published bytes: {path}")
+        return
+    os.link(temp, path)
+
+
+def pack(kind):
+    RELEASE.mkdir(exist_ok=True, parents=True)
+    archives = []
+    for i, group in enumerate(parts(items(kind == "reference_extension")), 1):
+        arc = RELEASE / f"{kind}_{i:02}.zip"
+        with tempfile.NamedTemporaryFile(dir=RELEASE, delete=False) as fh:
+            temp = Path(fh.name)
+        try:
+            members = {}
+            with zipfile.ZipFile(temp, "w") as z:
+                for path in group:
+                    rel = path.relative_to(ROOT).as_posix()
+                    data = path.read_bytes()
+                    e = zipfile.ZipInfo(rel, date_time=(2000, 1, 1, 0, 0, 0))
+                    e.compress_type = (
+                        zipfile.ZIP_STORED
+                        if path.suffix == ".npz"
+                        else zipfile.ZIP_DEFLATED
+                    )
+                    z.writestr(e, data)
+                    members[rel] = {"bytes": len(data), "sha256": digest(data)}
+            if temp.stat().st_size >= 45 * 1024**2:
+                raise ValueError("Part exceeds release budget")
+            archives.append(
+                dict(
+                    name=arc.name,
+                    bytes=temp.stat().st_size,
+                    sha256=digest(temp.read_bytes()),
+                    members=members,
+                )
+            )
+            publish(arc, temp)
+        finally:
+            temp.unlink(missing_ok=True)
+    idx = RELEASE / (kind + ".json")
+    manifest = dict(schema="g7-native-reference-v1", stage=kind, archives=archives)
+    # Compare parsed JSON for Git LF/CRLF checkout portability.
+    if idx.exists():
+        if read(idx) != manifest:
+            raise ValueError("Existing bundle index differs")
+    else:
+        idx.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf8")
+    print(
+        kind,
+        "archives",
+        len(archives),
+        "bytes",
+        sum(a["bytes"] for a in archives),
+        "files",
+        sum(len(a["members"]) for a in archives),
+    )
+
+
+def restore(kind, root):
+    root = root.resolve()
+    total = installed = 0
+    index = read(RELEASE / (kind + ".json"))
+    seen = set()
+    for i, a in enumerate(index["archives"], 1):
+        if a["name"] != f"{kind}_{i:02}.zip":
+            raise ValueError("Unregistered archive name")
+        arc = RELEASE / a["name"]
+        if arc.stat().st_size != a["bytes"] or digest(arc.read_bytes()) != a["sha256"]:
+            raise ValueError("Changed bundle: " + a["name"])
+        with zipfile.ZipFile(arc) as z:
+            if set(z.namelist()) != set(a["members"]) or len(z.namelist()) != len(
+                a["members"]
+            ):
+                raise ValueError("Unexpected or duplicate entries")
+            for key, m in a["members"].items():
+                rel = PurePosixPath(key)
+                if (
+                    rel.is_absolute()
+                    or not rel.is_relative_to(BASE)
+                    or ".." in rel.parts
+                    or ":" in key
+                    or "\\" in key
+                    or key in seen
+                ):
+                    raise ValueError("Invalid member path")
+                seen.add(key)
+                path = (root / Path(*rel.parts)).resolve()
+                if not path.is_relative_to((root / BASE).resolve()):
+                    raise ValueError("Path escaped native archive")
+                data = z.read(key)
+                if len(data) != m["bytes"] or digest(data) != m["sha256"]:
+                    raise ValueError("Bad native member: " + key)
+                total += 1
+                if path.exists():
+                    if digest(path.read_bytes()) != m["sha256"]:
+                        raise ValueError("Conflicting local native file: " + key)
+                    continue
+                path.parent.mkdir(exist_ok=True, parents=True)
+                with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+                    stage = Path(f.name)
+                    f.write(data)
+                try:
+                    publish(path, stage)
+                    installed += 1
+                finally:
+                    stage.unlink(missing_ok=True)
+    print(kind, "verified", total, "restored", installed)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("pack", "restore"))
+    parser.add_argument("--extension", action="store_true")
+    parser.add_argument("--root", type=Path, default=ROOT)
+    args = parser.parse_args()
+    stage = "reference_extension" if args.extension else "reference"
+    if args.action == "pack":
+        pack(stage)
+    else:
+        restore(stage, args.root)
