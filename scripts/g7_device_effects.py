@@ -34,6 +34,28 @@ def bounds(table, metric, arm, device):
     return change.to_numpy().mean(), deltas, lo, hi
 
 
+def weak_response_case(frame):
+    worst = frame.loc[frame.field_rel_reference_active_core_L2.idxmax()]
+    folder = ROOT / "artifacts/g7_reference/labels" / worst.sample_id
+    with np.load(folder / "fields.npz") as f:
+        p = f["pressure"]
+        active = f["active"][CORE]
+        response = np.sqrt(np.mean(p[CORE][active] ** 2))
+    ordinary = worst.gpu_core_rmse / response
+    return {
+        "sample_id": worst.sample_id,
+        "recipe": worst.recipe,
+        "seed": int(worst.seed),
+        "population": worst.population,
+        "true_drop": tap(p),
+        "reference_active_core_rms": response,
+        "gpu_core_relative_error": ordinary,
+        "device_difference_over_true_core_norm": worst.field_rel_reference_active_core_L2,
+        "device_difference_over_gpu_core_prediction_error": worst.field_rel_reference_active_core_L2
+        / ordinary,
+    }
+
+
 def run(out):
     reports = ROOT / "reports/g7_models/native"
     sel = read(reports / "selection.json")
@@ -196,6 +218,15 @@ def run(out):
             )
         },
     }
+    summary["weakest_precision_relative_to_reference"] = weak_response_case(frame)
+    primary = comp[comp.population.isin(["test_id", "test_family", "test_porosity"])]
+    summary["registered_confirmation_endpoints"] = len(primary)
+    summary["registered_confirmation_mean_direction_changes"] = int(
+        primary.mean_direction_changed.sum()
+    )
+    summary["registered_confirmation_favorable_decision_changes"] = int(
+        primary.registered_favorable_decision_changed.sum()
+    )
     (out / "summary.json").write_text(
         json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf8"
     )

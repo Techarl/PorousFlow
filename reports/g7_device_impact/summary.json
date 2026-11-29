@@ -1,0 +1,58 @@
+{
+  "comparison": "Original archived GPU execution vs CPU FP32. Reused sealed CPU train/development exports, all other roles freshly inferred with the same checkpoints and binary masks in batches of four.",
+  "source_selection_sha256": "2f98a004c1933ab09c22f96a5f5b0420b75ade20f1c4e3a51e8f4f93ab6a7849",
+  "cases": 210,
+  "member_cases": 1890,
+  "only_primary_model_recipes": [
+    "fill_drop",
+    "sdf_drop",
+    "fill_mixed"
+  ],
+  "paired_endpoints": 32,
+  "paired_mean_direction_changes": 0,
+  "paired_seed_direction_changes": 0,
+  "registered_favorable_decision_changes": 0,
+  "predicted_drop_sign_changes": 0,
+  "peak_tolerance_exceedances": 1890,
+  "metric_quantiles_median_p95_max": {
+    "field_max_abs": [
+      4.340690793469548e-07,
+      9.776671504369005e-07,
+      1.5483528841286898e-06
+    ],
+    "field_rel_gpu_peak": [
+      0.0005797659615459749,
+      0.0017176805205860023,
+      0.003758797720433696
+    ],
+    "field_rel_reference_active_core_L2": [
+      0.0007072193171993157,
+      0.03249889143586393,
+      0.4845151897702779
+    ],
+    "device_drop_difference_abs": [
+      1.4834981127212488e-08,
+      1.0051220743542002e-07,
+      2.960537777828981e-07
+    ],
+    "device_drop_difference_rel_truth": [
+      0.00012174607837342817,
+      0.0024715652695962466,
+      0.017108839882950297
+    ]
+  },
+  "weakest_precision_relative_to_reference": {
+    "sample_id": "adam-rspm1-00243",
+    "recipe": "fill_drop",
+    "seed": 43,
+    "population": "test_porosity",
+    "true_drop": 1.8439844127984321e-07,
+    "reference_active_core_rms": 1.18873995938074e-07,
+    "gpu_core_relative_error": 525.2570022579758,
+    "device_difference_over_true_core_norm": 0.4845151897702779,
+    "device_difference_over_gpu_core_prediction_error": 0.0009224345181262564
+  },
+  "registered_confirmation_endpoints": 12,
+  "registered_confirmation_mean_direction_changes": 0,
+  "registered_confirmation_favorable_decision_changes": 0
+}

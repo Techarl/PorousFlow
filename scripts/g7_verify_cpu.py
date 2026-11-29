@@ -57,6 +57,27 @@ def drop(field):
     )
 
 
+def same_geometry_entries(key, mask, tmp, first_file, first_option):
+    recipe = "fill_drop"
+    alternate = ["--mask", str(mask)] if first_option == "--id" else ["--id", key]
+    second = tmp / "entry-alternative.npz"
+    result, elapsed = call(alternate, recipe, second)
+    if result.returncode:
+        raise RuntimeError(f"CPU alternate entry failed: {result.stderr}")
+    with np.load(first_file) as one, np.load(second) as two:
+        if set(one.files) != set(two.files):
+            raise ValueError("Geometry API entry fields differ")
+        for field in one.files:
+            np.testing.assert_array_equal(one[field], two[field], err_msg=field)
+    return {
+        "recipe": recipe,
+        "seeds": [42, 43, 44],
+        "same_array_fields": len(one.files),
+        "all_values_bitwise_equal": True,
+        "additional_cli_seconds": elapsed,
+    }
+
+
 def check(role):
     directory = ROOT / "reports/g7_models/native"
     selection = read(directory / "selection.json")
@@ -83,6 +104,7 @@ def check(role):
     ports[[0, -1]] = True
     active = binary_propagation(ports, mask=~solid)
     by_recipe = {}
+    entry_identity = None
     with tempfile.TemporaryDirectory(prefix="g7-cpu-check-") as temp:
         tmp = Path(temp)
         recipes = sorted({m["recipe"] for m in selection["members"]})
@@ -92,6 +114,10 @@ def check(role):
             run, elapsed = call(source, recipe, out)
             if run.returncode:
                 raise RuntimeError(f"{recipe} CPU invocation failed: {run.stderr}")
+            if recipe == "fill_drop":
+                entry_identity = same_geometry_entries(
+                    key, mask_path, tmp, out, source[0]
+                )
             expected = []
             files = []
             with np.load(out) as f:
@@ -174,6 +200,7 @@ def check(role):
         "cli_device": "cpu",
         "archived_device": evaluation["inference_device"],
         "recipes": by_recipe,
+        "id_mask_entry_identity": entry_identity,
         "max_relative_field_tolerance": MAX_REL_TO_CASE_PEAK,
         "disconnected_rejected": True,
     }
