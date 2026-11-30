@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29T17:51:37.019962+08:00",
+  "as_of": "2026-11-29T20:05:14.282301+08:00",
   "deadline": "2026-12-01T12:58:57+08:00",
   "prior": {
     "gpu_job_s": 416.3376131057739,
@@ -18,9 +18,9 @@
     "controls": 292.30666510004085,
     "corner": 13.85323600002448,
     "failed_train_drive": 4.462029399961466,
-    "kinetic_gpu": 528.3871872425079,
+    "kinetic_gpu": 1813.8013043403625,
     "labels": 841.7536903997534,
-    "native_trt": 1423.8464890000178,
+    "native_trt": 3511.530335800053,
     "projection": 41.43512139993254,
     "queue_yields": 33.6330681,
     "refine4": 9775.52048199976,
@@ -35,11 +35,11 @@
     "failed_train_drive/gates_failed": 1,
     "failed_train_drive/passed": 1,
     "kinetic_gpu/failed": 2,
-    "kinetic_gpu/passed": 3,
+    "kinetic_gpu/passed": 4,
     "kinetic_gpu/timeout": 1,
     "labels/passed": 210,
     "labels/gates_failed": 20,
-    "native_trt/passed": 7,
+    "native_trt/passed": 10,
     "projection/passed": 9,
     "queue_yields/queued_before_solve": 2,
     "refine4/gates_failed": 23,
@@ -203,6 +203,15 @@
       "wall_seconds": 55.34406352043152
     },
     {
+      "stage": "reference-kinetic-gpu-third-adam-qsgs3-00161-h512",
+      "start": 1795946846.7971253,
+      "started_utc": "2026-11-29T10:07:26.801072+00:00",
+      "allowance": 19882.136704206467,
+      "pid": 38004,
+      "status": "complete",
+      "wall_seconds": 1285.4141170978546
+    },
+    {
       "stage": "reference-kinetic-gpu-tiny",
       "start": 1795944471.2490695,
       "started_utc": "2026-11-29T09:27:51.253086+00:00",
@@ -219,6 +228,42 @@
       "pid": 21384,
       "status": "complete",
       "wall_seconds": 43.645318031311035
+    },
+    {
+      "stage": "side-g7plus-dual-a-native-s42",
+      "start": 1795948710.8703687,
+      "started_utc": "2026-11-29T10:38:30.873884+00:00",
+      "allowance": 18596.722587108612,
+      "pid": 40004,
+      "status": "complete",
+      "wall_seconds": 620.4834086894989
+    },
+    {
+      "stage": "side-g7plus-dual-b-resnet18-s42",
+      "start": 1795949365.5889971,
+      "started_utc": "2026-11-29T10:49:25.592940+00:00",
+      "allowance": 17950.80974960327,
+      "pid": 23676,
+      "status": "complete",
+      "wall_seconds": 92.34845995903015
+    },
+    {
+      "stage": "side-g7plus-dual-b-small-cnn-s42",
+      "start": 1795949337.303341,
+      "started_utc": "2026-11-29T10:48:57.306287+00:00",
+      "allowance": 17976.239178419113,
+      "pid": 23676,
+      "status": "complete",
+      "wall_seconds": 25.429428815841675
+    },
+    {
+      "stage": "side-g7plus-dual-b-vgg19-control-s42",
+      "start": 1795949462.118581,
+      "started_utc": "2026-11-29T10:51:02.122092+00:00",
+      "allowance": 17858.46128964424,
+      "pid": 23676,
+      "status": "complete",
+      "wall_seconds": 408.5689208507538
     },
     {
       "stage": "side-g7plus-g7plus-residual-s42",
@@ -258,37 +303,46 @@
     }
   ],
   "local_output_bytes_g7": {
-    "science_artifacts": 967933169,
-    "independent_modeling_job_outputs": 9847352,
+    "science_artifacts": 987828130,
+    "independent_modeling_job_outputs": 142740899,
     "published_archives": 921404452,
-    "metadata_and_results": 25581904,
-    "independent_modeling_checkout_excluding_metered_outputs": 1000225040
+    "metadata_and_results": 25731108,
+    "independent_modeling_checkout_excluding_metered_outputs": 6826712140
   },
-  "total_solver_process_s": 22880.492573141677,
-  "total_feasibility_s": 8471.127400742393,
+  "total_solver_process_s": 26253.590537039567,
+  "total_feasibility_s": 11844.225364640282,
   "reference_cost_breakdown": {
-    "registered_qualification_seconds": 8471.127400742393,
+    "registered_qualification_seconds": 11844.225364640282,
+    "independently_verified_secondary_production_seconds": 0,
     "uniform_x4_production_seconds": 9775.52048199976,
-    "qualification_plus_uniform_x4_seconds": 18246.647882742152,
+    "qualification_plus_uniform_x4_seconds": 21619.745846640042,
     "protocol": "data/metadata/g7_refinement_protocol.json",
     "definition": "The full-cohort second-resolution label set counts once in total solver time; targeted controls and adaptive checks count in qualification. GPU kinetic validation also consumes its actual time on the shared GPU meter."
   },
-  "total_gpu_stage_s": 8617.863295793533,
+  "total_gpu_stage_s": 11050.107631206512,
   "independent_modeling": {
-    "gpu_job_seconds_in_main_total": 469.3725531101227,
+    "gpu_job_seconds_in_main_total": 1616.2027714252472,
     "gpu_limit_seconds": 7200,
-    "remaining_branch_seconds": 6730.627446889877,
+    "remaining_branch_seconds": 5583.797228574753,
     "final_receipts": [
+      "dual-a-native-s42",
+      "dual-b-resnet18-s42",
+      "dual-b-small-cnn-s42",
+      "dual-b-vgg19-control-s42",
       "g7plus-residual-s42",
       "g7plus-residual-s43",
       "g7plus-residual-s44"
     ],
     "receipt_status": {
+      "dual-a-native-s42": "complete",
+      "dual-b-resnet18-s42": "complete",
+      "dual-b-small-cnn-s42": "complete",
+      "dual-b-vgg19-control-s42": "complete",
       "g7plus-residual-s42": "complete",
       "g7plus-residual-s43": "complete",
       "g7plus-residual-s44": "complete"
     },
-    "external_output_bytes": 9847352,
+    "external_output_bytes": 142740899,
     "verified_external_download_bytes": 0,
     "missing_download_counters": [],
     "main_meter": "artifacts/g7_models/gpu_jobs",
@@ -300,21 +354,21 @@
     "pf-g7-final-9l4cg5i7": 2924409913,
     "pf-g7-geom-4k_h3vy9": 76371140
   },
-  "cumulative_product_bytes_including_previous_QA": 6162889853,
-  "primary_git_object_database_bytes_including_pre_G6": 997401190,
-  "products_and_QA_plus_all_primary_git_objects_B": 7160291043,
+  "cumulative_product_bytes_including_previous_QA": 12142314665,
+  "primary_git_object_database_bytes_including_pre_G6": 1027832869,
+  "products_and_QA_plus_all_primary_git_objects_B": 13170147534,
   "remaining_bytes": {
     "downloaded": 2119180814,
-    "products_with_full_primary_git_charge": 8945836317
+    "products_with_full_primary_git_charge": 2935979826
   },
-  "wall_s_since_G6": 17560.019962,
-  "g7_wall_s": 12697.019962072372,
-  "volume_free_B": 72628269056,
+  "wall_s_since_G6": 25577.282301,
+  "g7_wall_s": 20714.282300949097,
+  "volume_free_B": 67992461312,
   "remaining_hours": {
-    "elapsed": 43.12221667722223,
-    "gpu": 5.606149084501796,
-    "cpu_solver": 17.644307618571755,
-    "reference_feasibility": 3.6469090553493353
+    "elapsed": 40.89519936083333,
+    "gpu": 4.93052565799819,
+    "cpu_solver": 16.707335961933452,
+    "reference_feasibility": 2.7099373987110327
   },
   "definitions": "Completed solver worker wall time incl setup, summed for up to two simultaneous jobs. GPU worker wall includes setup/failures and active elapsed at snapshot. Working science tree excludes its Git object store and preexisting environment. Independent QA directories are charged separately by their full logical contents. Numerical support jobs outside the queue, when present, require their own metered receipt."
 }
