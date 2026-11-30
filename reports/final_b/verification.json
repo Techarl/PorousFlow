@@ -1,0 +1,36 @@
+{
+  "git_base": "b91f54f",
+  "original_model_cohorts_verified": 54,
+  "input_sha256": {
+    "data/metadata/dual_b_rows_stb.tsv": "ec1be9089fa76b77c43e0c5b978f3328381e3a4dd1fc70f2fda93946b75666bd",
+    "data/metadata/dual_b_pixel_corrections.csv": "d6d252dbbe7db3dc4a616b1e77c84b68e8009d070626a5bc03f042adc9538eb5",
+    "reports/dual_b_models/final_stb/split_features.csv": "bf40e68da4094aa50f9e4161d28b16c5a9c1ebbe8d7b9c19133fbb7c584df1bf",
+    "scripts/dual_b_pixels.py": "f5e68ebd39992106f8f7ea59ec8d267e427967091cc712f3f94d532d6b3faa82",
+    "reports/dual_b_models/final_stb/predictions.csv.gz": "e324bd0b75fe2aa1ef5bba9d4877f5812273fd4e15af01ad0629143940a538f8",
+    "reports/dual_b_models/final_stb/log_target/predictions.csv.gz": "19bfd10ccea3c6fa1e4f27333b1ee4b6dca2aa050fe5f8773d9c3a801455406b",
+    "reports/dual_b_neural/small_cnn/scored.csv": "a4fd8082e22a542bb2aa45063b72225edd89c56ababcba3616e23e3c3b54c355",
+    "reports/dual_b_neural/resnet18/scored.csv": "8e58e53db92e61c7b414f3a77310974d0a9ce6d37e342342ecfd582429b06b59",
+    "reports/dual_b_neural/vgg19_control/scored.csv": "5fbfede302fc211225ab8d4051e740d05be291486a54898e331dfcf4aedcad41",
+    "reports/dual_b_models/final_stb/metrics.csv": "dbecb1b7b69eac3ea94e18f8ee818fec450deac09396530ba248dc67fe18279a",
+    "reports/dual_b_models/final_stb/log_target/metrics.csv": "ac03a3c5ee51aa782e75d16b2394105833a8b3f23dae620f290bf25020d66b01",
+    "reports/dual_b_neural/metrics.csv": "e176a2f598f0dac5618140322859ad7962d200e855f1caad44e6690fa443d47d"
+  },
+  "evaluation_rows": 2050,
+  "group_holdout_predictions": 18450,
+  "transfer_predictions": 4860,
+  "evaluations": [
+    "internal",
+    "dev",
+    "external_all",
+    "external_unseen",
+    "external_seen",
+    "foam_all",
+    "foam_unseen",
+    "foam_seen",
+    "carbon_all",
+    "carbon_unseen",
+    "carbon_seen"
+  ],
+  "log_error": "natural log, counted only for positive predictions",
+  "connectivity": "native y,x, open transverse edges, four face-neighbours, left-right spanning components"
+}

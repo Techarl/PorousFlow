@@ -1,0 +1,11 @@
+{
+  "base": "b91f54f",
+  "device": "cpu",
+  "threads": 1,
+  "torch_version": "2.11.0+cu128",
+  "torchvision_version": "0.26.0+cu128",
+  "batch_size": 16,
+  "geometry_feature_extraction_s": 6.720271400001366,
+  "instances": 6075,
+  "within_tolerance": 6075
+}

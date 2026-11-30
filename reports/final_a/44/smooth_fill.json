@@ -1,0 +1,50 @@
+{
+  "steps": 1640,
+  "lr": 0.001,
+  "trace": [
+    {
+      "step": 200,
+      "mean_batch_loss": 0.129125731382519
+    },
+    {
+      "step": 400,
+      "mean_batch_loss": 0.07179721288266591
+    },
+    {
+      "step": 600,
+      "mean_batch_loss": 0.0467239225783851
+    },
+    {
+      "step": 800,
+      "mean_batch_loss": 0.029967567276908084
+    },
+    {
+      "step": 1000,
+      "mean_batch_loss": 0.027720945036562625
+    },
+    {
+      "step": 1200,
+      "mean_batch_loss": 0.022910848902829458
+    },
+    {
+      "step": 1400,
+      "mean_batch_loss": 0.02226594945008401
+    },
+    {
+      "step": 1600,
+      "mean_batch_loss": 0.01710773430109839
+    },
+    {
+      "step": 1640,
+      "mean_batch_loss": 0.015493453611270525
+    }
+  ],
+  "train_rows": 798,
+  "seconds": 131.7433730000048,
+  "seed": 44,
+  "model": "smooth_fill",
+  "checkpoint_sha256": "86d5840c994ae892ebe167349d8794dccb7dac72b7849fc52585cc22264414ce",
+  "parameters": 531009,
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU"
+}

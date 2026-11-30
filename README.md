@@ -1,5 +1,7 @@
 # PorousFlow
 
+The dual-task study uses 1,311 geometry–pressure-field pairs and 3,147 geometry–permeability pairs. It compares FNO training across Smooth and Rough geometries at three seeds, and evaluates nine property predictors against publisher-reported permeability across generator families and two material parents. [Technical presentation and figures](reports/final_presentation/README.md) · [Reproduce the results](reports/final_presentation/REPRODUCE.md)
+
 PorousFlow studies how two-dimensional pore geometry affects pressure fields and pressure drop. The historical Smooth dataset targets encoded lattice density. A separate velocity-driven, fixed-grid benchmark provides independent pressure labels across three synthetic geometry families and two material development parents.
 
 ## Native-geometry pressure and hydraulic resistance

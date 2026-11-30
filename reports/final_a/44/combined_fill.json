@@ -1,0 +1,34 @@
+{
+  "steps": 1640,
+  "lr": 0.001,
+  "trace": [
+    {
+      "step": 328,
+      "mean_batch_loss": 0.08490504404720169
+    },
+    {
+      "step": 656,
+      "mean_batch_loss": 0.044386769341455384
+    },
+    {
+      "step": 984,
+      "mean_batch_loss": 0.030193876560987543
+    },
+    {
+      "step": 1312,
+      "mean_batch_loss": 0.025651758079908264
+    },
+    {
+      "step": 1640,
+      "mean_batch_loss": 0.021057522809736304
+    }
+  ],
+  "train_rows": 1311,
+  "seconds": 125.09749559999909,
+  "seed": 44,
+  "model": "combined_fill",
+  "checkpoint_sha256": "a75b0c17ade707c8a438b68b61cd60f69011d0c90b6430912b76a02346aed5e8",
+  "parameters": 531009,
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU"
+}

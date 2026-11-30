@@ -1,0 +1,49 @@
+{
+  "steps": 1640,
+  "lr": 0.001,
+  "trace": [
+    {
+      "step": 200,
+      "mean_batch_loss": 0.12436980684404261
+    },
+    {
+      "step": 400,
+      "mean_batch_loss": 0.101001495848177
+    },
+    {
+      "step": 600,
+      "mean_batch_loss": 0.048647541046375406
+    },
+    {
+      "step": 800,
+      "mean_batch_loss": 0.03163017045415472
+    },
+    {
+      "step": 1000,
+      "mean_batch_loss": 0.029674631581292486
+    },
+    {
+      "step": 1200,
+      "mean_batch_loss": 0.024615874075097962
+    },
+    {
+      "step": 1400,
+      "mean_batch_loss": 0.02110766466736095
+    },
+    {
+      "step": 1600,
+      "mean_batch_loss": 0.019723434362967963
+    },
+    {
+      "step": 1640,
+      "mean_batch_loss": 0.013778410626400728
+    }
+  ],
+  "train_rows": 798,
+  "seconds": 114.86156389996177,
+  "initial_state_sha256": "4b95b7c7ef6586fb98181da66a5bd7eb89582e76425f41d55397694fd57dc4a5",
+  "seed": 43,
+  "checkpoint_sha256": "106c9d79584a249e41f9bedb719433b6af56ef7b9776e6771952da739f816f67",
+  "parameters": 531009,
+  "loader_generator_initial_state_sha256": "5d898ff0719d3cff95ebfa4424bcc53134ef38bca55e960f0e4a730f5120a3bf"
+}

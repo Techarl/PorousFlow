@@ -1,0 +1,28 @@
+{
+  "base_revision": "b91f54f4a2cbe15b4adc151c5362db3139a6f0bf",
+  "canonical_files_verified": 220,
+  "historical_original_weights": {
+    "smooth_fno": {
+      "path_in_source_checkout": "artifacts/decoder-32ac26ba86/C-42/latest.pt",
+      "sha256": "6896b0347c2b91f66147ae3722d57f4acfa0f2ce8694a490784a6d34bffb57b5",
+      "original_status": "verified"
+    },
+    "rough_fno": {
+      "path_in_source_checkout": "artifacts/decoder-506a9ef491/C-42/latest.pt",
+      "sha256": "9a29bf7daa57aaaf895c8aefbfcc6a6585091323cad4cdeb30d5ec30f58a634f",
+      "original_status": "verified"
+    },
+    "smooth_unet": {
+      "path_in_source_checkout": "artifacts/decoder-a3b6ffde2a/U-42/latest.pt",
+      "sha256": "faedea28b69ed888e071ff19aa0f2e95a2119250f07297909f858c1f8c5c8228",
+      "original_status": "verified"
+    }
+  },
+  "model_use_records": 93,
+  "distinct_row_lists": 23,
+  "permeability_check": {
+    "recomputed_metric_strata": 1176,
+    "independently_refitted_predictions": 17160,
+    "refit_max_abs_error": 9.999054535747565e-17
+  }
+}

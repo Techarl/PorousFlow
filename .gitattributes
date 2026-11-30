@@ -4,3 +4,6 @@ data/metadata/dual_b* -text
 reports/dual_*/**/*.csv -text
 reports/dual_*/**/*.tsv -text
 reports/dual_*/**/*.json -text
+# Retain the bytes used in the final evidence manifest and the metered requests.
+scripts/final_*.py -text
+reports/final_*/** -text

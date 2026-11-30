@@ -1,0 +1,114 @@
+{
+  "schema": "g7-side-receipt-v1",
+  "job_id": "final-a-fill-s43-s44",
+  "request_sha256": "788fe34b09752c946f958de9563770cb38d2ae10c832e0d70dad14f5993cc116",
+  "review_sha256": "e03196477d5ff05bd8d9655171f84f3dd6fb251026d8facb8a4620d1fcc78c74",
+  "request_path": "C:\\PorousFLow\\parallel_jobs\\g7_plus\\request_final-a-fill-s43-s44.json",
+  "review_path": "C:\\PorousFLow\\repo\\artifacts\\g7_plus\\reviews\\final-a-fill-s43-s44.json",
+  "kind": "gpu",
+  "status": "complete",
+  "dispatched": true,
+  "product_bytes": 8716378,
+  "download_bytes": 0,
+  "download_accounting": "no_network",
+  "meter_path": "artifacts/g7_models/gpu_jobs/side-g7plus-final-a-fill-s43-s44-4cadf40ca9.json",
+  "gpu_wall_seconds": 590.1377217769623,
+  "exit_code": 0,
+  "expected_outputs": [
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\43\\smooth_fill.pt",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\43\\smooth_fill.json",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\43\\smooth_fill.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\43\\combined_fill.pt",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\43\\combined_fill.json",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\43\\combined_fill.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\44\\smooth_fill.pt",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\44\\smooth_fill.json",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\44\\smooth_fill.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\44\\combined_fill.pt",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\44\\combined_fill.json",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\44\\combined_fill.csv"
+  ],
+  "download_files": [],
+  "preexisting_files": {},
+  "argv": [
+    "C:\\Users\\10664\\.conda\\envs\\porousflow\\python.exe",
+    "-B",
+    "scripts/final_a_train.py",
+    "--source",
+    "C:/PorousFLow/repo",
+    "--upstream",
+    "C:/PorousFLow/upstream"
+  ],
+  "executable_sha256": "214c014a3f7891c7c34dfdb7027051e4d1a26e2ca2427bc568c8918ff1c4146e",
+  "worktree": "C:\\PorousFLow\\dual-task",
+  "head": "b91f54f4a2cbe15b4adc151c5362db3139a6f0bf",
+  "tree_sha256": "e2b0b87ab688e19655a1b82c06ad1abfee945f9b05a01c36319b4720400512e5",
+  "estimate_s": 620.0,
+  "hard_s": 1100.0,
+  "main_reserved_s": 8636.0,
+  "budget": {
+    "side_remaining_s": 5583.797228574753,
+    "global_after_main_reserve_s": 8813.892368793488,
+    "study_after_main_reserve_s": 29326.64915537834
+  },
+  "log_path": "C:\\PorousFLow\\parallel_jobs\\g7_plus\\log_final-a-fill-s43-s44.txt",
+  "allocation_started_unix": 1796063174.3213236,
+  "started_unix": 1796063174.3508446,
+  "pid": 10012,
+  "worker_status": "complete",
+  "worker_finished_unix": 1796063764.4570665,
+  "finished_unix": 1796063764.486881,
+  "wall_seconds": 590.1360363960266,
+  "products": {
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\43\\smooth_fill.pt": {
+      "bytes": 2131404,
+      "sha256": "ac64ba0e661f99d50b0ae86d52ff9873d9b320b554de7a138221a52b714ff931"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\43\\smooth_fill.json": {
+      "bytes": 1088,
+      "sha256": "3fb9f646040af4cb1b6959fe2b4306650369cf13478c8b8ca8a7856b77f19085"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\43\\smooth_fill.csv": {
+      "bytes": 46649,
+      "sha256": "b38cdd0e7a54cca027377941de5d9afaf4e083dda3b828512f0976c208617fe0"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\43\\combined_fill.pt": {
+      "bytes": 2131450,
+      "sha256": "5ba5ac8cc69f1d7f3661123881576c178ee0cdf879d9887579967f4dcdb16077"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\43\\combined_fill.json": {
+      "bytes": 763,
+      "sha256": "5669761f7df8df46bdaa273deeb8c3b6a73aa626d69acf607794ccfe170508fb"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\43\\combined_fill.csv": {
+      "bytes": 46851,
+      "sha256": "19322a397501e43be136da3c7754e314e5b591a33968250523939e6aeb78b315"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\44\\smooth_fill.pt": {
+      "bytes": 2131404,
+      "sha256": "86d5840c994ae892ebe167349d8794dccb7dac72b7849fc52585cc22264414ce"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\44\\smooth_fill.json": {
+      "bytes": 1084,
+      "sha256": "1bd8aa3b3684029f934b52e955eac89e2cad766538af525fc06173b9a8c57b2d"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\44\\smooth_fill.csv": {
+      "bytes": 46608,
+      "sha256": "ffdcefaa5dc5d419d1fd098a352857f029e2fab34df882c60b025ade0798b51a"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\44\\combined_fill.pt": {
+      "bytes": 2131450,
+      "sha256": "a75b0c17ade707c8a438b68b61cd60f69011d0c90b6430912b76a02346aed5e8"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\44\\combined_fill.json": {
+      "bytes": 764,
+      "sha256": "8882151f18be7f4fffe45e85765a4a12794e67217728a0349d5945a41631fe3e"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-fill-s43-s44\\44\\combined_fill.csv": {
+      "bytes": 46863,
+      "sha256": "c09ed84b322a75cbae435b7ef5df444cadc28f87be8a3d0ff600c57e0d60b76a"
+    }
+  },
+  "downloads": {},
+  "log_sha256": "7962b921958e102249833eb53a63eab504ec40e9d367d839e1e0e36076e41641"
+}

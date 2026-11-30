@@ -1,0 +1,64 @@
+{
+  "job_id": "final-a-matched-s42-s44",
+  "worktree": "C:\\PorousFLow\\dual-task",
+  "branch": "research/dual-task-expansion",
+  "base_revision": "b91f54f4a2cbe15b4adc151c5362db3139a6f0bf",
+  "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "created_at": "2026-12-01T02:30:54.957731+08:00",
+  "command": [
+    "python",
+    "-B",
+    "scripts/final_a_matched.py",
+    "--source",
+    "C:/PorousFLow/repo",
+    "--upstream",
+    "C:/PorousFLow/upstream"
+  ],
+  "inputs_sha256": {
+    "scripts/final_a_train.py": "59ce2a63297964ec706ef54bf97a6f82a5e80e586a003f656c2002c568767496",
+    "scripts/dual_a_deep_train.py": "23c0b1e7140c7144d98d46f8584e7433adea88cc230a3b32bed3eae886bc2b31",
+    "scripts/dual_a_deep_eval.py": "918fb6f4b260b1a6ee3ad2cdac73a5b451c0adbadd408d45c1a7256b7a623cde",
+    "scripts/dual_a_deep_report.py": "db1f508159be398b39faa69b7fddce1ae9e667a32fdf0b29400e3233fa41156f",
+    "scripts/dual_a_cpu.py": "23eab3c100daf771c337b59fc2c63386ac4a242ce0d6de9a29e85d91f1829e0f",
+    "reports/dual_a_cpu/manifest.csv": "6a0f8010f6540f88b859dd6ce34227b0c130b6c588825df25fe15dbaf9046935",
+    "reports/dual_a_deep/combined/inputs.json": "e33fe55081bb1502599e34e72e1f2ede201cab3a8d39f4c2a14aaba49314bb68",
+    "C:\\PorousFLow\\repo\\data\\raw\\rough_train_2D.h5": "b333946d2fcc647667397fa24a0661bc1b590c7c7835faea02ec6463e3051b5e",
+    "C:\\PorousFLow\\repo\\data\\raw\\rough_validation_2D.h5": "90fb5caa35a51b9f553179ff905cbed3ad55d2a6a9b46ddad515c0546775d252",
+    "C:\\PorousFLow\\repo\\data\\raw\\smooth_train_2D.h5": "1f188bb573a73cb1e412d7a6d9af688c867c1470a88a343696a3217eea5667be",
+    "C:\\PorousFLow\\repo\\data\\raw\\smooth_validation_2D.h5": "1f6690d7183ed09f55072f6b9e5933d7a76d27a7c39560818d8027878b9695c0",
+    "scripts/final_a_matched.py": "df34270d7fbb55ed006849bcd2e6ce0e0b49f28c441aaf94ba2459b077d89407",
+    "reports/final_a/init_audit.json": "cdeee851125c09693fc9384d2cc4241808beeb7921a6b1a0ade3f36380eb451a"
+  },
+  "outputs": [
+    "artifacts/final_a/final-a-matched-s42-s44/42/smooth_matched.csv",
+    "artifacts/final_a/final-a-matched-s42-s44/42/smooth_matched.pt",
+    "artifacts/final_a/final-a-matched-s42-s44/42/smooth_matched.json",
+    "artifacts/final_a/final-a-matched-s42-s44/43/smooth_matched.csv",
+    "artifacts/final_a/final-a-matched-s42-s44/43/smooth_matched.pt",
+    "artifacts/final_a/final-a-matched-s42-s44/43/smooth_matched.json",
+    "artifacts/final_a/final-a-matched-s42-s44/44/smooth_matched.csv",
+    "artifacts/final_a/final-a-matched-s42-s44/44/smooth_matched.pt",
+    "artifacts/final_a/final-a-matched-s42-s44/44/smooth_matched.json"
+  ],
+  "estimated_gpu_seconds": 460,
+  "max_gpu_seconds": 820,
+  "question": "At identical reconstructed initial FNO weights, does adding 513 Rough labels reduce error relative to 798 Smooth alone? The original first-import path consumed random draws before initializing Smooth weights.",
+  "training": "Warm-import the pinned FNO module. For each seed 42,43,44 compare actual initial Smooth state against the independently reconstructed SHA-256 of the combined fit's warm state. Check loader seed. Reuse the existing combined terminal weights. Three 1,640-update Smooth-only fits using frozen.fit, same AdamW lr .001 and batch size four, final epoch 100/57 official validation. No tuning or external data.",
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "reference_solver_processes": 0,
+  "resources": {
+    "download_bytes": 0,
+    "solver_cpu_seconds": 0,
+    "expected_output_MiB": 10,
+    "peak_host_ram_estimate_GiB": 3,
+    "peak_device_memory_estimate_GiB": 3,
+    "paid_compute": false
+  },
+  "scheduling": "Reviewed G7 side GPU queue and existing primary meter only. Preserve outstanding main reservations. Reviewed worker creates metered child processes, one at a time; same GPU/JobObject. No automatic retries."
+}

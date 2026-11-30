@@ -1,0 +1,239 @@
+{
+  "pressure": {
+    "splits": {
+      "split": {
+        "train": {
+          "rows": 1311,
+          "groups": 1307
+        },
+        "validation": {
+          "rows": 157,
+          "groups": 157
+        }
+      },
+      "group_split": {
+        "internal_dev": {
+          "rows": 165,
+          "groups": 163
+        },
+        "internal_train": {
+          "rows": 1146,
+          "groups": 1144
+        },
+        "official_validation": {
+          "rows": 157,
+          "groups": 157
+        }
+      }
+    },
+    "rows": 1468,
+    "near_pairs": 4,
+    "distinct_train_grids": 1309,
+    "cross_role_pairs": 0
+  },
+  "permeability": {
+    "rows": 5200,
+    "n_D4_pairs": 13517400,
+    "synthetic_involved_near_pairs": 0,
+    "external_near_pairs": 0,
+    "exact_external_distinct": 700,
+    "external_pairs_involving_prior_dev": 0,
+    "distinct_other_slices_near_pilot": 0,
+    "pairs_between_specimens": 0,
+    "tier_by_family": [
+      {
+        "family": "QSGS",
+        "tier": 2,
+        "rows": 1499
+      },
+      {
+        "family": "QSGS",
+        "tier": 3,
+        "rows": 1
+      },
+      {
+        "family": "RSPM",
+        "tier": 2,
+        "rows": 1498
+      },
+      {
+        "family": "RSPM",
+        "tier": 3,
+        "rows": 2
+      },
+      {
+        "family": "Voronoi",
+        "tier": 2,
+        "rows": 1500
+      },
+      {
+        "family": "aluminum_foam_CT",
+        "tier": 2,
+        "rows": 400
+      },
+      {
+        "family": "carbon_electrode_reconstruction",
+        "tier": 3,
+        "rows": 300
+      }
+    ],
+    "split_tier": [
+      {
+        "split": "dev",
+        "tier": 2,
+        "eligible": true,
+        "rows": 675
+      },
+      {
+        "split": "external",
+        "tier": 2,
+        "eligible": true,
+        "rows": 392
+      },
+      {
+        "split": "external",
+        "tier": 3,
+        "eligible": false,
+        "rows": 292
+      },
+      {
+        "split": "external_dev",
+        "tier": 2,
+        "eligible": true,
+        "rows": 8
+      },
+      {
+        "split": "external_dev",
+        "tier": 3,
+        "eligible": false,
+        "rows": 8
+      },
+      {
+        "split": "internal",
+        "tier": 2,
+        "eligible": true,
+        "rows": 675
+      },
+      {
+        "split": "train",
+        "tier": 2,
+        "eligible": true,
+        "rows": 3147
+      },
+      {
+        "split": "train",
+        "tier": 3,
+        "eligible": false,
+        "rows": 3
+      }
+    ],
+    "synthetic_exclusions": [
+      {
+        "sample_id": "QSGS3/00091",
+        "family": "QSGS",
+        "parent_id": "",
+        "role": "synthetic",
+        "split": "train",
+        "tier": 3,
+        "reason": "summary_iteration_count_disagrees_with_trace"
+      },
+      {
+        "sample_id": "RSPM2/00060",
+        "family": "RSPM",
+        "parent_id": "",
+        "role": "synthetic",
+        "split": "train",
+        "tier": 3,
+        "reason": "summary_iteration_count_disagrees_with_trace"
+      },
+      {
+        "sample_id": "RSPM5/00196",
+        "family": "RSPM",
+        "parent_id": "",
+        "role": "synthetic",
+        "split": "train",
+        "tier": 3,
+        "reason": "summary_iteration_count_disagrees_with_trace|final_K_disagrees_with_summary|final_RMS_disagrees_with_summary|image_porosity_summary_disagreement"
+      }
+    ],
+    "exact_prior_external": 16,
+    "distinct_external_parents": 2,
+    "historical_overlap": [
+      {
+        "g7_role": "dev",
+        "split": "internal",
+        "rows": 5
+      },
+      {
+        "g7_role": "dev",
+        "split": "train",
+        "rows": 22
+      },
+      {
+        "g7_role": "real_dev",
+        "split": "external_dev",
+        "rows": 14
+      },
+      {
+        "g7_role": "test_family",
+        "split": "dev",
+        "rows": 4
+      },
+      {
+        "g7_role": "test_family",
+        "split": "train",
+        "rows": 17
+      },
+      {
+        "g7_role": "test_id",
+        "split": "dev",
+        "rows": 2
+      },
+      {
+        "g7_role": "test_id",
+        "split": "internal",
+        "rows": 1
+      },
+      {
+        "g7_role": "test_id",
+        "split": "train",
+        "rows": 18
+      },
+      {
+        "g7_role": "test_porosity",
+        "split": "dev",
+        "rows": 3
+      },
+      {
+        "g7_role": "test_porosity",
+        "split": "train",
+        "rows": 15
+      },
+      {
+        "g7_role": "test_topology",
+        "split": "dev",
+        "rows": 2
+      },
+      {
+        "g7_role": "test_topology",
+        "split": "train",
+        "rows": 6
+      },
+      {
+        "g7_role": "train",
+        "split": "dev",
+        "rows": 19
+      },
+      {
+        "g7_role": "train",
+        "split": "internal",
+        "rows": 24
+      },
+      {
+        "g7_role": "train",
+        "split": "train",
+        "rows": 78
+      }
+    ]
+  }
+}

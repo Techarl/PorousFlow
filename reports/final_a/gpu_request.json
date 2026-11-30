@@ -1,0 +1,65 @@
+{
+  "job_id": "final-a-fill-s43-s44",
+  "worktree": "C:\\PorousFLow\\dual-task",
+  "branch": "research/dual-task-expansion",
+  "base_revision": "b91f54f4a2cbe15b4adc151c5362db3139a6f0bf",
+  "upstream": "96d63f67c333e46840f0c3b4f1bdfff2ab9b9085",
+  "created_at": "2026-12-01T02:25:43.449416+08:00",
+  "command": [
+    "python",
+    "-B",
+    "scripts/final_a_train.py",
+    "--source",
+    "C:/PorousFLow/repo",
+    "--upstream",
+    "C:/PorousFLow/upstream"
+  ],
+  "inputs_sha256": {
+    "scripts/final_a_train.py": "59ce2a63297964ec706ef54bf97a6f82a5e80e586a003f656c2002c568767496",
+    "scripts/dual_a_deep_train.py": "23c0b1e7140c7144d98d46f8584e7433adea88cc230a3b32bed3eae886bc2b31",
+    "scripts/dual_a_deep_eval.py": "918fb6f4b260b1a6ee3ad2cdac73a5b451c0adbadd408d45c1a7256b7a623cde",
+    "scripts/dual_a_deep_report.py": "db1f508159be398b39faa69b7fddce1ae9e667a32fdf0b29400e3233fa41156f",
+    "scripts/dual_a_cpu.py": "23eab3c100daf771c337b59fc2c63386ac4a242ce0d6de9a29e85d91f1829e0f",
+    "reports/dual_a_cpu/manifest.csv": "6a0f8010f6540f88b859dd6ce34227b0c130b6c588825df25fe15dbaf9046935",
+    "reports/dual_a_deep/combined/inputs.json": "e33fe55081bb1502599e34e72e1f2ede201cab3a8d39f4c2a14aaba49314bb68",
+    "C:\\PorousFLow\\repo\\data\\raw\\rough_train_2D.h5": "b333946d2fcc647667397fa24a0661bc1b590c7c7835faea02ec6463e3051b5e",
+    "C:\\PorousFLow\\repo\\data\\raw\\rough_validation_2D.h5": "90fb5caa35a51b9f553179ff905cbed3ad55d2a6a9b46ddad515c0546775d252",
+    "C:\\PorousFLow\\repo\\data\\raw\\smooth_train_2D.h5": "1f188bb573a73cb1e412d7a6d9af688c867c1470a88a343696a3217eea5667be",
+    "C:\\PorousFLow\\repo\\data\\raw\\smooth_validation_2D.h5": "1f6690d7183ed09f55072f6b9e5933d7a76d27a7c39560818d8027878b9695c0"
+  },
+  "outputs": [
+    "artifacts/final_a/final-a-fill-s43-s44/43/smooth_fill.pt",
+    "artifacts/final_a/final-a-fill-s43-s44/43/smooth_fill.json",
+    "artifacts/final_a/final-a-fill-s43-s44/43/smooth_fill.csv",
+    "artifacts/final_a/final-a-fill-s43-s44/43/combined_fill.pt",
+    "artifacts/final_a/final-a-fill-s43-s44/43/combined_fill.json",
+    "artifacts/final_a/final-a-fill-s43-s44/43/combined_fill.csv",
+    "artifacts/final_a/final-a-fill-s43-s44/44/smooth_fill.pt",
+    "artifacts/final_a/final-a-fill-s43-s44/44/smooth_fill.json",
+    "artifacts/final_a/final-a-fill-s43-s44/44/smooth_fill.csv",
+    "artifacts/final_a/final-a-fill-s43-s44/44/combined_fill.pt",
+    "artifacts/final_a/final-a-fill-s43-s44/44/combined_fill.json",
+    "artifacts/final_a/final-a-fill-s43-s44/44/combined_fill.csv"
+  ],
+  "estimated_gpu_seconds": 620,
+  "max_gpu_seconds": 1100,
+  "question": "Replicate adding 513 Rough rows to the 798 Smooth rows using the two pre-specified seed-42 fill-input FNO conditions and seeds 43, 44.",
+  "training": "Separate training processes for seeds 43 and 44, same frozen worker fit/data/evaluate functions. Each seed fits Smooth-only then combined fill FNO. Each model uses 1,640 updates, batch size four, lr 0.001. Evaluates only the 100+57 published validation rows. No tuning. No external data.",
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "reference_solver_processes": 0,
+  "resources": {
+    "download_bytes": 0,
+    "solver_cpu_seconds": 0,
+    "expected_output_MiB": 10,
+    "peak_host_ram_estimate_GiB": 3,
+    "peak_device_memory_estimate_GiB": 3,
+    "paid_compute": false
+  },
+  "scheduling": "Reviewed G7 side GPU queue and existing primary meter only. Preserve outstanding main reservations. Reviewed worker creates metered child processes, one at a time; same GPU/JobObject. No automatic retries."
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "g7-side-receipt-v1",
+  "job_id": "final-a-matched-s42-s44",
+  "request_sha256": "de1a8f660c84cbe24b9db9841012a36d32a9fba38ed0506b86071cdaa26293b8",
+  "review_sha256": "28ee12ac369da5fda6e7dbf156e48daae537e136ebbc029b4a473e117dee6636",
+  "request_path": "C:\\PorousFLow\\parallel_jobs\\g7_plus\\request_final-a-matched-s42-s44.json",
+  "review_path": "C:\\PorousFLow\\repo\\artifacts\\g7_plus\\reviews\\final-a-matched-s42-s44.json",
+  "kind": "gpu",
+  "status": "complete",
+  "dispatched": true,
+  "product_bytes": 6537681,
+  "download_bytes": 0,
+  "download_accounting": "no_network",
+  "meter_path": "artifacts/g7_models/gpu_jobs/side-g7plus-final-a-matched-s42-s44-2e1e27c846.json",
+  "gpu_wall_seconds": 362.52167558670044,
+  "exit_code": 0,
+  "expected_outputs": [
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\42\\smooth_matched.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\42\\smooth_matched.pt",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\42\\smooth_matched.json",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\43\\smooth_matched.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\43\\smooth_matched.pt",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\43\\smooth_matched.json",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\44\\smooth_matched.csv",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\44\\smooth_matched.pt",
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\44\\smooth_matched.json"
+  ],
+  "download_files": [],
+  "preexisting_files": {},
+  "argv": [
+    "C:\\Users\\10664\\.conda\\envs\\porousflow\\python.exe",
+    "-B",
+    "scripts/final_a_matched.py",
+    "--source",
+    "C:/PorousFLow/repo",
+    "--upstream",
+    "C:/PorousFLow/upstream"
+  ],
+  "executable_sha256": "214c014a3f7891c7c34dfdb7027051e4d1a26e2ca2427bc568c8918ff1c4146e",
+  "worktree": "C:\\PorousFLow\\dual-task",
+  "head": "b91f54f4a2cbe15b4adc151c5362db3139a6f0bf",
+  "tree_sha256": "006398add8e5472170197091c958f4d74a85d581b8adf638fea2ee465411e39e",
+  "estimate_s": 460.0,
+  "hard_s": 820.0,
+  "main_reserved_s": 8636.0,
+  "budget": {
+    "side_remaining_s": 4993.6595067977905,
+    "global_after_main_reserve_s": 8223.754647016525,
+    "study_after_main_reserve_s": 28729.610270500183
+  },
+  "log_path": "C:\\PorousFLow\\parallel_jobs\\g7_plus\\log_final-a-matched-s42-s44.txt",
+  "allocation_started_unix": 1796063771.353436,
+  "started_unix": 1796063771.3897295,
+  "pid": 43228,
+  "worker_status": "complete",
+  "worker_finished_unix": 1796064133.8765788,
+  "finished_unix": 1796064133.9032834,
+  "wall_seconds": 362.51355385780334,
+  "products": {
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\42\\smooth_matched.csv": {
+      "bytes": 46510,
+      "sha256": "022db3bbb9e83b01271a68c221e852ef88e8d57ac12099f88cf3442355f0753f"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\42\\smooth_matched.pt": {
+      "bytes": 2131473,
+      "sha256": "680e25dccb3c4e71d44ba355e9908da94e11678b5d92efb9b86684ac8e7433b2"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\42\\smooth_matched.json": {
+      "bytes": 1188,
+      "sha256": "67fe1a9835f5e150e50d6534f7678cee8200a0296f0b5f5e45f564a6c81846b4"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\43\\smooth_matched.csv": {
+      "bytes": 46625,
+      "sha256": "269de1b20baa6e55c69b88bf60d579f8c819f14198b281bafb23596b2dd35e6d"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\43\\smooth_matched.pt": {
+      "bytes": 2131473,
+      "sha256": "106c9d79584a249e41f9bedb719433b6af56ef7b9776e6771952da739f816f67"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\43\\smooth_matched.json": {
+      "bytes": 1188,
+      "sha256": "e7db1f2e9df448d623237bb8f20b72cc9b838a666c4346b596332cd92b54a703"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\44\\smooth_matched.csv": {
+      "bytes": 46561,
+      "sha256": "62da6f3acd9d5b1874c7d13cec89a009331cee3d08328b452884fec9a56892d9"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\44\\smooth_matched.pt": {
+      "bytes": 2131473,
+      "sha256": "dda4747422856a8727736e00725726e128d3b9b42d0938826e5e8d5776a738d7"
+    },
+    "C:\\PorousFLow\\dual-task\\artifacts\\final_a\\final-a-matched-s42-s44\\44\\smooth_matched.json": {
+      "bytes": 1190,
+      "sha256": "bb509b2d12cefd6d31839e4c8e434e6de09512c4b6fa2c0b28bef7a0d8a96c59"
+    }
+  },
+  "downloads": {},
+  "log_sha256": "ab854eda26ef0e2a71c39bb59d5f4f21d04d0e256e051fed45e2201d5035bef8"
+}
