@@ -21,7 +21,7 @@ The two supervised tasks use different physical targets and source protocols. Th
 
 ## Read or reproduce a result
 
-1. **See the experiments.** Start with the four slides above. The results report explains normalization, model selection and which comparisons use identical test images. [English results report](reports/research_summary.md)
+1. **See the experiments.** Start with the four slides above. The results report explains normalization and model selection. Its worked example loads two archived models and predicts K on the same image, `Voronoi1/00001`. [Try one geometry](reports/research_summary.md#try-one-geometry-with-the-released-models)
 2. **Check the archive.** From a Git checkout, run the command below with Python 3.11 or later. It verifies the frozen evidence, baseline Git objects, cohort sizes and checkpoint-replay coverage. It uses the Python standard library and needs no GPU or raw-data download.
 3. **Inspect the individual cases.** The A table pairs the same geometries across conditions. B's prediction table joins to its geometry manifest on `sample_id`, so each error can be traced to a source, split and label tier. [A per-geometry scores](reports/final_a/init_matched_validation_groups.csv) · [B predictions](reports/final_b/matched_predictions.csv.gz) · [B geometry manifest](reports/final_b/eval_geometries.csv.gz)
 4. **Run the models or rebuild a figure.** The reproducibility guide lists source downloads, the pinned FNO revision, CPU inference from checkpoints, full refits and the commands that regenerate the figures. Run jobs that regenerate reports in a separate checkout. [Reproduction commands](reports/final_presentation/REPRODUCE.md)

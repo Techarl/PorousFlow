@@ -42,6 +42,31 @@ The 4,497 eligible synthetic labels and 400 aluminum-foam slices meet the projec
 
 ## Reproduce the checks
 
+### Try one geometry with the released models
+
+This example runs two fitted estimators on the first internal Voronoi image in sample-ID order. It uses only files in the checkout. In the project Python environment, install LightGBM 4.6.0 (`python -m pip install lightgbm==4.6.0`), then run the following Python from the repository root. The inputs are five measurements from the same image. The two numbers estimate K on the publisher's scale.
+
+```python
+from pathlib import Path
+import joblib
+import numpy as np
+import pandas as pd
+
+base = Path("reports/dual_b_models/final_stb")
+cases = pd.read_csv(base / "split_features.csv").set_index("sample_id")
+case = cases.query("family == 'Voronoi' and split == 'internal'").sort_index().iloc[:1]
+columns = ["porosity", "min_open", "harmonic_open", "interfaces", "clearance"]
+print(case.index[0])
+for training in ["group_holdout", "unseen_Voronoi"]:
+    path = base / "log_target/fits" / f"published_sensitivity_{training}_lightgbm_log.joblib"
+    predicted_k = np.exp(joblib.load(path).predict(case[columns]))[0]
+    print(f"{training:16s} {predicted_k:.6g}")
+```
+
+For `Voronoi1/00001`, the model trained with Voronoi gives **0.000426051** and the model trained without it gives **0.000412487**. The published value is **0.0004113**. On this particular image the family-withheld prediction is closer, even though that model has much higher mean error across the 225-image panel. [Per-image targets and scores](final_b/matched_predictions.csv.gz)
+
+### Audit the full comparison
+
 From the repository root, use the project’s `porousflow` environment with LightGBM 4.6.0 and the four sandstone HDF5 files. Point `--sandstone` at the directory containing those files. The check runs on CPU, reads the archived outputs and fits no models.
 
 ```sh
