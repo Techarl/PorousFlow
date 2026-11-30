@@ -1,6 +1,6 @@
 # External geometry development pilot
 
-Start from the clean main checkout at a51f4bd. No repository AGENTS.md was present. The preceding physical readout and workbench remain available. This extension uses official Smooth development data and frozen scalar decoder C. Pilot files used for integration or analysis are ineligible for the final external test.
+The baseline commit was a51f4bd. The preceding physical readout and workbench remain available. This extension uses official Smooth development data and frozen scalar decoder C. Pilot files used for integration or analysis are ineligible for the final external test.
 
 | Work | Preregistered protocol |
 |---|---|

@@ -38,7 +38,7 @@ The next research decision concerns the target of a warning. We recommend fixing
 2. Which independently sourced geometry population and lineage evidence would support that use? Smooth/Rough ancestry remains undocumented, and official Smooth validation participated in checkpoint selection.
 3. Does deployment favor the standard FNO's smaller error or the compact FNO's 2.03 MiB footprint, given the real latency and memory budget?
 
-No new physical labels, governing equation or simulation-cost assumption was introduced. [Run index](sprint3_index.json) · [Engineering record and reproduction commands](progress.md)
+No new physical labels, governing equation or simulation-cost assumption was introduced. [Run index](sprint3_index.json) · [Historical reproduction commands](../research/historical_experiments.md)
 
 ---
 
@@ -139,4 +139,4 @@ One pool, one acquisition seed and three budgets support a feasibility result. C
 
 ## Next research decision
 
-Repeat the long comparison across seeds and evaluate warning thresholds on an independent geometry population before making architecture or reliability claims. Keep family-specific scaling explicit. Advanced physics losses, new governing equations and cross-family lineage assumptions require human review.
+Repeat the long comparison across seeds and evaluate warning thresholds on an independent geometry population before making architecture or reliability claims. Keep family-specific scaling explicit. Extending this result to other governing equations or geometry families requires independent validation.

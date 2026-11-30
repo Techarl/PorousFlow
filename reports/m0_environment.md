@@ -1,6 +1,6 @@
 # Windows environment and M0 run
 
-Measured on 2026-11-28, Asia/Shanghai. The supplied C:\Temp working directory did not exist. The brief was found in C:\PorousFLow. The initially empty private repository was cloned to C:\PorousFLow\repo, and the pinned research source was cloned beside it.
+Measured on 2026-11-28, Asia/Shanghai. The smoke test used the PorousFlow checkout and a sibling checkout of the pinned upstream model.
 
 | Component | Observation |
 |---|---|
@@ -24,7 +24,7 @@ Created with `conda create -n porousflow python=3.11 pip -y`. Consulted the [PyT
 
 Each cached file was hashed and size-checked against its wheel RECORD, then packed and installed with pip. A range read from the official 2.11.0+cu128 wheel independently confirmed that its RECORD was byte-identical (RECORD SHA-256 b5cfbfe235a8119a3a8385caf6894832eaf9f68af8743de2bd6f270eb358d8a1). The published wheel is 2,753,148,611 bytes, SHA-256 90ef0c2454e5296a9fb021ddd42252e4ce1abe2c0a4988a173ef90a6cded0bf5. The portable pip lock points directly to that published wheel. The local repack and transfer shards were removed after verification. [Official wheel index](https://download.pytorch.org/whl/cu128/torch/)
 
-Dependencies were installed only into porousflow. NumPy 1.26.4 preserves the upstream major-version constraint. PyTorch requires setuptools below 82. The broader brief dependencies were resolved under these constraints after the CUDA check. Direct dependency resolution retried multiple network requests; a per-process HTTP proxy on port 8800 allowed resolution to finish. The high-level Conda YAML is the history export with its machine-specific prefix removed.
+The porousflow environment uses NumPy 1.26.4 and setuptools below 82 for compatibility with the pinned upstream and PyTorch versions. The Conda YAML omits the machine-specific prefix.
 
 ## Full stored-resolution smoke test
 

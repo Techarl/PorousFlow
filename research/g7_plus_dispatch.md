@@ -1,6 +1,6 @@
 # Independent modeling requests during G7
 
-The main G7 checkout owns dispatch, the existing GPU lock and the cumulative resource ledger. Requests live at `C:/PorousFLow/parallel_jobs/g7_plus/request_<job_id>.json`. The scheduler reads new files at natural checkpoints and reports the actual exit state, time, output identities and diagnostic log in `receipt_<job_id>.json` beside the request. The requesting window can prepare an independent worktree and read receipts while G7 is running.
+The main G7 checkout owns dispatch, the existing GPU lock and the cumulative resource ledger. Requests live at `C:/PorousFLow/parallel_jobs/g7_plus/request_<job_id>.json`. The scheduler reads new files at natural checkpoints and reports the actual exit state, time, output identities and diagnostic log in `receipt_<job_id>.json` beside the request. Workers use separate worktrees and read results from the corresponding receipt.
 
 Include the worktree and code revision or digest, worker entry point and arguments, required inputs, expected output paths, and estimated and maximum GPU time. Include expected RAM, disk, downloads and any reference solver use. A short description of the question and which training and development groups enter fitting makes it possible to check the scientific boundary. The scheduler can interpret equivalent field names. Write the request through a temporary file and rename it when complete.
 
