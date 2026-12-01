@@ -11,7 +11,7 @@ $app = New-Object -ComObject PowerPoint.Application
 $deck = $null
 try {
     $deck = $app.Presentations.Open($deckPath, $true, $false, $false)
-    if ($deck.Slides.Count -ne 4) { throw "Expected four PorousFlow slides" }
+    if ($deck.Slides.Count -ne 5) { throw "Expected five PorousFlow slides, including the research poster" }
     $deck.SaveAs((Join-Path $destination 'PorousFlow.pdf'), 32)
     foreach ($slide in $deck.Slides) {
         $file = Join-Path $slidesPath ("slide-" + $slide.SlideIndex + ".png")
