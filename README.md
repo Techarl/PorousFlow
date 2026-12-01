@@ -2,7 +2,7 @@
 
 **How much does a flow surrogate depend on the pore geometries it sees during training?** Adding 513 Rough geometries to a pressure-field model reduced its error on held-out Rough geometries by **74.45%**. In a separate permeability study, withholding one entire geometry family raised error on that family from **11.84% to 131.61%**. Both comparisons kept the evaluation images fixed.
 
-[Six-slide interview talk (PDF)](reports/interview/PorousFlow.pdf) · [PowerPoint](reports/interview/PorousFlow.pptx) · [中英讲稿与问答](reports/interview/speaker_notes.md) · [One-page poster](reports/interview/PorousFlow-overview.pdf) · [Experiments and limitations](reports/research_summary.md) · [中文研究报告](reports/final_presentation/README.md)
+[Interview talk and Q&A poster (PDF)](reports/interview/PorousFlow.pdf) · [PowerPoint](reports/interview/PorousFlow.pptx) · [中英讲稿与问答](reports/interview/speaker_notes.md) · [One-page poster](reports/interview/PorousFlow-overview.pdf) · [Experiments and limitations](reports/research_summary.md) · [中文研究报告](reports/final_presentation/README.md)
 
 ![A released Rough pore geometry, the simulated pressure field, and predictions from two training sets on the same lattice pressure scale.](reports/final_presentation/figures/pressure_example.png)
 
@@ -21,7 +21,7 @@ The two supervised tasks use different physical targets and source protocols. Th
 
 ## Read or reproduce a result
 
-1. **See the experiments.** The six-slide talk introduces the filtration question, the papers that motivated each prediction target, and the two datasets before showing either result. A separate poster prints at 800 × 450 mm. The results report compares two archived models on the same image, `Voronoi1/00001`. [Talk and poster files](reports/interview/) · [Try one geometry](reports/research_summary.md#try-one-geometry-with-the-released-models)
+1. **See the experiments.** The six-slide talk introduces the filtration question, the papers that motivated each prediction target, and the two datasets before showing either result. Slide 7 brings the experiments together for questions. The same poster prints at 800 × 450 mm. The results report compares two archived models on the same image, `Voronoi1/00001`. [Talk and poster files](reports/interview/) · [Try one geometry](reports/research_summary.md#try-one-geometry-with-the-released-models)
 2. **Check the archive.** From a Git checkout, run the command below with Python 3.11 or later. It verifies the frozen evidence, baseline Git objects, cohort sizes and checkpoint-replay coverage. It uses the Python standard library and needs no GPU or raw-data download.
 3. **Inspect the individual cases.** The A table pairs the same geometries across conditions. B's prediction table joins to its geometry manifest on `sample_id`, so each error can be traced to a source, split and label tier. [A per-geometry scores](reports/final_a/init_matched_validation_groups.csv) · [B predictions](reports/final_b/matched_predictions.csv.gz) · [B geometry manifest](reports/final_b/eval_geometries.csv.gz)
 4. **Run the models or rebuild a figure.** The reproducibility guide lists source downloads, the pinned FNO revision, CPU inference from checkpoints, full refits and the commands that regenerate the figures. Run jobs that regenerate reports in a separate checkout. [Reproduction commands](reports/final_presentation/REPRODUCE.md)

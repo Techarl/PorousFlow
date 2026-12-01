@@ -1,6 +1,6 @@
 # PorousFlow interview presentation
 
-Open the six-slide PDF for the talk or use Presenter View in PowerPoint for the speaking cues. The separate rehearsal guide pairs an English talk track with a plain-language explanation in Chinese. [PDF](PorousFlow.pdf) · [PowerPoint](PorousFlow.pptx) · [Speaker notes and interview questions](speaker_notes.md)
+Present slides 1–6 for the interview talk. Slide 7 is the optional one-page poster to leave on screen during questions. PowerPoint includes speaking cues in Presenter View. The rehearsal guide pairs each English passage with an explanation in Chinese. [PDF](PorousFlow.pdf) · [PowerPoint](PorousFlow.pptx) · [Speaker notes and interview questions](speaker_notes.md)
 
 | Slide | Question it answers |
 |---|---|
@@ -10,6 +10,7 @@ Open the six-slide PDF for the talk or use Presenter View in PowerPoint for the 
 | 4 | With the same starting weights and training budget, what happened on the same 57 Rough geometries after Rough examples were added? |
 | 5 | On the same 225 Voronoi geometries, how did permeability error change when that geometry family was withheld from training? |
 | 6 | How could an independent bench test establish whether a surrogate can help prioritize clean filter media? |
+| 7 · Optional | Which part of the study would you like to revisit? Both experiments and the proposed bench test appear together on the original poster. |
 
 The one-page poster is available separately for discussion or printing at 800 × 450 mm. [Print PDF](PorousFlow-overview.pdf) · [6,400 × 3,600 PNG](PorousFlow-overview.png)
 

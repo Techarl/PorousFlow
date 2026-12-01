@@ -55,6 +55,8 @@ MAPE 是每张图的绝对误差除以该图的发布方参考值，再取平均
 
 ## Five likely questions
 
+第 6 页讲完即可进入问答。需要一起看图时，翻到第 7 页，把海报留在屏幕上。左侧对应压力场与压降，右侧对应渗透率和 Voronoi，右下角是刚刚讨论的滤材台架试验。
+
 1. **Isn’t this just a model struggling with a new class?** “That intuition is right about the input shift. What surprised me was how much it depended on the family. Withholding QSGS barely changed percentage error, from 55.63 to 55.77 percent. Withholding Voronoi took it from about 12 to 132 percent. I could measure that difference by keeping the same 225 test geometries for each family and predicting a numerical property for each one.” [Families represented in training](../final_b/synthetic_family.csv) · [Same families withheld](../final_b/out_of_family_or_folder.csv)
 2. **What makes the pressure comparison fair?** “Both runs in each pair have the same architecture, starting weights, update budget and validation images. Adding Rough improves the absolute error. On Rough, the mean per-image relative L2 error was still 1.093, compared with 1.000 for a zero field. I’d also want a size-matched training comparison.” [Matched-seed results and relative errors](../final_a/README.md)
 3. **Why take the logarithm of K?** “K spans orders of magnitude. A tenfold change at the low end then has the same log difference as a tenfold change at the high end. With the same five geometry features, the log-target model lowered internal percentage error, while the raw-target fit had slightly lower absolute error.” [Raw- and log-target metrics](../research_summary.md)
